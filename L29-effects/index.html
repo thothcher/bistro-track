@@ -6,9 +6,10 @@
 <title>Le Marché · L29</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@500..700&family=Red+Hat+Mono:wght@400..700&display=swap">
 <link rel="stylesheet" href="../_shared/deck.css">
-<link rel="stylesheet" href="../track.css">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
 <style>
 /* ---------- L29 only ---------- */
 .ba { position: relative; height: 640px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-2); }
@@ -105,6 +106,53 @@
 .notneed .card { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .notneed h3 { margin: 0; font: 700 24px/1.2 var(--f-body); display: flex; gap: 10px; align-items: center; }
 .notneed h3 svg { width: 28px; height: 28px; }
+
+/* how data reaches the screen */
+.jr { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 48px; margin-top: 26px; align-items: start; }
+.jr-left { display: flex; flex-direction: column; gap: 16px; }
+.jr-screen { background: #f6f1e7; border-radius: 12px; box-shadow: var(--shadow-2); overflow: hidden; }
+.jr-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--surface-2); }
+.jr-bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-3); opacity: .45; }
+.jr-bar span { margin-left: 10px; padding: 5px 12px; border-radius: 6px; background: var(--surface); font: 600 15px/1 var(--f-mono); color: var(--ink-2); }
+.jr-body { height: 300px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.jr-body h4 { margin: 0; font: 700 22px/1.1 var(--f-display); color: var(--ink); }
+.jr-body .mgrid { gap: 10px; }
+.jr-body .mcard__desc, .jr-body .mcard__foot { display: none; }
+.jr-body .mcard__title { font-size: 16px; }
+.jr-body .skel { height: 200px; padding: 0; }
+.jr-body .mcard img { aspect-ratio: 16 / 9; }
+.jr-note { padding: 16px 20px; }
+.jr-note__h { margin: 0; font: 700 22px/1.25 var(--f-body); }
+.jr-body .jr-empty { flex: 1; display: grid; place-items: center; font: italic 500 22px var(--f-display); color: var(--ink-3); }
+.jr-read { display: flex; gap: 28px; font: 600 19px/1 var(--f-mono); color: var(--ink-2); }
+.jr-read b { color: var(--ink); }
+.jr-read b.is-pulse { animation: jr-pulse .6s ease; }
+@keyframes jr-pulse { 40% { color: var(--brass); transform: scale(1.25); } }
+.jr-read b { display: inline-block; }
+.jr-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.jr-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; padding: 12px 16px; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-1); opacity: .4; transition: opacity .3s ease, box-shadow .3s ease, background-color .3s ease; }
+.jr-steps li .t { grid-row: 1 / 3; align-self: center; font: 700 16px/1 var(--f-mono); color: var(--brass); }
+.jr-steps li b { font: 700 21px/1.3 var(--f-body); }
+.jr-steps li > span:last-child { font-size: 17px; line-height: 1.35; color: var(--ink-2); }
+.jr-steps li.is-done { opacity: 1; }
+.jr-steps li.is-now { opacity: 1; background: #fff6e4; box-shadow: 0 0 0 3px var(--brass-soft), var(--shadow-1); }
+.jr-wait { height: 8px; margin-top: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; grid-column: 2; }
+.jr-wait i { display: block; height: 100%; width: 0; background: var(--brass); }
+.jr-l20 { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; align-items: baseline; margin-top: 10px; font-size: 17px; }
+.jr-l20 code { font-size: 16px; }
+.jr-l20 .k { font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+/* where does the fetch go? */
+.wh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.wh .card { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+.wh h3 { margin: 0; font: 700 25px/1.2 var(--f-body); display: flex; align-items: center; gap: 10px; }
+.wh h3 svg { width: 26px; height: 26px; color: var(--wine); }
+.wh .k { font: 700 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.wh .reveal-box { min-height: 150px; border-radius: 8px; margin-top: auto; }
+.wh .reveal-box p { margin: 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
+.wh .reveal-box__cover { border-radius: 8px; font-size: 18px; }
+.wh .verdict { font: 700 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+.wh .verdict.bad { color: var(--bad); } .wh .verdict.meh { color: var(--warn); } .wh .verdict.q { color: var(--sky); }
 </style>
 </head>
 <body>
@@ -127,10 +175,13 @@
         <div><dt>Length</dt><dd>2 hours · one break</dd></div>
       </dl>
     </div>
-    <div class="plate">
-      <div class="plate__rim"></div>
-      <div class="plate__food"><img src="../img/photo-espresso.jpg" alt=""></div>
-      <div class="plate__tag"><small>le marché</small>“market first”</div>
+    <div class="l29m">
+      <figure class="pol pol--a"><img src="../img/photo-espresso.jpg" alt=""><figcaption>first coffee, 7 am</figcaption></figure>
+      <figure class="pol pol--b"><img src="../_shared/img/dishes/salade-nicoise.jpg" alt=""><figcaption>fresh from fetch()</figcaption></figure>
+      <div class="l29m__board">
+        <h4>At the market today</h4>
+        <p><b>useEffect</b> · go and get it<br><b>useRef</b> · a box that stays<br><b>custom hook</b> · your own recipe</p>
+      </div>
     </div>
   </div>
   <aside class="notes">
@@ -145,8 +196,8 @@
     <ol class="menu-card__list">
       <li class="course"><span class="course__k">Accueil</span><span class="course__name">Hello <small>where Le Bistro is today</small></span><span class="course__t">3′</span></li>
       <li class="course"><span class="course__k">Apéritif</span><span class="course__name">Questions <small>and two homework demos</small></span><span class="course__t">8′</span></li>
-      <li class="course"><span class="course__k">Entrée</span><span class="course__name">Problem 1 <small>the menu is a file</small></span><span class="course__t">5′</span></li>
-      <li class="course"><span class="course__k">Plat</span><span class="course__name">useEffect and fetch <small>loading, errors, CORS</small></span><span class="course__t">24′</span></li>
+      <li class="course"><span class="course__k">Entrée</span><span class="course__name">Problem 1 <small>how data reaches the screen</small></span><span class="course__t">9′</span></li>
+      <li class="course"><span class="course__k">Plat</span><span class="course__name">useEffect and fetch <small>loading, errors, CORS</small></span><span class="course__t">20′</span></li>
       <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 1 <small>products from DummyJSON</small></span><span class="course__t">15′</span></li>
       <li class="course is-pause"><span class="course__k">Pause café</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
       <li class="course"><span class="course__k">Second plat</span><span class="course__name">Problem 2 and custom hooks <small>faster than the kitchen</small></span><span class="course__t">27′</span></li>
@@ -203,14 +254,18 @@
       <p class="lead">useState, lifting state, new arrays, derived values.</p>
     </div>
     <div class="qa-list">
-      <div class="qa-card" data-step="1"><span class="n">01</span><h3>Why <code>[...cart, item]</code> and not <code>cart.push(item)</code>?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>React compares old and new state with <code>===</code>. A pushed array is the same array, so React sees no change.</p></div></div>
-      <div class="qa-card" data-step="2"><span class="n">02</span><h3>Where does state live when two components need it?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>In their closest common parent. Data goes down as props, events come up as functions.</p></div></div>
-      <div class="qa-card" data-step="3"><span class="n">03</span><h3>Should the cart total be state?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>No. It is derived from the cart: calculate it during render.</p></div></div>
+      <div class="qa-card" data-step="1"><span class="n">1</span><h3>Why <code>[...cart, item]</code> and not <code>cart.push(item)</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">turn the tag over →</button><p>React compares old and new state with <code>===</code>. A pushed array is the same array, so React sees no change.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="n">2</span><h3>Where does state live when two components need it?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">turn the tag over →</button><p>In their closest common parent. Data goes down as props, events come up as functions.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">3</span><h3>Should the cart total be state?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">turn the tag over →</button><p>No. It is derived from the cart: calculate it during render.</p></div></div>
     </div>
   </div>
+  <aside class="notes">
+    <p><b>Do:</b> Press next to hang the tags one by one, then click a tag to turn it over. Let the room answer first.</p>
+    <p><b>Question 1</b> is the one that matters for today: React compares with <code>===</code>, so a new array means "something changed".</p>
+  </aside>
 </section>
 
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.2">
@@ -261,8 +316,90 @@
   <aside class="notes"><p><b>Do:</b> Open the Swagger page and run GET /api/v1/enterprise/categories ("Try it out"). Then open https://srmsapi.stepacademy.ge/api/v1/enterprise/dishes directly in a tab: real JSON.</p></aside>
 </section>
 
+<section class="slide" data-phase="problem" id="journey" data-title="How data reaches the screen">
+  <p class="eyebrow"><b>Problem 1</b> How the menu reaches the screen · press next, or open the page</p>
+  <h2 class="h2 mt-s">React draws first. The answer comes later.</h2>
+  <div class="jr">
+    <div class="jr-left">
+      <div class="jr-screen">
+        <div class="jr-bar"><i></i><i></i><i></i><span>localhost:5173</span></div>
+        <div class="jr-body" id="jr-body"></div>
+      </div>
+      <div class="jr-read"><span>renders: <b id="jr-renders">0</b></span><span>dishes = <b id="jr-dishes">…</b></span></div>
+      <div class="row" style="--gap:14px">
+        <button class="btn is-wine" type="button" id="jr-play"><i data-icon="play"></i>Open the page</button>
+        <div class="switch" id="jr-speed"><button type="button" data-ms="500" class="is-on">kitchen 0.5 s</button><button type="button" data-ms="3000">kitchen 3 s</button></div>
+      </div>
+      <div class="callout jr-note" data-step="6"><i data-icon="arrow-right-left"></i><div>
+        <p class="jr-note__h">Same fetch as L20. Only the last line is new.</p>
+        <div class="jr-l20">
+          <span class="k">L20, plain JS</span><code>.then((dishes) =&gt; { list.innerHTML = … })</code>
+          <span class="k">React</span><code>.then((dishes) =&gt; setDishes(dishes))</code>
+        </div>
+        <p class="small muted mt-s">In L20 we drew the page ourselves. In React, state gets the answer and React draws. New question: <b>where in the component does the fetch start?</b></p>
+      </div></div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <ol class="jr-steps" id="jr-steps">
+        <li><span class="t">0 ms</span><b>React calls <code>MenuSection()</code></b><span>No answer yet: <code>dishes</code> is <code>null</code>. It draws grey cards.</span></li>
+        <li><span class="t">+1 ms</span><b><code>fetch()</code> asks the kitchen</b><span>GET /api/v1/enterprise/dishes, the same fetch as in L20.</span></li>
+        <li><span class="t" id="jr-t3">0.5 s</span><b>The render is already over</b><span>React doesn't wait for the network. The guest looks at grey cards.</span><div class="jr-wait"><i id="jr-wait"></i></div></li>
+        <li><span class="t" id="jr-t4">+0.5 s</span><b>JSON arrives: <code>setDishes(data)</code></b><span>We put the answer into state. State changed, so…</span></li>
+        <li><span class="t" id="jr-t5">+0.5 s</span><b>React calls <code>MenuSection()</code> again</b><span>Now with 25 dishes: the real menu.</span></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> before any new tool, let's follow one request. Students know fetch, promises and loading states from L20. What is new is that React draws the page, and a render is a quick calculation that can't wait half a second for the network.</p>
+    <p><b>Do:</b> press next five times, one moment per press, and let the screen on the left follow. Then press "Open the page" to see it in real time, once with "kitchen 0.5 s" and once with "kitchen 3 s" (the main courses really take 3 s on the API). The sixth press shows the L20 comparison.</p>
+    <p><b>Ask:</b> how many times did React draw the menu? <b>Expect:</b> twice: once empty, once with data. The second render happens because we called setDishes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="problem" id="where" data-title="Where does the fetch go?">
+  <p class="eyebrow"><b>Problem 1</b> Three places we could put it · click a card to try it</p>
+  <h2 class="h2 mt-s">Where in the component does the fetch go?</h2>
+  <div class="wh">
+    <div class="card" data-step="1"><span class="k">Idea 1</span><h3><i data-icon="code"></i>In the component body</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        function MenuSection() {
+          const [dishes, setDishes] = useState(null);
+          fetch(url).then(…setDishes…);
+          return <DishGrid dishes={dishes} />;
+        }
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict bad">Runs on every render</span><p>The body runs every time React draws. The answer calls setDishes, that draws again, that fetches again… Next slide: let's run it.</p></div></div>
+    </div>
+    <div class="card" data-step="2"><span class="k">Idea 2 · from L28</span><h3><i data-icon="mouse-pointer-click"></i>In a click handler</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        function load() {
+          fetch(url).then(…setDishes…);
+        }
+        <button onClick={load}>
+          Show the menu
+        </button>
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict meh">Works, but only after a click</span><p>Right for things a click causes: "Log in" (L30), "Send to the kitchen". Wrong for the menu: no guest clicks "Show the menu" to see a restaurant's menu.</p></div></div>
+    </div>
+    <div class="card" data-step="3"><span class="k">Idea 3</span><h3><i data-icon="eye"></i>When the menu appears</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        // what we really want:
+        // "when MenuSection is on the
+        //  screen, fetch once"
+        <MenuSection onAppear={load} />
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict q">That's the one. But…</span><p>JSX has no <code>onAppear</code>. "On the screen" isn't a click or a key: it's an event of React itself. React needs another tool for it.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Ask first:</b> "Where would you call fetch?" Let them suggest. Press next for each idea, then click "try it" to turn its card over.</p>
+    <p><b>Idea 2 matters later:</b> fetch in a handler is correct whenever a click causes the request (login in L30, sending an order). An effect is for data the screen needs as soon as it appears.</p>
+    <p><b>Do:</b> after Idea 1, go to the next slide and run it.</p>
+  </aside>
+</section>
+
 <section class="slide" data-phase="problem" id="loop" data-title="Fetch in the component body">
-  <p class="eyebrow"><b>Problem 1</b> The first idea, and why it explodes</p>
+  <p class="eyebrow"><b>Problem 1</b> Idea 1, run it</p>
   <h2 class="h2 mt-s">Fetch right inside the component?</h2>
   <div class="loopbox">
     <div class="stack" style="--gap:16px">
@@ -295,67 +432,36 @@
   <p class="eyebrow"><b>Problem 1</b> Your turn</p>
   <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need?</h2>
   <div class="need">
-    <span class="chip" data-step="1" data-fx="pop">Run code after the render, not during it</span>
-    <span class="chip" data-step="2" data-fx="pop">Only once, or when something changes</span>
-    <span class="chip" data-step="3" data-fx="pop">Clean up when we leave</span>
-    <span class="chip is-answer" data-step="4" data-fx="pop"><i data-icon="zap"></i>That is an effect</span>
+    <span class="chip" data-step="1" data-fx="pop">Start the fetch after the render, not during it</span>
+    <span class="chip" data-step="2" data-fx="pop">No click needed: when the component appears</span>
+    <span class="chip" data-step="3" data-fx="pop">Only once, or again when something changes</span>
+    <span class="chip" data-step="4" data-fx="pop">Clean up when it leaves</span>
+    <span class="chip is-answer" data-step="5" data-fx="pop"><i data-icon="zap"></i>That is an effect: useEffect</span>
   </div>
+  <aside class="notes"><p><b>Say:</b> each chip comes from what we just saw. Not in the body (the loop). Not in a click (nobody clicks). After the first render, like step 2 of the journey. React's tool for "after the render, do this" is called an effect.</p></aside>
 </section>
 
 <!-- ============================== SOLUTION 1 ============================== -->
 
 <section class="slide" data-phase="solution" data-title="useEffect in one picture">
-  <p class="eyebrow"><b>Plat · Solution 1</b> The tool</p>
-  <h2 class="h2 mt-s">useEffect: code that runs after the render</h2>
+  <p class="eyebrow"><b>Plat · Solution 1</b> The tool, from far away first</p>
+  <h2 class="h2 mt-s">useEffect: “after you draw, do this”</h2>
   <div class="anatomy">
     <div class="anatomy__code" style="display:block;font-size:44px;line-height:1.45">useEffect(<span class="part" data-on="1:is-on">() =&gt; {
   // talk to the outside world
   </span><span class="part" data-on="2:is-on">return () =&gt; { /* clean up */ };</span>
 }, <span class="part" data-on="3:is-on">[dependencies]</span>);</div>
     <div class="anatomy__notes cols-3">
-      <div class="card" data-step="1"><span class="num">01 · the effect</span><p>Runs <b>after</b> React has put the render on the screen. Fetch, timers, listeners, localStorage live here.</p></div>
+      <div class="card" data-step="1"><span class="num">01 · the effect</span><p>Runs <b>after</b> React has put the render on the screen: step 2 of the journey. Fetch, timers, listeners, localStorage live here.</p></div>
       <div class="card" data-step="2"><span class="num">02 · the cleanup</span><p>Optional. Runs before the effect runs again, and when the component leaves the page.</p></div>
       <div class="card" data-step="3"><span class="num">03 · the dependencies</span><p>When to run it again: after any render in which one of these values changed.</p></div>
     </div>
   </div>
   <aside class="notes">
     <p><b>Say:</b> React's job is to turn data into UI. Everything else (the network, timers, the browser's storage, keyboard listeners) is "the outside world". useEffect is the door to it.</p>
+    <p><b>Keep it high level:</b> three parts, one sentence each. Don't explain the dependency rules or the cleanup's timing yet: students write their first effect two slides later, and the details come after it (dependency table, the life of an effect).</p>
     <p><b>Remember:</b> effects run after the screen is updated, so the user sees something (a skeleton) while we wait.</p>
   </aside>
-</section>
-
-<section class="slide" data-phase="solution" data-title="The life of an effect">
-  <p class="eyebrow"><b>Solution 1</b> Press next, one moment at a time</p>
-  <h2 class="h2 mt-s">The life of an effect</h2>
-  <div class="schema timeline">
-    <div class="lane-row" style="top:120px"></div>
-    <span class="tick" style="left:0;top:80px">Appears (mount)</span>
-    <span class="tick" style="left:700px;top:80px">category changes</span>
-    <span class="tick" style="left:1330px;top:80px">Leaves (unmount)</span>
-    <div class="evt is-render" style="left:0;top:160px" data-step="1">render<small>React calls MenuSection()</small></div>
-    <div class="evt is-commit" style="left:0;top:270px" data-step="2">commit<small>skeleton on screen</small></div>
-    <div class="evt is-effect" style="left:0;top:380px" data-step="3">effect runs<small>fetch drinks…</small></div>
-    <div class="evt is-render" style="left:700px;top:160px" data-step="4">render + commit<small>new category on screen</small></div>
-    <div class="evt is-clean" style="left:700px;top:270px" data-step="5">cleanup (old)<small>cancel the drinks request</small></div>
-    <div class="evt is-effect" style="left:700px;top:380px" data-step="6">effect (new)<small>fetch desserts…</small></div>
-    <div class="evt is-clean" style="left:1330px;top:270px" data-step="7">cleanup<small>cancel what's left</small></div>
-    <div class="callout" style="position:absolute;left:0;top:480px;width:1632px" data-step="8"><i data-icon="history"></i><div><p class="h4">Cleanup always runs before the next effect, and once at the end.</p></div></div>
-  </div>
-  <aside class="notes"><p><b>Do:</b> One press per box. Read them as a story: the component appears, renders, the screen updates, then the effect fetches. When the category changes, the old effect is cleaned up before the new one starts. When the component leaves, the last cleanup runs.</p></aside>
-</section>
-
-<section class="slide" data-phase="solution" data-title="The dependency array">
-  <p class="eyebrow"><b>Solution 1</b> When does the effect run again?</p>
-  <h2 class="h2 mt-s">The dependency array decides</h2>
-  <table class="deps">
-    <thead><tr><th>You write</th><th>It runs</th><th>Use it for</th></tr></thead>
-    <tbody>
-      <tr data-step="1"><td>useEffect(fn, [])</td><td class="when">once, after the first render</td><td class="use">a keyboard listener, a page view</td></tr>
-      <tr data-step="2"><td>useEffect(fn, [category])</td><td class="when">after the first render, and whenever <code>category</code> changes</td><td class="use">fetching the dishes of a category</td></tr>
-      <tr data-step="3" class="is-bad"><td>useEffect(fn)</td><td class="when">after <b>every</b> render</td><td class="use">almost never. With a setState inside: an endless loop</td></tr>
-    </tbody>
-  </table>
-  <div class="callout is-warn mt-l" data-step="4"><i data-icon="badge-check"></i><div><p class="h4">The rule: list every value from the component that the effect uses.</p><p class="small muted mt-s">The linter (eslint-plugin-react-hooks) checks it for you: "React Hook useEffect has a missing dependency".</p></div></div>
 </section>
 
 <section class="slide" data-phase="solution" data-title="CORS and the proxy">
@@ -454,6 +560,40 @@
   <aside class="notes"><p><b>Do:</b> Show the error state live: DevTools → Network → "Offline", refresh. Then back to "No throttling". Show "Slow 4G" for the loading state.</p></aside>
 </section>
 
+<section class="slide" data-phase="solution" data-title="The dependency array">
+  <p class="eyebrow"><b>Solution 1</b> When does the effect run again?</p>
+  <h2 class="h2 mt-s">The dependency array decides</h2>
+  <table class="deps">
+    <thead><tr><th>You write</th><th>It runs</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr data-step="1"><td>useEffect(fn, [])</td><td class="when">once, after the first render</td><td class="use">a keyboard listener, a page view</td></tr>
+      <tr data-step="2"><td>useEffect(fn, [category])</td><td class="when">after the first render, and whenever <code>category</code> changes</td><td class="use">fetching the dishes of a category</td></tr>
+      <tr data-step="3" class="is-bad"><td>useEffect(fn)</td><td class="when">after <b>every</b> render</td><td class="use">almost never. With a setState inside: an endless loop</td></tr>
+    </tbody>
+  </table>
+  <div class="callout is-warn mt-l" data-step="4"><i data-icon="badge-check"></i><div><p class="h4">The rule: list every value from the component that the effect uses.</p><p class="small muted mt-s">The linter (eslint-plugin-react-hooks) checks it for you: "React Hook useEffect has a missing dependency".</p></div></div>
+</section>
+
+<section class="slide" data-phase="solution" data-title="The life of an effect">
+  <p class="eyebrow"><b>Solution 1</b> Press next, one moment at a time</p>
+  <h2 class="h2 mt-s">The life of an effect</h2>
+  <div class="schema timeline">
+    <div class="lane-row" style="top:120px"></div>
+    <span class="tick" style="left:0;top:80px">Appears (mount)</span>
+    <span class="tick" style="left:700px;top:80px">category changes</span>
+    <span class="tick" style="left:1330px;top:80px">Leaves (unmount)</span>
+    <div class="evt is-render" style="left:0;top:160px" data-step="1">render<small>React calls MenuSection()</small></div>
+    <div class="evt is-commit" style="left:0;top:270px" data-step="2">commit<small>skeleton on screen</small></div>
+    <div class="evt is-effect" style="left:0;top:380px" data-step="3">effect runs<small>fetch drinks…</small></div>
+    <div class="evt is-render" style="left:700px;top:160px" data-step="4">render + commit<small>new category on screen</small></div>
+    <div class="evt is-clean" style="left:700px;top:270px" data-step="5">cleanup (old)<small>cancel the drinks request</small></div>
+    <div class="evt is-effect" style="left:700px;top:380px" data-step="6">effect (new)<small>fetch desserts…</small></div>
+    <div class="evt is-clean" style="left:1330px;top:270px" data-step="7">cleanup<small>cancel what's left</small></div>
+    <div class="callout" style="position:absolute;left:0;top:480px;width:1632px" data-step="8"><i data-icon="history"></i><div><p class="h4">Cleanup always runs before the next effect, and once at the end.</p></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> One press per box. Read them as a story: the component appears, renders, the screen updates, then the effect fetches. When the category changes, the old effect is cleaned up before the new one starts. When the component leaves, the last cleanup runs.</p></aside>
+</section>
+
 <section class="slide" data-phase="solution" data-title="Why two requests?">
   <div class="split-7-5 fill items-center" style="gap:56px">
     <div class="stack" style="--gap:18px">
@@ -493,7 +633,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
     <div class="stack" style="--gap:22px">
       <p class="eyebrow"><b>Quick check</b> The dependency array</p>
       <h2 class="h2">This effect loads the dishes of the selected category. Which array?</h2>
-      <script type="text/plain" data-lang="tsx" style="--code-size:21px">
+      <script type="text/plain" data-lang="tsx" style="--code-size:17.5px">
         useEffect(() => {
           fetch(`/api/v1/enterprise/dishes?category=${category}`)
             .then((res) => res.json())
@@ -813,7 +953,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
       </script>
     </div>
     <div class="refresh" style="grid-template-columns:1fr;margin-top:0">
-      <script type="text/plain" data-lang="tsx" data-file="src/App.tsx (one line changes)" data-build="4:1" style="--code-size:15px">
+      <script type="text/plain" data-lang="tsx" data-file="src/App.tsx (one line changes)" data-build="4:1" style="--code-size:12px">
         const [cart, setCart] = useLocalStorage<CartItem[]>("bistro.cart", []);
       </script>
       <div class="card"><h3>useState</h3><div class="cartline" id="ps-a">cart: []</div><div class="row" style="--gap:10px"><button class="btn is-ghost" type="button" data-ps="add-a"><i data-icon="plus"></i>Add a dish</button></div></div>
@@ -994,7 +1134,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
         <button class="quiz__opt">The total price of the cart</button>
         <button class="quiz__opt">The dishes of the selected category, from a list we already have</button>
         <button class="quiz__opt" data-correct>Saving the cart to localStorage when it changes</button>
-        <button class="quiz__opt">Formatting a price as ₾32</button>
+        <button class="quiz__opt">Formatting a price as $32</button>
       </div>
       <p class="quiz__explain">A, B and D are calculations: derive them during render. localStorage is outside React: writing to it is a side effect.</p>
     </div>
@@ -1120,7 +1260,7 @@ arrays, one comment per cleanup. It must pass npm run build.</pre></div>
   <h2 class="h2 mt-s">Two problems, two tools</h2>
   <div class="recap">
     <div class="recap__row" data-step="1">
-      <div class="recap__p"><p class="k">Problem 1</p><p>Our menu was a file. Fetching during render looped forever.</p></div>
+      <div class="recap__p"><p class="k">Problem 1</p><p>Our menu was a file. React draws before the answer comes, and a fetch in the body looped forever.</p></div>
       <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
       <div class="recap__s"><p class="k">useEffect</p><p>Talk to the outside world after the render. Dependencies say when to run again. Design loading, error and empty.</p></div>
     </div>
@@ -1239,6 +1379,57 @@ arrays, one comment per cleanup. It must pass npm run build.</pre></div>
   });
   $('loop-stop').addEventListener('click', loopStop);
   Deck.onSlide('loop', { leave: loopStop });
+
+  /* ---------- how data reaches the screen: render, fetch, wait, setState, render ---------- */
+  var jrMs = 500, jrRun = 0, jrRenders = -1;
+  var jrDishes = Track.dishes.filter(function (d) { return d.isAvailable !== false; }).slice(0, 3);
+  function jrPulse(el, text) {
+    if (el.textContent === text) return;
+    el.textContent = text; el.classList.remove('is-pulse'); void el.offsetWidth; el.classList.add('is-pulse');
+  }
+  function jrShow(n) {
+    var head = '<h4>Today’s favourites</h4>';
+    var body = n === 0 ? head + '<div class="jr-empty">The guest opens the page…</div>'
+      : n < 5 ? head + '<div class="skel"><i></i><i></i><i></i></div>'
+      : head + '<div class="mgrid">' + jrDishes.map(function (d) { return Track.card(d, { desc: false }); }).join('') + '</div>';
+    var renders = n === 0 ? 0 : n < 5 ? 1 : 2;
+    if (renders !== jrRenders) { $('jr-body').innerHTML = body; jrRenders = renders; }
+    jrPulse($('jr-renders'), String(renders));
+    jrPulse($('jr-dishes'), n === 0 ? '…' : n < 4 ? 'null' : '[25 dishes]');
+    Array.prototype.forEach.call($('jr-steps').children, function (li, i) {
+      li.classList.toggle('is-now', i === n - 1);
+      li.classList.toggle('is-done', i < n - 1);
+    });
+    // the wait bar fills in "kitchen time" at step 3, is full after it, empty before it
+    var bar = $('jr-wait');
+    bar.style.transition = 'none';
+    bar.style.width = n > 3 ? '100%' : '0';
+    if (n === 3) { void bar.offsetWidth; bar.style.transition = 'width ' + jrMs + 'ms linear'; bar.style.width = '100%'; }
+  }
+  function jrLabels() {
+    var s = (jrMs / 1000) + ' s';
+    $('jr-t3').textContent = s; $('jr-t4').textContent = '+' + s; $('jr-t5').textContent = '+' + s;
+  }
+  $('jr-play').addEventListener('click', function () {
+    var run = ++jrRun;
+    var plan = [[1, 250], [2, 450], [3, 450], [4, jrMs], [5, 300]];
+    jrShow(0);
+    (function nextStage(i) {
+      if (i >= plan.length) return;
+      setTimeout(function () { if (run !== jrRun) return; jrShow(plan[i][0]); nextStage(i + 1); }, plan[i][1]);
+    })(0);
+  });
+  $('jr-speed').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ms]'); if (!b) return;
+    jrMs = Number(b.getAttribute('data-ms'));
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('is-on', x === b); });
+    jrRun++; jrLabels(); jrShow(0);
+  });
+  Deck.onSlide('journey', {
+    step: function (slide, n) { jrRun++; jrShow(Math.min(n, 6)); },
+    leave: function () { jrRun++; }
+  });
+  jrShow(0);
 
   /* ---------- the race condition ---------- */
   var DELAY = { 'main-courses': 3000, drinks: 200 };

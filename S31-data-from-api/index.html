@@ -1,0 +1,2126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La livraison · L31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:ital,wght@0,400..800;1,400..700&family=Playfair+Display:ital,wght@0,500..800;1,500..800&display=swap">
+<link rel="stylesheet" href="../_shared/deck.css">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="../_shared/http-lab/http-lab.css">
+<style>
+/* ---------- S31 (L31) only ---------- */
+.hlslide { padding: 0; }
+/* full-bleed: no chrome, the 1632 x 880 lab scaled x1.14 and centred on the 1920 x 1080 stage */
+.hlslide .hlab { position: absolute; left: 30px; top: 38px; transform-origin: 0 0; transform: scale(1.14); }
+.hl-steps { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ba { position: relative; height: 640px; overflow: hidden; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ba__tag { position: absolute; top: 18px; z-index: 3; padding: 9px 14px; font: 700 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.ba__tag.l { left: 18px; } .ba__tag.r { right: 18px; }
+.ba__after { position: absolute; inset: 0; z-index: 2; }
+
+/* shared little parts */
+.mini { background: #f6f1e7; border-radius: 14px; box-shadow: var(--shadow-2); overflow: hidden; min-width: 0; }
+.mini .mhead { padding: 12px 20px; }
+.mini .mhead__logo { font-size: 24px; }
+.mini .mgrid { gap: 10px; }
+.mini .mcard img { aspect-ratio: 16 / 10; }
+.mini .mcard__desc, .mini .mcard__foot { display: none; }
+.mini .mcard__title { font-size: 16px; }
+.skel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.skel i { display: block; height: 150px; border-radius: 8px; background: linear-gradient(90deg, #d9cfb9 25%, #ebe3d0 50%, #d9cfb9 75%) 0 0 / 200% 100%; animation: s31shim 1.3s linear infinite; }
+@keyframes s31shim { to { background-position: -200% 0; } }
+.note-i { font: italic 500 22px/1.3 var(--f-display); color: var(--ink-2); margin: 0; }
+.err-i { font: 600 20px/1.35 var(--f-body); color: var(--bad); margin: 0; }
+.bigcount { display: flex; align-items: baseline; gap: 14px; font: 600 18px/1 var(--f-mono); color: var(--ink-2); }
+.bigcount b { font: 700 64px/1 var(--f-mono); color: var(--bad); }
+.verdict-line { font: 700 18px/1.3 var(--f-mono); padding: 12px 16px; border-radius: 10px; }
+.verdict-line.bad { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad-ink); }
+.verdict-line.good { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good-ink); }
+.counter-pill { display: inline-flex; align-items: center; gap: 14px; background: var(--surface); box-shadow: var(--shadow-1); border-radius: 10px; padding: 10px 20px; font: 600 18px/1 var(--f-mono); color: var(--ink-2); }
+.counter-pill b { font-size: 30px; color: var(--wine); }
+.switch { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 10px; }
+.switch button { border: 0; background: transparent; padding: 10px 16px; border-radius: 8px; font: 700 14px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; }
+.switch button.is-on { background: var(--ink); color: var(--bg); }
+.readout { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 16px 20px; font: 500 17px/1.5 var(--f-mono); white-space: pre; box-shadow: var(--shadow-1); overflow: hidden; }
+.readout .k { color: var(--code-dim); } .readout .s { color: var(--tok-string); } .readout .n { color: var(--tok-num); } .readout b { color: var(--gold); font-weight: 600; } .readout .x { color: #ff9d8a; font-weight: 700; }
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar { position: relative; height: 34px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: var(--brass-soft); }
+.bar span { position: relative; z-index: 1; display: flex; align-items: center; height: 100%; padding: 0 12px; font: 600 15px/1 var(--f-mono); color: var(--ink); }
+.bar.is-abort i { background: #cdbdb6; }
+.bar.is-abort span { text-decoration: line-through; color: var(--ink-3); }
+
+/* kitchen: two sites, one server */
+.kt { display: grid; grid-template-columns: 440px minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 26px; align-items: start; }
+.kt__col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kt__k { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 19px/1.2 var(--f-body); }
+.kt__k svg { width: 24px; height: 24px; color: var(--wine); flex: none; }
+.kt__list, .kt__screen { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; list-style: none; margin: 0; min-height: 250px; }
+.kt__row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.kt__row:last-child { border-bottom: 0; }
+.kt__row img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+.kt__row .nm { font: 600 20px/1.2 var(--f-body); }
+.kt__row b { font: 700 24px/1 var(--f-mono); }
+.kt__row.is-flash { animation: s31flash 1.1s ease; }
+@keyframes s31flash { 0%, 60% { background: var(--accent-wash); } 100% { background: transparent; } }
+.kt__flag { font: 700 14px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 8px 10px; border-radius: 6px; }
+.kt__flag.is-stale { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad-ink); }
+.kt__flag.is-ok { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good-ink); }
+.kt__skel i { display: block; height: 56px; margin: 12px 0; border-radius: 10px; background: linear-gradient(90deg, #e7dfcf 25%, #f4eddf 50%, #e7dfcf 75%) 0 0 / 200% 100%; animation: s31shim 1.3s linear infinite; }
+
+/* GET explorer */
+.get { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 36px; margin-top: 22px; align-items: start; }
+.get__urls { display: flex; flex-direction: column; gap: 8px; }
+.get__url { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 16px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; transition: box-shadow .2s, border-color .2s, background-color .2s; }
+.get__url b { font: 600 16.5px/1.25 var(--f-mono); color: var(--ink); word-break: break-all; }
+.get__url span { font: 500 16px/1.2 var(--f-body); color: var(--ink-2); }
+.get__url:hover { border-color: var(--wine); }
+.get__url.is-on { border-color: var(--wine); background: #fff; box-shadow: 0 0 0 3px rgba(13, 107, 107, .18); }
+.get__wire { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.get__box { background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: 14px 20px 16px; }
+.get__k { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 14px; font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.get__k span { color: var(--on-dark-dim); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.get__box pre { margin: 0; font: 500 16px/1.45 var(--f-mono); white-space: pre-wrap; word-break: break-all; }
+.get__status { display: inline-block; font: 700 22px/1 var(--f-mono); padding: 7px 12px; border-radius: 8px; margin-bottom: 10px; }
+.get__status.ok { background: rgba(155, 227, 176, .18); color: var(--good-on-dark); }
+.get__status.bad { background: rgba(255, 180, 168, .18); color: var(--bad-on-dark); }
+.get__status.wait { background: rgba(242, 193, 92, .18); color: var(--gold); }
+.get__bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; margin-bottom: 10px; }
+.get__bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+
+/* the journey: React lane and network lane */
+.jr { display: grid; grid-template-columns: 740px minmax(0, 1fr); gap: 40px; margin-top: 22px; align-items: start; }
+.jr-left { display: flex; flex-direction: column; gap: 14px; }
+.jr-screen { background: #f6f1e7; border-radius: 14px; box-shadow: var(--shadow-2); overflow: hidden; }
+.jr-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--surface-2); }
+.jr-bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-3); opacity: .45; }
+.jr-bar span { margin-left: 10px; padding: 5px 12px; border-radius: 6px; background: var(--surface); font: 600 15px/1 var(--f-mono); color: var(--ink-2); }
+.jr-body { height: 290px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.jr-body h4 { margin: 0; font: 700 22px/1.1 var(--f-display); color: var(--ink); }
+.jr-body .mgrid { gap: 10px; }
+.jr-body .mcard__desc, .jr-body .mcard__foot { display: none; }
+.jr-body .mcard__title { font-size: 16px; }
+.jr-body .skel i { height: 200px; }
+.jr-body .mcard img { aspect-ratio: 16 / 9; }
+.jr-body .jr-empty { flex: 1; display: grid; place-items: center; font: italic 500 22px var(--f-display); color: var(--ink-3); }
+.jr-read { display: flex; gap: 28px; font: 600 18px/1 var(--f-mono); color: var(--ink-2); }
+.jr-read b { display: inline-block; color: var(--ink); }
+.jr-read b.is-pulse { animation: s31pulse .6s ease; }
+@keyframes s31pulse { 40% { color: var(--brass); scale: 1.25; } }
+.jr-note { padding: 14px 18px; }
+.jr-note__h { margin: 0; font: 700 21px/1.25 var(--f-body); }
+.jr-l20 { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 14px; align-items: baseline; margin-top: 10px; font-size: 17px; }
+.jr-l20 code { font-size: 16px; }
+.jr-l20 .k { font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.jr-lanes { display: flex; flex-direction: column; gap: 10px; }
+.jr-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-left: 104px; font: 700 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.jr-head span { display: flex; align-items: center; gap: 8px; }
+.jr-head svg { width: 20px; height: 20px; }
+.jr-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; opacity: .35; transition: opacity .3s ease; }
+.jr-row .t { align-self: center; font: 700 16px/1 var(--f-mono); color: var(--brass); }
+.jr-c { padding: 12px 14px; border-radius: 12px; display: flex; flex-direction: column; gap: 3px; }
+.jr-c:empty { visibility: hidden; }
+.jr-c.r { background: #fff; border: 1px solid var(--line); }
+.jr-c.n { background: #fff4d9; border: 1px solid #efd99a; }
+.jr-c.idle { border-style: dashed; opacity: .8; }
+.jr-c b { font: 700 18px/1.25 var(--f-body); }
+.jr-c > span { font-size: 16px; line-height: 1.35; color: var(--ink-2); }
+.jr-row.is-done, .jr-row.is-now { opacity: 1; }
+.jr-row.is-now .jr-c:not(:empty) { box-shadow: 0 0 0 3px var(--wine); }
+.jr-wait { height: 8px; margin-top: 8px; border-radius: 4px; background: rgba(0, 0, 0, .08); overflow: hidden; }
+.jr-wait i { display: block; height: 100%; width: 0; background: var(--brass); }
+.switch { margin-left: 4px; }
+
+/* where does the fetch go? */
+.wh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.wh .card { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+.wh h3 { margin: 0; font: 700 25px/1.2 var(--f-body); display: flex; align-items: center; gap: 10px; }
+.wh h3 svg { width: 26px; height: 26px; color: var(--wine); }
+.wh .k { font: 700 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.wh .reveal-box { min-height: 150px; border-radius: 10px; margin-top: auto; }
+.wh .reveal-box p { margin: 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
+.wh .reveal-box__cover { border-radius: 10px; font-size: 18px; }
+.wh .verdict { font: 700 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+.wh .verdict.bad { color: var(--bad); } .wh .verdict.meh { color: var(--warn); } .wh .verdict.q { color: var(--sky); }
+
+.loopbox { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 48px; margin-top: 26px; align-items: start; }
+.cors { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 48px; margin-top: 20px; align-items: start; }
+
+/* recipe preview */
+.rc__body { padding: 14px; min-height: 260px; display: flex; flex-direction: column; gap: 10px; }
+.rc .mgrid { grid-template-columns: 1fr; gap: 8px; }
+.rc .mcard { flex-direction: row; }
+.rc .mcard img { width: 90px; aspect-ratio: 1; flex: none; }
+.rc .mcard__body { padding: 8px 12px; flex: 1; }
+.rc .skel { grid-template-columns: 1fr; }
+.rc .skel i { height: 70px; }
+
+/* four endings */
+.en { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 36px; margin-top: 22px; align-items: start; }
+.en__seg button { padding: 12px 20px; }
+.en__lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.en__lines li { padding: 13px 18px; border-radius: 12px; background: var(--code-bg); color: var(--code-fg); opacity: .45; transition: opacity .25s, box-shadow .25s; }
+.en__lines li.is-on { opacity: 1; box-shadow: 0 0 0 3px var(--gold); }
+.en__lines code { background: none; color: inherit; font-size: 17px; padding: 0; white-space: pre-wrap; }
+.en__body { padding: 16px; min-height: 380px; display: flex; flex-direction: column; gap: 12px; }
+.en__body .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.en__body .skel i { height: 190px; }
+
+/* dependency lab */
+.dp { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 36px; margin-top: 20px; align-items: start; }
+.dp__body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; min-height: 280px; }
+.dp__body .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dp__body .skel i { height: 140px; }
+.dp .code-hide { display: none; }
+#dp-mode code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* life of an effect */
+.lf { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
+.lf__panel { background: #f6f1e7; border-radius: 14px; min-height: 250px; padding: 18px 22px; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.lf__panel h4 { margin: 0; font: 700 24px/1.2 var(--f-display); }
+.lf__panel .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lf__panel .skel i { height: 100px; }
+.lf__panel .mcard img { aspect-ratio: 16 / 10; }
+.lf__panel .mcard__desc, .lf__panel .mcard__foot { display: none; }
+.lf__panel .mcard__title { font-size: 14px; }
+.lf__panel .gone { font: italic 500 22px var(--f-display); color: var(--ink-3); text-align: center; }
+.lf__legend { display: flex; gap: 8px; flex-wrap: wrap; }
+.lf__legend .k, .lf__log li .k { font: 700 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; }
+.lf__log { list-style: none; margin: 0; padding: 14px 16px; background: var(--code-bg); border-radius: 14px; min-height: 470px; max-height: 470px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.lf__log li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; font: 500 17px/1.3 var(--f-mono); color: var(--code-fg); animation: s31in-up .3s ease; }
+@keyframes s31in-up { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.k.render, .li-render .k { background: #d7e7f8; color: #17406b; }
+.k.commit, .li-commit .k { background: #d5ecdc; color: #14532f; }
+.k.effect, .li-effect .k { background: #f9e3a8; color: #6b4300; }
+.k.clean, .li-clean .k { background: #f7d1c9; color: #8f2a1a; }
+.lf__log li .k { min-width: 92px; text-align: center; }
+
+/* strict mode */
+.sm-seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 160px; }
+.sm-seq li { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 10px; font: 600 18px/1.2 var(--f-mono); animation: s31in-up .3s ease; }
+.sm-seq li small { font: 500 15px var(--f-body); color: var(--ink-2); }
+
+/* handler or effect */
+.srt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.srt__c { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s; }
+.srt__q { font: 600 21px/1.3 var(--f-body); margin: 0; min-height: 82px; }
+.srt__btns { display: flex; gap: 8px; }
+.srt__btns button { flex: 1; cursor: pointer; border: 0; border-radius: 10px; padding: 12px 10px; background: var(--surface-2); color: var(--ink); font: 700 15px/1.2 var(--f-body); }
+.srt__btns button:hover { background: var(--brass-soft); }
+.srt__why { font-size: 17px; line-height: 1.4; color: var(--ink-2); margin: 0; min-height: 46px; }
+.srt__c.is-right { border-color: var(--good); }
+.srt__c.is-wrong { border-color: var(--bad); }
+.srt__c.is-done .srt__btns button { pointer-events: none; opacity: .5; }
+.srt__c.is-done .srt__btns button.is-pick { opacity: 1; background: var(--ink); color: var(--bg); }
+.srt__foot { display: flex; gap: 20px; align-items: center; margin-top: 22px; }
+
+/* race condition */
+.race { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; margin-top: 22px; align-items: start; }
+.race__body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.race .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 240px; }
+.race .skel i { height: 240px; }
+.race__right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.recipe__right .race { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 0; }
+.recipe.narrow-steps { grid-template-columns: 450px minmax(0, 1fr); gap: 40px; }
+.lf__log:empty::before { content: "Press “Show the panel”: every step lands here, in order."; color: var(--code-dim); font: 500 17px/1.4 var(--f-mono); margin: auto 0; padding: 8px 12px; }
+.recipe__right .race .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 140px; }
+.recipe__right .race .mcard__title { font-size: 13px; }
+.recipe__right .race .skel i { height: 140px; }
+.recipe__right .race .mchip { padding: 6px 10px; font-size: 13px; }
+
+/* do we need an effect? */
+.ne { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.ne__c { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.ne__q { font: 600 21px/1.3 var(--f-body); margin: 0; min-height: 56px; }
+.ne .reveal-box { min-height: 104px; border-radius: 10px; }
+.ne .reveal-box__cover { border-radius: 10px; font-size: 17px; }
+.ne__v { font: 700 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.ne__v.yes { color: var(--good); } .ne__v.no { color: var(--bad); }
+.ne .reveal-box p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--ink-2); }
+
+/* choose the endpoints */
+.ch { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
+.ch__q { display: flex; gap: 8px; flex-wrap: wrap; }
+.ch__q span { padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font: 600 15px/1 var(--f-body); color: var(--ink-2); }
+.ch__list { display: flex; flex-direction: column; gap: 8px; }
+.ch__item { text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+.ch__item b { font: 600 16px/1.25 var(--f-mono); word-break: break-all; color: var(--ink); }
+.ch__item:hover { border-color: var(--wine); }
+.ch__item.is-on { border-color: var(--wine); background: #fff; box-shadow: 0 0 0 3px rgba(13, 107, 107, .18); }
+.ch__v { font: 700 13px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 6px; white-space: nowrap; align-self: flex-start; }
+.ch__v.use { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good-ink); }
+.ch__v.later { background: var(--brass-soft); color: var(--ink); }
+.ch__v.skip { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad-ink); }
+.ch__item .ch__v { align-self: center; }
+.ch__panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; min-height: 440px; }
+.ch__panel h3 { margin: 0; font: 600 26px/1.25 var(--f-mono); word-break: break-all; }
+.ch__facts { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 18px; margin: 0; align-items: baseline; }
+.ch__facts dt { font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.ch__facts dd { margin: 0; font: 500 22px/1.4 var(--f-body); }
+
+/* recipe 2 */
+.r2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* the menu grew */
+.bm { display: grid; grid-template-columns: minmax(0, 1fr) 760px; gap: 40px; margin-top: 22px; align-items: start; }
+.bm__lead { margin: 0; font: 500 26px/1.4 var(--f-body); }
+.bm__ctl input { width: 100%; accent-color: var(--wine); height: 28px; }
+.bm__ticks { display: flex; justify-content: space-between; font: 600 17px/1 var(--f-mono); color: var(--ink-2); padding: 0 6px; }
+.bm__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bm__nums > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+.bm__nums > div.is-good { border-color: var(--good); }
+.bm__nums b { font: 700 64px/1 var(--f-display); color: var(--wine); }
+.bm__nums .is-good b { color: var(--good); }
+.bm__k { margin: 0 0 8px; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== HELLO ============================== -->
+
+<section class="slide" data-phase="hello" id="cover" data-title="La livraison">
+  <div class="cover">
+    <div class="stack" style="--gap:24px">
+      <p class="cover__hello">Bonjour!</p>
+      <p class="eyebrow"><b>L31</b> React · lecture 4 · Le Bistro track</p>
+      <h1 class="display">La<br>livraison</h1>
+      <p class="lead" style="max-width:940px">Real data from the API. A restaurant doesn't grow its own vegetables: a courier brings them, and the dining room is laid before the courier arrives. Today our menu arrives the same way.</p>
+      <dl class="cover__meta">
+        <div><dt>Theme</dt><dd>fetch, useEffect, cleanup, AbortController</dd></div>
+        <div><dt>Le Bistro today</dt><dd>The real menu, from the API</dd></div>
+        <div><dt>Your project</dt><dd>v0.3 · DummyJSON, the real products</dd></div>
+        <div><dt>Length</dt><dd>2 hours · one break</dd></div>
+      </dl>
+    </div>
+    <div class="l31v">
+      <div class="slip">
+        <div class="slip__top"><span>Bon de livraison</span><span>N° 31</span></div>
+        <h3 class="slip__h">La livraison</h3>
+        <ul class="slip__list">
+          <li><b>1×</b> GET /dishes <i></i> <em>200</em></li>
+          <li><b>1×</b> useEffect <i></i> <em>new</em></li>
+          <li><b>4×</b> endings <i></i> <em>new</em></li>
+          <li><b>1×</b> AbortController <i></i> <em>new</em></li>
+          <li><b>1×</b> ?category= <i></i> <em>new</em></li>
+        </ul>
+        <div class="slip__tot"><span>Arrives</span><b>after the first draw</b></div>
+      </div>
+      <div class="l31v__road"><span class="l31v__bike"><i data-icon="bike"></i></span></div>
+      <span class="l31v__tag">200 OK</span>
+      <div class="l31v__card"><div class="l31v__skel"><i></i><i></i><i></i></div><img src="../img/photo-pain-au-chocolat.jpg" alt=""></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> Bonjour! L30-ზე Le Bistro-ს დაწკაპუნებებზე რეაგირება ვასწავლეთ. მაგრამ დააკვირდით, საიდან მოდის მენიუ: ფაილიდან, რომელიც ჩვენ თვითონ ჩავწერეთ. დღეს მენიუს რეალური სამზარეულო მოგვიტანს.</p>
+    <p><b>სათაური:</b> რესტორანი პროდუქტებს მომწოდებლებისგან იღებს. კურიერს დრო სჭირდება, სასადილო დარბაზი კი ჩვენი ლოდინის დროს დაკეტილი არ რჩება. ეს არის მთელი ლექციის არსი: React-ში მონაცემები გვერდის პირველ გამოსახულებაზე გვიან მოდის.</p>
+    <p><b>ტიტულური სლაიდი:</b> ნაცრისფერი ბარათი არის გვერდი მონაცემების მოსვლამდე; ფოტო — გვერდი მონაცემების მოსვლის შემდეგ. ანიმაცია ერთხელ, სლაიდის გახსნისას, თამაშდება.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> Bonjour! In L30 we made Le Bistro react to clicks. But look at where the menu comes from: a file we typed ourselves. Today the menu is delivered by the real kitchen.</p>
+    <p><b>The title:</b> a restaurant orders from suppliers. The courier takes time, and the dining room doesn't stay closed while we wait. That is the whole lecture: in React, data arrives later than the first picture of the page.</p>
+    <p><b>The cover:</b> the grey card is the page before the data; the photo is the page after. It plays once, when the slide opens.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="hello" data-title="Today's menu">
+  <div class="menu-card">
+    <div class="menu-card__head"><p class="eyebrow">Le Bistro · L31 · 120 minutes</p><h2>Today's menu</h2></div>
+    <ol class="menu-card__list">
+      <li class="course"><span class="course__k">Accueil</span><span class="course__name">Hello <small>where Le Bistro is today</small></span><span class="course__t">3′</span></li>
+      <li class="course"><span class="course__k">Apéritif</span><span class="course__name">Questions <small>and two homework demos</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Entrée</span><span class="course__name">Problem 1 <small>the menu is a file</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Plat</span><span class="course__name">useEffect <small>the first real request</small></span><span class="course__t">22′</span></li>
+      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 1 <small>products from DummyJSON</small></span><span class="course__t">15′</span></li>
+      <li class="course is-pause"><span class="course__k">Pause café</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Second plat</span><span class="course__name">Problem 2 <small>the category filter moves to the server</small></span><span class="course__t">12′</span></li>
+      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">15′</span></li>
+      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole Le Bistro <small>CRAFT, then the short version</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Dessert</span><span class="course__name">Wrap-up <small>recap, homework, next time</small></span><span class="course__t">3′</span></li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> სტრუქტურა ჩვეულებრივია: ორი პრობლემა, ორი გადაწყვეტა, ორი classwork-ი და ერთი შესვენება. დღეს პირველი პრობლემა ეხება იმას, <b>საიდან მოდის მონაცემები</b>; მეორე — იმას, <b>რა მიდის ცუდად, როცა ისინი გვიან მოდის</b>.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> Same shape as always: two problems, two solutions, two classworks, one break. Today the first problem is about <b>where data comes from</b>; the second is about <b>what goes wrong when it arrives late</b>.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" data-title="Le Bistro, lecture by lecture">
+  <p class="eyebrow"><b>Route</b> Lecture 4 of 6 in React</p>
+  <h2 class="h2 mt-s">Le Bistro, lecture by lecture</h2>
+  <div class="road">
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l27-home.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L29 · done</p><p class="stop__t">Components</p><p class="stop__d">Home page and menu from components and a data file.</p></div>
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l28-cart.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L30 · done</p><p class="stop__t">State</p><p class="stop__d">A cart that counts. Chips filter, search finds.</p></div>
+    <div class="stop is-now"><div class="stop__shot"><img src="../img/l29-menu.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L31 · today</p><p class="stop__t">Data from the API</p><p class="stop__d">The real menu, grey cards, errors, and requests that clean up.</p></div>
+    <div class="stop"><div class="stop__shot"><img src="../img/l30-dish.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32</p><p class="stop__t">Routing</p><p class="stop__d">Pages with their own address. Login and staff-only doors.</p></div>
+    <div class="stop"><div class="stop__shot"><img src="../img/l31-faq.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L33</p><p class="stop__t">Context</p><p class="stop__d">One cart and one session for the whole site.</p></div>
+  </div>
+  <div class="lane">
+    <span class="lane__k">Your project</span>
+    <span class="lane__v"><b>v0.1 ✓</b>catalog from a data file</span>
+    <span class="lane__v"><b>v0.2 ✓</b>cart, filters, search</span>
+    <span class="lane__v"><b>v0.3 · today</b>real API, safe requests</span>
+    <span class="lane__v"><b>v0.4</b>pages, login, guards</span>
+    <span class="lane__v"><b>v0.5</b>context and reducer</span>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> ამ გზაზე მითითებული ნომრები სილაბუსის ლექციების ნომრებია. ლექციაში Le Bistro-ს ვერსია v0.3-ია; თქვენი პირადი მაღაზია იმავე ნაბიჯს DummyJSON-ზე გადადგამს.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> The numbers on this road are the syllabus lecture numbers. Le Bistro's version in the lecture is v0.3; your own shop gets the same step on DummyJSON.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" id="ba" data-title="Before and after today">
+  <div class="split-4-8 fill items-center" style="gap:56px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Today's goal</b> Press next to unveil it</p>
+      <h2 class="h2">From a typed menu to a delivered one</h2>
+      <p class="lead">Left, Le Bistro at the end of L30: everything works, but the dishes are ours. Under the curtain: the end of today.</p>
+      <ul class="checks is-done" data-step="1"><li>The menu comes from the API, not from <code>dishes.ts</code></li><li>Grey cards while it loads, a message if it fails</li><li>A late answer can never replace a newer one</li></ul>
+    </div>
+    <div class="ba">
+      <img src="../img/l28-cart.jpg" alt="Le Bistro after L30"><span class="ba__tag l">After L30</span>
+      <div class="ba__after" data-step="1" data-fx="wipe"><img src="../img/l29-menu.jpg" alt="Le Bistro after L31"><span class="ba__tag r">After today</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დააჭირეთ next-ს: „after“ სკრინშოტი ფარდასავით გადაიშლება. ეკრანები განზრახ ჰგავს ერთმანეთს. იცვლება ის, რაც უხილავია: <b>საიდან მოდის კერძები</b> და რას აკეთებს გვერდი ლოდინის დროს.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> Press next: the "after" screenshot wipes in. The screens look alike on purpose. What changes is invisible: <b>where the dishes come from</b>, and what the page does while waiting.</p></aside>
+</section>
+
+<!-- ============================== QUESTIONS ============================== -->
+
+<section class="slide" data-phase="questions" data-title="Questions from last time">
+  <div class="qa">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>Apéritif</b> Before we start</p>
+      <h2 class="display">Questions from last time?</h2>
+      <p class="lead">State, events, lifting state. Anything that broke in your v0.2 is a good question.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card" data-step="1"><span class="n">01</span><h3>Why can't I write <code>cart.push(item)</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>React compares the old array with the new one. <code>push</code> changes the old one, so React sees "the same array" and doesn't draw again. Make a new array: <code>[...cart, item]</code>.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="n">02</span><h3>What is a derived value?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>Something you can calculate from state, like the count or the total. Calculate it on every render. Don't store it.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">03</span><h3>Where does state live when two components need it?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>In their closest common parent. Data goes down as props, events go up as functions.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">04</span><h3>Why does <code>setQty(qty + 1)</code> three times add only 1?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>Inside one render <code>qty</code> never changes: all three lines ask for 0 + 1. Pass a function to build on the last request: <code>setQty((q) =&gt; q + 1)</code>.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ჯერ რეალური კითხვები მიიღეთ. თუ აუდიტორია გაჩუმდა, დააჭირეთ next-ს სათადარიგო კითხვებისთვის და „Show answer“ ღილაკებზე დაწკაპუნებით გახსენით პასუხები.</p>
+    <p><b>მე-4 კითხვა</b> კვლავ „snapshot“-ის იდეაა. დღეს ეს მნიშვნელოვანია: მნიშვნელობა, რომელსაც effect-ის ან callback-ის შიგნით კითხულობთ, ასევე თავისი render-ის snapshot-ია.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Real questions first. If the room is quiet, press next for the backup questions and click the covers.</p>
+    <p><b>Question 4</b> is the "snapshot" idea again. It matters today: a value you read inside an effect or a callback is also a snapshot of its render.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Homework: show your v0.2">
+  <div class="split-7-5 fill items-center" style="gap:64px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Homework check</b> Two volunteers, two minutes each</p>
+      <h2 class="h1">Show us your v0.2</h2>
+      <p class="lead">Open your live Vercel link. Add two products, then open the component that holds the cart.</p>
+    </div>
+    <div class="done-when">
+      <p class="k">Look for</p>
+      <ul class="checks">
+        <li>The cart lives in <code>App</code>, not in the cards</li>
+        <li>Updates make new arrays: no <code>push</code>, no <code>splice</code></li>
+        <li>The count and the total are calculated</li>
+        <li>Chips and search work together</li>
+        <li><code>npm run build</code> passes</li>
+        <li>A live link that works</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> აირჩიეთ ორი სტუდენტი სხვადასხვა თემით. თითოეულს შეუქეთ ერთი კონკრეტული რამ, შემდეგ კი მიუთითეთ ერთი გამოსასწორებელი.</p>
+    
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Pick two students with different themes. Praise one concrete thing in each, then one fix.</p>
+    
+  </aside>
+</section>
+
+<section class="slide hlslide" data-phase="problem" id="httplab" data-title="How a request travels" data-nochrome>
+  <div id="hl-mount"></div>
+  <span class="hl-steps" aria-hidden="true"><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><i data-step="5"></i><i data-step="6"></i><i data-step="7"></i><i data-step="8"></i><i data-step="9"></i><i data-step="10"></i><i data-step="11"></i><i data-step="12"></i><i data-step="13"></i><i data-step="14"></i><i data-step="15"></i><i data-step="16"></i><i data-step="17"></i><i data-step="18"></i><i data-step="19"></i><i data-step="20"></i><i data-step="21"></i><i data-step="22"></i><i data-step="23"></i><i data-step="24"></i><i data-step="25"></i><i data-step="26"></i><i data-step="27"></i></span>
+  <aside class="notes">
+    <p><b>თქვით:</b> საშინაო დავალება შემოწმებულია. დღევანდელ კოდამდე შევხედოთ გზას, რომელსაც ყოველი request გადის. ოთხი method (verb) არსებობს. <b>GET</b> კითხულობს, <b>POST</b> ქმნის, <b>PUT</b> ანაცვლებს, <b>DELETE</b> შლის. ზედა დოლი ერთ მათგანს აჩვენებს: წინა წახნაგი აქტიური ზმნაა. შემდეგზე გადასასვლელად დოლი ზემოთ ან ქვემოთ გადაათრიეთ, ან მაუსის ბორბალი გამოიყენეთ. ღილაკები განზრახ არ არის: სურათი თავადაა მმართველი.</p>
+    <p><b>გაიარეთ:</b> ისრის ყოველი დაჭერა ერთი ფაზაა: 0 — მზადაა, 1 — browser აგებს request-ს, 2 — request მიემგზავრება, 3 — server მუშაობს (ხუთი ეტიკეტი (pill), შემდეგ SQL ცხრილზე), 4 — პასუხი ეწყობა, 5 — პასუხი უკან მიემგზავრება, 6 — გვერდი ახლდება. თითო method-ზე შვიდი დაჭერაა, სულ — 28. <b>Play</b> იმავე ამბავს თავისით გაჰყვება, ამიტომ მასზე ლაპარაკი შეგიძლიათ.</p>
+    <p><b>მიუთითეთ:</b> მარცხნივ — server და მისი database, მარჯვნივ — browser, შუაში — პაკეტი. შავი პანელი პაკეტის <i>შიგნითაა</i>: საწყისი ხაზი (start line), headers, შემდეგ — body. status code და JSON უკან ზუსტად ასევე ბრუნდება.</p>
+    <p><b>Swagger:</b> ლაბორატორია Bistro-ს Swagger-ზეა აგებული. კერძებზე DELETE და POST იქ მხოლოდ Admin-ისთვისაა, ამიტომ <b>What if</b> ღილაკები გვიჩვენებს, რას პასუხობს server, თუ token არ არის (401) ან role არასწორია (403). ტელეფონის ხატულა გვერდს ტელეფონზე გადაიტანს.</p>
+    <p><b>დიდი ეკრანი:</b> ამ სლაიდზე ზედა და ქვედა ზოლები დამალულია, რათა ლაბორატორიამ მთელი ეკრანი დაიკავოს. დასაბრუნებლად დააჭირეთ <b>C</b>-ს.</p>
+    <p><b>სცადეთ:</b> კომპიუტერის ეკრანზე ჩასვით სხვა Swagger-ის ბმული, მაგალითად, <code>https://petstore.swagger.io/v2/swagger.json</code>, და დააჭირეთ Connect-ს. ეს სიმულაციაა: რეალურ server-ს არაფერი არასოდეს იგზავნება.</p>
+    <p><b>გადასვლა:</b> დღეს რეალურ კოდს მხოლოდ GET იღებს. POST, PUT და DELETE შემდეგ ლექციაზე დაბრუნდება, როცა აპლიკაციას login დასჭირდება.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> Homework is checked. Before today's code, look at the road that every request takes. There are four verbs. <b>GET</b> reads, <b>POST</b> creates, <b>PUT</b> replaces, <b>DELETE</b> removes. The drum on top shows one: the front face is the active verb. Drag the drum up or down, or use the mouse wheel, to roll to the next one. There are no buttons on purpose: the picture is the controller.</p>
+    <p><b>Walk it:</b> every press of the arrow key is one phase: 0 ready, 1 the browser builds the request, 2 it travels, 3 the server works (the five pills, then SQL on the table), 4 the answer is built, 5 it travels back, 6 the page updates. Seven presses per method, 28 in all. <b>Play</b> runs the same story by itself, so you can talk over it.</p>
+    <p><b>Point at:</b> the server and its database on the left, the browser on the right, the packet in the middle. The black panel is <i>inside</i> the packet: a start line, headers, then the body. The status code and the JSON come back the same way.</p>
+    <p><b>Swagger:</b> the lab is built from the Bistro Swagger. DELETE and POST on dishes are Admin-only there, so the <b>What if</b> buttons show what the server says with no token (401) or the wrong role (403). The phone icon moves the page to a phone.</p>
+    <p><b>Big screen:</b> this slide hides the top and bottom bars so the lab can fill the screen. Press <b>C</b> to bring them back.</p>
+    <p><b>Try:</b> paste another Swagger link on the screen of the computer, for example <code>https://petstore.swagger.io/v2/swagger.json</code>, and press Connect. It is a simulation: nothing is ever sent to a real server.</p>
+    <p><b>Bridge:</b> today only GET gets real code. POST, PUT and DELETE come back in the next lecture, when the app needs a login.</p>
+  </aside>
+</section>
+
+<!-- ============================== PROBLEM 1 ============================== -->
+
+<section class="slide" data-phase="problem" data-tone="dark" data-title="Our menu is a photocopy">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Entrée · Problem 1</b> Before the new tool</p>
+      <h2 class="display">Our menu<br>is a photocopy</h2>
+      <p class="lead">At 11:00 the chef raises the price of the Coq au vin. Our page still shows the number we typed into a file on Tuesday.</p>
+    </div>
+    <div class="problem-cover__photo"><img src="../img/photo-coq-au-vin.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> L29-სა და L30-ში კერძები <code>src/data/dishes.ts</code>-დან მოდიოდა. ჩვენ თვითონ ჩავწერეთ. კომპონენტებისა და state-ის შესასწავლად ეს კარგი იყო, მაგრამ რეალურ რესტორანში მენიუ მუდმივად იცვლება.</p>
+    <p><b>ჰკითხეთ:</b> ვინ ცვლის ფასს? <b>მოსალოდნელი პასუხი:</b> შეფ-მზარეული, სამზარეულოს სისტემაში. არა ჩვენ და არა ჩვენს კოდში. მაშასადამე, საიდან უნდა აიღოს ჩვენმა გვერდმა მონაცემები? სამზარეულოდან.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> In L29 and L30 the dishes came from <code>src/data/dishes.ts</code>. We typed them. That was fine for learning components and state, but a real restaurant changes its menu all the time.</p>
+    <p><b>Ask:</b> who changes the price? <b>Expect:</b> the chef, in the kitchen's system. Not us, not in our code. So where must our page get its data? From the kitchen.</p>
+  </aside>
+</section>
+
+<section class="slide" id="kitchen" data-phase="problem" data-title="Two sites, one kitchen">
+  <p class="eyebrow"><b>Problem 1</b> Try it · the chef is in a hurry</p>
+  <h2 class="h2 mt-s">Two sites, one kitchen</h2>
+  <div class="kt">
+    <div class="kt__col kt__kitchen">
+      <p class="kt__k"><i data-icon="chef-hat"></i>The kitchen · a server</p>
+      <ul class="kt__list" id="kt-list"></ul>
+      <button class="btn is-wine" type="button" id="kt-raise"><i data-icon="pencil"></i>The chef changes a price</button>
+      <button class="btn is-ghost" type="button" id="kt-reset"><i data-icon="rotate-ccw"></i>Reset</button>
+    </div>
+    <div class="kt__col">
+      <p class="kt__k"><i data-icon="file-text"></i>Site A · typed in <code>dishes.ts</code></p>
+      <div class="kt__screen" id="kt-a-body"></div>
+      <div class="row" style="--gap:14px;align-items:center"><button class="btn is-ghost" type="button" id="kt-a-f5"><i data-icon="refresh-cw"></i>Refresh the page</button><span class="kt__flag" id="kt-a-flag"></span></div>
+    </div>
+    <div class="kt__col">
+      <p class="kt__k"><i data-icon="server"></i>Site B · asks the server</p>
+      <div class="kt__screen" id="kt-b-body"></div>
+      <div class="row" style="--gap:14px;align-items:center"><button class="btn is-ghost" type="button" id="kt-b-f5"><i data-icon="refresh-cw"></i>Refresh the page</button><span class="kt__flag" id="kt-b-flag"></span></div>
+    </div>
+  </div>
+  <div class="callout mt-m" data-step="1"><i data-icon="lightbulb"></i><div><p class="h4">Site A needs a new deploy for every price change. Site B shows what the kitchen says, every time it asks.</p><p class="small muted mt-s">Same <code>Dish</code> type, same cards. Only the <b>source</b> of the data changes.</p></div></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ორ-სამჯერ დააჭირეთ „The chef changes a price“-ს. სამზარეულოს სია იცვლება; ორივე საიტი ძველ ციფრებს აჩვენებს. განაახლეთ Site A: არაფერი ხდება, ფასები კოდშია. განაახლეთ Site B: ახალი ფასები მცირე ლოდინის შემდეგ ჩნდება.</p>
+    <p><b>ჰკითხეთ:</b> რა მოგიწევდათ Site A-ს გასაახლებლად? <b>მოსალოდნელი პასუხი:</b> ფაილის შეცვლა, build და deploy. და შეფ-მზარეულს ეს ყოველდღე 11:00 საათზე მოუწევდა.</p>
+    <p><b>შენიშვნა:</b> Site B-ც თავისით არ ახლდება: ის იმ ფასს აჩვენებს, რომელიც ბოლო მოთხოვნისას მიიღო. ვებგვერდისთვის ეს ნორმალურია, ხოლო ამ მოდულის შემდეგი ლექცია (TanStack Query) აჩვენებს, როგორ გავაგზავნოთ request ხელახლა სწორ მომენტებში.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Click "The chef changes a price" two or three times. The kitchen list changes; both sites still show the old numbers. Refresh Site A: nothing happens, the prices are inside the code. Refresh Site B: the new prices appear after a short wait.</p>
+    <p><b>Ask:</b> what would you have to do to update Site A? <b>Expect:</b> edit the file, build, deploy. And the chef would do it at 11:00 every day.</p>
+    <p><b>Note:</b> Site B also does not update by itself: it shows the price from the last time it asked. That is normal for a web page, and the next lecture of this module (TanStack Query) shows how to ask again at the right moments.</p>
+  </aside>
+</section>
+
+<section class="slide" id="get" data-phase="problem" data-title="Ask the kitchen: GET">
+  <p class="eyebrow"><b>Problem 1</b> You know this from L20 · click a URL</p>
+  <h2 class="h2 mt-s">Ask the kitchen: GET</h2>
+  <div class="get">
+    <div class="get__urls" id="get-urls">
+      <button type="button" class="get__url is-on" data-i="0"><b>/enterprise/categories</b><span>the five categories</span></button>
+      <button type="button" class="get__url" data-i="1"><b>/enterprise/dishes?category=drinks</b><span>one category</span></button>
+      <button type="button" class="get__url" data-i="2"><b>/enterprise/dishes</b><span>the whole menu</span></button>
+      <button type="button" class="get__url" data-i="3"><b>/enterprise/dishes?category=main-courses</b><span>the slow kitchen</span></button>
+      <button type="button" class="get__url" data-i="4"><b>/enterprise/dishes?category=nope</b><span>a category that does not exist</span></button>
+      <button type="button" class="get__url" data-i="5"><b>/enterprise/menu</b><span>a typo in the path</span></button>
+      <button type="button" class="get__url" data-i="6"><b>/enterprise/dishes/5</b><span>one dish by id</span></button>
+      <button type="button" class="get__url" data-i="7"><b>/enterprise/admin/dashboard</b><span>the admin page, no token</span></button>
+    </div>
+    <div class="get__wire">
+      <div class="get__box"><p class="get__k">The request <span>what the browser sends</span></p><pre id="get-req"></pre></div>
+      <div class="get__box"><p class="get__k">The answer <span id="get-time"></span></p><div class="get__status" id="get-status"></div><pre id="get-body"></pre></div>
+    </div>
+  </div>
+  <p class="tiny muted mt-s">Measured on 28 Oct 2026 against srmsapi.stepacademy.ge/api/v1, replayed offline. Bodies shortened.</p>
+  <aside class="notes">
+    <p><b>თქვით:</b> L20-დან იცით <code>fetch(url)</code>, Promise, <code>res.ok</code> და <code>res.json()</code>. დღეს ზუსტად ამას ვიყენებთ. ეს სლაიდი მხოლოდ იმისთვისაა, რომ დავინახოთ, რა მოგზაურობს: request (method + მისამართი) და პასუხი (status + JSON).</p>
+    <p><b>გააკეთეთ:</b> დააწკაპუნეთ თითოეულ URL-ზე და ჯერ status წაიკითხეთ: 200 კარგია, 4xx — „თქვენი ბრალია“ (არასწორი path, token არ არის, არასწორი method), 5xx — „server-ის ბრალია“. ორი რამ გაითვალისწინეთ: <b>ცარიელი სია 200-ით სრულფასოვანი პასუხია</b> (კატეგორია „nope“) და <b>404 ან 405 მაინც პასუხია</b>: <code>fetch</code> მათზე შეცდომას არ აგდებს, ამიტომ ვამოწმებთ <code>res.ok</code>-ს.</p>
+    <p><b>ნელი request:</b> ამ API-ზე მთავარი კერძები ნამდვილად 3 წამს გრძელდება. ეს განზრახაა (მეორე ნახევარში ის race condition-ის გენერატორია).</p>
+    <p><b>რატომ 405 /dishes/5-ზე:</b> API-ს „ერთი კერძის“ endpoint არ აქვს. L32-ზე კერძს სიაში ვიპოვით.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> From L20 you know <code>fetch(url)</code>, a Promise, <code>res.ok</code> and <code>res.json()</code>. Today we use exactly that. This slide is only to see what travels: a request (method + address) and an answer (status + JSON).</p>
+    <p><b>Do:</b> click each URL and read the status first: 200 is good, 4xx is "your fault" (wrong path, no token, wrong method), 5xx is "the server's fault". Note two things: <b>an empty list with 200 is a valid answer</b> (the "nope" category), and <b>a 404 or 405 is still an answer</b>: <code>fetch</code> does not throw for it, which is why we check <code>res.ok</code>.</p>
+    <p><b>The slow one:</b> main courses really take 3 seconds on this API. It's on purpose (it is the race-condition generator for the second half).</p>
+    <p><b>Why 405 on /dishes/5:</b> the API has no "one dish" endpoint. In L32 we will find the dish inside the list.</p>
+  </aside>
+</section>
+
+<section class="slide" id="choose" data-phase="problem" data-title="Choose the endpoints">
+  <p class="eyebrow"><b>Problem 1</b> Read the contract first · click an endpoint</p>
+  <h2 class="h2 mt-s">Choose the endpoints, like an expert</h2>
+  <div class="ch">
+    <div class="stack" style="--gap:14px">
+      <div class="ch__q"><span>What do I need?</span><span>Which endpoint gives it?</span><span>What does the answer look like?</span><span>How fast?</span><span>Who may call it?</span></div>
+      <div class="ch__list" id="ch-list"></div>
+    </div>
+    <div class="ch__panel" id="ch-panel"></div>
+  </div>
+  <p class="tiny muted mt-s">Swagger: srmsapi.stepacademy.ge/swagger · 41 operations, we need 2 today · measured on 28 and 29 Oct 2026.</p>
+  <aside class="notes">
+    <p><b>თქვით:</b> ექსპერტი პირველ რიგში კოდს კი არ წერს, არამედ კითხულობს, რას გვპირდება server. Swagger 41 operation-ს ჩამოთვლის. დღევანდელი გვერდისთვის ორი გვჭირდება: მთელი მენიუ და კატეგორიები.</p>
+    <p><b>გააკეთეთ:</b> დააწკაპუნეთ თითოეულ endpoint-ზე და წაიკითხეთ ვერდიქტი. ორი მწვანეა (დღეს), ორი — „მოგვიანებით“ (კატეგორიის ფილტრი შესვენების შემდეგ, გვერდები (pages) — L36-ზე), ერთი — „ახლა არა“ (<code>/learning/menu</code> იგივე 28 კერძია, ჩატვირთვის (loading) მდგომარეობების სავარჯიშოდ განზრახ შენელებული), ხოლო ერთი არ არსებობს: <code>GET /enterprise/dishes/{id}</code> 405-ს პასუხობს. L32-ზე კერძს სიაში ვიპოვით.</p>
+    <p><b>რატომ ერთი request ყველაფრისთვის?</b> 28 კერძი დაახლოებით 8 KB-ია. ერთი request, ერთი სია, და L30-ის ფილტრები მეხსიერებაში განაგრძობს მუშაობას. ახალ request-ებს მხოლოდ მაშინ ვამატებთ, როცა პრობლემა მოგვთხოვს.</p>
+    <p>სრული მსჯელობა ციფრებით არის <code>build-plan.md</code>-ში (Step 0) და <code>swagger-review.md</code>-ში.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> the first thing an expert does is not to write code. It is to read what the server promises. Swagger lists 41 operations. For today's page we need two: the whole menu and the categories.</p>
+    <p><b>Do:</b> click each endpoint and read the verdict. Two are green (today), two are "later" (the category filter after the break, pages in L36), one is "not now" (<code>/learning/menu</code> is the same 28 dishes, made slow on purpose to practise loading states), and one does not exist: <code>GET /enterprise/dishes/{id}</code> answers 405. L32 will find the dish inside the list.</p>
+    <p><b>Why one request for everything?</b> 28 dishes are about 8 KB. One request, one list, and the filters from L30 keep working in memory. We add more requests only when a problem asks for them.</p>
+    <p>The full reasoning, with the numbers, is in <code>build-plan.md</code> (Step 0) and in <code>swagger-review.md</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" id="journey" data-phase="problem" data-title="React draws first, the answer comes later">
+  <p class="eyebrow"><b>Problem 1</b> The same fetch, in a React page · press next, or open the page</p>
+  <h2 class="h2 mt-s">React draws first. The answer comes later.</h2>
+  <div class="jr">
+    <div class="jr-left">
+      <div class="jr-screen">
+        <div class="jr-bar"><i></i><i></i><i></i><span>localhost:5173</span></div>
+        <div class="jr-body" id="jr-body"></div>
+      </div>
+      <div class="jr-read"><span>renders of MenuSection: <b id="jr-renders">0</b></span><span>dishes = <b id="jr-dishes">…</b></span></div>
+      <div class="row" style="--gap:14px">
+        <button class="btn is-wine" type="button" id="jr-play"><i data-icon="play"></i>Open the page</button>
+        <div class="switch" id="jr-speed"><button type="button" data-ms="500" class="is-on">kitchen 0.5 s</button><button type="button" data-ms="3000">kitchen 3 s</button></div>
+      </div>
+      <div class="callout jr-note" data-step="6"><i data-icon="arrow-right-left"></i><div>
+        <p class="jr-note__h">Same fetch as in L20. Only the last line is different.</p>
+        <div class="jr-l20">
+          <span class="k">L20, plain JS</span><code>.then((dishes) =&gt; { list.innerHTML = … })</code>
+          <span class="k">React</span><code>.then((dishes) =&gt; setDishes(dishes))</code>
+        </div>
+        <p class="small muted mt-s">In L20 we drew the page ourselves. In React we put the answer into state, and React draws.</p>
+      </div></div>
+    </div>
+    <div class="jr-lanes" id="jr-steps">
+      <div class="jr-head"><span><i data-icon="atom"></i>React</span><span><i data-icon="bike"></i>The network</span></div>
+      <div class="jr-row"><span class="t">0 ms</span><div class="jr-c r"><b>React calls <code>MenuSection()</code></b><span>No answer yet: <code>dishes</code> is <code>null</code>. It draws grey cards.</span></div><div class="jr-c"></div></div>
+      <div class="jr-row"><span class="t">+1 ms</span><div class="jr-c r"><b>The component asks</b><span>It sends the courier.</span></div><div class="jr-c n"><b><code>fetch()</code> leaves</b><span>GET /api/v1/enterprise/dishes</span></div></div>
+      <div class="jr-row"><span class="t" id="jr-t3">0.5 s</span><div class="jr-c r idle"><b>…the guest looks at grey cards</b><span>The render is over. React does not wait.</span></div><div class="jr-c n"><b>The courier is on the road</b><div class="jr-wait"><i id="jr-wait"></i></div></div></div>
+      <div class="jr-row"><span class="t" id="jr-t4">+0.5 s</span><div class="jr-c r"><b><code>setDishes(data)</code></b><span>We put the answer into state. State changed, so…</span></div><div class="jr-c n"><b>The answer arrives</b><span>200 · JSON</span></div></div>
+      <div class="jr-row"><span class="t" id="jr-t5">+0.5 s</span><div class="jr-c r"><b>React calls <code>MenuSection()</code> again</b><span>Now <code>dishes</code> holds the menu: real cards.</span></div><div class="jr-c"></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> ნებისმიერ ახალ ხელსაწყომდე გავყვეთ ერთ request-ს. render სწრაფი გამოთვლაა: React გამოიძახებს თქვენს ფუნქციას, მიიღებს JSX-ს და ეკრანზე გამოსახავს. ის ნახევარ წამს network-ს ვერ დაელოდება. ამიტომ პირველი render ხდება <b>მონაცემების გარეშე</b>, შემდეგ პასუხი მოდის, ჩვენ ვუძახებთ <code>setDishes</code>-ს და React მეორედ ხატავს.</p>
+    <p><b>გააკეთეთ:</b> next ხუთჯერ დააჭირეთ, თითო დაჭერაზე თითო სტრიქონი; მარცხენა ეკრანი მას მიჰყვება. შემდეგ დააჭირეთ „Open the page“-ს, რომ რეალურ დროში ნახოთ: ერთხელ „kitchen 0.5 s“-ით და ერთხელ „kitchen 3 s“-ით (მთავარი კერძები ნამდვილად 3 წამს გრძელდება). მეექვსე დაჭერა L20-თან შედარებაა.</p>
+    <p><b>ჰკითხეთ:</b> რამდენჯერ დახატა React მენიუ? <b>მოსალოდნელი პასუხი:</b> ორჯერ: ერთხელ ცარიელი, ერთხელ მონაცემებით. მეორე render იმიტომ არსებობს, რომ <code>setDishes</code> გამოვიძახეთ.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> before any new tool, follow one request. A render is a quick calculation: React calls your function, gets JSX, and puts it on screen. It can't wait half a second for the network. So the first render happens <b>without</b> data, then the answer arrives, we call <code>setDishes</code>, and React renders a second time.</p>
+    <p><b>Do:</b> press next five times, one row per press; the screen on the left follows. Then press "Open the page" to see it in real time, once with "kitchen 0.5 s" and once with "kitchen 3 s" (main courses really take 3 s). The sixth press compares with L20.</p>
+    <p><b>Ask:</b> how many times did React draw the menu? <b>Expect:</b> twice: once empty, once with data. The second render exists because we called <code>setDishes</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" id="where" data-phase="problem" data-title="Where does the fetch go?">
+  <p class="eyebrow"><b>Problem 1</b> Three places we could put it · click a card to try it</p>
+  <h2 class="h2 mt-s">Where in the component does the fetch go?</h2>
+  <div class="wh">
+    <div class="card" data-step="1"><span class="k">Idea 1</span><h3><i data-icon="code"></i>In the component body</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        function MenuSection() {
+          const [dishes, setDishes] = useState(null);
+          fetch(url).then(…setDishes…);
+          return <DishGrid dishes={dishes} />;
+        }
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict bad">Runs on every render</span><p>The body runs every time React draws. The answer calls <code>setDishes</code>, that draws again, that fetches again… Next slide: let's run it.</p></div></div>
+    </div>
+    <div class="card" data-step="2"><span class="k">Idea 2 · from L30</span><h3><i data-icon="mouse-pointer-click"></i>In a click handler</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        function load() {
+          fetch(url).then(…setDishes…);
+        }
+        <button onClick={load}>
+          Show the menu
+        </button>
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict meh">Works, but only after a click</span><p>Right for things a click causes: "Log in" (L32), "Send to the kitchen". Wrong for the menu: nobody clicks "Show the menu" to see a restaurant's menu.</p></div></div>
+    </div>
+    <div class="card" data-step="3"><span class="k">Idea 3</span><h3><i data-icon="eye"></i>When the menu appears</h3>
+      <script type="text/plain" data-lang="tsx" style="--code-size:16px">
+        // what we really want:
+        // "when MenuSection is on the
+        //  screen, fetch once"
+        <MenuSection onAppear={load} />
+      </script>
+      <div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">try it →</button><div><span class="verdict q">That's the one. But…</span><p>JSX has no <code>onAppear</code>. "On the screen" isn't a click or a key: it's something that happens in React itself. React needs another tool for it.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>ჯერ ჰკითხეთ:</b> „სად გამოიძახებდით fetch-ს?“ მისცით მათ შემოთავაზების საშუალება. თითოეული იდეისთვის დააჭირეთ next-ს, შემდეგ დააწკაპუნეთ „try it“-ზე, რომ მისი ბარათი გადაბრუნდეს.</p>
+    <p><b>იდეა 2 მოგვიანებით გამოგვადგება:</b> fetch handler-ში სწორია ყოველთვის, როცა request-ს click იწვევს (login, შეკვეთის გაგზავნა). effect კი იმ მონაცემებისთვისაა, რომელიც ეკრანს ისე სჭირდება, როგორც კი ის გამოჩნდება. რეალურ შემთხვევებს ორ ჯგუფად პირველი recipe-ის შემდეგ დავყოფთ.</p>
+    <p><b>გააკეთეთ:</b> იდეა 1-ის შემდეგ გადადით შემდეგ სლაიდზე და გაუშვით.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Ask first:</b> "Where would you call fetch?" Let them suggest. Press next for each idea, then click "try it" to turn its card over.</p>
+    <p><b>Idea 2 matters later:</b> fetch in a handler is correct whenever a click causes the request (login, sending an order). An effect is for data the screen needs as soon as it appears. We sort real cases into the two groups after the first recipe.</p>
+    <p><b>Do:</b> after Idea 1, go to the next slide and run it.</p>
+  </aside>
+</section>
+
+<section class="slide" id="loop" data-phase="problem" data-title="Fetch in the component body">
+  <p class="eyebrow"><b>Problem 1</b> Idea 1, run it</p>
+  <h2 class="h2 mt-s">Fetch right inside the component?</h2>
+  <div class="loopbox">
+    <div class="stack" style="--gap:16px">
+      <script type="text/plain" data-lang="tsx" data-file="Favourites.tsx (don't do this)" style="--code-size:19px">
+        export function Favourites() {
+          const [dishes, setDishes] = useState<Dish[]>([]);
+
+          fetch("/api/v1/enterprise/dishes")
+            .then((res) => res.json())
+            .then((data) => setDishes(data));
+
+          return <DishGrid dishes={dishes} />;
+        }
+      </script>
+      <div class="row" style="--gap:12px"><button class="btn is-wine" type="button" id="lp-run"><i data-icon="play"></i>Run it</button><button class="btn is-ghost" type="button" id="lp-stop"><i data-icon="power"></i>Stop</button></div>
+    </div>
+    <div class="stack" style="--gap:16px">
+      <div class="bigcount"><b id="lp-n">0</b> requests</div>
+      <div class="devtools" style="min-height:380px"><div class="devtools__head"><span>Console</span><b>Network</b></div><div class="devtools__body" style="max-height:330px"><div class="netlist" id="lp-net"></div></div></div>
+      <div class="callout is-bad" data-step="1"><i data-icon="infinity"></i><div><p class="h4">render → fetch → setDishes → render → fetch …</p><p class="small muted mt-s">Every render starts a request. Every answer triggers a render. It never stops.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დააჭირეთ „Run it“-ს: request-ები გროვდება, სანამ Stop-ს არ დააჭერთ (60-ზე თავისით ჩერდება). რეალურ აპლიკაციაში tab იყინება, ხოლო რამდენიმე request-ის შემდეგ API 429-ს პასუხობს.</p>
+    <p><b>ჰკითხეთ:</b> რა არის ციკლი? <b>მოსალოდნელი პასუხი:</b> პასუხი იძახებს <code>setDishes</code>-ს, <code>setDishes</code> იწვევს render-ს, render ისევ fetch-ს ახდენს.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Click "Run it": requests pile up until you press Stop (it stops by itself at 60). In a real app the tab freezes, and after a few requests the API answers 429.</p>
+    <p><b>Ask:</b> what is the loop? <b>Expect:</b> the answer calls <code>setDishes</code>, <code>setDishes</code> renders, the render fetches again.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem" data-title="What would we need?">
+  <p class="eyebrow"><b>Problem 1</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">Start the fetch after the render, not during it</span>
+    <span class="chip" data-step="2" data-fx="pop">No click needed: when the component appears</span>
+    <span class="chip" data-step="3" data-fx="pop">Only once, or again when something changes</span>
+    <span class="chip" data-step="4" data-fx="pop">Cancel the courier if the guest leaves</span>
+    <span class="chip is-answer" data-step="5" data-fx="pop"><i data-icon="zap"></i>That is an effect: useEffect</span>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> თითოეული ჩიპი იმიდან მოდის, რაც ახლა ვნახეთ. body-ში არა (ციკლი). click-ში არა (არავინ აწკაპუნებს). პირველი render-ის შემდეგ, როგორც მოგზაურობის მე-2 სტრიქონში. React-ის ხელსაწყოს, რომელიც ნიშნავს „render-ის შემდეგ გააკეთე ეს“, effect ჰქვია.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> every chip comes from what we just saw. Not in the body (the loop). Not in a click (nobody clicks). After the first render, like row 2 of the journey. React's tool for "after the render, do this" is called an effect.</p></aside>
+</section>
+
+<!-- ============================== SOLUTION 1 ============================== -->
+
+<section class="slide" data-phase="solution" data-title="useEffect in one picture">
+  <p class="eyebrow"><b>Plat · Solution 1</b> The tool, from far away first</p>
+  <h2 class="h2 mt-s">useEffect: “after you draw, do this”</h2>
+  <div class="anatomy">
+    <div class="anatomy__code" style="display:block;font-size:44px;line-height:1.45">useEffect(<span class="part" data-on="1:is-on">() =&gt; {
+  // talk to the outside world
+  </span><span class="part" data-on="2:is-on">return () =&gt; { /* tidy up */ };</span>
+}, <span class="part" data-on="3:is-on">[dependencies]</span>);</div>
+    <div class="anatomy__notes cols-3">
+      <div class="card" data-step="1"><span class="num">01 · the errand</span><p>Runs <b>after</b> React has put the render on the screen: row 2 of the journey. The courier leaves now. Fetch, timers and keyboard listeners live here.</p></div>
+      <div class="card" data-step="2"><span class="num">02 · the tidy-up</span><p>Optional. Runs before the errand is run again, and when the component leaves the page: "call the courier back".</p></div>
+      <div class="card" data-step="3"><span class="num">03 · the list</span><p>When to run it again: after any render in which one of these values changed.</p></div>
+    </div>
+  </div>
+  <p class="small muted mt-l" data-step="4"><code>import { useEffect } from "react";</code> · Like <code>useState</code>, it is a hook: called at the top of the component, never inside an <code>if</code> or a loop.</p>
+  <aside class="notes">
+    <p><b>თქვით:</b> React-ის საქმეა მონაცემები UI-ად აქციოს. ყველაფერი დანარჩენი (network, ტაიმერები, კლავიატურის listener-ები) „გარე სამყაროა“. <code>useEffect</code> მისკენ მიმავალი კარია და ეს კარი იხსნება მას შემდეგ, რაც სურათი უკვე ეკრანზეა.</p>
+    <p><b>დარჩით მაღალ დონეზე:</b> სამი ნაწილი, თითო წინადადებით. ჯერ ნუ ახსნით dependency-ის წესებს და tidy-up-ის დროს: სტუდენტები პირველ effect-ს ორი სლაიდის შემდეგ დაწერენ, დეტალები კი მის შემდეგ მოდის.</p>
+    <p><b>დაიმახსოვრეთ:</b> effect-ები ეკრანის განახლების შემდეგ სრულდება, ამიტომ სტუმარი რაღაცას (ნაცრისფერ ბარათებს) ხედავს, სანამ კურიერი გასულია.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> React's job is to turn data into UI. Everything else (the network, timers, keyboard listeners) is "the outside world". <code>useEffect</code> is the door to it, and the door opens after the picture is on screen.</p>
+    <p><b>Keep it high level:</b> three parts, one sentence each. Don't explain the dependency rules or the tidy-up's timing yet: students write their first effect two slides later, and the details come after it.</p>
+    <p><b>Remember:</b> effects run after the screen is updated, so the guest sees something (grey cards) while the courier is away.</p>
+  </aside>
+</section>
+
+<section class="slide" id="cors" data-phase="solution" data-title="CORS and the proxy">
+  <p class="eyebrow"><b>Solution 1</b> The first real request fails · try both buttons</p>
+  <h2 class="h2 mt-s">CORS: the kitchen only opens for friends</h2>
+  <div class="cors">
+    <div class="schema" style="width:1020px;height:560px">
+      <div class="node lg" id="c-browser" style="left:0;top:40px">Browser<small>localhost:5173</small></div>
+      <div class="node lg is-wine" id="c-api" style="left:720px;top:40px">Le Bistro API<small>srmsapi.stepacademy.ge</small></div>
+      <div class="node lg" id="c-vite" style="left:330px;top:330px" data-step="2">Vite dev server<small>the same address as the page</small></div>
+      <b class="wire is-bad is-dash" data-from="c-browser" data-to="c-api" data-sides="r l" data-step="1" data-label="✗ blocked: not on the list" data-ly="-16"></b>
+      <b class="wire is-good" data-from="c-browser" data-to="c-vite" data-sides="b l" data-step="3" data-label="/api/v1/…" data-lx="-60"></b>
+      <b class="wire is-good" data-from="c-vite" data-to="c-api" data-sides="r b" data-step="4" data-label="server to server: no CORS" data-lx="80"></b>
+    </div>
+    <div class="stack" style="--gap:16px">
+      <div class="devtools" id="cors-console"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="min-height:150px"><div class="devtools__line" style="opacity:.6">press a button to send a request</div></div></div>
+      <div class="row" style="--gap:12px;flex-wrap:wrap"><button class="btn is-wine" type="button" id="cors-direct"><i data-icon="globe"></i>fetch the full URL</button><button class="btn is-ghost" type="button" id="cors-proxy"><i data-icon="plug"></i>fetch "/api/…"</button></div>
+      <script type="text/plain" data-lang="tsx" data-file="vite.config.ts" data-copy data-build="3:3-10" style="--code-size:17px">
+        export default defineConfig({
+          plugins: [react(), tailwindcss()],
+          server: {
+            proxy: {
+              "/api": {
+                target: "https://srmsapi.stepacademy.ge",
+                changeOrigin: true,
+              },
+            },
+          },
+        });
+      </script>
+      <p class="small muted" data-step="4">Now fetch the relative path. Restart <code>npm run dev</code> after editing the config.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> სანამ გვერდს სხვა მისამართიდან პასუხის წაკითხვის უფლება მიეცემა, browser ამ server-ს ეკითხება: „ეს გვერდი თქვენს სიაშია?“ Le Bistro API-ს სიაში მისი საკუთარი საიტი და <code>localhost:4200</code> (Angular-ის port) არის. ჩვენი <code>localhost:5173</code> (Vite-ის port) მასში არ არის, ამიტომ browser პასუხს ბლოკავს. ეს არის CORS: browser-ის წესი და არა React-ის. (შემოწმებულია 2026 წლის 28 ოქტომბერს: API 4200-ისთვის <code>Access-Control-Allow-Origin</code> header-ს აბრუნებს, 5173-ისთვის — არა.)</p>
+    <p><b>გამოსავალი:</b> Vite-ის proxy. გვერდი საკუთარ server-ს სთხოვს <code>/api/…</code>-ს, Vite კი გადაამისამართებს. server-ებს CORS არ აქვთ. production-ში იმავე საქმეს <code>vercel.json</code> აკეთებს.</p>
+    <p><b>გააკეთეთ:</b> დააწკაპუნეთ „fetch the full URL“-ზე (წითელი), შემდეგ „fetch /api/…“-ზე (მწვანე). შემდეგ დააჭირეთ next-ს, რომ schema ნახოთ.</p>
+    <p><b>სტუდენტების DummyJSON</b> ყველა origin-ს უშვებს, ამიტომ მათ ეს არ შეხვდებათ. Le Bistro-ზე შეხვდებათ, და ეს განზრახაა.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> Before a page may read an answer from another address, the browser asks that server: "is this page on your list?" The Le Bistro API's list has its own site and <code>localhost:4200</code> (Angular's port). Our <code>localhost:5173</code> (Vite's port) is not on it, so the browser blocks the answer. That is CORS: a browser rule, not a React rule. (Checked on 28 Oct 2026: the API answers with an <code>Access-Control-Allow-Origin</code> header for 4200, and none for 5173.)</p>
+    <p><b>The fix:</b> Vite's proxy. The page asks its own server for <code>/api/…</code>, Vite forwards it. Servers don't have CORS. In production <code>vercel.json</code> does the same job.</p>
+    <p><b>Do:</b> click "fetch the full URL" (red), then "fetch /api/…" (green). Then press next to see the schema.</p>
+    <p><b>Students' DummyJSON</b> allows every origin, so they won't hit this. Le Bistro does, on purpose.</p>
+  </aside>
+</section>
+
+<section class="slide" id="recipe1" data-phase="solution" data-title="Recipe: the whole menu comes from the API">
+  <p class="eyebrow"><b>Solution 1 · Recipe</b> Type it with me · the file is replaced in one place</p>
+  <h2 class="h3 mt-s">The whole menu comes from the API</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>State for the answer</b><span><code>null</code> means "no answer yet". The import of the data file goes away.</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Ask once, after the draw</b><span>An empty list: the effect runs after the first render.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Put the answer into state</b><span><code>setDishes(data)</code> asks React to draw again, now with data.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>One list feeds the page</b><span>The favourites are derived from it. <code>MenuSection</code> gets the same list as a prop.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>Check <code>res.ok</code></b><span>fetch does not fail on 404 or 500. We throw ourselves and remember the failure.</span></li>
+    </ol>
+    <div class="recipe__right">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start">
+        <script type="text/plain" data-lang="tsx" data-file="src/App.tsx (the parts that change)" data-copy data-build="1:2,3;2:6,7,8,15;3:9,11,12,13;4:17,18,20,21,22;5:4,10,14" style="--code-size:14.5px">
+          export default function App() {
+            // The menu from the kitchen. null means "no answer yet".
+            const [dishes, setDishes] = useState<Dish[] | null>(null);
+            const [failed, setFailed] = useState(false);
+
+            // After the first render: ask the kitchen for the whole menu, once.
+            useEffect(() => {
+              fetch("/api/v1/enterprise/dishes")
+                .then((res) => {
+                  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                  return res.json();
+                })
+                .then((data: Dish[]) => setDishes(data))
+                .catch(() => setFailed(true));
+            }, []);
+
+            // Derived, like in L30: calculated on every render, never stored.
+            const favourites = (dishes ?? []).filter((d) => favouriteIds.includes(d.id));
+
+            // in the JSX:
+            <DishGrid dishes={favourites} … />
+            <MenuSection dishes={dishes ?? []} … />
+          }
+        </script>
+        <div class="stack" style="--gap:12px">
+          <div class="mini rc"><div class="mhead"><div class="mhead__logo">Le Bistro<small>the menu</small></div></div><div class="rc__body" id="rc-body"></div></div>
+          <div class="row" style="--gap:10px"><button class="btn is-wine" type="button" id="rc-run"><i data-icon="rotate-ccw"></i>Mount it again</button><button class="btn is-ghost" type="button" id="rc-off"><i data-icon="wifi-off"></i><span>Kitchen open</span></button></div>
+          <p class="tiny muted">This preview is live: grey cards, then the whole menu. Close the kitchen to see the error.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>სად ცხოვრობს request?</b> <code>App</code>-ში. გადახედეთ თქვენს L30 კოდს: მონაცემთა ფაილი ორ ადგილას იყო import-ირებული, <code>App</code>-ში (რჩეულები) და <code>MenuSection</code>-ში (მენიუ). ერთი ფაილი მთელ გვერდს კვებავდა, ამიტომ ერთი request უახლოეს საერთო parent-ში მთელ გვერდს გამოკვებავს. ეს ისევ „lift state up“-ია, ახლა მონაცემებისთვის.</p>
+    <p><b>გააკეთეთ:</b> <code>App.tsx</code>-ში წაშალეთ <code>import { dishes } from "./data/dishes"</code>, დაამატეთ state და effect, რჩეულები state-იდან გამოიყვანეთ (derive), <code>dishes</code> კი prop-ად გადაეცით <code>MenuSection</code>-ს. აჩვენეთ Network tab: request (development-ში ორჯერ, StrictMode-ის გამო), JSON, დრო. <b>ჯერ კერძები გამოაჩინეთ</b> (ნაბიჯები 1–4), <b>შემდეგ</b> დაამატეთ <code>res.ok</code> და <code>failed</code> (ნაბიჯი 5).</p>
+    <p><b>აუდიტორიასთან ერთად შეამჩნიეთ:</b> თანმიმდევრობა A-დან Z-მდეა და არა კერძების კატეგორიის მიხედვით (API ასე აგზავნის), Khinkali-ს ეწერება „Off the menu today“ (<code>isAvailable: false</code>) და ერთი წამით grid ცარიელია. ეს წამი შემდეგი სლაიდია.</p>
+    <p><b>რჩეულები:</b> id-ები 5, 15 და 21 ხელით არის ჩაწერილი. რეალური API ფლაგს გამოგვიგზავნიდა. ერთი წინადადებით თქვით.</p>
+    <p>იგივე ნაბიჯები, რეალური diff-ებით, არის <code>build-plan.md</code>-ში (Steps 3 და 4).</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Where does the request live?</b> In <code>App</code>. Look at your L30 code: the data file was imported in two places, <code>App</code> (favourites) and <code>MenuSection</code> (the menu). One file fed the whole page, so one request in the closest common parent feeds the whole page. It is "lift state up" again, now for data.</p>
+    <p><b>Do:</b> in <code>App.tsx</code> remove the <code>import { dishes } from "./data/dishes"</code>, add the state and the effect, derive the favourites from the state, pass <code>dishes</code> to <code>MenuSection</code> as a prop. Show the Network tab: the request (twice in development because of StrictMode), the JSON, the timing. <b>First see the dishes</b> (steps 1 to 4), <b>then</b> add <code>res.ok</code> and <code>failed</code> (step 5).</p>
+    <p><b>Notice with the room:</b> the order is A to Z, not by course (the API sends it that way), Khinkali shows "Off the menu today" (<code>isAvailable: false</code>), and for a moment the grid is empty. That moment is the next slide.</p>
+    <p><b>Favourites:</b> the ids 5, 15 and 21 are hard-coded. A real API would send a flag. Say it in one sentence.</p>
+    <p>The same steps, with the real diffs, are in <code>build-plan.md</code> (Steps 3 and 4).</p>
+  </aside>
+</section>
+
+<section class="slide" id="endings" data-phase="solution" data-title="Every request has more than one ending">
+  <p class="eyebrow"><b>Solution 1</b> Design all of them, not only the happy one · click a state</p>
+  <h2 class="h2 mt-s">Every request has four endings</h2>
+  <div class="en">
+    <div class="stack" style="--gap:16px">
+      <div class="seg en__seg" id="en-seg">
+        <button type="button" class="is-on" data-s="loading">Loading</button><button type="button" data-s="data">Data</button><button type="button" data-s="empty">Empty</button><button type="button" data-s="error">Error</button>
+      </div>
+      <ul class="en__lines" id="en-lines">
+        <li data-s="error"><code>{failed &amp;&amp; &lt;p className="error"&gt;We couldn't load the menu.&lt;/p&gt;}</code></li>
+        <li data-s="loading"><code>{!failed &amp;&amp; dishes === null &amp;&amp; &lt;DishGridSkeleton /&gt;}</code></li>
+        <li data-s="empty"><code>{dishes?.length === 0 &amp;&amp; &lt;p&gt;The kitchen has no dishes.&lt;/p&gt;}</code></li>
+        <li data-s="data"><code>{dishes &amp;&amp; dishes.length &gt; 0 &amp;&amp; &lt;MenuSection … /&gt;}</code></li>
+      </ul>
+      <div class="readout" id="en-read" style="min-height:0"></div>
+    </div>
+    <div class="mini en__screen"><div class="mhead"><div class="mhead__logo">Le Bistro<small>the menu</small></div></div><div class="en__body" id="en-body"></div></div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დააწკაპუნეთ თითოეულ მდგომარეობაზე (state). მარჯვენა ეკრანი და გამოკვეთილი ხაზი მას მიჰყვება. readout ორ მნიშვნელობას აჩვენებს, რომლებიც მდგომარეობას წყვეტს: <code>dishes</code> და <code>failed</code>.</p>
+    <p><b>ჯერ გააკეთეთ:</b> თქვენს <code>App</code>-ში <code>DishGrid.tsx</code>-ს დაამატეთ <code>DishGridSkeleton</code> (გადმოიწერეთ <code>code/after-L29</code>-დან) და ორი პატარა CSS კლასი: <code>.skeleton</code> და <code>.error</code>. შემდეგ სექციები ამ ოთხ პირობაში გახვიეთ.</p>
+    <p><b>თქვით:</b> ოთხი დასასრული, JSX-ის ოთხი ხაზი. გვერდი, რომელსაც მხოლოდ ბედნიერი დასასრული აქვს, ნელ ქსელზეც ცარიელ სივრცეს აჩვენებს და გაფუჭებულ ქსელზეც, და სტუმარი განსხვავებას ვერ ამჩნევს.</p>
+    <p><b>ცარიელი შეცდომა არ არის:</b> <code>?category=nope</code> ნამდვილად 200-ს და <code>[]</code>-ს პასუხობს (სლაიდი „Ask the kitchen“). UI-ში თქვით „Nothing matches“ და არა „Error“.</p>
+    <p><b>ასევე:</b> DevTools → Network → „Offline“ რეალურ აპლიკაციაში error მდგომარეობას აჩვენებს; „Slow 4G“ — loading მდგომარეობას.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Click each state. The screen on the right and the highlighted line follow. The readout shows the two values that decide the state: <code>dishes</code> and <code>failed</code>.</p>
+    <p><b>Do first:</b> in your <code>App</code>, add <code>DishGridSkeleton</code> to <code>DishGrid.tsx</code> (copy it from <code>code/after-L29</code>) and the two small CSS classes <code>.skeleton</code> and <code>.error</code>. Then wrap the sections in these four conditions.</p>
+    <p><b>Say:</b> four endings, four lines of JSX. A page that only has the happy ending shows a blank space on a slow network and a blank space on a broken one, and the guest can't tell the difference.</p>
+    <p><b>Empty is not an error:</b> <code>?category=nope</code> really answers 200 with <code>[]</code> (slide "Ask the kitchen"). Say "Nothing matches" in the UI, not "Error".</p>
+    <p><b>Also:</b> DevTools → Network → "Offline" shows the error state in the real app; "Slow 4G" shows the loading state.</p>
+  </aside>
+</section>
+
+<section class="slide" id="recipe2" data-phase="solution" data-title="Recipe: the categories too, and the file is gone">
+  <p class="eyebrow"><b>Solution 1 · Recipe</b> A second request, the same shape</p>
+  <h2 class="h3 mt-s">The categories too, and the file is gone</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>Types from the contract</b><span><code>Category</code> gets every field the API really sends.</span><span class="file-chip"><i data-icon="file-code"></i>types.ts</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Copy the effect for the chips</b><span>It works. But look: the same lines, twice.</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>One helper: <code>api()</code></b><span>It asks, checks <code>res.ok</code>, and throws one kind of error. Both effects shrink.</span><span class="file-chip"><i data-icon="file-code"></i>lib/api.ts</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Delete <code>src/data</code></b><span>Run the app. No data file is left.</span></li>
+    </ol>
+    <div class="recipe__right">
+      <div class="r2">
+        <div class="stack" style="--gap:14px">
+          <script type="text/plain" data-lang="tsx" data-file="src/types.ts" data-step="1" style="--code-size:15px">
+            export type Category = {
+              id: number;
+              slug: string;
+              nameEn: string;
+              nameKa: string;
+              sortOrder: number;
+              dishCount: number;
+            };
+          </script>
+          <script type="text/plain" data-lang="tsx" data-file="App.tsx (the copy)" data-step="2" style="--code-size:15px">
+            useEffect(() => {
+              fetch("/api/v1/enterprise/categories")
+                .then((res) => {
+                  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                  return res.json();
+                })
+                .then((data: Category[]) => setCategories(data))
+                .catch(() => setFailed(true));
+            }, []);
+          </script>
+        </div>
+        <div class="stack" style="--gap:14px">
+          <script type="text/plain" data-lang="tsx" data-file="src/lib/api.ts (shortened)" data-step="3" style="--code-size:14px">
+            export async function api<T>(
+              path: string,
+              init: RequestInit = {},
+            ) {
+              const res = await fetch(path, init);
+              if (!res.ok) {
+                throw new ApiError(res.status, `HTTP ${res.status}`);
+              }
+              return (await res.json()) as T;
+            }
+          </script>
+          <script type="text/plain" data-lang="tsx" data-file="App.tsx (both effects now)" data-step="3" style="--code-size:14px">
+            useEffect(() => {
+              api<Dish[]>("/api/v1/enterprise/dishes")
+                .then(setDishes)
+                .catch(() => setFailed(true));
+            }, []);
+
+            useEffect(() => {
+              api<Category[]>("/api/v1/enterprise/categories")
+                .then(setCategories)
+                .catch(() => setFailed(true));
+            }, []);
+          </script>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ნაბიჯი 1: <code>types.ts</code>-ში <code>Category</code> type იზრდება (<code>id, nameKa, sortOrder, dishCount</code>); მის გარეშე TypeScript მონაცემებს არ მიიღებს. ნაბიჯი 2: დააკოპირეთ dishes-ის effect <code>/categories</code>-ისთვის, <code>categories</code> prop-ად გადაეცით <code>MenuSection</code>-ს. მუშაობს. ჰკითხეთ: რას ხედავთ? <b>მოსალოდნელი პასუხი:</b> ერთი და იგივე ხუთი ხაზი ორჯერ.</p>
+    <p><b>ნაბიჯი 3:</b> ექსპერტი refactor-ს აკეთებს, როცა კოდი ორჯერ ჩნდება. <code>api()</code> არის ადგილი მისამართის წესებისთვის, <code>res.ok</code>-ის შემოწმებისთვის და error-ის ფორმისთვის; L32-ზე ის token-ის გაგზავნასაც ისწავლის. რეალური ფაილი დააკოპირეთ <code>code/after-L29/src/lib/api.ts</code>-დან (ის <code>ApiError</code> კლასსაც განსაზღვრავს; სლაიდზე შემოკლებულია).</p>
+    <p><b>ნაბიჯი 4:</b> წაშალეთ <code>src/data</code> საქაღალდე. თუ TypeScript არ ჩივის, ესე იგი, მას არაფერი იყენებდა.</p>
+    <p><b>ეს არის Checkpoint A (v0.3a):</b> მთელი მენიუ და კატეგორიები API-დან მოდის და L30-ის ყველაფერი ისევ მუშაობს მეხსიერებაში არსებულ მასივზე. სტუდენტებს შეუძლიათ Classwork 1 ზუსტად ამ recipe-ით დაიწყონ.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> step 1: in <code>types.ts</code> the <code>Category</code> type grows (<code>id, nameKa, sortOrder, dishCount</code>); without it TypeScript refuses the data. Step 2: copy the dishes effect for <code>/categories</code>, pass <code>categories</code> to <code>MenuSection</code> as a prop. It works. Ask: what do you see? <b>Expect:</b> the same five lines twice.</p>
+    <p><b>Step 3:</b> an expert refactors when code appears twice. <code>api()</code> is the place for the address rules, the <code>res.ok</code> check and the error shape; in L32 it learns to send a token. Copy the real file from <code>code/after-L29/src/lib/api.ts</code> (it also defines the <code>ApiError</code> class; the slide shows it shortened).</p>
+    <p><b>Step 4:</b> delete the <code>src/data</code> folder. If TypeScript does not complain, nothing used it.</p>
+    <p><b>This is Checkpoint A (v0.3a):</b> the whole menu and the categories come from the API, and everything from L30 still works on the array in memory. Students can start Classwork 1 with exactly this recipe.</p>
+  </aside>
+</section>
+
+<section class="slide" id="deps" data-phase="solution" data-title="The dependency array decides">
+  <p class="eyebrow"><b>Solution 1</b> When does the effect run again? · pick an array, then click · you will need this after the break</p>
+  <h2 class="h2 mt-s">The dependency array decides</h2>
+  <div class="dp">
+    <div class="stack" style="--gap:16px">
+      <div class="seg" id="dp-mode">
+        <button type="button" class="is-on" data-m="empty"><code>[]</code></button><button type="button" data-m="cat"><code>[category]</code></button><button type="button" data-m="none">no array</button>
+      </div>
+      <div id="dp-codes">
+        <script type="text/plain" data-lang="tsx" class="dp-code" data-m="empty" style="--code-size:19px">
+          useEffect(() => {
+            fetch(`/api/v1/enterprise/dishes?category=${category}`)
+              .then((res) => res.json())
+              .then(setDishes);
+          }, []);
+        </script>
+        <script type="text/plain" data-lang="tsx" class="dp-code code-hide" data-m="cat" style="--code-size:19px">
+          useEffect(() => {
+            fetch(`/api/v1/enterprise/dishes?category=${category}`)
+              .then((res) => res.json())
+              .then(setDishes);
+          }, [category]);
+        </script>
+        <script type="text/plain" data-lang="tsx" class="dp-code code-hide" data-m="none" style="--code-size:19px">
+          useEffect(() => {
+            fetch(`/api/v1/enterprise/dishes?category=${category}`)
+              .then((res) => res.json())
+              .then(setDishes);
+          });   // no array at all
+        </script>
+      </div>
+      <div class="mini"><div class="mhead"><div class="mhead__logo">Le Bistro<small>menu</small></div><nav><span class="mbtn" id="dp-like" role="button" tabindex="0">♡ <b id="dp-likes">0</b></span></nav></div>
+        <div class="dp__body"><div class="mchips" id="dp-chips"></div><div class="dp__grid" id="dp-grid"></div></div></div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <div class="bigcount"><b id="dp-runs">0</b> effect runs</div>
+      <div class="devtools" id="dp-log" style="min-height:300px"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="max-height:290px"></div></div>
+      <div class="verdict-line" id="dp-verdict"></div>
+      <p class="small muted">Click a chip, then the ♡ (it changes a different state).</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დაიწყეთ <code>[]</code>-ით: დააწკაპუნეთ „Drinks“-ზე: ჩიპი Drinks-ს აჩვენებს, მაგრამ grid ისევ პირველ კატეგორიას. effect ერთხელ შესრულდა და აღარასოდეს — მოძველებული ეკრანი (stale screen). გადართეთ <code>[category]</code>-ზე: ახლა ჩიპი effect-ს გაუშვებს, ♡ კი — არა. ბოლოს „no array“: ყოველი click ხელახლა უშვებს მას, ♡-საც კი.</p>
+    <p><b>თქვით:</b> წესი: ჩამოთვალეთ კომპონენტის ყველა მნიშვნელობა, რომელსაც effect იყენებს. linter (<code>react-hooks/exhaustive-deps</code>) ამას ამოწმებს: „React Hook useEffect has a missing dependency: 'category'“.</p>
+    <p><b>გააფრთხილეთ:</b> „no array“ <code>setState</code>-ით შიგნით დაუსრულებელი ციკლია — იგივე, რაც fetch-ი body-ში.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> start with <code>[]</code>: click "Drinks": the chip says Drinks but the grid still shows the first category. The effect ran once and never again, a stale screen. Switch to <code>[category]</code>: now a chip runs the effect, and the ♡ doesn't. Last, "no array": every click re-runs it, even the ♡.</p>
+    <p><b>Say:</b> the rule: list every value from the component that the effect uses. The linter (<code>react-hooks/exhaustive-deps</code>) checks it: "React Hook useEffect has a missing dependency: 'category'".</p>
+    <p><b>Warn:</b> "no array" with a <code>setState</code> inside is an endless loop, the same one as fetch-in-the-body.</p>
+  </aside>
+</section>
+
+<section class="slide" id="life" data-phase="solution" data-title="The life of an effect">
+  <p class="eyebrow"><b>Solution 1</b> Mount it, change it, remove it · click the buttons</p>
+  <h2 class="h2 mt-s">The life of an effect</h2>
+  <div class="lf">
+    <div class="stack" style="--gap:16px">
+      <div class="lf__panel" id="lf-panel"></div>
+      <div class="row" style="--gap:10px;flex-wrap:wrap"><button class="btn is-wine" type="button" id="lf-mount"><i data-icon="plus"></i>Show the panel</button><button class="btn is-ghost" type="button" id="lf-cat"><i data-icon="refresh-cw"></i>Change category</button><button class="btn is-ghost" type="button" id="lf-unmount"><i data-icon="x"></i>Remove it</button><button class="btn is-ghost" type="button" id="lf-clear"><i data-icon="rotate-ccw"></i>Clear</button></div>
+      <div class="lf__legend"><span class="k render">render</span><span class="k commit">commit</span><span class="k effect">effect</span><span class="k clean">cleanup</span></div>
+    </div>
+    <ol class="lf__log" id="lf-log"></ol>
+  </div>
+  <div class="callout mt-m" data-step="1"><i data-icon="history"></i><div><p class="h4">The tidy-up always runs before the next errand, and once at the end.</p></div></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> „Show the panel“: render, commit, effect (fetch starters). „Change category“: render, commit, <b>ჯერ ძველი effect-ის cleanup</b>, შემდეგ ახალი effect. „Remove it“: ბოლო cleanup. წაიკითხეთ log როგორც ამბავი.</p>
+    <p><b>თქვით:</b> cleanup არის ადგილი, სადაც კურიერს უკან ვუხმობთ: request-ს ვაუქმებთ, ტაიმერს ვწმენდთ, listener-ს ვხსნით. შემდეგ recipe-ში მას <code>AbortController</code>-ისთვის გამოვიყენებთ.</p>
+    <p><b>ხაზგასასმელი თანმიმდევრობა:</b> render → commit (ეკრანი განახლდა) → წინა effect-ის cleanup → ახალი effect. effect render-ის დროს არასოდეს სრულდება.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> "Show the panel": render, commit, effect (fetch starters). "Change category": render, commit, <b>cleanup of the old effect first</b>, then the new effect. "Remove it": the last cleanup. Read the log as a story.</p>
+    <p><b>Say:</b> the cleanup is where we call the courier back: cancel the request, clear the timer, remove the listener. Next, the recipe uses it for <code>AbortController</code>.</p>
+    <p><b>Order to stress:</b> render → commit (the screen is updated) → cleanup of the previous effect → the new effect. The effect never runs during the render.</p>
+  </aside>
+</section>
+
+<section class="slide" id="strict" data-phase="solution" data-title="Why two requests?">
+  <div class="split-7-5 fill items-center" style="gap:56px">
+    <div class="stack" style="--gap:18px">
+      <div class="seg" id="sm-mode"><button type="button" class="is-on" data-m="dev">dev · StrictMode on</button><button type="button" data-m="prod">production build</button></div>
+      <div class="devtools" id="sm-net"><div class="devtools__head"><span>Console</span><b>Network</b></div><div class="devtools__body" style="min-height:130px"><div class="netlist"></div></div></div>
+      <div class="row" style="--gap:12px"><button class="btn is-wine" type="button" id="sm-mount"><i data-icon="play"></i>Mount the component</button></div>
+      <ol class="sm-seq" id="sm-seq"></ol>
+    </div>
+    <div class="stack" style="--gap:20px">
+      <p class="eyebrow"><b>Solution 1</b> Don't panic</p>
+      <h2 class="h2">"Why do I see two requests?"</h2>
+      <p class="lead">In development, <code>&lt;StrictMode&gt;</code> runs every effect twice on purpose: effect, cleanup, effect.</p>
+      <div class="takeaway" data-step="1"><p class="k">It's a test, not a bug</p><p>If your effect has a correct cleanup, the guest can't tell the difference. In production (<code>npm run build</code>) it runs once.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> სტუდენტები ამას აუცილებლად იკითხავენ. StrictMode (<code>main.tsx</code>-ში) development-ში effect-ებს ორჯერ უშვებს, რათა ისეთი effect-ები დააფიქსიროს, რომლებიც cleanup-ს ივიწყებენ. ამის „გამოსასწორებლად“ StrictMode-ს არასოდეს ამოშლით.</p>
+    <p><b>გააკეთეთ:</b> „Mount“ dev-ში: ორი სტრიქონი, პირველი გაუქმებულია. გადართეთ „production build“-ზე: ერთი სტრიქონი.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> students WILL ask this. StrictMode (in <code>main.tsx</code>) double-runs effects in development to catch effects that forget to clean up. Never remove StrictMode to "fix" it.</p>
+    <p><b>Do:</b> "Mount" in dev: two rows, the first one cancelled. Switch to "production build": one row.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="When effects go wrong">
+  <p class="eyebrow"><b>Solution 1</b> The errors you will see today</p>
+  <h2 class="h2 mt-s">When effects go wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>An async effect function</h4><div class="bad">useEffect(async () =&gt; { … }, []);</div><div class="err">Effect callbacks are synchronous to prevent race conditions. Put the async function inside.</div><div class="good">useEffect(() =&gt; { fetch(…).then(…); }, []);</div></div>
+    <div class="mistake" data-step="2"><h4>A missing dependency</h4><div class="bad">useEffect(() =&gt; { load(category); }, []);</div><div class="err">React Hook useEffect has a missing dependency: 'category'.</div><div class="good">useEffect(() =&gt; { load(category); }, [category]);</div></div>
+    <div class="mistake" data-step="3"><h4>An object made during render as a dependency</h4><div class="bad">const filter = { category };
+useEffect(…, [filter]);  // new object every render</div><div class="err">The effect runs after every render: a loop of requests.</div><div class="good">useEffect(…, [category]);  // a string compares by value</div></div>
+    <div class="mistake" data-step="4"><h4>Trusting fetch with errors</h4><div class="bad">fetch(url).then((res) =&gt; res.json())</div><div class="err">A 404 or 500 still "succeeds": res.json() then fails with an unclear error.</div><div class="good">if (!res.ok) throw new Error(`HTTP ${res.status}`);</div></div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> მე-3 ყველაზე მზაკვარია: ერთი და იგივე შიგთავსის მქონე ორი ობიექტი React-ისთვის „ტოლი“ არ არის, ამიტომ effect ფიქრობს, რომ რაღაც შეიცვალა. dependency-ებად primitive მნიშვნელობები (strings, numbers) გამოიყენეთ.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> number 3 is the sneakiest: two objects with the same content are not "equal" for React, so the effect thinks something changed. Use primitive values (strings, numbers) as dependencies.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Which dependencies?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Quick check</b> The dependency array</p>
+      <h2 class="h2">This effect loads one category and one page. Which array?</h2>
+      <script type="text/plain" data-lang="tsx" style="--code-size:17px">
+        useEffect(() => {
+          fetch(`/dishes?category=${category}&page=${page}`)
+            .then((res) => res.json())
+            .then(setDishes);
+        }, ???);
+      </script>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>[]</code></button>
+        <button class="quiz__opt"><code>[category]</code></button>
+        <button class="quiz__opt" data-correct><code>[category, page]</code></button>
+        <button class="quiz__opt"><code>[dishes]</code></button>
+      </div>
+      <p class="quiz__explain">The effect uses both <code>category</code> and <code>page</code>, so it must run again when either changes. <code>[category]</code> forgets the page. <code>[]</code> loads once. <code>[dishes]</code> loops: the effect itself changes <code>dishes</code>.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ჯერ ყველა ხმას აძლევს. ყველაზე გავრცელებული არასწორი პასუხია <code>[category]</code>: „page უბრალოდ რიცხვია“. წესს გამონაკლისი არ აქვს: ყველა მნიშვნელობა, რომელსაც effect კითხულობს.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> everyone votes first. The most common wrong answer is <code>[category]</code>: "page is just a number". The rule has no exceptions: every value the effect reads.</p></aside>
+</section>
+
+<section class="slide" id="handler" data-phase="solution" data-title="A click or an appearance?">
+  <p class="eyebrow"><b>Solution 1</b> Sort the requests · fetch in a handler, or in an effect?</p>
+  <h2 class="h2 mt-s">A click or an appearance?</h2>
+  <div class="srt" id="hs-grid"></div>
+  <div class="srt__foot"><span class="counter-pill">correct <b id="hs-score">0</b> / 6</span><button class="btn is-ghost" type="button" id="hs-reset"><i data-icon="rotate-ccw"></i>Start again</button></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ხმამაღლა წაიკითხეთ თითოეული სიტუაცია, აუდიტორიას ხმა მიაცემინეთ, შემდეგ დააწკაპუნეთ. წესი: თუ request-ს <b>სტუმრის მოქმედება</b> იწვევს (click, submit), ის handler-ს ეკუთვნის. თუ <b>ეკრანს</b> მონაცემები ისე სჭირდება, როგორც კი ის გამოჩნდება, ის effect-ს ეკუთვნის.</p>
+    <p><b>კავშირი L32-თან:</b> „Log in“ handler-ია: გვერდის გახსნით არავინ შედის სისტემაში.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> read each situation aloud, let the room vote, then click. The rule: if a <b>guest's action</b> causes the request (a click, a submit), it belongs to the handler. If the <b>screen</b> needs the data as soon as it appears, it belongs to an effect.</p>
+    <p><b>Link to L32:</b> "Log in" is a handler: nobody logs in just by opening the page.</p>
+  </aside>
+</section>
+
+<!-- ============================== CLASSWORK 1 ============================== -->
+
+<section class="slide" data-phase="classwork" data-title="Classwork 1: products from DummyJSON">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Products from the internet</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="cw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>Fetch once, with endings</h3>
+        <ul><li>Delete the data file. State: <code>products</code> (<code>null</code> at the start) and <code>failed</code>.</li><li><code>useEffect</code> + <code>fetch("https://dummyjson.com/products?limit=12")</code> and <code>res.ok</code>. The list is in <code>data.products</code>.</li><li>Grey cards while loading, a message if it fails.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>Fetch again when something changes</h3>
+        <ul><li>Category chips from <code>/products/categories</code>.</li><li>The effect depends on <code>[category]</code>: <code>/products/category/{slug}</code>.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>An empty state and a retry</h3>
+        <ul><li>"Nothing here" for an empty list, a "Try again" button for failures.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>No data file left, the page works</li><li>Slow network: grey cards. Offline: a message</li><li><code>[category]</code> in the array, no linter warning</li><li><code>res.ok</code> is checked</li></ul></div>
+      <div class="hint" data-peek="click for a hint"><div><p class="k">Stuck?</p><pre>useEffect(() =&gt; {
+  fetch(url)
+    .then((res) =&gt; { if (!res.ok) throw …; return res.json(); })
+    .then((data) =&gt; setProducts(data.products))
+    .catch(() =&gt; setFailed(true));
+}, [category]);</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გაიარეთ სტუდენტებს შორის.</b> ეძებეთ: <code>fetch</code> კომპონენტის body-ში (ციკლი Network tab-ში), გამოტოვებული <code>[]</code> ან <code>[category]</code>, <code>data.products</code>-ის ნაცვლად <code>setProducts(data)</code>, <code>res.ok</code>-ის არარსებობა. DummyJSON ყველა origin-ს უშვებს, ამიტომ CORS და proxy არ არის. მის კატალოგში 194 პროდუქტია (შემოწმებულია 2026 წლის 29 ოქტომბერს): სწორედ ამიტომ სთხოვს Plus tier server-ს ერთ კატეგორიას.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Walk around.</b> Look for: <code>fetch</code> in the component body (a loop in the Network tab), a missing <code>[]</code> or <code>[category]</code>, <code>setProducts(data)</code> instead of <code>data.products</code>, no <code>res.ok</code>. DummyJSON allows every origin, so there is no CORS or proxy. Its catalog has 194 products (checked 29 Oct 2026): that is why the Plus tier asks the server for one category.</p></aside>
+</section>
+
+<!-- ============================== BREAK ============================== -->
+
+<section class="slide" data-phase="break" data-tone="dark" data-title="Pause café">
+  <div class="pause">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Pause café</b> 10 minutes</p>
+      <h2 class="display">Pause café</h2>
+      <p class="lead">Stand up, refill, rest your eyes. After the break: click two categories quickly. Which one wins?</p>
+      <button class="pause__btn" type="button" data-start-break><i data-icon="coffee"></i>Start the break</button>
+    </div>
+    <div class="cup" aria-hidden="true"><span class="cup__steam"></span><span class="cup__steam"></span><span class="cup__steam"></span><div class="cup__plate"></div><div class="cup__body"></div><div class="cup__coffee"></div><div class="cup__handle"></div></div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> „Start the break“ (ან B). 10 წუთი რადიოთი. ბოლოს — ზარის ხმა და „Welcome back“.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> "Start the break" (or B). 10 minutes with radio. A chime and "Welcome back" at the end.</p></aside>
+</section>
+
+<!-- ============================== PROBLEM 2 ============================== -->
+
+<section class="slide" data-phase="problem2" data-tone="dark" data-title="The slow courier wins">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Second plat · Problem 2</b> What goes wrong on the road</p>
+      <h2 class="display">The slow courier wins</h2>
+      <p class="lead">Two couriers, one table. The stew takes three seconds, the drinks take a fifth of one. The page shows whoever arrives last.</p>
+    </div>
+    <div class="problem-cover__photo"><img src="../img/photo-boeuf-bourguignon.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> პირველი ნახევარი მშვიდ დღეს მუშაობდა: ერთი request, ერთი პასუხი. რეალური სტუმრები კატეგორიებზე სწრაფად აწკაპუნებენ, ამიტომ ჰაერში ორი request არის და ნელი შეიძლება ბოლოს მოვიდეს. ეს <b>დროს</b> ეხება: დაგვიანებული პასუხი.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> The first half worked on a quiet day: one request, one answer. Real guests click categories fast, so two requests are in the air and the slow one may arrive last. That is about <b>time</b>: a late answer.</p>
+  </aside>
+</section>
+
+<section class="slide" id="bigmenu" data-phase="problem2" data-title="The menu grew">
+  <p class="eyebrow"><b>Problem 2</b> Move the slider</p>
+  <h2 class="h2 mt-s">The menu grew</h2>
+  <div class="bm">
+    <div class="stack" style="--gap:18px">
+      <p class="bm__lead">Until now we downloaded <b>everything</b> and filtered in memory. That is right for 28 dishes.</p>
+      <div class="bm__ctl"><input id="bm-range" type="range" min="0" max="3" step="1" value="0" aria-label="How many dishes"><div class="bm__ticks"><span>28</span><span>500</span><span>5,000</span><span>50,000</span></div></div>
+      <div class="bm__nums">
+        <div><p class="bm__k">Ask for everything</p><b id="bm-all">8 KB</b></div>
+        <div class="is-good"><p class="bm__k">Ask for one category</p><b id="bm-one">2 KB</b></div>
+      </div>
+      <div class="verdict-line" id="bm-verdict"></div>
+      <p class="tiny muted">Calculated from a measured average: about 300 bytes per dish (8,388 bytes for 28 dishes, uncompressed). Five categories.</p>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <div data-step="1"><script type="text/plain" data-lang="tsx" data-file="MenuSection.tsx: the menu request moves here" style="--code-size:17px">
+        const [category, setCategory] = useState("all");
+        const [dishes, setDishes] = useState<Dish[] | null>(null);
+
+        useEffect(() => {
+          const path =
+            category === "all"
+              ? "/api/v1/enterprise/dishes"
+              : `/api/v1/enterprise/dishes?category=${category}`;
+          api<Dish[]>(path).then(setDishes);
+        }, [category]); // the effect reads category
+      </script></div>
+      <div class="takeaway" data-step="2"><p class="k">An honest note</p><p>With 28 dishes you would keep filtering in memory. Today the server filter is a <b>lesson</b>: it is how paging, filters and big tables work, and it gives the effect something to <b>depend on</b>. It also creates our next problem.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> შესვენებამდე პატარა მენიუსთვის სწორი რამ გავაკეთეთ: ერთი request, ფილტრები მეხსიერებაში. ახლა წარმოიდგინეთ, რომ რესტორანს 5,000 კერძი აქვს. გადაწიეთ slider: კერძზე დაახლოებით 300 ბაიტის პირობით, ეს თითოეული სტუმრისთვის 1.5 MB-ია. ყველაფრის გადმოწერა აღარ შეგვიძლია, ამიტომ server-ს <b>ერთ კატეგორიას</b> ვთხოვთ.</p>
+    <p><b>იგივე ხდება ყოველთვის, როცა ამას server წყვეტს:</b> გვერდები (pages), ფილტრები დიდ ცხრილზე, მონაცემები, რომლებიც ერთ მომხმარებელს ეკუთვნის. უნარი იგივეა: effect, რომელიც იმაზეა დამოკიდებული, რასაც სტუმარი ირჩევს.</p>
+    <p><b>გააკეთეთ:</b> დააჭირეთ next-ს: ახლა <code>MenuSection</code>-ს ეკუთვნის მენიუს request, effect კი <code>category</code>-ს კითხულობს, ამიტომ <code>category</code> dependency array-ში შედის. <code>App</code>-ში მხოლოდ ის რჩება, რაც რჩეულებს სჭირდება. შემდეგი სლაიდი აჩვენებს, რა მიდის ცუდად.</p>
+    <p>თქვით ნათლად: „ეს გაკვეთილია და არა წესი“. თუ სტუდენტი იტყვის „მე მეხსიერებაში გავფილტრავდი“, მართალია 28 კერძისთვის. (<code>build-plan.md</code>, Step 7.)</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> before the break we did the right thing for a small menu: one request, filters in memory. Now imagine the restaurant has 5,000 dishes. Move the slider: at about 300 bytes a dish that is 1.5 MB for every guest. We can't download everything any more, so we ask the server for <b>one category</b>.</p>
+    <p><b>The same thing happens whenever the server decides:</b> pages, filters on a big table, data that belongs to one user. The skill is the same: an effect that depends on something the guest chooses.</p>
+    <p><b>Do:</b> press next: <code>MenuSection</code> now owns the menu request, and the effect reads <code>category</code>, so <code>category</code> goes into the dependency array. <code>App</code> keeps only what the favourites need. Then the next slide shows what goes wrong.</p>
+    <p>Say clearly: "this is a lesson, not a rule". If a student says "I would filter in memory", they are right for 28 dishes. (<code>build-plan.md</code>, Step 7.)</p>
+  </aside>
+</section>
+
+<section class="slide" id="race" data-phase="problem2" data-title="The race condition">
+  <p class="eyebrow"><b>Problem 2</b> Click "Main courses", then "Drinks" right after</p>
+  <h2 class="h2 mt-s">Last one in wins</h2>
+  <div class="race" data-race="bug"></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დააწკაპუნეთ „Main courses“-ზე (API-ს ნამდვილად 3 წამი სჭირდება), შემდეგ მაშინვე „Drinks“-ზე (0.2 წმ). Drinks პირველად მოდის და ჩანს. პირველი click-იდან სამი წამის შემდეგ მოდის ჩაშუშული და მათ ანაცვლებს. ჩიპი „Drinks“-ს ამბობს, grid კი მთავარ კერძებს აჩვენებს.</p>
+    <p><b>ჰკითხეთ:</b> რა არის ეკრანზე და რა სთხოვა სტუმარმა? <b>მოსალოდნელი პასუხი:</b> ისინი არ ემთხვევა. არაფერი გატეხილა, error არ არის: სწორედ ამიტომ არის საშიში. მას <b>race condition</b> ჰქვია: ორი request ეჯიბრება ერთმანეთს და გვერდი ბოლოს მოსულს ირწმუნებს.</p>
+    <p><b>რეალურად:</b> ეს API სწორედ ამის გამოსაწვევად არის შექმნილი: <code>?category=main-courses</code> განზრახ ნელია.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Click "Main courses" (the API really needs 3 seconds), then click "Drinks" straight away (0.2 s). Drinks arrive first and are shown. Three seconds after the first click the stew arrives and replaces them. The chip says "Drinks", the grid shows main courses.</p>
+    <p><b>Ask:</b> what is on the screen, and what did the guest ask for? <b>Expect:</b> they don't match. Nothing crashed, no error: that is why it is dangerous. It is called a <b>race condition</b>: two requests race, and the page believes the last one to arrive.</p>
+    <p><b>Real life:</b> this API was built to produce it: <code>?category=main-courses</code> is slow on purpose.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem2" data-title="What would we need now?">
+  <p class="eyebrow"><b>Problem 2</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:108px;max-width:1560px;color:var(--wine)">What would we need now?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">Call back the old courier when a new one leaves</span>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> ერთი სურვილი, ერთი პატარა ხელსაწყო: <code>AbortController</code> (გაუქმება). მას შემდეგ სლაიდზე ავაგებთ.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> one wish, one small tool: <code>AbortController</code> (cancel). We build it on the next slide.</p></aside>
+</section>
+
+<!-- ============================== SOLUTION 2 ============================== -->
+
+<section class="slide" id="cancel" data-phase="solution2" data-title="Recipe: call back the old courier">
+  <p class="eyebrow"><b>Second plat · Solution 2 · Recipe</b> The cleanup finally has a job</p>
+  <h2 class="h3 mt-s">Call back the old courier</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>Make a controller</b><span>One <code>AbortController</code> per run of the effect.</span><span class="file-chip"><i data-icon="file-code"></i>MenuSection.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Give the request its signal</b><span><code>{ signal: controller.signal }</code> goes through <code>api()</code> to fetch and ties the request to the controller.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Abort in the cleanup</b><span>React runs it before the next effect: the old courier turns back.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Ignore our own cancel</b><span>An aborted fetch rejects. That is not an error to show.</span></li>
+    </ol>
+    <div class="recipe__right">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:24px;align-items:start">
+        <script type="text/plain" data-lang="tsx" data-file="MenuSection.tsx (the effect)" data-copy data-build="1:2;2:3-8;3:13;4:9-12" style="--code-size:17px">
+          useEffect(() => {
+            const controller = new AbortController();
+            const path =
+              category === "all"
+                ? "/api/v1/enterprise/dishes"
+                : `/api/v1/enterprise/dishes?category=${category}`;
+            api<Dish[]>(path, { signal: controller.signal })
+              .then(setDishes)
+              .catch(() => {
+                if (controller.signal.aborted) return; // we cancelled it ourselves
+                setFailed(true);
+              });
+            return () => controller.abort(); // runs before the next effect
+          }, [category]);
+        </script>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> დააჭირეთ next-ს ოთხჯერ, თითო დაჭერაზე თითო ნაბიჯი. შემდეგ გადადით შემდეგ სლაიდზე, რომ სცადოთ.</p>
+    <p><b>თქვით:</b> cleanup არის tidy-up, რომელიც „The life of an effect“-ში გავიცანით. ძველი effect-ის cleanup შემდეგ effect-მდე სრულდება, ამიტომ ყოველი ახალი კატეგორია წინა request-ს აუქმებს.</p>
+    <p><b>ყურადღება:</b> abort წყვეტს <em>ლოდინს</em>, და არა მუშაობას server-ზე. სამზარეულო ჩაშუშულს მაინც ამზადებს; ჩვენ უბრალოდ პასუხი აღარ გვაინტერესებს.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> press next four times, one step per press. Then go to the next slide to try it.</p>
+    <p><b>Say:</b> cleanup is the tidy-up we met in "the life of an effect". The old effect's cleanup runs before the next effect, so every new category cancels the previous request.</p>
+    <p><b>Caution:</b> abort stops the <em>waiting</em>, not the work on the server. The kitchen still cooks the stew; we just stop caring about the answer.</p>
+  </aside>
+</section>
+
+<section class="slide" id="cancel2" data-phase="solution2" data-title="Same clicks, new result">
+  <p class="eyebrow"><b>Solution 2</b> The same two clicks as before · switch to “With cleanup”</p>
+  <h2 class="h2 mt-s">Same clicks, new result</h2>
+  <div class="race" data-race="both"></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> „No cleanup“-ით ბაგი კიდევ ერთხელ გაიმეორეთ: „Main courses“, შემდეგ „Drinks“. გადართეთ „With cleanup“-ზე და გაიმეორეთ: ძველი request გადახაზულია იმავე წამს, როცა ახალი იწყება, და ჩიპი და grid ყოველთვის თანხვედრაშია.</p>
+    <p><b>ჰკითხეთ:</b> რა დაემართა ჩაშუშულს? <b>მოსალოდნელი პასუხი:</b> მისი request cleanup-მა გააუქმა, ამიტომ მისი პასუხი <code>setDishes</code>-მდე არასოდეს მისულა.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> with "No cleanup" reproduce the bug once more: "Main courses", then "Drinks". Switch to "With cleanup" and repeat: the old request is struck through the moment the new one starts, and the chip and the grid always agree.</p>
+    <p><b>Ask:</b> what happened to the stew? <b>Expect:</b> its request was aborted by the cleanup, so its answer never reached <code>setDishes</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" id="noeff" data-phase="solution2" data-title="You might not need an effect">
+  <p class="eyebrow"><b>Solution 2</b> The most common mistake of the next three months · click a card</p>
+  <h2 class="h2 mt-s">Do we need an effect here?</h2>
+  <div class="ne">
+    <div class="ne__c"><p class="ne__q">Show only the dishes of the selected category</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v no">No</span><p>Calculate it while rendering: <code>dishes.filter(…)</code>. A derived value from L30.</p></div></div></div>
+    <div class="ne__c"><p class="ne__q">Open the dish details when the guest clicks a card</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v no">No</span><p>A click handler. Something the guest did is never an effect.</p></div></div></div>
+    <div class="ne__c"><p class="ne__q">Load the menu when the page opens</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v yes">Yes</span><p>The outside world (the network) needed because the screen appeared.</p></div></div></div>
+    <div class="ne__c"><p class="ne__q">Count the available dishes and put the number in state</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v no">No</span><p>Don't store it at all: <code>dishes.filter(…).length</code> on every render.</p></div></div></div>
+    <div class="ne__c"><p class="ne__q">Set the browser tab's title to the chosen category</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v yes">Yes</span><p>The browser tab is the outside world: <code>document.title = …</code> inside an effect.</p></div></div></div>
+    <div class="ne__c"><p class="ne__q">Listen to the Escape key to close the dish details</p><div class="reveal-box" data-reveal><button class="reveal-box__cover" type="button">effect?</button><div><span class="ne__v yes">Yes</span><p>A listener on <code>window</code>, added in an effect and removed in its cleanup.</p></div></div></div>
+  </div>
+  <div class="callout mt-m" data-step="1"><i data-icon="lightbulb"></i><div><p class="h4">An effect is for talking to the outside world: network, timers, the browser's APIs.</p><p class="small muted mt-s">If you only calculate something from props and state, calculate it while rendering.</p></div></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> წაიკითხეთ სიტუაცია, აუდიტორიას ხმა მიაცემინეთ, დააწკაპუნეთ ბარათზე. სამი „დიახ“ (გარე სამყარო), სამი „არა“ (derived მნიშვნელობა, handler, ისევ derived). ოფიციალური გვერდია react.dev „You Might Not Need an Effect“.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> read the situation, let the room vote, click the card. Three yes (outside world), three no (derived value, handler, derived again). The official page is react.dev "You Might Not Need an Effect".</p></aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="The page at the end of today">
+  <div class="split-7-5 fill items-center" style="gap:64px">
+    <figure class="shot"><div class="shot__bar"><i></i><i></i><i></i><span class="shot__url"><i data-icon="globe"></i>localhost:5173</span></div><div class="shot__body" style="height:600px"><img src="../img/l29-menu.jpg" alt="Le Bistro with the real menu"></div></figure>
+    <div class="stack" style="--gap:20px">
+      <p class="eyebrow"><b>Solution 2</b> Le Bistro, version 0.3</p>
+      <h2 class="h2">The page at the end of today</h2>
+      <ul class="checks is-done">
+        <li data-step="1">The menu and categories come from the API, not a file</li>
+        <li data-step="2">Grey cards, an error message, an empty message</li>
+        <li data-step="3">Old requests are cancelled: a late answer can't win</li>
+      </ul>
+      <div class="callout" data-step="4"><i data-icon="search"></i><div><p class="small">What this <b>still can't do</b>: clicking back to a category you already saw asks the server again, and nothing retries by itself. That is a cache's job: <b>TanStack Query, L36</b>.</p></div></div>
+      <p class="small muted" data-step="5">Full code: <code>bistro-track/code/after-L29</code> (this lecture in the track's numbering; it also has extra parts we did not cover). Commit your own version: the next lecture starts here.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> აჩვენეთ თქვენი live აპლიკაცია. შემდეგ გახსენით DevTools → Network და გადადით ორ კატეგორიას შორის: ყოველი ვიზიტი ხელახლა კითხულობს. ნუ გაასწორებთ. ეს ხიდია TanStack Query-ის ლექციებისკენ.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> show your live app. Then open DevTools → Network and click between two categories: every visit asks again. Don't fix it. It is the bridge to the TanStack Query lectures.</p></aside>
+</section>
+
+<!-- ============================== CLASSWORK 2 · WITH AI ============================== -->
+
+<section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: a safe request">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · with AI</b> 15 minutes, on your own project</p><h2 class="h1" style="font-size:86px">Prompt it: a safe request</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="cw">
+    <div class="stack" style="--gap:14px">
+      <div class="tier base"><div class="tier__k"><span>The task</span><span>the AI writes, you check</span></div>
+        <ul class="ai-levels"><li><b>Base</b>Choosing another category cancels the old request (an <code>AbortController</code> cleanup). Loading, error and empty states stay.</li><li><b>Plus</b>Show how many dishes the chosen category brought back, next to its chip.</li><li><b>Pro</b>When a new request fails, keep the last good menu on screen and say that it is old.</li></ul></div>
+      <div class="craft-mini"><p class="craft-mini__k">Your prompt, in five parts (CRAFT)</p>
+        <div class="craft-mini__row cr-c"><span class="craft__badge">C</span><p><b>Context</b>Your shop and stack. DummyJSON allows any origin: no proxy. Paste <code>App.tsx</code> and your product list.</p></div>
+        <div class="craft-mini__row cr-r"><span class="craft__badge">R</span><p><b>Role</b>&quot;A React teacher who explains every effect.&quot;</p></div>
+        <div class="craft-mini__row cr-a"><span class="craft__badge">A</span><p><b>Action</b>The Base task, then Plus in a follow-up prompt.</p></div>
+        <div class="craft-mini__row cr-f"><span class="craft__badge">F</span><p><b>Format</b>&quot;Only the files that change, complete, with their paths.&quot;</p></div>
+        <div class="craft-mini__row cr-t"><span class="craft__badge">T</span><p><b>Target</b>&quot;Point out every cleanup and the reason it's there.&quot;</p></div>
+      </div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>Grey cards, an error message and an empty message all show up</li><li>Switching category fast never shows the wrong list</li><li>Every effect that starts something cleans it up</li><li>AI.md: your prompt and one thing you changed</li></ul></div>
+      <div class="hint" data-peek="click for a sample prompt"><div><p class="k">A sample prompt · Tech store</p><pre class="is-prompt">CONTEXT
+My shop &quot;Circuit&quot; sells smartphones, laptops and
+tablets. Vite + React 19 + TypeScript + Tailwind 4.
+DummyJSON allows any origin. App.tsx: (pasted)
+ROLE
+A React teacher who explains every effect.
+ACTION
+In App.tsx, when the guest picks another category,
+cancel the old products request with an AbortController
+in the effect cleanup. Keep the loading, error and
+empty states.
+FORMAT
+Only the files that change, complete, with their paths.
+TARGET
+I'm learning effects: point out every cleanup and why
+it's there.</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> იგივე ტიპის დავალება, ახალი ხელსაწყო: თქვენ წერთ prompt-ს, AI წერს კოდს, თქვენ ამოწმებთ. გამოიყენეთ ხუთი ნაწილი. წაიკითხეთ ყოველი ხაზი, სანამ ის თქვენს პროექტში მოხვდება.</p>
+    <p><b>გააკეთეთ:</b> ჩართეთ ტაიმერი. ნებისმიერი AI ხელსაწყო გამოდგება (Claude, ChatGPT, Copilot Chat). გაიარეთ სტუდენტებს შორის და სთხოვეთ ორ სტუდენტს, ახსნან ერთი ხაზი, რომელიც AI-მ დაწერა. თუ პასუხი არ მუშაობს, შემდეგი prompt ზუსტად error message-ია.</p>
+    <p><b>დააკვირდით:</b> <code>useEffect(async () =&gt; …)</code>; fetch cleanup-ის გარეშე; effect, რომელიც <code>category</code>-ზეა დამოკიდებული, მაგრამ ძველ request-ს არ აუქმებს (race condition); გამოტოვებული dependency, რომელიც კომენტარით დაჩუმებულია.</p>
+    <p><b>შემდეგ:</b> Masterclass. მთელი Le Bistro აქამდე, ერთ prompt-ში.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> Same kind of task as always, a new tool: you write the prompt, the AI writes the code, and you check it. Use the five parts. Read every line before it goes into your project.</p>
+    <p><b>Do:</b> Start the timer. Any AI tool works (Claude, ChatGPT, Copilot Chat). Walk around and ask two students to explain one line the AI wrote. If the answer doesn't work, the next prompt is the exact error message.</p>
+    <p><b>Watch for:</b> <code>useEffect(async () =&gt; …)</code>; a fetch with no cleanup; an effect that depends on <code>category</code> but never cancels the old request (a race); a missing dependency silenced with a comment.</p>
+    <p><b>Then:</b> the Masterclass. The whole Le Bistro so far, in one prompt.</p>
+  </aside>
+</section>
+
+<!-- ============================== MASTERCLASS ============================== -->
+
+<section class="slide" data-phase="masterclass" data-title="Masterclass: Le Bistro in one prompt">
+  <p class="eyebrow"><b>Masterclass · LAB-31</b> Press next: the prompt opens part by part</p>
+  <h2 class="h2 mt-s">Le Bistro so far, in one prompt</h2>
+  <div class="craft mt-m" data-craft>
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-31 · Le Bistro after L31</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists and what we use</small></p><pre class="craft__text">Le Bistro, a French restaurant site. Vite + React 19 + TypeScript + Tailwind CSS 4.
+API: https://srmsapi.stepacademy.ge. It only accepts its own site, so call
+/api/... through a Vite proxy. GET /api/v1/enterprise/dishes and /categories.</pre></div>
+    <div class="craft__part cr-r" data-step="2" data-fx="left" data-label="ROLE"><span class="craft__badge">R</span><p class="craft__name">Role<small>who answers</small></p><pre class="craft__text">You are a senior React developer who writes code for beginners to read.</pre></div>
+    <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Build the home page and the menu, now on real data:
+- Dishes and categories from the API, with fetch inside useEffect: loading, error
+  and empty states, and an AbortController in the cleanup.
+- Grey skeleton cards while loading.
+- Category chips: choosing one asks the API again; an empty category says
+  &quot;Nothing matches&quot;.</pre></div>
+    <div class="craft__part cr-f" data-step="4" data-fx="left" data-label="FORMAT"><span class="craft__badge">F</span><p class="craft__name">Format<small>what the answer looks like</small></p><pre class="craft__text">The file tree first, then every file in full with its path, vite.config.ts too.</pre></div>
+    <div class="craft__part cr-t" data-step="5" data-fx="left" data-label="TARGET"><span class="craft__badge">T</span><p class="craft__name">Target<small>who reads it, when it's done</small></p><pre class="craft__text">Students learning effects: no setState during render, complete dependency
+arrays, one comment per cleanup. It must pass npm run build.</pre></div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> ეს ერთი prompt ხელახლა აშენებს ყველაფერს, რაც Le Bistro-ს აქამდე აქვს. მასში იგივე ხუთი ნაწილია, რაც თქვენი classwork-ის prompt-ებში.</p>
+    <p><b>გააკეთეთ:</b> დააჭირეთ next-ს ხუთჯერ. თითოეულ ნაწილზე ერთი წინადადება: რა წავა ცუდად მის გარეშე?</p>
+    <p><b>Copy</b> მთელ prompt-ს ხუთივე ლეიბლით აკოპირებს. გაუშვით ერთხელ ლექციამდე: პასუხებს ერთი-ორი წუთი სჭირდება.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> This one prompt rebuilds everything Le Bistro has so far. It has the same five parts as your classwork prompts.</p>
+    <p><b>Do:</b> Press next five times. For each part, one sentence: what would go wrong without it?</p>
+    <p><b>Copy</b> copies the whole prompt with its five labels. Run it once before class: answers take a minute or two.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="Run it, then check it">
+  <p class="eyebrow"><b>Masterclass · LAB-31</b> The AI writes fast. You decide if it's right.</p>
+  <h2 class="h2 mt-s">Run it, then check it</h2>
+  <div class="mc-run">
+    <ol class="mc-steps" data-step="1">
+      <li><b>Copy</b> the prompt into an AI tool<span>Claude, ChatGPT, Copilot Chat: any of them; nothing to attach: the data comes from the API</span></li>
+      <li><b>Build</b> what it gives back<span>a new Vite project, every file pasted at its path</span></li>
+      <li><b>Run</b> <code>npm run dev</code> and <code>npm run build</code><span>an error message goes straight back into the chat</span></li>
+      <li><b>Compare</b> with <code>code/after-L29</code><span>the version we built by hand (this lecture in the track's numbering)</span></li>
+    </ol>
+    <div class="mc-check">
+      <p class="k">Check it with what you learned today</p>
+      <ul class="checks"><li data-step="2">Every fetch is in an effect, with a cleanup that aborts it</li><li data-step="3">The dependency arrays list everything the effect uses</li><li data-step="4">No <code>useEffect(async () =&gt; …)</code></li><li data-step="5">Relative <code>/api/...</code> paths and the proxy, no absolute API address</li><li data-step="6">Loading, error and empty are three different screens</li></ul>
+      <div class="callout is-warn mt-m" data-step="7"><i data-icon="sparkles"></i><div><p class="small">AIs often forget the cleanup, so a slow answer overwrites a newer one. You saw that race today.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> აჩვენეთ პასუხი, რომელიც ლექციამდე მიიღეთ, ან, თუ დრო გაქვთ, გაუშვით live. გაიარეთ შემოწმებები სათითაოდ, AI-ის კოდში. შემდეგ გვერდით გახსენით <code>code/after-L29</code>.</p>
+    <p><b>თქვით:</b> ყოველი შემოწმება დღევანდელი ლექციიდანაა. დღევანდელი ლექციის გარეშე ამ კოდს ვერ შეაფასებდით.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code. Then open <code>code/after-L29</code> next to it.</p>
+    <p><b>Say:</b> Every check is something from today. Without today's lecture, you could not judge this code.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="The short version">
+  <p class="eyebrow"><b>Masterclass · LAB-31</b> The same five parts, without the labels</p>
+  <h2 class="h2 mt-s">The short version</h2>
+  <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-31 · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners who are learning effects.</span> <span class="p-c">Build Le Bistro as a Vite + React 19 + TypeScript + Tailwind 4 app on the real API at https://srmsapi.stepacademy.ge, called as /api/... through a Vite proxy (dishes and categories).</span> <span class="p-a">Make the menu and the category chips work with fetch inside useEffect (loading, error, empty, AbortController cleanup) and skeleton cards.</span> <span class="p-f">Show the file tree, then every file in full with its path, vite.config.ts included.</span> <span class="p-t">Keep the dependency arrays complete, never set state during render, comment every cleanup, and make sure npm run build passes.</span></p>
+    <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
+  </div>
+  <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form to fill in. Once all five are there, the labels can go: the prompt reads like a message to a colleague.</p></div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ჯერ ხმამაღლა წაიკითხეთ. დააჭირეთ next-ს: თითოეული ნაწილი თავისი ფერით ინთება. ჰკითხეთ: თუ ბოლო წინადადებას წავშლით, რომელი ნაწილი აკლია? (სამიზნე: არავინ ამბობს, როდის არის დასრულებული.)</p>
+    <p><b>თქვით:</b> გრძელი თუ მოკლე, ეს იგივე prompt-ია. სანამ სწავლობთ, ლეიბლები გამოიყენეთ; როცა ხუთი ნაწილი ბუნებრივად მოვა, მათ თავი დაანებეთ.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Do:</b> Read it aloud first. Press next: each part lights up in its colour. Ask: if we delete the last sentence, which part is missing? (Target: nobody says when it's done.)</p>
+    <p><b>Say:</b> Long or short, it's the same prompt. Use the labels while you learn; drop them when the five parts come naturally.</p>
+  </aside>
+</section>
+
+<!-- ============================== WRAP-UP ============================== -->
+
+<section class="slide" data-phase="wrap" data-title="Two problems, two toolboxes">
+  <p class="eyebrow"><b>Dessert</b> What we solved today</p>
+  <h2 class="h2 mt-s">Two problems, two toolboxes</h2>
+  <div class="recap">
+    <div class="recap__row" data-step="1">
+      <div class="recap__p"><p class="k">Problem 1</p><p>The menu is a file. The real one is on a server, and the answer arrives after the first render.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">fetch + useEffect</p><p>Draw first, ask after the draw, put the answer into state. Four endings, a dependency list, a proxy for CORS.</p></div>
+    </div>
+    <div class="recap__row" data-step="2">
+      <div class="recap__p"><p class="k">Problem 2</p><p>The menu grew, so the category filter moves to the server. Then a late answer can replace a newer one.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">Cleanup + AbortController</p><p><code>controller.abort()</code> in the cleanup calls the old request back, so the newest click wins.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> დღეს ყოველი ხელსაწყო ისეთ ტკივილს პასუხობდა, რომელიც ჯერ ჩვენ ვიგრძენით. თუ სტუდენტს ტკივილის დასახელება ხელსაწყომდე შეუძლია, ლექცია გამოვიდა.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> every tool today answered a pain we felt first. If a student can say the pain before the tool, the lecture worked.</p></aside>
+</section>
+
+<section class="slide" id="vocab" data-phase="wrap" data-title="Vocabulary: the words of today">
+  <p class="eyebrow"><b>Dessert</b> Click a card, or press next to turn them one by one</p>
+  <h2 class="h2 mt-s">The words of today</h2>
+  <div class="vocab">
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term is-code">fetch</p><span class="vk__ico"><i data-icon="bike"></i></span></div><div class="flip__face flip__back"><span class="flip__k">fetch</span><p class="vk__def">Asks a server for data and gives back a Promise. A 404 is still an answer.</p><code class="vk__eg">fetch("/api/dishes")</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term is-code">useEffect</p><span class="vk__ico"><i data-icon="plug"></i></span></div><div class="flip__face flip__back"><span class="flip__k">useEffect</span><p class="vk__def">Runs code after the screen is drawn. The door to the outside world.</p><code class="vk__eg">useEffect(() =&gt; {…}, [])</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term">dependency array</p><span class="vk__ico"><i data-icon="list-checks"></i></span></div><div class="flip__face flip__back"><span class="flip__k">dependency array</span><p class="vk__def">The values an effect uses. When one changes, the effect runs again.</p><code class="vk__eg">[category]</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term">cleanup</p><span class="vk__ico"><i data-icon="rotate-ccw"></i></span></div><div class="flip__face flip__back"><span class="flip__k">cleanup</span><p class="vk__def">Returned by an effect. Runs before the next run and when the component leaves.</p><code class="vk__eg">return () =&gt; ctrl.abort()</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term">race condition</p><span class="vk__ico"><i data-icon="arrow-right-left"></i></span></div><div class="flip__face flip__back"><span class="flip__k">race condition</span><p class="vk__def">Two requests race and the page trusts the last answer to arrive.</p><code class="vk__eg">the slow answer wins</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term is-code is-long">AbortController</p><span class="vk__ico"><i data-icon="ban"></i></span></div><div class="flip__face flip__back"><span class="flip__k">AbortController</span><p class="vk__def">A built-in switch that cancels a request. You call <code>abort()</code> in the cleanup.</p><code class="vk__eg">controller.abort()</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term">query string</p><span class="vk__ico"><i data-icon="filter"></i></span></div><div class="flip__face flip__back"><span class="flip__k">query string</span><p class="vk__def">The part of a web address after <code>?</code>. The server reads it and sends back only the matching dishes.</p><code class="vk__eg">/dishes?category=drinks</code></div></div></div>
+    <div class="flip vk" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">New today</b><i data-icon="refresh-cw"></i></span><p class="vk__term">CORS</p><span class="vk__ico"><i data-icon="shield-alert"></i></span></div><div class="flip__face flip__back"><span class="flip__k">CORS</span><p class="vk__def">The browser asks a server if this page may read its answer. A proxy sidesteps it.</p><code class="vk__eg">5173 ✗ → proxy ✓</code></div></div></div>
+    <div class="flip vk is-old" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">from L30</b><i data-icon="refresh-cw"></i></span><p class="vk__term">state</p><span class="vk__ico"><i data-icon="box"></i></span></div><div class="flip__face flip__back"><span class="flip__k">state</span><p class="vk__def">A value React remembers between renders. Change it and React draws again.</p><code class="vk__eg">useState([])</code></div></div></div>
+    <div class="flip vk is-old" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">from L29</b><i data-icon="refresh-cw"></i></span><p class="vk__term">props</p><span class="vk__ico"><i data-icon="layers"></i></span></div><div class="flip__face flip__back"><span class="flip__k">props</span><p class="vk__def">The inputs of a component. Data goes down as props, events go up as functions.</p><code class="vk__eg">&lt;DishCard dish={d} /&gt;</code></div></div></div>
+    <div class="flip vk is-old" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">from L30</b><i data-icon="refresh-cw"></i></span><p class="vk__term">derived value</p><span class="vk__ico"><i data-icon="sparkles"></i></span></div><div class="flip__face flip__back"><span class="flip__k">derived value</span><p class="vk__def">Calculated from state on every render. Calculate it, don't store it.</p><code class="vk__eg">const n = dishes.length</code></div></div></div>
+    <div class="flip vk is-old" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k"><b class="vk__tag">from L30</b><i data-icon="refresh-cw"></i></span><p class="vk__term">event handler</p><span class="vk__ico"><i data-icon="mouse-pointer-click"></i></span></div><div class="flip__face flip__back"><span class="flip__k">event handler</span><p class="vk__def">A function that runs because the guest did something: a click, a submit.</p><code class="vk__eg">onClick={() =&gt; open(d)}</code></div></div></div>
+  </div>
+  <span class="hl-steps" aria-hidden="true"><i data-step="1"></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><i data-step="5"></i><i data-step="6"></i><i data-step="7"></i><i data-step="8"></i><i data-step="9"></i><i data-step="10"></i><i data-step="11"></i><i data-step="12"></i></span>
+  <aside class="notes">
+    <p><b>თქვით:</b> დღეს ბევრი ახალი სიტყვა გავიგეთ, ამიტომ ბოლოს ერთხელ ყველა ერთად გადავხედოთ. ბარათის წინა მხარეზე ტერმინია, უკანა მხარეზე — მარტივი განმარტება და პატარა მაგალითი. ზედა ორი რიგი დღევანდელი ახალი სიტყვებია (ყვითელი მარკერი „New today“), ქვედა რიგი — წინა ლექციებიდან გახსენებული ტერმინები, რომლებზეც დღევანდელი თემა დგას.</p>
+    <p><b>გააკეთეთ:</b> დააჭირეთ next-ს: ბარათები სათითაოდ ბრუნდება. ან სთხოვეთ სტუდენტს, ბარათი აირჩიოს: ჯერ თვითონ ახსნას ტერმინი თავისი სიტყვებით, მერე გადაატრიალეთ. ნებისმიერ ბარათზე დაწკაპუნებაც შეიძლება.</p>
+    <p><b>ჰკითხეთ:</b> რომელი სიტყვა დარჩა ყველაზე ბუნდოვანი? სწორედ ამ თემას დაუბრუნდით შესაბამის სლაიდზე: useEffect და cleanup — „The life of an effect“, dependency array — „The dependency array decides“, race condition — „The race condition“, AbortController — „Recipe: call back the old courier“, query string — „The menu grew“, CORS — „CORS and the proxy“.</p>
+    <p><b>შენიშვნა:</b> ტერმინი, რომელიც აქ არ შესულა (endpoint), თავის სლაიდზეა განმარტებული: დაუბრუნდით მას, თუ სტუდენტი იკითხავს.</p>
+  </aside>
+  <aside class="notes-en" hidden>
+    <p><b>Say:</b> we met a lot of new words today, so let's look at them together once more. The front of a card is the term, the back is a plain definition and a tiny example. The top two rows are today's new words (the saffron "New today" marker); the bottom row is earlier terms that today's topic stands on.</p>
+    <p><b>Do:</b> press next: the cards turn one by one. Or ask a student to pick a card: they explain the term in their own words first, then you turn it. Clicking any card works too.</p>
+    <p><b>Ask:</b> which word is still the foggiest? Go back to its slide: useEffect and cleanup — "The life of an effect", dependency array — "The dependency array decides", race condition — "The race condition", AbortController — "Recipe: call back the old courier", query string — "The menu grew", CORS — "CORS and the proxy".</p>
+    <p><b>Note:</b> the term that is not here (endpoint) is explained on its own slide: go back to it if a student asks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="What does this do?">
+  <p class="eyebrow"><b>Dessert</b> Click a card to check yourself</p>
+  <h2 class="h2 mt-s">What does this do?</h2>
+  <div class="flips">
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">01 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">useEffect(() => { load(); }, []);</script></div><div class="flip__face flip__back"><span class="flip__k">01</span><p>Runs <code>load</code> once, after the first render.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">02 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">return () => controller.abort();</script></div><div class="flip__face flip__back"><span class="flip__k">02</span><p>The cleanup: calls the old courier back before the next effect and when the component leaves.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">03 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13.5px">if (!res.ok) throw new Error(`HTTP ${res.status}`);</script></div><div class="flip__face flip__back"><span class="flip__k">03</span><p>fetch only rejects when the network fails. A 404 or 500 is an answer, so we turn it into an error ourselves.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">04 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:14px">api<Dish[]>(path).then(setDishes);</script></div><div class="flip__face flip__back"><span class="flip__k">04</span><p>The answer goes into state. A new state draws the page again, and the guest sees the dishes.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">05 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">const path = `/api/v1/enterprise/dishes?category=${category}`;</script></div><div class="flip__face flip__back"><span class="flip__k">05</span><p>The category goes into the address. The server does the filtering, so the effect depends on <code>category</code>.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">06 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13.5px">if (controller.signal.aborted) return;</script></div><div class="flip__face flip__back"><span class="flip__k">06</span><p>We cancelled this request ourselves, so the rejected fetch is not an error to show.</p></div></div></div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> ერთი სტუდენტი კითხულობს, მეორე ხსნის, შემდეგ ადგილს იცვლიან. ბარათი 03 ხაზგასასმელია.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> one student reads, one explains, then flip. Card 03 is the one to stress.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="Homework: v0.3">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Homework</b> Before L32</p><h2 class="h1">Your shop, version 0.3</h2></div>
+    <span class="sticker">Live link required</span>
+  </div>
+  <div class="hw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>The real products</h3>
+        <ul><li>Products and categories come from DummyJSON with <code>fetch</code> inside <code>useEffect</code>: loading, error and empty states.</li><li>Cancel the old request when the category changes.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>Edge cases</h3>
+        <ul><li>A friendly message when a category has no products.</li><li>Show how many dishes the chosen category brought back, next to its chip.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>No fetch outside an effect or a handler</li><li>Every effect that starts something cleans it up</li><li><code>npm run build</code> passes</li><li>Live on Vercel</li></ul></div>
+      <p class="small muted">Full brief and grading: <code>homework.md</code> of the matching track lecture.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>თქვით:</b> live ბმული მნიშვნელოვანია: ზოგი სტუდენტის deploy-ს თეთრი გვერდი გამოაქვს, რადგან production-ში data path არასწორია. DummyJSON ყველგან მუშაობს; Le Bistro-ს proxy-ს <code>vercel.json</code> სჭირდება.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Say:</b> the live link matters: some students' deploy shows a blank page because the data path is wrong in production. DummyJSON works everywhere; the Le Bistro proxy needs <code>vercel.json</code>.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-tone="dark" data-title="Merci">
+  <div class="merci">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>L31</b> La livraison</p>
+      <h2 class="display">Merci!</h2>
+      <p class="lead">Questions now, or in the class chat. See you at L32.</p>
+    </div>
+    <div class="teaser" data-step="1">
+      <p class="k">Next time · L32</p>
+      <h3>Send me the link to the Coq au vin.</h3>
+      <p>Our whole site lives at one address. A guest can't bookmark a dish, share it, or press Back. And some pages are for the staff only. Next lecture we give every page an address, and a door.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>გააკეთეთ:</b> თქვენს აპლიკაციაში დააწკაპუნეთ აქეთ-იქით. address bar არასოდეს იცვლება. სთხოვეთ სტუდენტს, გამოგიგზავნოთ ბმული ერთ კერძზე. ეს არის L32-ის შესავალი.</p>
+  </aside>
+  <aside class="notes-en" hidden><p><b>Do:</b> in your app, click around. The address bar never changes. Ask a student to send you a link to one dish. That's the hook for L32.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script src="../_shared/vendor/icons.js"></script>
+<script src="../_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="../_shared/vendor/prism/prism-jsx.min.js"></script>
+<script src="../_shared/vendor/prism/prism-typescript.min.js"></script>
+<script src="../_shared/vendor/prism/prism-tsx.min.js"></script>
+<script src="../_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="../_shared/music/tracks.js"></script>
+<script src="../_shared/bistro-data.js"></script>
+<script src="../_shared/http-lab/bistro-spec.js"></script>
+<script src="../_shared/http-lab/http-lab.js"></script>
+<script src="../_shared/deck.js"></script>
+<script src="../track.js"></script>
+<script>
+(function () {
+  'use strict';
+  Track.init();
+  Deck.init({
+    code: 'L31',
+    lecture: 31,
+    title: 'La livraison',
+    footer: 'Le Bistro track · L31 · Data from the API',
+    presenterLang: 'ka',
+    shared: '../_shared/',
+    breakMinutes: 10,
+    breakLine: 'Pause café. Stand up, refill, rest your eyes. Back in',
+    phases: [
+      { id: 'hello', label: 'Hello' }, { id: 'questions', label: 'Questions' },
+      { id: 'problem', label: 'Problem 1' }, { id: 'solution', label: 'Solution 1' }, { id: 'classwork', label: 'Classwork 1' },
+      { id: 'break', label: 'Break' },
+      { id: 'problem2', label: 'Problem 2' }, { id: 'solution2', label: 'Solution 2' }, { id: 'classwork2', label: 'Classwork 2 · AI' }, { id: 'masterclass', label: 'Masterclass' },
+      { id: 'wrap', label: 'Wrap-up' }
+    ]
+  });
+
+  /* HTTP lab (after the homework check): one deck step = one phase of one method, 7 per method */
+  (function () {
+    var lab = null, booting = false;
+    Deck.onSlide('httplab', {
+      enter: function () {
+        if (lab) return;
+        booting = true; // the first render must not reset a step the deck is about to apply
+        lab = HttpLab.mount(document.getElementById('hl-mount'), {
+          deck: true, buttons: false, imgBase: '../_shared/img/dishes/',
+          onChange: function (i) { if (!booting && Deck.slides[Deck.index].id === 'httplab' && Deck.step !== i.step) Deck.go(Deck.index, { step: i.step }); }
+        });
+        booting = false;
+      },
+      step: function (slide, n) { if (lab && lab.state.m * 7 + lab.state.p !== n) lab.gotoStep(n); },
+      leave: function () { if (lab) lab.pause(); }
+    });
+  })();
+
+  /* vocabulary slide: one step = one more card turned over (a click on a card still works on its own) */
+  Deck.onSlide('vocab', {
+    step: function (slide, n) { slide.querySelectorAll('.vk').forEach(function (c, i) { c.classList.toggle('is-flipped', i < n); }); }
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = Track.esc;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  document.querySelectorAll('[data-start-break]').forEach(function (b) { b.addEventListener('click', function () { Deck.openBreak(); }); });
+  function onKeyClick(el, fn) {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); fn(); } });
+  }
+  function netRow(list, method, path, status, ms, cls) {
+    var row = document.createElement('div');
+    row.className = 'netrow';
+    row.innerHTML = '<span>' + method + '</span><span>' + esc(path) + '</span><span class="st ' + (cls || '') + '">' + status + '</span><span>' + ms + '</span>';
+    list.appendChild(row);
+    while (list.children.length > 60) list.removeChild(list.firstChild);
+    return row;
+  }
+  function skel(n) { var s = '<div class="skel">'; for (var i = 0; i < n; i++) s += '<i></i>'; return s + '</div>'; }
+  function grid(dishes, n) { return '<div class="mgrid">' + dishes.slice(0, n).map(function (d) { return Track.card(d, { desc: false, foot: '' }); }).join('') + '</div>'; }
+  function byCat(slug) { return Track.dishes.filter(function (d) { return d.categorySlug === slug; }); }
+  function byIds(ids) { return ids.map(function (id) { return Track.byId(id); }); }
+  var DELAY = { 'main-courses': 3000, drinks: 200 };
+  function delayOf(slug) { return DELAY[slug] || 500; }
+  var CAT = {};
+  Track.categories.forEach(function (c) { CAT[c.slug] = c.nameEn; });
+  function setSeg(box, pick, attr) { each(box.children, function (b) { b.classList.toggle('is-on', b === pick); }); }
+
+  /* ---------- two sites, one kitchen ---------- */
+  var ktIds = [5, 7, 21], ktRaises = 0, ktLast = null, ktBusy = false;
+  function ktPrices() { var o = {}; ktIds.forEach(function (id) { o[id] = Track.byId(id).price; }); return o; }
+  var ktKitchen = ktPrices(), ktA = ktPrices(), ktB = ktPrices();
+  function ktRow(id, price, flash) {
+    var d = Track.byId(id);
+    return '<div class="kt__row' + (flash ? ' is-flash' : '') + '"><img src="' + Track.img(d) + '" alt=""><span class="nm">' + esc(d.name) + '</span><b>' + Track.price(price) + '</b></div>';
+  }
+  function ktSame(a) { return ktIds.every(function (id) { return a[id] === ktKitchen[id]; }); }
+  function ktFlag(el, same) { el.className = 'kt__flag ' + (same ? 'is-ok' : 'is-stale'); el.textContent = same ? 'matches the kitchen' : 'out of date'; }
+  function ktRender() {
+    $('kt-list').innerHTML = ktIds.map(function (id) { return '<li>' + ktRow(id, ktKitchen[id], id === ktLast) + '</li>'; }).join('');
+    $('kt-a-body').innerHTML = ktIds.map(function (id) { return ktRow(id, ktA[id], false); }).join('');
+    $('kt-b-body').innerHTML = ktBusy ? '<div class="kt__skel"><i></i><i></i><i></i></div>' : ktIds.map(function (id) { return ktRow(id, ktB[id], false); }).join('');
+    ktFlag($('kt-a-flag'), ktSame(ktA));
+    ktFlag($('kt-b-flag'), ktSame(ktB));
+  }
+  $('kt-raise').addEventListener('click', function () {
+    ktLast = ktIds[ktRaises % ktIds.length]; ktRaises++;
+    ktKitchen[ktLast] += 4;
+    ktRender();
+  });
+  $('kt-reset').addEventListener('click', function () { ktKitchen = ktPrices(); ktA = ktPrices(); ktB = ktPrices(); ktLast = null; ktRaises = 0; ktBusy = false; ktRender(); });
+  $('kt-a-f5').addEventListener('click', function () { Deck.toast('Refreshed. The prices are inside the code, so nothing changed.'); });
+  $('kt-b-f5').addEventListener('click', function () {
+    ktBusy = true; ktRender();
+    setTimeout(function () { ktB = {}; ktIds.forEach(function (id) { ktB[id] = ktKitchen[id]; }); ktBusy = false; ktRender(); }, 650);
+  });
+  ktRender();
+
+  /* ---------- ask the kitchen: GET ---------- */
+  function listJson(list, total) {
+    var s = JSON.stringify(list.slice(0, 1), null, 2).split('\n');
+    s = s.slice(0, -1);
+    return s.join('\n') + ',\n  … ' + (total - 1) + ' more\n]';
+  }
+  var HOST = 'srmsapi.stepacademy.ge';
+  var GETS = [
+    { path: '/api/v1/enterprise/categories', st: 200, txt: 'OK', ms: 91, body: function () { return listJson(Track.categories, Track.categories.length); } },
+    { path: '/api/v1/enterprise/dishes?category=drinks', st: 200, txt: 'OK', ms: 293, body: function () { return listJson(byCat('drinks'), byCat('drinks').length); } },
+    { path: '/api/v1/enterprise/dishes', st: 200, txt: 'OK', ms: 610, body: function () { return listJson(Track.dishes, Track.dishes.length); } },
+    { path: '/api/v1/enterprise/dishes?category=main-courses', st: 200, txt: 'OK', ms: 3084, body: function () { return listJson(byCat('main-courses'), byCat('main-courses').length); } },
+    { path: '/api/v1/enterprise/dishes?category=nope', st: 200, txt: 'OK', ms: 593, body: function () { return '[]\n\n// empty list, still a valid answer'; } },
+    { path: '/api/v1/enterprise/menu', st: 404, txt: 'Not Found', ms: 368, body: function () { return '{\n  "status": 404,\n  "error": "NOT_FOUND",\n  "message": "No endpoint matches this route. Check the path — the base is /api/v1/…"\n}'; } },
+    { path: '/api/v1/enterprise/dishes/5', st: 405, txt: 'Method Not Allowed', ms: 87, body: function () { return '{\n  "status": 405,\n  "error": "METHOD_NOT_ALLOWED",\n  "message": "The route exists but not for this HTTP method."\n}'; } },
+    { path: '/api/v1/enterprise/admin/dashboard', st: 401, txt: 'Unauthorized', ms: 91, body: function () { return '{\n  "status": 401,\n  "error": "UNAUTHORIZED",\n  "message": "This endpoint requires a valid Bearer token. Log in at POST /api/v1/auth/login."\n}'; } }
+  ];
+  var getRun = 0;
+  function getShow(i) {
+    var g = GETS[i], run = ++getRun;
+    each($('get-urls').children, function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-i')) === i); });
+    $('get-req').textContent = 'GET ' + g.path + ' HTTP/1.1\nHost: ' + HOST + '\nAccept: application/json';
+    var st = $('get-status'), bodyEl = $('get-body');
+    st.className = 'get__status wait'; st.textContent = 'waiting…'; bodyEl.textContent = '';
+    $('get-time').innerHTML = '<span class="get__bar" style="display:block;width:220px"><i id="get-fill"></i></span>';
+    var scaled = Math.min(1100, Math.round(g.ms * 0.35));
+    var fill = $('get-fill'); requestAnimationFrame(function () { fill.style.transition = 'width ' + scaled + 'ms linear'; fill.style.width = '100%'; });
+    setTimeout(function () {
+      if (run !== getRun) return;
+      st.className = 'get__status ' + (g.st < 300 ? 'ok' : 'bad'); st.textContent = g.st + ' ' + g.txt;
+      $('get-time').textContent = g.ms + ' ms';
+      bodyEl.textContent = g.body().split('\n').slice(0, 14).join('\n');
+    }, scaled);
+  }
+  $('get-urls').addEventListener('click', function (e) { var b = e.target.closest('.get__url'); if (b) getShow(Number(b.getAttribute('data-i'))); });
+  getShow(0);
+
+  /* ---------- the endless fetch loop ---------- */
+  var loopTimer = null, loopN = 0;
+  function loopStop() { clearInterval(loopTimer); loopTimer = null; }
+  $('lp-run').addEventListener('click', function () {
+    loopStop(); loopN = 0; $('lp-net').innerHTML = ''; $('lp-n').textContent = '0';
+    loopTimer = setInterval(function () {
+      loopN++;
+      $('lp-n').textContent = loopN;
+      netRow($('lp-net'), 'GET', '/api/v1/enterprise/dishes', loopN > 40 ? '429' : '200', (180 + Math.round(Math.random() * 120)) + ' ms', loopN > 40 ? 'bad' : '');
+      if (loopN >= 60) { loopStop(); Deck.toast('Stopped at 60. A real tab would keep going until it freezes.'); }
+    }, 140);
+  });
+  $('lp-stop').addEventListener('click', loopStop);
+  Deck.onSlide('loop', { leave: loopStop });
+
+  /* ---------- the journey: render, fetch, wait, setState, render ---------- */
+  var jrMs = 500, jrRun = 0, jrRenders = -1;
+  var jrDishes = Track.dishes.filter(function (d) { return d.isAvailable !== false; }).slice(0, 3);
+  function jrPulse(el, text) {
+    if (el.textContent === text) return;
+    el.textContent = text; el.classList.remove('is-pulse'); void el.offsetWidth; el.classList.add('is-pulse');
+  }
+  function jrShow(n) {
+    var head = '<h4>Today’s favourites</h4>';
+    var body = n === 0 ? head + '<div class="jr-empty">The guest opens the page…</div>'
+      : n < 5 ? head + skel(3)
+      : head + grid(jrDishes, 3);
+    var renders = n === 0 ? 0 : n < 5 ? 1 : 2;
+    if (renders !== jrRenders) { $('jr-body').innerHTML = body; jrRenders = renders; }
+    jrPulse($('jr-renders'), String(renders));
+    jrPulse($('jr-dishes'), n === 0 ? '…' : n < 4 ? 'null' : '[' + Track.dishes.length + ' dishes]');
+    each($('jr-steps').querySelectorAll('.jr-row'), function (row, i) {
+      row.classList.toggle('is-now', i === n - 1);
+      row.classList.toggle('is-done', i < n - 1);
+    });
+    var bar = $('jr-wait');
+    bar.style.transition = 'none';
+    bar.style.width = n > 3 ? '100%' : '0';
+    if (n === 3) { void bar.offsetWidth; bar.style.transition = 'width ' + jrMs + 'ms linear'; bar.style.width = '100%'; }
+  }
+  function jrLabels() {
+    var s = (jrMs / 1000) + ' s';
+    $('jr-t3').textContent = s; $('jr-t4').textContent = '+' + s; $('jr-t5').textContent = '+' + s;
+  }
+  $('jr-play').addEventListener('click', function () {
+    var run = ++jrRun;
+    var plan = [[1, 250], [2, 450], [3, 450], [4, jrMs], [5, 300]];
+    jrShow(0);
+    (function nextStage(i) {
+      if (i >= plan.length) return;
+      setTimeout(function () { if (run !== jrRun) return; jrShow(plan[i][0]); nextStage(i + 1); }, plan[i][1]);
+    })(0);
+  });
+  $('jr-speed').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ms]'); if (!b) return;
+    jrMs = Number(b.getAttribute('data-ms'));
+    setSeg(this, b);
+    jrRun++; jrLabels(); jrShow(0);
+  });
+  Deck.onSlide('journey', {
+    step: function (slide, n) { jrRun++; jrShow(Math.min(n, 6)); },
+    leave: function () { jrRun++; }
+  });
+  jrShow(0);
+
+  /* ---------- CORS ---------- */
+  var corsFresh = true;
+  function corsLog(text, kind) {
+    var p = $('cors-console');
+    if (corsFresh) { Track.clear(p); corsFresh = false; }
+    return Track.log(p, text, kind);
+  }
+  $('cors-direct').addEventListener('click', function () {
+    corsLog('GET https://srmsapi.stepacademy.ge/api/v1/enterprise/categories', 'dim');
+    setTimeout(function () { corsLog("Access to fetch at 'https://srmsapi.stepacademy.ge/api/v1/enterprise/categories' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.", 'err'); }, 380);
+  });
+  $('cors-proxy').addEventListener('click', function () {
+    corsLog('GET /api/v1/enterprise/categories', 'dim');
+    setTimeout(function () { corsLog('200 OK · ' + Track.categories.length + ' categories · answered through the Vite proxy', 'ok'); }, 420);
+  });
+
+  /* ---------- recipe preview ---------- */
+  var rcOpen = true, rcRun = 0;
+  function rcMount() {
+    var run = ++rcRun, body = $('rc-body'), list = Track.dishes.filter(function (d) { return d.isAvailable !== false; });
+    body.innerHTML = skel(3);
+    setTimeout(function () {
+      if (run !== rcRun) return;
+      body.innerHTML = rcOpen ? grid(list, 3) + '<p class="tiny muted">dishes = [' + Track.dishes.length + ' dishes]</p>' : '<p class="err-i">We couldn’t load the menu.</p>';
+    }, 800);
+  }
+  $('rc-run').addEventListener('click', rcMount);
+  $('rc-off').addEventListener('click', function () {
+    rcOpen = !rcOpen;
+    this.querySelector('span').textContent = rcOpen ? 'Kitchen open' : 'Kitchen closed';
+    rcMount();
+  });
+  Deck.onSlide('recipe1', { enter: rcMount });
+
+  /* ---------- four endings ---------- */
+  var EN = {
+    loading: { dishes: 'null', failed: 'false' },
+    data: { dishes: '[' + Track.dishes.length + ' dishes]', failed: 'false' },
+    empty: { dishes: '[]', failed: 'false' },
+    error: { dishes: 'null', failed: 'true' }
+  };
+  function enShow(s) {
+    var body = s === 'loading' ? skel(3) : s === 'data' ? grid(byIds([5, 15, 21]), 3)
+      : s === 'empty' ? '<p class="note-i">Nothing on the menu matches “pizza”.</p>'
+      : '<p class="err-i">We couldn’t load the menu — please try again.</p>';
+    $('en-body').innerHTML = body;
+    each($('en-seg').children, function (b) { b.classList.toggle('is-on', b.getAttribute('data-s') === s); });
+    each($('en-lines').children, function (li) { li.classList.toggle('is-on', li.getAttribute('data-s') === s); });
+    var r = EN[s];
+    $('en-read').innerHTML = '<span class="k">// the two values that decide</span>\ndishes = <span class="n">' + r.dishes + '</span>\nfailed = <span class="n">' + r.failed + '</span>';
+  }
+  $('en-seg').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) enShow(b.getAttribute('data-s')); });
+  enShow('loading');
+
+  /* ---------- choose the endpoints ---------- */
+  var CH = [
+    { ep: 'GET /enterprise/dishes', v: 'use', tag: 'use today', gives: 'The whole menu: an array of dishes (28 on 29 Oct 2026, about 8 KB).', speed: 'about 0.6 s · public', why: 'One request gives everything the page needs. The filters from L30 keep working on the array in memory.' },
+    { ep: 'GET /enterprise/categories', v: 'use', tag: 'use today', gives: 'Five categories, each with dishCount.', speed: 'about 0.1 s · public', why: 'The filter chips. It replaces data/categories.ts.' },
+    { ep: 'GET /learning/menu', v: 'skip', tag: 'not now', gives: 'The same dishes: identical objects, another order.', speed: '1.5 s on purpose · public', why: 'A practice endpoint made to teach loading states. We want the real one.' },
+    { ep: 'GET /enterprise/dishes?category=', v: 'later', tag: 'after the break', gives: 'Only the dishes of one category.', speed: 'drinks about 0.3 s, main courses about 3 s (on purpose)', why: 'When the menu is big, the server filters. A perfect source of a race condition.' },
+    { ep: 'GET /enterprise/dishes/paged', v: 'later', tag: 'L36', gives: '{ items, totalCount, hasNext, page, size }: pages of at most 50.', speed: 'about 0.12 s · public', why: 'Pagination belongs to the TanStack Query lectures.' },
+    { ep: 'GET /enterprise/dishes/{id}', v: 'skip', tag: 'does not exist', gives: 'Nothing: 405 Method Not Allowed (Allow: DELETE, PUT).', speed: '', why: 'L32 finds the dish inside the list.' }
+  ];
+  function chShow(i) {
+    var c = CH[i];
+    each($('ch-list').children, function (b, k) { b.classList.toggle('is-on', k === i); });
+    $('ch-panel').innerHTML = '<span class="ch__v ' + c.v + '">' + c.tag + '</span><h3>' + esc(c.ep) + '</h3><dl class="ch__facts"><dt>It gives</dt><dd>' + esc(c.gives) + '</dd>' + (c.speed ? '<dt>Speed, access</dt><dd>' + esc(c.speed) + '</dd>' : '') + '<dt>Why</dt><dd>' + esc(c.why) + '</dd></dl>';
+  }
+  $('ch-list').innerHTML = CH.map(function (c, i) { return '<button type="button" class="ch__item" data-i="' + i + '"><b>' + esc(c.ep) + '</b><span class="ch__v ' + c.v + '">' + c.tag + '</span></button>'; }).join('');
+  $('ch-list').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) chShow(Number(b.getAttribute('data-i'))); });
+  chShow(0);
+
+  /* ---------- the menu grew ---------- */
+  var BM = [28, 500, 5000, 50000];
+  var BM_SAY = [
+    ['good', 'Keep it in memory. 8 KB is nothing, and the filters stay instant.'],
+    ['good', 'Still fine in memory. A cache or a gzip is enough.'],
+    ['bad', 'Now it hurts: 1.5 MB for every guest. Ask the server for one category.'],
+    ['bad', 'Impossible: 15 MB. The server must filter and send pages.']
+  ];
+  function bmFmt(b) { return b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024 >= 100 ? Math.round(b / 1024) : (b / 1024).toFixed(1)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+  function bmShow(i) {
+    var n = BM[i];
+    $('bm-all').textContent = bmFmt(n * 300);
+    $('bm-one').textContent = bmFmt(Math.round(n / 5) * 300);
+    var v = $('bm-verdict'); v.className = 'verdict-line ' + BM_SAY[i][0]; v.textContent = BM_SAY[i][1];
+  }
+  $('bm-range').addEventListener('input', function () { bmShow(Number(this.value)); });
+  bmShow(0);
+
+  /* ---------- the dependency lab ---------- */
+  var dpMode = 'empty', dpCat = 'starters', dpShown = null, dpRuns = 0, dpLikes = 0, dpRunId = 0, dpBusy = false;
+  function dpChipsRender() {
+    $('dp-chips').innerHTML = Track.categories.map(function (c) { return '<button type="button" class="mchip' + (c.slug === dpCat ? ' is-on' : '') + '" data-slug="' + c.slug + '">' + esc(c.nameEn) + '</button>'; }).join('');
+  }
+  function dpGridRender() {
+    $('dp-grid').innerHTML = dpBusy ? skel(3) : dpShown ? grid(byCat(dpShown), 3) : '';
+    var v = $('dp-verdict');
+    if (dpBusy) { v.className = 'verdict-line'; v.textContent = 'Waiting for the kitchen…'; }
+    else if (dpShown && dpShown !== dpCat) { v.className = 'verdict-line bad'; v.textContent = 'Chip: ' + CAT[dpCat] + ' · grid: ' + CAT[dpShown] + '. Stale!'; }
+    else { v.className = 'verdict-line good'; v.textContent = 'Chip and grid agree: ' + CAT[dpCat] + '.'; }
+  }
+  function dpEffect() {
+    var run = ++dpRunId, cat = dpCat;
+    dpRuns++; $('dp-runs').textContent = dpRuns;
+    Track.log($('dp-log'), 'effect #' + dpRuns + ' runs: fetch ?category=' + cat);
+    dpBusy = true; dpGridRender();
+    setTimeout(function () { if (run !== dpRunId) return; dpShown = cat; dpBusy = false; dpGridRender(); }, 450);
+  }
+  function dpAfterRender(catChanged) {
+    if (dpMode === 'none') dpEffect();
+    else if (dpMode === 'cat' && catChanged) dpEffect();
+  }
+  function dpReset(mode) {
+    dpMode = mode; dpCat = 'starters'; dpShown = null; dpRuns = 0; dpLikes = 0; dpRunId++; dpBusy = false;
+    $('dp-runs').textContent = '0'; $('dp-likes').textContent = '0'; Track.clear($('dp-log'));
+    each(document.querySelectorAll('#dp-codes .dp-code'), function (c) { c.classList.toggle('code-hide', c.getAttribute('data-m') !== mode); });
+    dpChipsRender(); dpEffect(); // the first run is the mount
+  }
+  $('dp-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]'); if (!b) return;
+    setSeg(this, b); dpReset(b.getAttribute('data-m'));
+  });
+  $('dp-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-slug]'); if (!b || b.getAttribute('data-slug') === dpCat) return;
+    dpCat = b.getAttribute('data-slug'); dpChipsRender(); dpAfterRender(true); dpGridRender();
+  });
+  onKeyClick($('dp-like'), function () { dpLikes++; $('dp-likes').textContent = dpLikes; dpAfterRender(false); });
+  dpReset('empty');
+
+  /* ---------- the life of an effect ---------- */
+  var lfOn = false, lfCat = 0, lfSlugs = Track.categories.map(function (c) { return c.slug; });
+  function lfLog(kind, text) {
+    var li = document.createElement('li');
+    li.className = 'li-' + kind;
+    li.innerHTML = '<span class="k">' + kind + '</span><span>' + esc(text) + '</span>';
+    var log = $('lf-log'); log.appendChild(li);
+    while (log.children.length > 11) log.removeChild(log.firstChild);
+  }
+  function lfPanel() {
+    var slug = lfSlugs[lfCat];
+    $('lf-panel').innerHTML = lfOn ? '<h4>CategoryPanel · ' + esc(CAT[slug]) + '</h4>' + grid(byCat(slug), 3) : '<p class="gone">(the panel is not on the page)</p>';
+  }
+  $('lf-mount').addEventListener('click', function () {
+    if (lfOn) { Deck.toast('The panel is already on the page.'); return; }
+    lfOn = true; lfCat = 0; lfPanel();
+    lfLog('render', 'CategoryPanel(category="' + lfSlugs[0] + '")');
+    lfLog('commit', 'the panel is on the screen');
+    lfLog('effect', 'fetch ?category=' + lfSlugs[0]);
+  });
+  $('lf-cat').addEventListener('click', function () {
+    if (!lfOn) { Deck.toast('Show the panel first.'); return; }
+    var old = lfSlugs[lfCat];
+    lfCat = (lfCat + 1) % lfSlugs.length; lfPanel();
+    lfLog('render', 'CategoryPanel(category="' + lfSlugs[lfCat] + '")');
+    lfLog('commit', 'the new category is on the screen');
+    lfLog('clean', 'abort the ' + old + ' request');
+    lfLog('effect', 'fetch ?category=' + lfSlugs[lfCat]);
+  });
+  $('lf-unmount').addEventListener('click', function () {
+    if (!lfOn) { Deck.toast('The panel is not on the page.'); return; }
+    lfLog('clean', 'abort the ' + lfSlugs[lfCat] + ' request');
+    lfLog('commit', 'the panel leaves the page');
+    lfOn = false; lfPanel();
+  });
+  $('lf-clear').addEventListener('click', function () { $('lf-log').innerHTML = ''; });
+  lfPanel();
+
+  /* ---------- StrictMode: why two requests ---------- */
+  var smMode = 'dev', smRun = 0;
+  $('sm-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]'); if (!b) return;
+    smMode = b.getAttribute('data-m'); setSeg(this, b); smRun++;
+    $('sm-net').querySelector('.netlist').innerHTML = ''; $('sm-seq').innerHTML = '';
+  });
+  function smStep(kind, label, small) {
+    var li = document.createElement('li');
+    li.className = 'li-' + kind;
+    li.innerHTML = '<span class="k">' + kind + '</span><span>' + esc(label) + ' <small>' + esc(small) + '</small></span>';
+    $('sm-seq').appendChild(li);
+  }
+  $('sm-mount').addEventListener('click', function () {
+    var run = ++smRun, net = $('sm-net').querySelector('.netlist'), dev = smMode === 'dev', row1, row2;
+    net.innerHTML = ''; $('sm-seq').innerHTML = '';
+    function at(ms, fn) { setTimeout(function () { if (run === smRun) fn(); }, ms); }
+    at(0, function () { smStep('effect', 'effect runs', 'fetch #1 leaves'); row1 = netRow(net, 'GET', '/api/v1/enterprise/dishes', '…', 'pending', 'wait'); });
+    if (dev) {
+      at(550, function () { smStep('clean', 'cleanup', 'React pretends the component left: abort #1'); row1.children[2].className = 'st cx'; row1.children[2].textContent = '(canceled)'; row1.children[3].textContent = '2 ms'; });
+      at(1100, function () { smStep('effect', 'effect runs again', 'fetch #2 leaves'); row2 = netRow(net, 'GET', '/api/v1/enterprise/dishes', '…', 'pending', 'wait'); });
+      at(1700, function () { row2.children[2].className = 'st'; row2.children[2].textContent = '200'; row2.children[3].textContent = '512 ms'; });
+    } else {
+      at(700, function () { row1.children[2].className = 'st'; row1.children[2].textContent = '200'; row1.children[3].textContent = '512 ms'; });
+    }
+  });
+
+  /* ---------- a click or an appearance? ---------- */
+  var HS = [
+    { q: 'Show the menu when the page opens', a: 'effect', why: 'The screen needs the data as soon as it appears. Nobody clicked anything.' },
+    { q: 'Log in when the guest presses “Sign in”', a: 'click', why: 'A guest’s action causes it. Just opening the page must not log anyone in.' },
+    { q: 'Send the order to the kitchen', a: 'click', why: 'The click on “Order” starts it, exactly once.' },
+    { q: 'Load the categories for the filter chips', a: 'effect', why: 'The chips need them as soon as the menu appears.' },
+    { q: 'Load the signed-in guest’s profile when the account page opens', a: 'effect', why: 'The page needs the data when it appears (L32).' },
+    { q: 'Delete a dish, as an admin', a: 'click', why: 'A destructive action must come from a deliberate click, never from an effect.' }
+  ];
+  var hsScore = 0;
+  function hsRender() {
+    hsScore = 0; $('hs-score').textContent = '0';
+    $('hs-grid').innerHTML = HS.map(function (h, i) {
+      return '<div class="srt__c" data-i="' + i + '"><p class="srt__q">' + esc(h.q) + '</p><div class="srt__btns"><button type="button" data-a="click">in a click handler</button><button type="button" data-a="effect">in an effect</button></div><p class="srt__why"></p></div>';
+    }).join('');
+  }
+  $('hs-grid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b) return;
+    var card = b.closest('.srt__c'), h = HS[Number(card.getAttribute('data-i'))];
+    if (card.classList.contains('is-done')) return;
+    var right = b.getAttribute('data-a') === h.a;
+    card.classList.add('is-done', right ? 'is-right' : 'is-wrong'); b.classList.add('is-pick');
+    card.querySelector('.srt__why').textContent = (right ? 'Yes. ' : 'Not quite. It belongs ' + (h.a === 'click' ? 'in a click handler. ' : 'in an effect. ')) + h.why;
+    if (right) { hsScore++; $('hs-score').textContent = hsScore; }
+  });
+  $('hs-reset').addEventListener('click', hsRender);
+  hsRender();
+
+  /* ---------- the race condition (two copies: bug only, and bug + fix) ---------- */
+  function makeRace(root) {
+    var both = root.getAttribute('data-race') === 'both', mode = 'bug';
+    root.innerHTML = '<div class="mini"><div class="mhead"><div class="mhead__logo">Le Bistro<small>the menu</small></div></div><div class="race__body"><div class="mchips" data-r="chips"></div><div data-r="grid"></div></div></div>' +
+      '<div class="race__right">' + (both ? '<div class="switch" data-r="mode"><button type="button" data-mode="bug" class="is-on">No cleanup</button><button type="button" data-mode="fix">With cleanup</button></div>' : '') +
+      '<div class="bars" data-r="bars"></div><div class="verdict-line" data-r="verdict"></div></div>';
+    var q = function (k) { return root.querySelector('[data-r="' + k + '"]'); };
+    var selected = null, shown = null, seq = 0, live = {};
+    function render() {
+      q('chips').innerHTML = Track.categories.map(function (c) { return '<button type="button" class="mchip' + (c.slug === selected ? ' is-on' : '') + '" data-slug="' + c.slug + '">' + esc(c.nameEn) + '</button>'; }).join('');
+      q('grid').innerHTML = shown === null ? (selected ? skel(3) : '<p class="note-i">Pick a category.</p>') : grid(byCat(shown), 3);
+      var v = q('verdict');
+      if (selected && shown && selected !== shown) { v.className = 'verdict-line bad'; v.textContent = 'Chip: ' + CAT[selected] + ' · grid: ' + CAT[shown] + '. Wrong!'; }
+      else if (selected && shown) { v.className = 'verdict-line good'; v.textContent = 'Chip and grid agree: ' + CAT[shown] + '.'; }
+      else { v.className = 'verdict-line'; v.textContent = selected ? 'Waiting for the kitchen…' : 'Click a chip.'; }
+    }
+    function select(slug) {
+      var id = ++seq, delay = delayOf(slug);
+      if (mode === 'fix') {
+        Object.keys(live).forEach(function (k) {
+          var r = live[k]; clearTimeout(r.timer); r.bar.classList.add('is-abort'); r.bar.querySelector('i').style.transition = 'none';
+          r.bar.querySelector('span').textContent = r.slug + ' · aborted by the cleanup'; delete live[k];
+        });
+        shown = null;
+      }
+      selected = slug;
+      var bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.innerHTML = '<i></i><span>GET ?category=' + slug + ' · ' + (delay / 1000) + ' s</span>';
+      q('bars').appendChild(bar);
+      while (q('bars').children.length > 5) q('bars').removeChild(q('bars').firstChild);
+      var fill = bar.querySelector('i');
+      requestAnimationFrame(function () { fill.style.transition = 'width ' + delay + 'ms linear'; fill.style.width = '100%'; });
+      var timer = setTimeout(function () {
+        delete live[id];
+        bar.querySelector('span').textContent = '200 · ' + slug + ' arrived';
+        shown = slug; // without a cleanup, whoever arrives last wins
+        render();
+      }, delay);
+      live[id] = { timer: timer, bar: bar, slug: slug };
+      render();
+    }
+    q('chips').addEventListener('click', function (e) { var b = e.target.closest('[data-slug]'); if (b) select(b.getAttribute('data-slug')); });
+    if (both) q('mode').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]'); if (!b) return;
+      mode = b.getAttribute('data-mode'); setSeg(this, b);
+      Object.keys(live).forEach(function (k) { clearTimeout(live[k].timer); });
+      live = {}; selected = null; shown = null; q('bars').innerHTML = ''; render();
+    });
+    render();
+  }
+  each(document.querySelectorAll('[data-race]'), makeRace);
+
+})();
+</script>
+</body>
+</html>

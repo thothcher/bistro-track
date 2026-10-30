@@ -1,6 +1,6 @@
 # L29 · Masterclass: Le Bistro after L29 in one prompt
 
-**Where:** slides 39–41, right after Classwork 2 (8 minutes). **What it builds:** Le Bistro as it is at the end of this lecture, the same app as [`../code/after-L29`](../code/after-L29), from one prompt.
+**Where:** slides 41–43, right after Classwork 2 (8 minutes). **What it builds:** Le Bistro as it is at the end of this lecture, the same app as [`../code/after-L29`](../code/after-L29), from one prompt.
 
 The prompt has five parts, **CRAFT**: **C**ontext (what exists and what we use), **R**ole (who answers), **A**ction (what to build, step by step), **F**ormat (what the answer looks like) and **T**arget (who reads it, when it's done). On the first slide the parts open one by one. On the last slide the same prompt comes back as one short paragraph, to show that the labels were scaffolding.
 
@@ -12,13 +12,13 @@ The prompt has five parts, **CRAFT**: **C**ontext (what exists and what we use),
 
 ## How to run it (8 minutes)
 
-1. **The prompt, part by part** (slide 39, 2′). Press next five times. For each part, one sentence: what would the AI do without it?
-2. **Run it, then check it** (slide 40, 4′). Show the answer and go through the checks in its code, one per press. Then open `code/after-L29` next to it.
-3. **The short version** (slide 41, 2′). Read it aloud, then press next: each part lights up in its colour.
+1. **The prompt, part by part** (slide 41, 2′). Press next five times. For each part, one sentence: what would the AI do without it?
+2. **Run it, then check it** (slide 42, 4′). Show the answer and go through the checks in its code, one per press. Then open `code/after-L29` next to it.
+3. **The short version** (slide 43, 2′). Read it aloud, then press next: each part lights up in its colour.
 
 ## The prompt
 
-The Copy button on slide 39 copies exactly this:
+The Copy button on slide 41 copies exactly this:
 
 ```text
 CONTEXT
@@ -48,7 +48,7 @@ arrays, one comment per cleanup. It must pass npm run build.
 
 ## The short version
 
-The Copy button on slide 41 copies exactly this:
+The Copy button on slide 43 copies exactly this:
 
 ```text
 You're a senior React developer writing for beginners who are learning effects. Build Le Bistro as a Vite + React 19 + TypeScript + Tailwind 4 app on the real API at https://srmsapi.stepacademy.ge, called as /api/... through a Vite proxy (dishes, categories, and a search limited to 10 requests a minute). Make the menu, the cart and the search work with a useApi(path) hook (loading, error, empty, AbortController cleanup, answers tagged by path), skeleton cards, a 400 ms debounced search with a kind 429 message, a cart saved with useLocalStorage("bistro.cart"), and "/" to focus the search. Show the file tree, then every file in full with its path, vite.config.ts included. Keep the dependency arrays complete, never set state during render, comment each cleanup, and make sure npm run build passes.

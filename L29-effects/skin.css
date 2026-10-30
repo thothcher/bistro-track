@@ -1,0 +1,258 @@
+/* ==========================================================================
+   L29 · Le marché: the "market stall" skin.
+   Loaded after _shared/deck.css and _kit/kit.css. Sage paper, forest green and carrot, small radii with
+   dashed "stitching", polaroids with tape, kraft price tags, a chalkboard menu, light notebook-style code,
+   handwriting for the small human notes. Entrances: slow leaf-fall stagger.
+   Fonts: Bricolage Grotesque (display + text), Caveat (handwriting), Red Hat Mono (code).
+   ========================================================================== */
+
+:root {
+  --bg: #edf1e5;
+  --surface: #fcfef6;
+  --surface-2: #dde6d0;
+  --ink: #1c2d21;
+  --ink-2: #4e644f;
+  --ink-3: #8a9a87;
+  --line: #cfdac0;
+  --letterbox: #0a1410;
+
+  --accent: #2a6b43;
+  --accent-ink: #fcfef6;
+  --accent-on-dark: #bde29a;
+  --wine: #2a6b43;
+  --wine-deep: #1d5233;
+  --night: #16291d;
+  --brass: #b5582a;
+  --brass-soft: #e6b27c;
+  --good: #2c8a4b;
+  --bad: #c43a2c;
+  --warn: #b0731a;
+  --sky: #2a6a9e;
+
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Red Hat Mono", ui-monospace, Consolas, monospace;
+  --f-hand: "Caveat", "Segoe Print", cursive;
+
+  --rad: .55;
+  --pill-r: 8px;
+  --card-r: 6px;
+  --tag-r: 6px;
+  --btn-r: 8px;
+  --r-apple: 8px;
+  --code-r: 8px;
+  --shadow-1: 0 1px 0 rgba(28, 45, 33, .06), 0 8px 20px -10px rgba(28, 45, 33, .25);
+  --shadow-2: 0 1px 0 rgba(28, 45, 33, .08), 0 20px 40px -18px rgba(28, 45, 33, .34);
+
+  /* light "notebook" code */
+  --code-bg: #fffdf1;
+  --code-fg: #22331f;
+  --code-dim: #7b8f76;
+  --tok-keyword: #b6431a;
+  --tok-string: #1f7a3f;
+  --tok-fn: #1f5fa0;
+  --tok-tag: #8f3a86;
+  --tok-attr: #a0610a;
+  --tok-num: #b3261e;
+  --tok-punct: #66795f;
+  --tok-class: #a0610a;
+  --tok-hl: rgba(245, 166, 91, .24);
+  --tok-add: rgba(44, 138, 75, .16);
+  --tok-del: rgba(196, 58, 44, .14);
+  --accent-code: #c4551a;
+  --good-code: #1f7a3f;
+  --term-bg: #14281b;
+  --term-prompt: #c4ee8d;
+  --hs-line: #b5582a;
+  --hs-fill: rgba(245, 166, 91, .22);
+  --hs-tip-bg: #1c2d21;
+  --hs-tag: #f5a65b;
+  --flip-back: #2a6b43;
+  --flip-back-ink: #fcfef6;
+  --curtain-bg: #2a6b43;
+  --curtain-ink: #e9f0dc;
+  --mark: rgba(230, 178, 124, .6);
+  --break-accent: #bde29a;
+  --break-font: var(--f-hand);
+
+  --on-dark: #eef5e3; --on-dark-hi: #fbfff3; --on-dark-dim: #9bb394;
+  --dark-surface: #1a3a27; --dark-surface-2: #24503a;
+  --gold: #f5c16b; --gold-2: #f5a65b; --gold-soft: #fbdca9;
+  --accent-wash: #f9ebb8;
+  --panel-bg: #14281b; --panel-head: #1d3828; --panel-fg: #eef5e3;
+  --good-on-dark: #b9e986; --bad-on-dark: #ffb4a0;
+  --bad-ink: #8b2418; --good-ink: #124d29;
+  --cr-c: #a8630c; --cr-c-l: #f5c16b;
+  --cr-r: #b83a52; --cr-r-l: #f5a0b2;
+  --cr-a: #2c8a4b; --cr-a-l: #a5e0a8;
+  --cr-f: #2a6a9e; --cr-f-l: #9fcbed;
+  --cr-t: #7a4fa8; --cr-t-l: #d2b4ef;
+  --wood: #a0622f; --wood-deep: #4a2812;
+
+  --chrome-fg: var(--ink);
+  --chrome-dim: var(--ink-3);
+  --chrome-accent: #b5582a;
+}
+
+/* ---------- the stall: sage paper with a faint paper grain ---------- */
+body { background: var(--letterbox); }
+.slide { background-color: var(--bg); }
+.slide[data-tone="dark"] { --slide-bg: var(--night); background-color: var(--night); }
+
+/* ---------- type ---------- */
+.display, .h1, .h2, .h3 { font-weight: 800; letter-spacing: -.028em; font-stretch: 92%; }
+.display { font-size: 180px; line-height: .92; }
+.h1 { font-size: 112px; line-height: .92; }
+.h2 { font-size: 80px; line-height: .96; }
+.h3 { font-size: 52px; line-height: 1.02; }
+.h4 { font-weight: 700; }
+.lead { font-size: 33px; line-height: 1.4; font-weight: 400; }
+.eyebrow { color: var(--ink-2); font-weight: 500; letter-spacing: .12em; }
+.eyebrow b { background: var(--brass); color: #fff; padding: 6px 12px 5px; border-radius: 4px; letter-spacing: .1em; font-weight: 600; }
+[data-tone="dark"] .eyebrow { color: rgba(238, 245, 227, .72); }
+[data-tone="dark"] .eyebrow b { background: var(--accent-on-dark); color: var(--night); }
+.it { font-style: italic; font-weight: 600; }
+.cover__hello { font-family: var(--f-hand); font-style: normal; font-weight: 700; font-size: 84px; color: var(--brass); rotate: -2deg; transform-origin: 0 100%; }
+.wine { color: var(--wine); }
+.brass { color: var(--brass); }
+.rule-brass { height: 4px; width: 96px; background: var(--brass); }
+code, .code-inline { background: rgba(29, 106, 58, .1); border-radius: 4px; padding: .02em .3em; }
+[data-tone="dark"] code { background: rgba(255, 255, 255, .12); }
+.mark { background: linear-gradient(transparent 55%, var(--mark) 0) no-repeat 0 0 / 100% 100%; }
+
+/* ---------- chrome: a stall sign ---------- */
+.chrome__code { font-weight: 700; color: var(--brass); }
+.stage[data-tone="dark"] .chrome__code { color: var(--accent-on-dark); }
+.rail li { font-weight: 500; padding: 9px 9px 7px; }
+.rail li.is-current { color: var(--ink); box-shadow: inset 0 -3px 0 var(--brass); }
+.rail li.is-current::before, .rail li.is-current::after { content: none; }
+.stage[data-tone="dark"] .rail li.is-current { color: var(--on-dark-hi); box-shadow: inset 0 -3px 0 var(--accent-on-dark); }
+.chrome__right, .chrome__nav { border-radius: 6px; background: rgba(252, 254, 246, .9); box-shadow: 0 0 0 2px rgba(28, 45, 33, .14), 0 6px 14px -8px rgba(28, 45, 33, .4); }
+.stage[data-tone="dark"] .chrome__right, .stage[data-tone="dark"] .chrome__nav { background: rgba(20, 40, 27, .8); box-shadow: none; }
+.break-btn { border-radius: 6px; }
+.progress { height: 6px; background: rgba(28, 45, 33, .08); }
+.progress span { background: var(--brass); }
+.stage[data-tone="dark"] .progress span { background: var(--accent-on-dark); }
+
+/* ---------- boxes: paper cards with stitching ---------- */
+.card, .takeaway, .callout, .qa-card, .done-when, .tier, .recap__p, .recap__s, .mistake, .quiz__opt, .hint, .stage-card { border-radius: 6px; }
+.takeaway { border-left: 0; background: var(--surface); box-shadow: var(--shadow-1), inset 5px 0 0 var(--brass); }
+.takeaway .k { color: var(--brass); }
+.tier.base { border-left: 0; box-shadow: var(--shadow-1), inset 5px 0 0 var(--brass); }
+.tier h3 { font-weight: 800; }
+.callout { border: 0; box-shadow: var(--shadow-1); }
+.chip { font-family: var(--f-body); font-weight: 700; padding: 10px 16px; border-radius: 6px; }
+.chip.is-wine { background: var(--wine); color: #fff; }
+.chip.is-good, .chip.is-bad { border-radius: 6px; }
+.btn, .btn.is-wine, .seg button, .copy-btn { border-radius: 6px; }
+.btn.is-wine { background: var(--wine); }
+.quiz__opt { box-shadow: var(--shadow-1); border: 0; }
+.quiz__opt:hover { transform: translateY(-3px); }
+.quiz__opt .quiz__key { border-radius: 4px; font-family: var(--f-mono); font-weight: 600; }
+.node, .region { border-radius: 6px; }
+.region { border: 2px dashed var(--ink-3); }
+.need .chip { box-shadow: var(--shadow-1); font-weight: 600; }
+.need .chip.is-answer { background: var(--wine); box-shadow: 0 0 0 5px rgba(29, 106, 58, .22); }
+
+/* ---------- code: notebook paper, dashed frame, a label strip ---------- */
+.code { padding-top: 0; box-shadow: var(--shadow-1); border: 1px solid #d6dec4; }
+.code__file { margin: 0 0 16px; padding: 14px 30px 12px; background: #e8eedb; color: #4b6a47; border-bottom: 1px solid #d6dec4; font-family: var(--f-mono); }
+.code > code:first-child, .code > pre:first-child { margin-top: 28px; display: block; }
+.code .copy-btn, .code__copy { border-radius: 6px; }
+.flip .code, .code.is-tiny { box-shadow: inset 0 0 0 1px #d6dec4; border: 0; }
+.flip .code .code__file, .code.is-tiny .code__file { background: none; border: 0; margin: 0 20px 8px; padding: 0; }
+.term { border-radius: 8px; box-shadow: var(--shadow-1); }
+
+/* ---------- photos: polaroids, taped ---------- */
+.shot, .frame, .mock { border-radius: 8px; }
+.shot { border: 8px solid #fff; box-shadow: var(--shadow-2); }
+.stop__shot { height: 190px; border: 8px solid #fff; border-radius: 6px; box-shadow: var(--shadow-1); filter: saturate(.75) opacity(.85); }
+.stop.is-now .stop__shot { filter: none; box-shadow: var(--shadow-2), 0 0 0 3px var(--brass); }
+.stop__dot { width: 18px; height: 18px; box-shadow: inset 0 0 0 3px var(--brass-soft); }
+.stop.is-now .stop__dot { background: var(--brass); box-shadow: 0 0 0 6px rgba(181, 88, 42, .18); }
+.stop.is-now .stop__n { color: var(--brass); }
+.stop__t { font-weight: 800; letter-spacing: -.03em; }
+.stop.is-now .stop__t { color: var(--wine); }
+.road::before { top: 214px; height: 3px; background: var(--line); }
+.lane { border-top: 2px solid var(--line); }
+.ba { border-radius: 8px; border: 8px solid #fff; box-shadow: var(--shadow-2); }
+.ba__tag { border-radius: 4px; background: var(--ink); }
+
+/* ---------- today's menu: the chalkboard ---------- */
+.menu-card {
+  --ink: #eef5e3; --ink-2: rgba(238, 245, 227, .72); --ink-3: rgba(238, 245, 227, .5); --line: rgba(238, 245, 227, .22);
+  --wine: #f0cf93; --brass: #bde29a;
+  width: 1180px; padding: 46px 74px 40px; border-radius: 18px; background: #22402c; box-shadow: var(--shadow-2); color: var(--ink);
+}
+.menu-card::before, .menu-card::after { content: none; }
+.menu-card__head h2 { font: 800 64px/1 var(--f-display); letter-spacing: -.03em; color: #fff; }
+.menu-card__head .eyebrow { color: rgba(238, 245, 227, .7); justify-content: center; }
+.menu-card__head .eyebrow b { background: none; color: #bde29a; padding: 0; }
+.course__k { color: #bde29a; }
+.course__name { font: 600 32px/1.15 var(--f-body); letter-spacing: -.01em; color: #f4f8ea; }
+.course__name small { font: 400 20px/1.3 var(--f-body); color: rgba(238, 245, 227, .68); }
+.course__name::after { border-bottom: 1px solid rgba(238, 245, 227, .25); }
+.course__t { font: 600 20px/1 var(--f-mono); color: #f0cf93; }
+.course.is-pause .course__name, .course.is-pause .course__t { color: #bde29a; }
+
+/* ---------- cover: polaroids, a chalk note, a moving price strip ---------- */
+.cover { grid-template-columns: minmax(0, 1fr) 720px; }
+.cover .display { color: var(--wine); }
+.cover__meta dt { color: var(--brass); }
+.cover__meta dd { font-weight: 700; font-size: 25px; }
+.l29m { position: relative; height: 800px; width: 700px; justify-self: center; }
+.pol { position: absolute; margin: 0; background: #fff; padding: 16px 16px 58px; box-shadow: var(--shadow-2); border-radius: 2px; }
+.pol img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pol figcaption { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font: 700 30px/1 var(--f-hand); color: var(--ink-2); }
+.pol--a { left: 10px; top: 20px; width: 380px; height: 460px; rotate: -3deg; animation: l29sway 8s ease-in-out infinite; }
+.pol--b { right: 0; top: 150px; width: 340px; height: 400px; rotate: 3deg; animation: l29sway2 9s ease-in-out -3s infinite; }
+.l29m__board { position: absolute; left: 30px; bottom: 36px; width: 430px; background: #22402c; border-radius: 14px; padding: 22px 28px 24px; color: #eef5e3; box-shadow: var(--shadow-2); }
+.l29m__board h4 { margin: 0 0 8px; font: 700 18px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #f0cf93; }
+.l29m__board p { margin: 0; font: 500 24px/1.4 var(--f-body); }
+.l29m__board p b { color: #bde29a; font-weight: 700; }
+@keyframes l29sway { 0%, 100% { rotate: -3deg; } 50% { rotate: -2deg; } }
+@keyframes l29sway2 { 0%, 100% { rotate: 3deg; } 50% { rotate: 2deg; } }
+
+/* ---------- questions: kraft price tags you turn over ---------- */
+.qa-list { gap: 20px; }
+.qa-card { background: #f0e4c4; box-shadow: var(--shadow-1); padding: 20px 28px; border-radius: 12px; grid-template-columns: 44px minmax(0, 1fr); }
+.qa-card .n { font: 700 18px/1 var(--f-mono); color: var(--brass); padding: 8px 0 0; }
+.qa-card h3 { font: 700 29px/1.18 var(--f-body); letter-spacing: -.02em; color: #3b2a12; }
+.qa-card code { background: rgba(255, 255, 255, .55); }
+.qa-card .reveal-box p { color: #4f3b1b; font-size: 22px; }
+.qa-card .reveal-box__cover { background: transparent; backdrop-filter: none; position: static; display: block; width: 100%; text-align: left; font: 700 18px/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--brass); padding: 4px 0 0; }
+.qa-card .reveal-box:not(.is-open) p { display: none; }
+.qa-card .reveal-box.is-open .reveal-box__cover { display: none; }
+.qa-card .reveal-box.is-open p { animation: l29turn .4s ease-out; }
+@keyframes l29turn { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- the dark photo slide: a torn edge ---------- */
+.problem-cover__photo::after { background: linear-gradient(90deg, rgba(17, 37, 25, .55) 0%, transparent 40%); }
+.problem-cover .display { font-size: 160px; }
+
+/* ---------- break, wrap-up ---------- */
+.pause .display { font-family: var(--f-hand); font-weight: 700; font-stretch: 100%; letter-spacing: 0; font-size: 220px; line-height: .8; }
+.pause__btn { border-radius: 8px; font-family: var(--f-body); font-weight: 800; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5); }
+.recap__arrow { color: var(--brass); }
+.merci .display { font-family: var(--f-hand); font-weight: 700; font-stretch: 100%; letter-spacing: 0; font-size: 260px; line-height: .8; }
+.teaser { border-radius: 4px; background: #efdfb7; color: #3b2a12; box-shadow: var(--shadow-2); }
+.teaser .k { color: var(--brass); }
+.teaser h3 { font: 800 46px/1.02 var(--f-display); letter-spacing: -.03em; color: #2c1d0a; }
+.teaser p { color: #5a4524; }
+.flip__face { border-radius: 6px; }
+
+/* ---------- motion: leaves falling into place ---------- */
+@keyframes l29in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+.slide.is-active > :not(.notes):not([data-step]):not(.bleed):not(.credit) { animation: l29in 1s cubic-bezier(.16, 1, .3, 1) both; }
+.slide.is-active > :not(.notes):nth-child(2) { animation-delay: .1s; }
+.slide.is-active > :not(.notes):nth-child(3) { animation-delay: .2s; }
+.slide.is-active > :not(.notes):nth-child(4) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .slide.is-active > *, .pol { animation: none !important; }
+}
+
+/* light code: the highlighted part of an anatomy line needs a dark ink */
+.anatomy__code .part.is-on { background: rgba(245, 166, 91, .3); color: var(--brass); }
+
+/* Classwork 2: a little less title so the sample prompt stays above the footer */
+.slide[data-phase="classwork2"] .h1 { font-size: 84px; }

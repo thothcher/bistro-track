@@ -151,7 +151,7 @@
   Track.byId = function (id) { return DATA.dishes.filter(function (d) { return d.id === id; })[0]; };
   Track.imgBase = '../_shared/img/dishes/';
   Track.img = function (dish) { return Track.imgBase + String(dish.imageUrl || '').split('/').pop(); };
-  Track.price = function (n) { return '₾' + (Number.isInteger(n) ? n : Number(n).toFixed(2)); };
+  Track.price = function (n) { return '$' + (Number.isInteger(n) ? n : Number(n).toFixed(2)); };
   Track.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   /* a mini DishCard, the same look as our React DishCard */
   Track.card = function (dish, opts) {

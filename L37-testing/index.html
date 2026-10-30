@@ -1309,7 +1309,7 @@ it("adds a product and counts it", () =&gt; {
     <p><b>Say:</b> A test that is sometimes red with no change in the code is called <b>flaky</b>. A flaky test is worse than no test: people learn to press "run again", and then they ignore a real red. Also think about the robot: it would run this suite on every pull request, from a machine nobody owns, while the whole class does the same.</p>
     <p><b>Honest detail:</b> the response times (verified on 2026-10-22 from the lecturer's laptop: 321 ms for drinks, 623 ms for the whole menu, 885 ms for starters, 3212 ms for main courses, 87 ms for a search) and the limit of ten searches a minute are measured on the real public API. The suite is a model of our MenuPage tests, not a run of them: we do not run tests against the live API.</p>
     <p><b>If someone says "just raise the timeout":</b> they are right about the red test: with a limit of five seconds the 3.2-second category goes green, and the suite is three seconds slower for ever. (Our <code>setup.ts</code> does raise it to five seconds, for slow machines.) It does nothing about the limit of ten searches a minute: a longer wait does not buy you more requests. The real fix is the same for both: the test must not depend on a kitchen it does not own.</p>
-    <p><b>Also true, not shown:</b> the login token lasts two minutes, so a long suite that logs in once at the top would start getting 401. And the menu itself can change: somebody edits a price, and <code>getByText("₾32")</code> goes red.</p>
+    <p><b>Also true, not shown:</b> the login token lasts two minutes, so a long suite that logs in once at the top would start getting 401. And the menu itself can change: somebody edits a price, and <code>getByText("$32")</code> goes red.</p>
   </aside>
 </section>
 
@@ -2491,7 +2491,7 @@ pass. Then break the code on purpose three times and show which test goes red ea
     var seg = root.querySelector('[data-r="seg"]'), chipsEl = root.querySelector('[data-r="chips"]'), body = root.querySelector('[data-r="body"]'), stateEl = root.querySelector('[data-r="state"]');
     var search = root.querySelector('[data-r="search"]'), codeEl = root.querySelector('[data-r="code"]'), testEl = root.querySelector('[data-r="test"]'), noteEl = root.querySelector('[data-r="note"]');
     var DISHES = [
-      { n: 'Coq au vin', p: '₾32', c: 'mains', on: true }, { n: 'French onion soup', p: '₾14.50', c: 'starters', on: true }, { n: 'Café au lait', p: '₾6', c: 'drinks', on: false }
+      { n: 'Coq au vin', p: '$32', c: 'mains', on: true }, { n: 'French onion soup', p: '$14.50', c: 'starters', on: true }, { n: 'Café au lait', p: '$6', c: 'drinks', on: false }
     ];
     var CATS = [['all', 'Everything'], ['starters', 'Starters'], ['mains', 'Mains'], ['drinks', 'Drinks']];
     var MODES = {

@@ -34,6 +34,6 @@ export const faq = [
     id: "pay",
     question: "How do I pay?",
     answer:
-      "Cards and cash, in lari. Service is on the house; tipping is yours to decide.",
+      "Cards and cash, in dollars. Service is on the house; tipping is yours to decide.",
   },
 ];

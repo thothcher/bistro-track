@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: opacity .5s ease, transform .7s var(--ease-out), visibility 0s;
 }
 .slide.is-before { transform: translate3d(0, -18px, 0); }
-.slide .notes { display: none; }
+.slide .notes, .slide .notes-en { display: none; }
 .slide[data-tone="dark"] { color: var(--ink-on-dark, #f4f5f6); }
 
 /* fragments: hidden until their step */
@@ -599,6 +599,7 @@ pre code, .code code { background: none; padding: 0; border-radius: 0; font-size
   font-size: 24px; line-height: 1.5; transform: translateY(100%); transition: transform .45s var(--ease-out);
 }
 .notes-drawer.is-open { transform: none; }
+.notes-drawer[lang="ka"] h2 { text-transform: none; letter-spacing: .04em; }
 .notes-drawer h2 { margin: 0 0 12px; font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(233, 235, 238, .55); }
 .notes-drawer p, .notes-drawer li { margin: 0 0 10px; }
 

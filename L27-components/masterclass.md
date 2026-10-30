@@ -36,7 +36,7 @@ ACTION
 Build the static home page and menu from components:
 Header, Hero, Section (title + children), CategoryChips, DishCard, DishGrid, Footer.
 - DishGrid maps the dishes with key={dish.id}.
-- DishCard: photo, name, price in ₾, description,
+- DishCard: photo, name, price in $, description,
   "Off the menu today" when isAvailable is false.
 - "Today's favourites" (3 dishes), then the whole menu.
 No state and no effects yet: the buttons do nothing.
@@ -55,7 +55,7 @@ It must pass npm run build.
 The Copy button on slide 41 copies exactly this:
 
 ```text
-You're a senior React developer writing for beginners. Create a Vite + React 19 + TypeScript + Tailwind 4 app for Le Bistro, a French restaurant: the dishes are in the attached data files, the photos at https://srmsapi.stepacademy.ge + imageUrl. Build the static home page and menu from Header, Hero, Section (with children), CategoryChips, DishCard, DishGrid (map with key={dish.id}) and Footer: prices in ₾, an "Off the menu today" badge, 3 favourites, no state yet. Answer with the component tree, then every file in full with its path, then the commands. Keep it simple enough for first-week students, and make sure npm run build passes.
+You're a senior React developer writing for beginners. Create a Vite + React 19 + TypeScript + Tailwind 4 app for Le Bistro, a French restaurant: the dishes are in the attached data files, the photos at https://srmsapi.stepacademy.ge + imageUrl. Build the static home page and menu from Header, Hero, Section (with children), CategoryChips, DishCard, DishGrid (map with key={dish.id}) and Footer: prices in $, an "Off the menu today" badge, 3 favourites, no state yet. Answer with the component tree, then every file in full with its path, then the commands. Keep it simple enough for first-week students, and make sure npm run build passes.
 ```
 
 ## Check the answer with today's knowledge

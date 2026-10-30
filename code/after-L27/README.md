@@ -9,7 +9,7 @@ Lecture: [`../../L27-components/`](../../L27-components/guide.md).
 - `Header`, `Hero`, `Footer`, `Section` (with `children`)
 - `CategoryChips` (static for now), `DishCard` (one dish as props), `DishGrid` (`map` + `key`)
 - `data/dishes.ts` (12 real dishes from the API, Bouillabaisse off the menu), `data/categories.ts`
-- `lib/format.ts` (prices in lari), `lib/images.ts` (where the photos live)
+- `lib/format.ts` (prices in dollars), `lib/images.ts` (where the photos live)
 
 ## Run it
 

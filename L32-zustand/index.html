@@ -6,9 +6,10 @@
 <title>Le garde-manger · L32</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../_shared/deck.css">
-<link rel="stylesheet" href="../track.css">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
 <style>
 /* ---------- L32 only ---------- */
 .sofar { display: flex; align-items: center; gap: 12px; margin-top: 18px; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
@@ -31,7 +32,7 @@
 .rcnt { position: absolute; top: 8px; right: 8px; z-index: 2; min-width: 32px; text-align: center; padding: 5px 8px; border-radius: 999px; background: rgba(46, 42, 38, .8); color: #fff; font: 700 14px/1 var(--f-mono); }
 .bd__head .rcnt { position: static; margin-left: 12px; }
 .is-render { animation: rflash .9s ease; }
-@keyframes rflash { 0% { box-shadow: 0 0 0 5px #f3cd83; background: #fbe9c2; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes rflash { 0% { box-shadow: 0 0 0 5px var(--gold); background: #fbe9c2; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .bd__side { display: flex; flex-direction: column; gap: 16px; }
 .bigcount { padding: 22px 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); border-left: 5px solid var(--wine); }
 .bigcount b { display: block; font: 700 96px/1 var(--f-mono); color: var(--wine); }
@@ -40,8 +41,8 @@
 .bd__side .row { flex-wrap: wrap; }
 .seg.is-modes button { font-size: 16px; padding: 12px 14px; }
 
-.state { background: #1d1816; color: #e9dcc8; border-radius: 12px; padding: 16px 20px; font: 500 18px/1.55 var(--f-mono); white-space: pre; box-shadow: var(--shadow-1); overflow: hidden; }
-.state b { color: #f3cd83; font-weight: 600; }
+.state { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 16px 20px; font: 500 18px/1.55 var(--f-mono); white-space: pre; box-shadow: var(--shadow-1); overflow: hidden; }
+.state b { color: var(--gold); font-weight: 600; }
 .state .k { color: #9c8f84; }
 .mini { background: #f6f1e7; border-radius: 12px; box-shadow: var(--shadow-2); overflow: hidden; min-width: 0; }
 .mini__head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #efe7d8; font: 600 24px/1 var(--f-display); color: #5c1a23; }
@@ -57,11 +58,11 @@
 .stor .node.is-quiet { opacity: .5; }
 
 /* localStorage panel */
-.lsp { background: #1d1816; color: #e8dccb; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-2); font: 500 18px/1.5 var(--f-mono); }
+.lsp { background: var(--code-bg); color: #e8dccb; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-2); font: 500 18px/1.5 var(--f-mono); }
 .lsp__head { display: flex; gap: 14px; padding: 10px 16px; background: #2a2320; font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #9c8f84; }
-.lsp__head b { color: #f3cd83; }
+.lsp__head b { color: var(--gold); }
 .lsp__row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; padding: 14px 16px; border-top: 1px solid rgba(255, 255, 255, .06); white-space: pre-wrap; word-break: break-word; }
-.lsp__row .k { color: #f3cd83; }
+.lsp__row .k { color: var(--gold); }
 .lsp__row .v { color: #b9d89a; min-height: 92px; }
 .lsp__row.is-gone .v { color: #ffb4a8; }
 .pers { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 36px; align-items: start; margin-top: 22px; }
@@ -152,7 +153,7 @@
     <div class="stack" style="--gap:24px">
       <p class="cover__hello">Bonjour!</p>
       <p class="eyebrow"><b>L32</b> React · lecture 7 · track 6 of 10 · syllabus L34</p>
-      <h1 class="display" style="font-size:150px">Le<br>garde-manger</h1>
+      <h1 class="display">Le<br>garde-<br>manger</h1>
       <p class="lead" style="max-width:930px">The pantry is the cool room behind the kitchen where the stock waits. Any cook walks in, takes the one thing they need and walks out. Nobody carries the whole stock around, and nobody asks the waiters.</p>
       <dl class="cover__meta">
         <div><dt>Theme</dt><dd>Zustand, selectors, persist</dd></div>
@@ -161,10 +162,11 @@
         <div><dt>Length</dt><dd>2 hours · one break</dd></div>
       </dl>
     </div>
-    <div class="plate">
-      <div class="plate__rim"></div>
-      <div class="plate__food"><img src="../_shared/img/dishes/baguette.jpg" alt=""></div>
-      <div class="plate__tag"><small>le garde-manger</small>“a shelf for everything”</div>
+    <div class="l32m">
+      <div class="l32m__photo"><img src="../_shared/img/dishes/baguette.jpg" alt=""></div>
+      <div class="l32m__jar l32m__jar--a"><b>cart</b><span>items · total</span></div>
+      <div class="l32m__jar l32m__jar--b"><b>session</b><span>who is in</span></div>
+      <div class="l32m__jar l32m__jar--c"><b>theme</b><span>light · dark</span></div>
     </div>
   </div>
   <aside class="notes">
@@ -252,17 +254,20 @@
       <p class="lead">Context, <code>useReducer</code>, compound components.</p>
     </div>
     <div class="qa-list">
-      <div class="qa-card" data-step="1"><span class="n">01</span><h3>Who can call <code>useAuth()</code>?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>Any component inside <code>AuthProvider</code>, at any depth. Outside it the hook throws a clear error.</p></div></div>
-      <div class="qa-card" data-step="2"><span class="n">02</span><h3>Why must a reducer be pure?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>The same cart and the same action must always give the same new cart. No fetch, no localStorage. StrictMode runs it twice to catch the ones that aren't.</p></div></div>
-      <div class="qa-card" data-step="3"><span class="n">03</span><h3>Why two contexts and not one?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>Every reader re-renders when its context changes. Two small contexts keep a cart change from waking the session readers. Today we go one step further.</p></div></div>
+      <div class="qa-card" data-step="1"><span class="n">Q1</span><h3>Who can call <code>useAuth()</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Any component inside <code>AuthProvider</code>, at any depth. Outside it the hook throws a clear error.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="n">Q2</span><h3>Why must a reducer be pure?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>The same cart and the same action must always give the same new cart. No fetch, no localStorage. StrictMode runs it twice to catch the ones that aren't.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">Q3</span><h3>Why two contexts and not one?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Every reader re-renders when its context changes. Two small contexts keep a cart change from waking the session readers. Today we go one step further.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">Q4</span><h3>When is context the wrong tool?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>When the value changes often: every reader re-renders on every change. A store lets a component subscribe to just the piece it uses.</p></div></div>
     </div>
   </div>
   <aside class="notes">
     <p><b>Do:</b> Wait for real questions first. If nobody asks, press next for the backup questions, and ask the room before you reveal each answer.</p>
-    <p><b>Why these three:</b> question 3 is today's first problem in one sentence. Leave it open a moment: "one step further" means "what if even a split context re-renders too much?"</p>
+    <p><b>Why these:</b> question 3 is today's first problem in one sentence. Leave it open a moment: "one step further" means "what if even a split context re-renders too much?"</p>
+    <p><b>Question 4</b> is the new one: "when is context the wrong tool?" It names today's problem before the slides do. Context is fine for values that rarely change (the session), and weak for values that change all the time (the cart, typing).</p>
   </aside>
 </section>
 
@@ -736,7 +741,7 @@
   <div class="junk">
     <div class="junk__box">
       <h4>The server · the kitchen's truth</h4>
-      <div class="dishrow" id="jk-server"><span>Bouillabaisse · ₾42</span><span class="tag">available</span></div>
+      <div class="dishrow" id="jk-server"><span>Bouillabaisse · $42</span><span class="tag">available</span></div>
       <div class="junk__btns"><button class="btn is-wine" type="button" id="jk-off"><i data-icon="ban"></i>Kitchen: switch it off</button><button class="btn is-ghost" type="button" id="jk-on"><i data-icon="rotate-ccw"></i>Back on</button></div>
       <div class="counters"><div><b id="jk-req">0</b><span>requests sent</span></div></div>
     </div>
@@ -744,7 +749,7 @@
     <div class="junk__box">
       <h4>Your store · a copy</h4>
       <div class="state" id="jk-state"></div>
-      <div class="dishrow" id="jk-card"><span>Bouillabaisse · ₾42</span><span class="tag">available</span></div>
+      <div class="dishrow" id="jk-card"><span>Bouillabaisse · $42</span><span class="tag">available</span></div>
       <div class="junk__btns"><button class="btn is-wine" type="button" id="jk-load"><i data-icon="download"></i>loadDishes()</button><button class="btn is-ghost" type="button" id="jk-second"><i data-icon="copy"></i>A second page loads it too</button></div>
     </div>
   </div>
@@ -1414,7 +1419,7 @@ It must pass npm run build.</pre></div>
   /* ---------- the junk drawer: server data copied into a client store ---------- */
   var jk = { server: true, copy: null, loading: false, req: 0, at: 0, timer: null };
   function jkRender() {
-    $('jk-server').innerHTML = '<span>Bouillabaisse · ₾42</span><span class="tag' + (jk.server ? '' : ' is-off') + '">' + (jk.server ? 'available' : 'off the menu') + '</span>';
+    $('jk-server').innerHTML = '<span>Bouillabaisse · $42</span><span class="tag' + (jk.server ? '' : ' is-off') + '">' + (jk.server ? 'available' : 'off the menu') + '</span>';
     var age = jk.copy === null ? null : Math.round((Date.now() - jk.at) / 1000);
     $('jk-state').innerHTML = '<span class="k">// the store</span>\ndishes: ' + (jk.copy === null ? '<b>null</b>' : '<b>[25 dishes]</b>') +
       '\nloading: ' + (jk.loading ? '<b>true</b>' : 'false') + '\nerror: null\nloadedAt: ' + (age === null ? '<b>null</b>' : '<b>' + age + ' s ago</b>') +
@@ -1422,7 +1427,7 @@ It must pass npm run build.</pre></div>
     var stale = jk.copy !== null && jk.copy !== jk.server;
     $('jk-card').innerHTML = jk.copy === null
       ? '<span>(nothing loaded yet)</span><span class="tag is-stale">empty</span>'
-      : '<span>Bouillabaisse · ₾42</span><span class="tag' + (stale ? ' is-stale' : '') + '">' + (jk.copy ? 'available' : 'off the menu') + (stale ? ' · stale!' : '') + '</span>';
+      : '<span>Bouillabaisse · $42</span><span class="tag' + (stale ? ' is-stale' : '') + '">' + (jk.copy ? 'available' : 'off the menu') + (stale ? ' · stale!' : '') + '</span>';
     $('jk-req').textContent = jk.req;
   }
   function jkLoad() {

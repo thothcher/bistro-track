@@ -12,7 +12,7 @@ Five React lectures (syllabus v2: L27–L31, from components to context), built 
 |---|---|---|---|---|---|
 | L27 | [Mise en place](L27-components/index.html) | Components, JSX, props, lists and keys | A home page and a menu from components and a data file | v0.1 · a catalog from a data file | 45 |
 | L28 | [À la minute](L28-state/index.html) | `useState`, events, lifting state, derived values | A working cart, a stepper, filter chips, search | v0.2 · cart, filters, search | 44 |
-| L29 | [Le marché](L29-effects/index.html) | `useEffect`, fetching, race conditions, custom hooks, `useRef` | The real menu from the API, skeletons, a debounced search, a cart that survives F5 | v0.3 · real API, saved cart | 45 |
+| L29 | [Le marché](L29-effects/index.html) | `useEffect`, fetching, race conditions, custom hooks, `useRef` | The real menu from the API, skeletons, a debounced search, a cart that survives F5 | v0.3 · real API, saved cart | 47 |
 | L30 | [La maison](L30-routing/index.html) | React Router, params, search params, login, guards | Pages, a page per dish, a login, staff-only doors | v0.4 · pages and a login | 41 |
 | L31 | [Le passe](L31-context/index.html) | Context, `useReducer`, compound components | One cart and one session for the whole site, an FAQ | v0.5 · context and a reducer | 46 |
 
@@ -45,7 +45,7 @@ The shape is the same as above (same blocks, same timings, same files), and `cod
 
 The shape, the timings and the files are the same. What is new:
 
-- **Every deck has its own look.** The decks of the third five share the engine but not the paint: each one has its own colours, fonts, cover and motifs (L37 is a QA lab on graph paper). The shared part is [`_kit/kit.css`](_kit/kit.css) (the components of `track.css`, driven by tokens); each deck adds a `skin.css` that sets the tokens. `track.css` and `_shared/` were not changed.
+- **Every deck has its own look.** From L28 on, the decks share the engine but not the paint: each one has its own colours, fonts, corner radius, photo style, code style, cover, questions slide and motion (L28 blush tickets, L29 market stall, L30 wayfinding, L31 night plum, L32 pantry labels, L37 a QA lab on graph paper); L28–L32 are deliberately calm: flat solid colours, no pattern or glow, motion kept to the entrances and one floating cover object. L27 keeps the original paper-and-wine look, and L33–L36 are the only decks that still do. The shared part is [`_kit/kit.css`](_kit/kit.css) (the components of `track.css`, driven by tokens); each deck adds a `skin.css` that sets the tokens. `track.css` and `_shared/` were not changed.
 - **Demos you work with, and real websites to compare.** Every deck has eight to ten hands-on demos (labs you type into, simulators, sorting and prediction tasks) and a comparison with real websites or projects, with the numbers, the date they were measured and instructions to open the same thing in class. Nothing is copied from those sites: the slides redraw a small version.
 - **`code/after-L36` is the starting point of L37.** The snapshots `code/after-L37/ …` follow. L37 needs Node 22.12, 24 or 26 and newer (the `engines` of Vitest 5), and its CI workflow has not been run on GitHub: push it to a practice repository before class.
 - **L38 is built from `code/after-L37`** and ends at `code/after-L38`. Five of its demos run real React inside the slide (`L38-performance/vendor/perf-lab.js`). Its numbers (renders, kilobytes, milliseconds) were measured on one laptop on 2026-10-22: the guide says how, and what was **not** measured (the time the photos take on a slow network). The staff kitchen page was not called on the live API.
@@ -88,7 +88,7 @@ bistro-track/
   _shared/                the deck engine: deck.js, deck.css, icons, Prism, the break player, Le Bistro data and dish photos
 ```
 
-The second five add the same files in `L32-zustand/ … L36-ui/` (deck, guide, classwork, homework, masterclass), the snapshots `code/after-L32/ … after-L36/`, and the covers `img/covers/L32.jpg … L36.jpg`. The third five do the same from `L37-testing/`, plus a `skin.css` in each deck folder and the shared `_kit/kit.css`.
+The second five add the same files in `L32-zustand/ … L36-ui/` (deck, guide, classwork, homework, masterclass), the snapshots `code/after-L32/ … after-L36/`, and the covers `img/covers/L32.jpg … L36.jpg`. The third five do the same from `L37-testing/`, plus a `skin.css` in each deck folder and the shared `_kit/kit.css`; L28–L32 got a `skin.css` too, later, so their decks no longer load `track.css`.
 
 The folder is self-contained: download or clone it, open `index.html` (or any deck) straight from the file system. No server and no install are needed for the decks; only the code snapshots need `npm install`.
 
