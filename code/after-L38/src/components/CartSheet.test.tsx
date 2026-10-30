@@ -21,8 +21,8 @@ function renderCart() {
 
 function fillCart() {
   const { add } = useCartStore.getState();
-  add(coqAuVin); // ₾32
-  add(frenchOnionSoup); // ₾14.50
+  add(coqAuVin); // $32
+  add(frenchOnionSoup); // $14.50
   add(frenchOnionSoup);
 }
 
@@ -58,7 +58,7 @@ describe("CartSheet", () => {
 
     expect(within(dialog).getByText("Coq au vin")).toBeInTheDocument();
     expect(within(dialog).getByText("French onion soup")).toBeInTheDocument();
-    expect(within(dialog).getByText("₾61")).toBeInTheDocument(); // 32 + 2 × 14.50
+    expect(within(dialog).getByText("$61")).toBeInTheDocument(); // 32 + 2 × 14.50
   });
 
   // The four checks of lecture L36, which took ten minutes by hand and now take a second.
@@ -129,7 +129,7 @@ describe("CartSheet", () => {
     await user.click(within(soupLine).getByRole("button", { name: "One less" }));
 
     expect(within(soupLine).getByRole("status")).toHaveTextContent("1");
-    expect(within(dialog).getByText("₾46.50")).toBeInTheDocument(); // 32 + 14.50
+    expect(within(dialog).getByText("$46.50")).toBeInTheDocument(); // 32 + 14.50
   });
 
   it("removes a line", async () => {

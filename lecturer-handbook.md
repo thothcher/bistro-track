@@ -182,7 +182,7 @@ Further reading: [react.dev/learn](https://react.dev/learn) (the official tutori
 
 **What each lecture adds to Le Bistro.** L37 (syllabus L39) tests: a net of 115 tests, a fake kitchen and a CI workflow. The students' version is v1.1.
 
-**Every deck has its own look, on purpose.** The decks of the third five share the engine (`_shared/`), the track's component styles (through `_kit/kit.css`) and the lecture flow, but each has its own colours, fonts, cover and motifs, so that a lecture is recognised from the other side of the room. The look lives in the deck's `skin.css`; if a slide looks different from L27–L36, that is not a bug.
+**Every deck has its own look, on purpose.** The decks from L28 on (L33–L36 not yet) share the engine (`_shared/`), the track's component styles (through `_kit/kit.css`) and the lecture flow, but each has its own colours, fonts, cover and motifs, so that a lecture is recognised from the other side of the room. The look lives in the deck's `skin.css`; if a slide looks different from L27, that is not a bug. The questions slide differs too: L28 four tickets, L29 three kraft tags, L30 five dropdown rows, L31 a three-message chat, L32 four jars; the speaker notes of each say how to run it.
 
 **Hands-on demos and real websites.** Each deck has eight to ten demos you or the students work with (the guide's "The demos" table says what to do in each) and one or two slides that compare with a real website or project. The numbers on those slides were measured on a given day (the date is on the slide); pages change, so open the real thing before you promise what it shows.
 

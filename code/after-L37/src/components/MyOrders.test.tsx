@@ -44,7 +44,7 @@ describe("MyOrders", () => {
 
     await user.click(screen.getByRole("button", { name: "Show more orders" }));
 
-    await within(list).findByText("₾14.50"); // the fifth order's total: the new page has arrived
+    await within(list).findByText("$14.50"); // the fifth order's total: the new page has arrived
     expect(within(list).getAllByRole("listitem")).toHaveLength(5);
     expect(screen.queryByRole("button", { name: "Show more orders" })).not.toBeInTheDocument();
   });
@@ -57,7 +57,7 @@ describe("MyOrders", () => {
 
     act(() => io.scrollIntoView());
 
-    await within(list).findByText("₾14.50");
+    await within(list).findByText("$14.50");
     expect(within(list).getAllByRole("listitem")).toHaveLength(5);
   });
 
@@ -68,7 +68,7 @@ describe("MyOrders", () => {
     const first = (await screen.findAllByRole("listitem"))[0];
 
     expect(first).toHaveTextContent("DELIVERED");
-    expect(first).toHaveTextContent("₾52.50");
+    expect(first).toHaveTextContent("$52.50");
     expect(first).toHaveTextContent("3 items");
   });
 

@@ -106,7 +106,7 @@ The test never looks inside the component: not its state, not its classes. It fi
 | `getByRole("button", { name: … })` | what it is, and what it is called (its **accessible name**) | the stepper, "Sign in", the dialog "Your order" |
 | `getByLabelText("Email")` | a form field by its label | the login form |
 | `getByPlaceholderText` | the placeholder (a smell: it should have a label) | — |
-| `getByText("₾61")` | text that is not interactive | the total |
+| `getByText("$61")` | text that is not interactive | the total |
 | `getByDisplayValue` | what is typed in a field | — |
 | `getByAltText`, `getByTitle` | an image, a `title` attribute | — |
 | `getByTestId("location")` | last resort: the guest cannot see it | `LocationDisplay`, our own helper |

@@ -1390,8 +1390,8 @@ every failed change, Query v5 syntax only. It must pass npm run build.</pre></di
     function render() {
       var total = CART.reduce(function (s, l) { return s + l[1]; }, 0);
       r('cart').innerHTML = S.cart
-        ? CART.map(function (l) { return '<div class="sd__line"><span>' + l[0] + '</span><i>× 1</i><i>₾' + l[1] + '</i></div>'; }).join('') +
-          '<div class="sd__total"><span>Total</span><b>₾' + total + '</b></div>' +
+        ? CART.map(function (l) { return '<div class="sd__line"><span>' + l[0] + '</span><i>× 1</i><i>$' + l[1] + '</i></div>'; }).join('') +
+          '<div class="sd__total"><span>Total</span><b>$' + total + '</b></div>' +
           '<button type="button" class="fm__btn sd__btn" data-r="send"' + (S.mode === 'mut' && S.pending ? ' disabled' : '') + '>' + (S.mode === 'mut' && S.pending ? 'Sending…' : 'Send to the kitchen') + '</button>'
         : '<p class="small muted">Nothing here yet — the menu is waiting.</p><button type="button" class="fm__ghost" data-r="refill">Refill the cart</button>';
       r('toasts').innerHTML = S.toasts.map(function (t) { return '<div class="sd__toast ' + (t.kind === 'error' ? 'is-error' : '') + '" role="' + (t.kind === 'error' ? 'alert' : 'status') + '">' + esc(t.text) + '</div>'; }).join('');
@@ -1520,7 +1520,7 @@ every failed change, Query v5 syntax only. It must pass npm run build.</pre></di
     function render() {
       r('board').innerHTML = S.orders.map(function (o) {
         var nx = NEXT[o.status];
-        return '<div class="op__card' + (o.flash ? ' is-flash' : '') + '"><span><b>' + esc(o.who) + '</b> · ' + o.items + ' item' + (o.items > 1 ? 's' : '') + '<em class="op__st is-' + o.status.toLowerCase() + '">' + o.status + '</em></span><span class="op__act"><i>₾' + o.total + '</i>' + (nx ? '<button type="button" class="fm__ghost" data-id="' + o.id + '">' + nx[1] + '</button>' : '') + '</span></div>';
+        return '<div class="op__card' + (o.flash ? ' is-flash' : '') + '"><span><b>' + esc(o.who) + '</b> · ' + o.items + ' item' + (o.items > 1 ? 's' : '') + '<em class="op__st is-' + o.status.toLowerCase() + '">' + o.status + '</em></span><span class="op__act"><i>$' + o.total + '</i>' + (nx ? '<button type="button" class="fm__ghost" data-id="' + o.id + '">' + nx[1] + '</button>' : '') + '</span></div>';
       }).join('');
       r('n-wait').textContent = S.wait.toFixed(1); r('n-last').textContent = S.last;
       r('toasts').innerHTML = S.toasts.map(function (t) { return '<div class="sd__toast is-error" role="alert">' + esc(t) + '</div>'; }).join('');
@@ -1566,7 +1566,7 @@ every failed change, Query v5 syntax only. It must pass npm run build.</pre></di
   Deck.onSlide('optimistic', { enter: op2.reset, leave: op2.reset });
 
   /* ---------- 4 · the history: everything at once, or three at a time ---------- */
-  function orderRow(i) { return '<li class="lg__row"><span>Oct ' + (22 - i) + ' · ' + (1 + (i % 3)) + ' item' + (i % 3 ? 's' : '') + '<em>DELIVERED</em></span><i>₾' + (18 + (i * 7) % 60) + '</i></li>'; }
+  function orderRow(i) { return '<li class="lg__row"><span>Oct ' + (22 - i) + ' · ' + (1 + (i % 3)) + ' item' + (i % 3 ? 's' : '') + '<em>DELIVERED</em></span><i>$' + (18 + (i * 7) % 60) + '</i></li>'; }
   function makeHistory(rootId, infinite) {
     var root = $(rootId), TOTAL = infinite ? 14 : 40, SIZE = 3, PAGE_MS = 600, ALL_MS = 2400;
     var S = { pages: 0, fetching: false, obs: true, io: null, req: 0, rows: 0, first: '—', opened: false, timers: [] };

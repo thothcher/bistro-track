@@ -6,9 +6,10 @@
 <title>La Maison · L30</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../_shared/deck.css">
-<link rel="stylesheet" href="../track.css">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
 <style>
 /* ---------- L30 only ---------- */
 .ba { position: relative; height: 640px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-2); }
@@ -67,8 +68,8 @@
 .rrow.is-miss { opacity: .45; }
 .rrow.is-hit { background: color-mix(in srgb, var(--good) 14%, var(--surface)); box-shadow: var(--shadow-2), inset 5px 0 0 var(--good); }
 .rrow.is-hit .res { color: var(--good); }
-.params { background: #1d1816; color: #e9dcc8; border-radius: 12px; padding: 18px 20px; font: 500 20px/1.55 var(--f-mono); white-space: pre; min-height: 160px; }
-.params b { color: #f3cd83; font-weight: 600; }
+.params { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 18px 20px; font: 500 20px/1.55 var(--f-mono); white-space: pre; min-height: 160px; }
+.params b { color: var(--gold); font-weight: 600; }
 .params .s { color: #b9d89a; }
 
 /* a vs Link */
@@ -152,10 +153,17 @@
         <div><dt>Length</dt><dd>2 hours · one break</dd></div>
       </dl>
     </div>
-    <div class="plate">
-      <div class="plate__rim"></div>
-      <div class="plate__food"><img src="../_shared/img/dishes/french-onion-soup.jpg" alt=""></div>
-      <div class="plate__tag"><small>la maison</small>“rooms and doors”</div>
+    <div class="l30m">
+      <div class="l30m__addr"><i></i><span>lebistro.app<b>/maison</b></span></div>
+      <div class="l30m__arch"><img src="../_shared/img/dishes/french-onion-soup.jpg" alt=""></div>
+      <div class="l30m__plate">rooms and doors<b>N° 30</b></div>
+      <ul class="l30m__line">
+        <li class="is-done"><small>L27</small>Components</li>
+        <li class="is-done"><small>L28</small>State</li>
+        <li class="is-done"><small>L29</small>Effects</li>
+        <li class="is-now"><small>L30 · you are here</small>Routing</li>
+        <li><small>L31</small>Context</li>
+      </ul>
     </div>
   </div>
   <aside class="notes">
@@ -223,17 +231,25 @@
     <div class="stack" style="--gap:26px">
       <p class="eyebrow"><b>Apéritif</b> Before we start</p>
       <h2 class="display">Questions from last time?</h2>
-      <p class="lead">Effects, dependencies, cleanups, custom hooks.</p>
+      <p class="lead">Effects, dependencies, cleanups, custom hooks. Click a question to open it.</p>
     </div>
     <div class="qa-list">
       <div class="qa-card" data-step="1"><span class="n">01</span><h3>When does <code>useEffect(fn, [category])</code> run?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>After the first render, and after every render in which <code>category</code> changed.</p></div></div>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">show answer</button><p>After the first render, and after every render in which <code>category</code> changed.</p></div></div>
       <div class="qa-card" data-step="2"><span class="n">02</span><h3>What is a cleanup for?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>To cancel what the effect started: abort a request, clear a timer, remove a listener. It runs before the next effect and at the end.</p></div></div>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">show answer</button><p>To cancel what the effect started: abort a request, clear a timer, remove a listener. It runs before the next effect and at the end.</p></div></div>
       <div class="qa-card" data-step="3"><span class="n">03</span><h3>Do two components calling <code>useApi</code> share data?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>No. Hooks share logic, not state. Each caller gets its own.</p></div></div>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">show answer</button><p>No. Hooks share logic, not state. Each caller gets its own.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">04</span><h3>Why does my effect run twice in development?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">show answer</button><p>StrictMode mounts, unmounts and mounts again on purpose, to prove your cleanup works. In production it runs once.</p></div></div>
+      <div class="qa-card" data-step="5"><span class="n">05</span><h3>What if I leave out the dependency array?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">show answer</button><p>The effect runs after every render. If it also sets state, that is an endless loop.</p></div></div>
     </div>
   </div>
+  <aside class="notes">
+    <p><b>Do:</b> Press next to add a question, click a row to open it, like a dropdown. Five questions, so pick the two the room needs most and skip the rest.</p>
+    <p><b>Questions 4 and 5</b> are the two that every student meets in their first week of effects: the double run in development, and the endless loop from a missing array.</p>
+  </aside>
 </section>
 
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.3">

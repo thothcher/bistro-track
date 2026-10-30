@@ -56,6 +56,12 @@
   var slideHooks = {};
   var presenter = null;
   var startedAt = Date.now();
+  /* labels of the notes drawer and the presenter window; cfg.presenterLang = 'ka' switches them to Georgian */
+  var LABELS = {
+    en: { presenter: 'Presenter view', next: 'Next slide', time: 'Lecture time', step: 'Step', brk: 'Break', prev: 'Prev', nextBtn: 'Next', brkBtn: 'Break', reset: 'Reset lecture timer', end: 'End of deck', idle: 'Not running', left: ' left', noNotes: 'No notes for this slide.', notes: 'Notes' },
+    ka: { presenter: 'წამყვანის ხედი', next: 'შემდეგი სლაიდი', time: 'ლექციის დრო', step: 'ნაბიჯი', brk: 'შესვენება', prev: 'წინა', nextBtn: 'შემდეგი', brkBtn: 'შესვენება', reset: 'ლექციის ტაიმერის განულება', end: 'დასასრული', idle: 'არ მიმდინარეობს', left: ' დარჩა', noNotes: 'ამ სლაიდს შენიშვნები არ აქვს.', notes: 'შენიშვნები' }
+  };
+  function L(k) { var lang = (Deck.cfg && Deck.cfg.presenterLang) || 'en'; return (LABELS[lang] || LABELS.en)[k] || LABELS.en[k]; }
 
   function on(evt, fn) { (handlers[evt] = handlers[evt] || []).push(fn); }
   function onSlide(id, hooks) {
@@ -1012,7 +1018,8 @@
   function renderNotes() {
     if (!notesEl) return;
     var n = $('.notes', Deck.slides[Deck.index]);
-    notesEl.innerHTML = '<h2>Notes / ' + pad(Deck.index + 1) + ' ' + esc(titleOf(Deck.slides[Deck.index])) + '</h2>' + (n ? n.innerHTML : '<p>No notes for this slide.</p>');
+    notesEl.setAttribute('lang', (Deck.cfg && Deck.cfg.presenterLang) || 'en');
+    notesEl.innerHTML = '<h2>' + L('notes') + ' / ' + pad(Deck.index + 1) + ' ' + esc(titleOf(Deck.slides[Deck.index])) + '</h2>' + (n ? n.innerHTML : '<p>' + L('noNotes') + '</p>');
   }
 
   /* ---------- presenter window ---------- */
@@ -1022,7 +1029,9 @@
       if (!presenter) { toast('The popup was blocked. Allow popups for this file to use presenter view.'); return; }
       var d = presenter.document;
       d.open();
-      d.write('<!doctype html><html><head><meta charset="utf-8"><title>Presenter / ' + esc(Deck.cfg.title || '') + '</title><style>' +
+      var ka = Deck.cfg.presenterLang === 'ka';
+      d.write('<!doctype html><html lang="' + (ka ? 'ka' : 'en') + '"><head><meta charset="utf-8"><title>' + L('presenter') + ' / ' + esc(Deck.cfg.title || '') + '</title><style>' +
+        (ka ? 'body,button{font-family:system-ui,"Segoe UI","Noto Sans Georgian",Sylfaen,sans-serif}header,aside small,button{text-transform:none!important;letter-spacing:.03em!important}' : '') +
         'body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#111316;color:#e9ebee;display:grid;grid-template-rows:auto 1fr auto;height:100vh}' +
         'header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#1a1d22;font:600 13px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9aa3ad}' +
         'header b{color:#fff;font-size:22px;letter-spacing:.04em}main{display:grid;grid-template-columns:2fr 1fr;gap:0;min-height:0}' +
@@ -1030,9 +1039,9 @@
         'aside{background:#16191d;padding:22px 24px;display:flex;flex-direction:column;gap:18px}aside small{display:block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7c858f;margin-bottom:6px}' +
         'aside .v{font-size:20px;color:#fff}aside .big{font:600 44px/1 ui-monospace,monospace;color:#fff}footer{display:flex;gap:8px;padding:12px 22px;background:#1a1d22}' +
         'button{font:600 13px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:10px;padding:12px 16px;background:#2a2f36;color:#fff;cursor:pointer}button:hover{background:#3a414a}' +
-        '</style></head><body><header><span>Presenter view</span><b data-p="count"></b><span data-p="clock"></span></header><main><div class="notes"><div class="ph" data-p="phase"></div><h1 data-p="title"></h1><div data-p="notes"></div></div>' +
-        '<aside><div><small>Next slide</small><div class="v" data-p="next"></div></div><div><small>Lecture time</small><div class="big" data-p="elapsed"></div></div><div><small>Step</small><div class="v" data-p="step"></div></div><div><small>Break</small><div class="v" data-p="break"></div></div></aside></main>' +
-        '<footer><button data-a="prev">Prev</button><button data-a="next">Next</button><button data-a="break">Break</button><button data-a="reset">Reset lecture timer</button></footer></body></html>');
+        '</style></head><body><header><span>' + L('presenter') + '</span><b data-p="count"></b><span data-p="clock"></span></header><main><div class="notes"><div class="ph" data-p="phase"></div><h1 data-p="title"></h1><div data-p="notes"></div></div>' +
+        '<aside><div><small>' + L('next') + '</small><div class="v" data-p="next"></div></div><div><small>' + L('time') + '</small><div class="big" data-p="elapsed"></div></div><div><small>' + L('step') + '</small><div class="v" data-p="step"></div></div><div><small>' + L('brk') + '</small><div class="v" data-p="break"></div></div></aside></main>' +
+        '<footer><button data-a="prev">' + L('prev') + '</button><button data-a="next">' + L('nextBtn') + '</button><button data-a="break">' + L('brkBtn') + '</button><button data-a="reset">' + L('reset') + '</button></footer></body></html>');
       d.close();
       d.addEventListener('keydown', onKey);
       d.addEventListener('click', function (e) {
@@ -1053,11 +1062,11 @@
       set('clock', clock());
       set('phase', phases[s.getAttribute('data-phase')] || s.getAttribute('data-phase') || '');
       set('title', titleOf(s));
-      var n = $('.notes', s); set('notes', n ? n.innerHTML : '<p style="color:#7c858f">No notes for this slide.</p>', true);
-      set('next', nx ? pad(Deck.index + 2) + ' ' + titleOf(nx) : 'End of deck');
+      var n = $('.notes', s); set('notes', n ? n.innerHTML : '<p style="color:#7c858f">' + L('noNotes') + '</p>', true);
+      set('next', nx ? pad(Deck.index + 2) + ' ' + titleOf(nx) : L('end'));
       set('elapsed', fmt((Date.now() - startedAt) / 1000));
       set('step', Deck.step + ' / ' + maxStep(s));
-      set('break', Break.running ? fmt(Break.left) + ' left' : 'Not running');
+      set('break', Break.running ? fmt(Break.left) + L('left') : L('idle'));
     } catch (e) { presenter = null; }
   }
 

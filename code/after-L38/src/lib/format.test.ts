@@ -3,10 +3,10 @@ import { formatItems, formatPrice } from "./format";
 
 describe("formatPrice", () => {
   it.each([
-    [32, "₾32"],
-    [14.5, "₾14.50"],
-    [0, "₾0"],
-    [9.999, "₾10.00"],
+    [32, "$32"],
+    [14.5, "$14.50"],
+    [0, "$0"],
+    [9.999, "$10.00"],
   ])("formats %s as %s", (price, expected) => {
     expect(formatPrice(price)).toBe(expected);
   });

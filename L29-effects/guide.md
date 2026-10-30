@@ -1,7 +1,7 @@
 # L29 · Le marché — lecturer guide
 
 **useEffect, useRef and custom hooks: real data.** Le Bistro track, lecture 3 of 5 (syllabus v2: L29, React lecture 4).
-**Deck:** [`index.html`](index.html), 45 slides. **Code:** starts from [`../code/after-L28`](../code/after-L28), ends at [`../code/after-L29`](../code/after-L29).
+**Deck:** [`index.html`](index.html), 47 slides. **Code:** starts from [`../code/after-L28`](../code/after-L28), ends at [`../code/after-L29`](../code/after-L29).
 **Students' sheets:** [`classwork.md`](classwork.md), [`homework.md`](homework.md). **Masterclass script:** [`masterclass.md`](masterclass.md).
 
 ---
@@ -13,7 +13,7 @@
 | **Students learn** | `useEffect` (effect, cleanup, dependencies), fetching with loading / error / empty, CORS and the Vite proxy, StrictMode's double run, race conditions and `AbortController`, custom hooks (`useApi`, `useDebounce`, `useLocalStorage`), `useRef`, "you might not need an effect" |
 | **Le Bistro gets** | The real menu and categories from the API, grey skeleton cards while loading, a debounced search with the 429 message, a cart that survives F5, "/" focuses the search |
 | **Students' project** | v0.3: products from DummyJSON, loading and error states, saved cart, debounced search |
-| **The two problems** | 1. The menu is a typed file; fetching during render loops forever. 2. Slow answers overwrite fast ones, every keystroke is a request, F5 empties the cart |
+| **The two problems** | 1. The menu is a typed file. React draws before the answer arrives, so where does the fetch start? In the body it loops forever, in a click handler nobody clicks. 2. Slow answers overwrite fast ones, every keystroke is a request, F5 empties the cart |
 | **The two answers** | 1. `useEffect` with dependencies. 2. Cleanups and custom hooks |
 | **AI** | Classwork 2 is done with an AI: a CRAFT prompt (Context, Role, Action, Format, Target), then the students check the code. The Masterclass rebuilds Le Bistro after L29 with one prompt |
 
@@ -30,6 +30,26 @@
 ---
 
 ## Learn it first (40 minutes: this is the hardest lecture of the five)
+
+### 0. Before the tool: how data reaches a React page
+
+Teach this before you say "useEffect". Students already know `fetch`, promises, `res.ok` and loading states from L20 (plain JS). The new part is React, not the network:
+
+1. The page opens. React calls `MenuSection()`. There is no answer yet, so `dishes` is `null` and it draws grey cards. **Render 1.**
+2. `fetch()` asks the server: the same fetch as in L20.
+3. The render is already over. A render is a quick calculation and **never waits** for the network. The guest looks at grey cards.
+4. The JSON arrives and we call `setDishes(data)`. In L20 this line was `list.innerHTML = …`; in React, state gets the answer and React draws.
+5. State changed, so React calls `MenuSection()` again. **Render 2**, with the real dishes.
+
+Then the question that leads to the tool: **where in the component does the fetch start?**
+
+| Idea | What happens |
+|---|---|
+| In the component body | Runs on every render. The answer calls setDishes, that renders, that fetches again: an endless loop (slide 11 shows it) |
+| In a click handler (L28) | Works, but only after a click. Right for requests a click causes (login in L30, sending an order). Wrong for data the page needs as soon as it appears |
+| "When the component appears" | What we want, but JSX has no `onAppear`. React's tool for "after you draw, do this" is an **effect** |
+
+Say it like this: *"React draws first, the answer comes later. useEffect is where we start the fetch: after the first drawing, without a click."*
 
 ### 1. Effects are for the outside world
 
@@ -119,12 +139,13 @@ If you only calculate something from props or state (a filtered list, a total), 
 
 ### Check yourself
 
-1. Where does `fetch` go in a component? → inside `useEffect`, never directly in the body.
-2. What does `[]` mean? → run once, after the first render.
-3. Why do I see two requests in development? → StrictMode's double run.
-4. How do you stop an old request? → `AbortController`, aborted in the cleanup.
-5. What is a custom hook? → a `use…` function that calls hooks; it shares logic, not state.
-6. Do you need an effect for the cart total? → No: derive it.
+1. How many times does React draw a list that comes from an API? → at least twice: once with no data (grey cards), once after `setState` with the answer.
+2. Where does `fetch` go in a component? → inside `useEffect` when the screen needs the data as soon as it appears; inside an event handler when a click causes it; never directly in the body.
+3. What does `[]` mean? → run once, after the first render.
+4. Why do I see two requests in development? → StrictMode's double run.
+5. How do you stop an old request? → `AbortController`, aborted in the cleanup.
+6. What is a custom hook? → a `use…` function that calls hooks; it shares logic, not state.
+7. Do you need an effect for the cart total? → No: derive it.
 
 Further reading (react.dev): *Synchronizing with Effects*, *You Might Not Need an Effect*, *Lifecycle of Reactive Effects*, *Reusing Logic with Custom Hooks*, *Referencing Values with Refs*.
 
@@ -136,17 +157,17 @@ Further reading (react.dev): *Synchronizing with Effects*, *You Might Not Need a
 |---|---|---|---|
 | 0:00 | Hello | 1–4 | Greeting, menu, route, the curtain opens on today's result |
 | 0:03 | Questions | 5–6 | Backup questions; two v0.2 demos, then **refresh** (the cart is gone) |
-| 0:11 | Problem 1 | 7–10 | File vs server, the endless fetch loop demo |
-| 0:16 | Solution 1 | 11–19 | useEffect, its life, dependencies, **CORS + proxy (live)**, **Favourites from the API (live)**, four endings, StrictMode |
-| 0:40 | Classwork 1 | 20 | Products from DummyJSON |
-| 0:55 | Break | 21 |  |
-| 1:05 | Problem 2 | 22–25 | The race demo (switch No cleanup / With cleanup), 429 demo |
-| 1:10 | Solution 2 | 26–37 | Cancel + tag, **useApi (live or copy)**, MenuSection, **useLocalStorage (live)**, debounce, useRef, "you might not need an effect" |
-| 1:32 | Classwork 2 with AI | 38 | Students prompt an AI for a saved cart and a debounced search, then check it |
-| 1:47 | Masterclass | 39–41 | One prompt rebuilds Le Bistro after L29: part by part, run and check, the short version |
-| 1:55 | Wrap-up | 42–45 | Recap, flip cards, homework, next problem |
+| 0:11 | Problem 1 | 7–12 | File vs server, **how data reaches the screen** (render → fetch → wait → setState → render again), **where does the fetch go?** (body / click / "when it appears"), the endless fetch loop demo |
+| 0:20 | Solution 1 | 13–21 | useEffect from far away (three parts, one sentence each), **CORS + proxy (live)**, **Favourites from the API (live)**, four endings, then the details: dependencies, the life of an effect, StrictMode |
+| 0:40 | Classwork 1 | 22 | Products from DummyJSON |
+| 0:55 | Break | 23 |  |
+| 1:05 | Problem 2 | 24–27 | The race demo (switch No cleanup / With cleanup), 429 demo |
+| 1:10 | Solution 2 | 28–39 | Cancel + tag, **useApi (live or copy)**, MenuSection, **useLocalStorage (live)**, debounce, useRef, "you might not need an effect" |
+| 1:32 | Classwork 2 with AI | 40 | Students prompt an AI for a saved cart and a debounced search, then check it |
+| 1:47 | Masterclass | 41–43 | One prompt rebuilds Le Bistro after L29: part by part, run and check, the short version |
+| 1:55 | Wrap-up | 44–47 | Recap, flip cards, homework, next problem |
 
-Running late? Skip slides 13 (dependency table: say the rule), 31 (debounce timeline) and 37 (quiz). Copy `useApi.ts` instead of typing it. In the Masterclass, show the parts (slide 39) and the short version (slide 41), and skip the live run.
+Running late? Skip slides 17 (dependency table: say the rule), 33 (debounce timeline) and 39 (quiz). Never skip slides 9–10: they are the bridge from L20 to useEffect. Copy `useApi.ts` instead of typing it. In the Masterclass, show the parts (slide 41) and the short version (slide 43), and skip the live run.
 
 ---
 
@@ -154,13 +175,13 @@ Running late? Skip slides 13 (dependency table: say the rule), 31 (debounce time
 
 From this track on, the second classwork is done with an AI, and the lecture ends with a Masterclass.
 
-**Classwork 2 with AI** (slide 38, 15 minutes). The task is a saved cart and a debounced search, but the students don't type the code: they write a prompt in five parts (**CRAFT**: Context, Role, Action, Format, Target), the AI writes the code, and they check it against "Done when".
+**Classwork 2 with AI** (slide 40, 15 minutes). The task is a saved cart and a debounced search, but the students don't type the code: they write a prompt in five parts (**CRAFT**: Context, Role, Action, Format, Target), the AI writes the code, and they check it against "Done when".
 - Any AI tool works: Claude, ChatGPT, Copilot Chat. Students who have none can pair up.
 - Walk around and ask students to explain one line the AI wrote. Code they can't explain doesn't count.
 - When the answer doesn't work, the next prompt is the exact error message.
 - The template, a sample prompt (blurred on the slide until clicked) and the follow-up prompts for the AI's usual mistakes are in [`classwork.md`](classwork.md).
 
-**Masterclass** (slides 39–41, 8 minutes). One prompt rebuilds Le Bistro as it is after today:
+**Masterclass** (slides 41–43, 8 minutes). One prompt rebuilds Le Bistro as it is after today:
 1. **The prompt, part by part.** Each press opens one part. For each, one sentence: what would the AI do without it?
 2. **Run it, then check it.** Show the answer, then go through the checks on the slide: each one is something from today.
 3. **The short version.** The same five parts as one paragraph; press next and each part lights up in its colour.
@@ -176,11 +197,11 @@ From this track on, the second classwork is done with an AI, and the lecture end
 3. **types.ts**: copy it (Category now has the API's fields; `SearchResponse` is new).
 4. **DishGrid.tsx**: add `DishGridSkeleton` (copy the function).
 5. **Favourites.tsx, first version** (slide 15): move the favourites Section out of App into its own component with `useState` + `useEffect` + `fetch`. Show the request in DevTools.
-6. **hooks/useApi.ts** (slides 26–28): copy or type it. Favourites becomes `const { data, error, loading } = useApi<Dish[]>("/api/v1/enterprise/dishes");`.
-7. **MenuSection.tsx** (slide 29): categories and dishes from `useApi`. Delete `data/dishes.ts` and `data/categories.ts`. Try the race: Main Courses, then Drinks.
-8. **hooks/useLocalStorage.ts** (slide 30): copy or type. In App: `useLocalStorage<CartItem[]>("bistro.cart", [])`. Refresh: the cart stays.
-9. **hooks/useDebounce.ts + search** (slide 32): copy the full MenuSection from `code/after-L29` and walk through the debounce and the 429 message.
-10. **SearchBox.tsx** (slide 33): `useRef` and the "/" shortcut.
+6. **hooks/useApi.ts** (slides 28–30): copy or type it. Favourites becomes `const { data, error, loading } = useApi<Dish[]>("/api/v1/enterprise/dishes");`.
+7. **MenuSection.tsx** (slide 31): categories and dishes from `useApi`. Delete `data/dishes.ts` and `data/categories.ts`. Try the race: Main Courses, then Drinks.
+8. **hooks/useLocalStorage.ts** (slide 32): copy or type. In App: `useLocalStorage<CartItem[]>("bistro.cart", [])`. Refresh: the cart stays.
+9. **hooks/useDebounce.ts + search** (slide 34): copy the full MenuSection from `code/after-L29` and walk through the debounce and the 429 message.
+10. **SearchBox.tsx** (slide 35): `useRef` and the "/" shortcut.
 
 **Checkpoint:** your app equals `code/after-L29`. Commit: `git commit -am "L29: real API, hooks, saved cart"`.
 

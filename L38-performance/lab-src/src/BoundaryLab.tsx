@@ -14,7 +14,7 @@ const MENU: Dish[] = [
 
 // The same function as Le Bistro's lib/format.ts: it does not expect a price that is null
 function formatPrice(price: number) {
-  return Number.isInteger(price) ? `₾${price}` : `₾${price.toFixed(2)}`;
+  return Number.isInteger(price) ? `$${price}` : `$${price.toFixed(2)}`;
 }
 
 function DishCard({ dish }: { dish: Dish }) {

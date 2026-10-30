@@ -20,7 +20,7 @@ function renderMenu(route = "/menu") {
 
 // The names of the dishes on the screen: each card has an <h2> with the dish's name
 const dishNames = () =>
-  screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.replace(/₾.*$/, ""));
+  screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.replace(/\$.*$/, ""));
 
 describe("MenuPage", () => {
   it("shows grey cards while loading, then the dishes", async () => {
@@ -38,7 +38,7 @@ describe("MenuPage", () => {
 
     const soup = (await screen.findByRole("heading", { name: /French onion soup/ })).closest("article")!;
 
-    expect(within(soup).getByText("₾14.50")).toBeInTheDocument();
+    expect(within(soup).getByText("$14.50")).toBeInTheDocument();
   });
 
   it("filters by category and puts the category in the address", async () => {

@@ -12,6 +12,12 @@
 <style>
 /* ---------- L27 only ---------- */
 .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.themes.sites { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.themes.sites code { font-size: 14px; }
+a.theme { color: inherit; text-decoration: none; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+a.theme:hover, a.theme:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-2), 0 0 0 2px var(--wine); outline: none; }
+.theme__go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--wine); }
+.theme__go svg { width: 18px; height: 18px; }
 .theme { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
 .theme svg { width: 34px; height: 34px; color: var(--wine); stroke-width: 1.6; }
 .theme h3 { font: 600 34px/1.05 var(--f-display); margin: 4px 0 0; }
@@ -206,23 +212,21 @@
   </aside>
 </section>
 
-<section class="slide" data-phase="hello" data-title="Your project: a shop of your own">
+<section class="slide" data-phase="hello" data-title="Your project: real sites from IT Step">
   <p class="eyebrow"><b>Your project</b> Starts today, presented at Demo Day</p>
-  <h2 class="h2 mt-s">A shop of your own</h2>
-  <p class="lead mt-s">Pick one theme. The data comes from <b>dummyjson.com</b>: free, no key, and it even has login.</p>
-  <div class="themes">
-    <div class="theme" data-step="1"><i data-icon="clock"></i><h3>Watch boutique</h3><p><code>mens-watches</code> <code>womens-watches</code></p><p>Cart, wishlist, sizes.</p></div>
-    <div class="theme" data-step="1"><i data-icon="sparkles"></i><h3>Beauty bar</h3><p><code>beauty</code> <code>skin-care</code> <code>fragrances</code></p><p>Cart, filters by brand.</p></div>
-    <div class="theme" data-step="1"><i data-icon="house"></i><h3>Furniture house</h3><p><code>furniture</code> <code>home-decoration</code></p><p>Cart, room filters.</p></div>
-    <div class="theme" data-step="1"><i data-icon="smartphone"></i><h3>Tech store</h3><p><code>smartphones</code> <code>laptops</code> <code>tablets</code></p><p>Cart, compare list.</p></div>
-    <div class="theme" data-step="1"><i data-icon="shopping-bag"></i><h3>Fashion street</h3><p><code>tops</code> <code>womens-dresses</code> <code>mens-shoes</code></p><p>Cart, size filter.</p></div>
-    <div class="theme" data-step="1"><i data-icon="chef-hat"></i><h3>Recipe book</h3><p><code>/recipes</code> with cuisine and meal type</p><p>A meal plan instead of a cart.</p></div>
+  <h2 class="h2 mt-s">Real sites, made at IT Step</h2>
+  <p class="lead mt-s">Four live projects. Open them, click around, then pick your own idea. Free data: <b>dummyjson.com</b>, no key.</p>
+  <div class="themes sites">
+    <a class="theme" data-step="1" href="https://trains.stepacademy.ge/" target="_blank" rel="noopener"><i data-icon="train-front"></i><h3>Trains</h3><p>Routes, timetables, tickets.</p><p><code>trains.stepacademy.ge</code></p><span class="theme__go">Open site <i data-icon="arrow-up-right"></i></span></a>
+    <a class="theme" data-step="1" href="https://booking.stepacademy.ge/" target="_blank" rel="noopener"><i data-icon="calendar-check"></i><h3>Booking</h3><p>Pick a date, reserve a place.</p><p><code>booking.stepacademy.ge</code></p><span class="theme__go">Open site <i data-icon="arrow-up-right"></i></span></a>
+    <a class="theme" data-step="1" href="https://shop.stepacademy.ge/" target="_blank" rel="noopener"><i data-icon="shopping-bag"></i><h3>Shop</h3><p>Catalog, cart, checkout.</p><p><code>shop.stepacademy.ge</code></p><span class="theme__go">Open site <i data-icon="arrow-up-right"></i></span></a>
+    <a class="theme" data-step="1" href="https://restaurant.stepacademy.ge/" target="_blank" rel="noopener"><i data-icon="chef-hat"></i><h3>Restaurant</h3><p>Menu, dishes, orders.</p><p><code>restaurant.stepacademy.ge</code></p><span class="theme__go">Open site <i data-icon="arrow-up-right"></i></span></a>
   </div>
-  <div class="callout is-warn mt-m" data-step="2"><i data-icon="ban"></i><div><p class="h4">Not a restaurant.</p><p class="small muted mt-s">Le Bistro is mine, the shop is yours. Another idea or another free API? Show it to me first.</p></div></div>
+  <div class="callout is-warn mt-m" data-step="2"><i data-icon="ban"></i><div><p class="h4">Not a copy of Le Bistro.</p><p class="small muted mt-s">Le Bistro is mine, the project is yours. Another idea or another free API? Show it to me first.</p></div></div>
   <aside class="notes">
-    <p><b>Say:</b> While I build Le Bistro on screen, you build your own shop at home. Same ideas, different products. That way you can't copy my code, you have to understand it.</p>
-    <p><b>Do:</b> Step 1 shows the six themes. Open dummyjson.com/products/category-list in a tab to show where the categories come from.</p>
-    <p><b>If asked:</b> "Can two students take the same theme?" Yes. The code will still differ. "Can I use another API?" Yes, if it is free, has no key, and you show it to me first.</p>
+    <p><b>Say:</b> While I build Le Bistro on screen, you build your own project at home. Same ideas, different product. That way you can't copy my code, you have to understand it.</p>
+    <p><b>Do:</b> Step 1 shows the four sites. Open each in a tab for ten seconds: trains.stepacademy.ge, booking.stepacademy.ge, shop.stepacademy.ge, restaurant.stepacademy.ge.</p>
+    <p><b>If asked:</b> "Can two students take the same idea?" Yes. The code will still differ. "Can I use another API?" Yes, if it is free, has no key, and you show it to me first.</p>
     <p><b>Hand out:</b> the full brief is <code>bistro-track/student-project.md</code>. Put the link in the class chat.</p>
   </aside>
 </section>
@@ -332,7 +336,7 @@
       <div class="ticket">
         <p class="eyebrow">Ticket from the chef</p>
         <h3>Two small changes</h3>
-        <ol><li>Prices in lari: <b>₾32</b>, not 32 GEL.</li><li>Bouillabaisse is <b>off the menu today</b>. Say so on its card.</li></ol>
+        <ol><li>Prices in dollars: <b>$32</b>, not 32 USD.</li><li>Bouillabaisse is <b>off the menu today</b>. Say so on its card.</li></ol>
       </div>
       <div class="cp-tools">
         <button class="btn is-wine" type="button" id="cp-hand"><i data-icon="pencil"></i>Edit 12 copies by hand</button>
@@ -699,7 +703,7 @@
             <article className="card">
               <h3 className="card__title">
                 Coq au Vin
-                <span className="card__price">₾32</span>
+                <span className="card__price">$32</span>
               </h3>
               <p className="card__desc">Chicken braised slowly…</p>
             </article>
@@ -725,11 +729,11 @@
       <p class="eyebrow">Plain JavaScript</p>
       <script type="text/plain" data-lang="tsx">
         function formatPrice(price: number) {
-          return "₾" + price;
+          return "$" + price;
         }
 
-        formatPrice(32);    // "₾32"
-        formatPrice(14.5);  // "₾14.5"
+        formatPrice(32);    // "$32"
+        formatPrice(14.5);  // "$14.5"
       </script>
       <p class="out">One function, <b>different arguments</b>, different results.</p>
     </div>
@@ -866,7 +870,7 @@
   </div>
   <aside class="notes">
     <p><b>Do:</b> Create <code>src/types.ts</code> and type it. Then start DishCard.tsx with the three imports.</p>
-    <p><b>The two helpers:</b> <code>lib/format.ts</code> (formatPrice: 32 → "₾32") and <code>lib/images.ts</code> (the server address of the photos) are three lines each. Copy them from <code>code/after-L27/src/lib/</code>.</p>
+    <p><b>The two helpers:</b> <code>lib/format.ts</code> (formatPrice: 32 → "$32") and <code>lib/images.ts</code> (the server address of the photos) are three lines each. Copy them from <code>code/after-L27/src/lib/</code>.</p>
     <p><b>Say at step 4:</b> <code>{ dish }</code> takes the dish out of the props object. Writing <code>(props)</code> and then <code>props.dish</code> works too, it's just longer.</p>
   </aside>
 </section>
@@ -1189,7 +1193,7 @@ Photos: https://srmsapi.stepacademy.ge + imageUrl</pre></div>
     <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Build the static home page and menu from components:
 Header, Hero, Section (title + children), CategoryChips, DishCard, DishGrid, Footer.
 - DishGrid maps the dishes with key={dish.id}.
-- DishCard: photo, name, price in ₾, description,
+- DishCard: photo, name, price in $, description,
   &quot;Off the menu today&quot; when isAvailable is false.
 - &quot;Today's favourites&quot; (3 dishes), then the whole menu.
 No state and no effects yet: the buttons do nothing.</pre></div>
@@ -1232,7 +1236,7 @@ It must pass npm run build.</pre></div>
   <h2 class="h2 mt-s">The short version</h2>
   <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
     <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-27 · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
-    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners.</span> <span class="p-c">Create a Vite + React 19 + TypeScript + Tailwind 4 app for Le Bistro, a French restaurant: the dishes are in the attached data files, the photos at https://srmsapi.stepacademy.ge + imageUrl.</span> <span class="p-a">Build the static home page and menu from Header, Hero, Section (with children), CategoryChips, DishCard, DishGrid (map with key={dish.id}) and Footer: prices in ₾, an &quot;Off the menu today&quot; badge, 3 favourites, no state yet.</span> <span class="p-f">Answer with the component tree, then every file in full with its path, then the commands.</span> <span class="p-t">Keep it simple enough for first-week students, and make sure npm run build passes.</span></p>
+    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners.</span> <span class="p-c">Create a Vite + React 19 + TypeScript + Tailwind 4 app for Le Bistro, a French restaurant: the dishes are in the attached data files, the photos at https://srmsapi.stepacademy.ge + imageUrl.</span> <span class="p-a">Build the static home page and menu from Header, Hero, Section (with children), CategoryChips, DishCard, DishGrid (map with key={dish.id}) and Footer: prices in $, an &quot;Off the menu today&quot; badge, 3 favourites, no state yet.</span> <span class="p-f">Answer with the component tree, then every file in full with its path, then the commands.</span> <span class="p-t">Keep it simple enough for first-week students, and make sure npm run build passes.</span></p>
     <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
   </div>
   <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form to fill in. Once all five are there, the labels can go: the prompt reads like a message to a colleague.</p></div>
@@ -1363,7 +1367,7 @@ It must pass npm run build.</pre></div>
   function cpCard(i) {
     var d = Track.byId(cpIds[i]), s = cpState[i];
     var off = s.fixed && d.id === 9;
-    var price = s.fixed ? Track.price(d.price) : d.price + ' GEL';
+    var price = s.fixed ? Track.price(d.price) : d.price + ' USD';
     return '<article class="mcard' + (s.mark ? ' is-' + s.mark : '') + '"><div class="mcard__body">' +
       '<span class="file">menu.html · copy ' + String(i + 1).padStart(2, '0') + '</span>' +
       '<div class="mcard__title"><span>' + Track.esc(d.name) + '</span><span class="p">' + price + '</span></div>' +

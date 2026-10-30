@@ -4,7 +4,7 @@ Two classworks, 15 minutes each, on **your own shop**. The second one is done wi
 
 ---
 
-## Classwork 1 · Real products (slide 20)
+## Classwork 1 · Real products (slide 22)
 
 ### Base (everyone)
 
@@ -67,7 +67,7 @@ Category chips from `https://dummyjson.com/products/categories` (a list of `{ sl
 
 ---
 
-## Classwork 2 · Prompt it: search and a saved cart (with AI, slide 38)
+## Classwork 2 · Prompt it: search and a saved cart (with AI, slide 40)
 
 The second classwork is done **with an AI**. You write the prompt, the AI writes the code, and you check it. Any AI tool works: Claude, ChatGPT, Copilot Chat.
 
