@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Courier · Angular services and HttpClient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400..600&family=Epilogue:wght@400..900&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="../_shared/deck.css">
+<style>
+/* Courier: a parcel counter on a warm paper floor. The route is green (the service that carries the data),
+   amber marks the parcel and the answer that arrives, red is an error, blue is the network.
+   Same engine as the Wiring deck (../_shared/deck.css); everything else here is this lecture's own. */
+:root {
+  --bg: #f5f2ea;
+  --surface: #ffffff;
+  --surface-2: #ebe6d9;
+  --ink: #16241e;
+  --ink-2: #4b5b53;
+  --ink-3: #8a9891;
+  --line: #d8d2c2;
+  --accent: #1d7a57;
+  --accent-ink: #ffffff;
+  --accent-on-dark: #f2c04f;
+  --in: #1d7a57;
+  --out: #2a5fa5;
+  --two: #1d7a57;
+  --sig: #7a4fc2;
+  --dir: #b9770e;
+  --cmp: #2a5fa5;
+  --flow: #1d7a57;
+  --good: #1d7a57;
+  --bad: #c63d2f;
+  --warn: #b9770e;
+  --letterbox: #0e1713;
+  --field: #fbfaf6;
+
+  --f-display: "Epilogue", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Azeret Mono", ui-monospace, Consolas, monospace;
+
+  --card-r: 10px;
+  --tag-r: 6px;
+  --btn-r: 8px;
+  --code-r: 12px;
+  --shadow-1: 0 1px 1px rgba(22, 36, 30, .05), 0 2px 8px rgba(22, 36, 30, .06), 0 16px 30px -20px rgba(22, 36, 30, .28);
+  --shadow-2: 0 2px 6px rgba(22, 36, 30, .06), 0 30px 60px -30px rgba(22, 36, 30, .4);
+
+  --code-bg: #14201b;
+  --code-fg: #e9f2ec;
+  --code-dim: #7d9288;
+  --tok-keyword: #8fd3b4;
+  --tok-string: #f5c86b;
+  --tok-fn: #9ec7ff;
+  --tok-tag: #8fd3b4;
+  --tok-attr: #f5c86b;
+  --tok-num: #ffab8c;
+  --tok-punct: #8fa39a;
+  --tok-class: #9ec7ff;
+  --tok-hl: rgba(242, 192, 79, .16);
+  --tok-add: rgba(143, 211, 180, .18);
+  --tok-del: rgba(198, 61, 47, .22);
+  --accent-code: #f2c04f;
+  --code-chip: rgba(22, 36, 30, .07);
+  --code-chip-hover: rgba(22, 36, 30, .13);
+  --code-chip-ink: #16241e;
+  --code-ghost: rgba(22, 36, 30, .04);
+  --code-ghost-hover: rgba(22, 36, 30, .1);
+  --code-blank: rgba(22, 36, 30, .06);
+  --term-fill: #dff3e8;
+  --term-ink: #0d3d2a;
+  --flip-back: #e6f4ee;
+  --flip-back-ink: #16241e;
+}
+.slide { background-color: var(--bg); background-image: linear-gradient(90deg, rgba(29, 122, 87, .045) 1px, transparent 1px); background-size: 48px 100%; }
+.slide.plain { background-image: none; }
+.display, .h1, .h2, .h3 { font-family: var(--f-display); font-weight: 760; letter-spacing: -.02em; }
+.display { font-size: 200px; line-height: .9; font-weight: 800; letter-spacing: -.035em; }
+.h1 { font-size: 96px; line-height: .96; }
+.h2 { font-size: 64px; line-height: 1.02; }
+.h3 { font-size: 42px; line-height: 1.1; }
+.lead { font-size: 32px; line-height: 1.4; }
+.h1 code, .h2 code, .display code, .h3 code { font-size: .74em; padding: .02em .22em; border-radius: 8px; }
+.eyebrow b { font-family: var(--f-mono); font-size: 15px; letter-spacing: .08em; background: var(--accent); color: #fff; padding: 6px 10px; border-radius: 5px; }
+.hd { display: flex; flex-direction: column; gap: 14px; }
+.pn { font: 500 14px/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; }
+.small { font-size: 22px; }
+.k { font: 600 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+
+/* the route on the cover and the summary: five stops, one courier */
+.cr-path { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: start; margin: 24px 0 0; }
+.cr-path::before { content: ""; position: absolute; left: 60px; right: 60px; top: 30px; height: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 24px); }
+.cr-path__stop { position: relative; text-align: center; padding: 0 10px; }
+.cr-path__dot { position: relative; z-index: 1; width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--accent); color: var(--accent); }
+.cr-path__dot i { width: 28px; height: 28px; }
+.cr-path__stop.is-db .cr-path__dot { border-color: var(--sig); color: var(--sig); }
+.cr-path__stop.is-net .cr-path__dot { border-color: var(--out); color: var(--out); }
+.cr-path__stop.is-now .cr-path__dot { background: var(--accent-on-dark); border-color: var(--accent-on-dark); color: var(--ink); }
+.cr-path__name { font: 800 22px/1.15 var(--f-body); margin: 0 0 4px; }
+.cr-path__sub { font: 500 16px/1.35 var(--f-body); color: var(--ink-2); margin: 0; }
+.cr-parcel { position: absolute; top: 14px; left: 60px; width: 30px; height: 30px; border-radius: 6px; background: var(--accent-on-dark); box-shadow: var(--shadow-1); animation: crRide 6s linear infinite; }
+@keyframes crRide { 0% { left: 60px; } 45% { left: calc(100% - 120px); } 55% { left: calc(100% - 120px); } 100% { left: 60px; } }
+@media (prefers-reduced-motion: reduce) { .cr-parcel { animation: none; } }
+
+/* cover */
+.cover { display: flex; flex-direction: column; justify-content: center; gap: 40px; flex: 1; }
+.cover__top { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 60px; align-items: end; }
+.cover-meta { display: flex; gap: 40px; margin: 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 500 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.cover-meta dd { margin: 0; font: 700 24px/1.2 var(--f-body); }
+
+/* Q&A */
+.qa { display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 80px; align-items: center; flex: 1; }
+.qa-list { display: flex; flex-direction: column; gap: 16px; }
+.qa-card { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: var(--card-r); padding: 20px 26px; box-shadow: var(--shadow-1); display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 4px 14px; }
+.qa-card .pn { grid-row: span 2; padding-top: 6px; color: var(--accent); }
+.qa-card h3 { margin: 0; font: 800 26px/1.22 var(--f-body); }
+.qa-card .reveal-box { min-height: 0; margin-top: 6px; }
+.qa-card .reveal-box p { font-size: 21px; line-height: 1.42; margin: 0; }
+.qa-card .reveal-box__cover { position: static; display: inline-flex; align-items: center; width: auto; height: 38px; padding: 0 14px; border-radius: 6px; background: var(--surface-2); color: var(--ink); font: 600 14px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.qa-card .reveal-box:not(.is-open) p { display: none; }
+.qa-card .reveal-box.is-open .reveal-box__cover { display: none; }
+
+/* tiers, done-when, takeaways */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-r); padding: 0 0 22px; box-shadow: var(--shadow-1); overflow: hidden; }
+.tier__k { display: flex; justify-content: space-between; gap: 10px; padding: 12px 22px; background: var(--surface-2); font: 700 14px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.tier.base .tier__k { background: var(--accent); color: #fff; }
+.tier h3 { margin: 16px 22px 10px; font: 800 30px/1.15 var(--f-display); }
+.tier ul { margin: 0 22px; padding: 0 0 0 22px; font: 500 21px/1.42 var(--f-body); }
+.tier li { margin-bottom: 8px; }
+.precheck { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding: 18px 24px; background: var(--surface); border: 1px dashed var(--accent); border-radius: var(--card-r); font: 600 22px/1.2 var(--f-body); }
+.precheck .pn { color: var(--accent); }
+.precheck span { display: inline-flex; align-items: center; gap: 8px; }
+.precheck i { width: 22px; height: 22px; color: var(--good); }
+.done-when { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-r); padding: 22px 24px; box-shadow: var(--shadow-1); }
+.done-when .checks { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font: 500 21px/1.35 var(--f-body); }
+.done-when .checks li::before { content: "✓"; color: var(--good); font-weight: 800; margin-right: 10px; }
+.takeaway { background: var(--surface); border-radius: var(--card-r); padding: 22px 26px; box-shadow: var(--shadow-1), inset 6px 0 0 var(--accent-on-dark); }
+.takeaway p:not(.k) { margin: 6px 0 0; font: 500 24px/1.4 var(--f-body); }
+.callout { border-radius: var(--card-r); padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; font: 600 22px/1.4 var(--f-body); }
+.callout.is-warn { background: #fff4df; color: #6b4300; }
+.callout.is-bad { background: #fbe7e4; color: #6e1d14; }
+.callout.is-good { background: #e3f3ea; color: #0d4a2f; }
+.callout i { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+
+/* chips: a list of wishes that the next slides answer */
+.cr-chips { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+.cr-chips .chip { font: 700 26px/1.2 var(--f-body); padding: 16px 22px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: inline-flex; align-items: center; gap: 10px; }
+.cr-chips .chip i { width: 26px; height: 26px; color: var(--accent); }
+.cr-chips .chip.is-answer { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cr-chips .chip.is-answer i { color: var(--accent-on-dark); }
+
+/* code panels */
+.code-left { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 60px; align-items: start; flex: 1; min-height: 0; }
+.code-right { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 60px; align-items: start; flex: 1; min-height: 0; }
+.side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cr-raw { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: var(--code-r); padding: 24px 28px; font: 500 19px/1.6 var(--f-mono); white-space: pre; box-shadow: var(--shadow-2); overflow: hidden; }
+.cr-raw .m { color: var(--tok-keyword); font-weight: 600; }
+.cr-raw .h { color: var(--tok-fn); }
+.cr-raw .s { color: var(--tok-string); }
+.cr-raw .c { color: var(--code-dim); }
+.cr-raw mark { background: var(--tok-hl); color: inherit; border-radius: 4px; padding: 0 3px; }
+
+/* the route: today's stops */
+.route { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; margin-top: 34px; }
+.stop { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-r); padding: 18px 14px 16px; box-shadow: var(--shadow-1); min-width: 0; }
+.stop .t { display: block; font: 600 15px/1 var(--f-mono); color: var(--ink-3); margin-bottom: 12px; }
+.stop b { display: block; font: 800 22px/1.15 var(--f-body); margin-bottom: 6px; }
+.stop span:not(.t) { font: 500 16px/1.3 var(--f-body); color: var(--ink-2); }
+.stop .dot { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); margin-bottom: 14px; }
+.stop.big { border-top: 6px solid var(--accent); }
+.stop.ai { border-top: 6px solid var(--sig); }
+.stop.ai .dot { background: var(--sig); }
+
+/* lab ticket for the AI lab */
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 70px; align-items: center; flex: 1; }
+.lab-ticket { background: var(--surface); border: 2px dashed var(--accent); border-radius: 16px; padding: 32px 36px; box-shadow: var(--shadow-2); display: flex; flex-direction: column; gap: 14px; }
+.lab-ticket__top { display: flex; justify-content: space-between; align-items: center; font: 700 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.lab-ticket h3 { margin: 4px 0 0; font: 800 40px/1.1 var(--f-display); }
+.lab-ticket p { margin: 0; font: 500 22px/1.4 var(--f-body); color: var(--ink-2); }
+.lab-ticket .k { margin-top: 8px; }
+.lab-ticket .checks { margin: 0; padding: 0; list-style: none; font: 600 21px/1.4 var(--f-body); display: flex; flex-direction: column; gap: 8px; }
+.lab-ticket .checks li::before { content: "☐  "; color: var(--accent); }
+.chip { font-family: var(--f-body); }
+.chip.is-accent { background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 999px; font: 700 15px/1 var(--f-mono); }
+
+/* flip cards: what does this do? */
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+.flip { height: 250px; perspective: 1200px; }
+.flip__inner { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2, .8, .3, 1); transform-style: preserve-3d; }
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+.flip__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--card-r); padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.flip__back { transform: rotateY(180deg); background: var(--flip-back); }
+.flip__k { font: 600 14px/1 var(--f-mono); letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+.flip__q { font: 700 22px/1.3 var(--f-body); }
+.flip__face p { margin: 0; font: 500 21px/1.42 var(--f-body); }
+.flip__face code { font-size: .85em; }
+.flip__face .cr-raw { font-size: 16px; padding: 14px 16px; box-shadow: none; }
+
+/* the AI lab prompt box comes from the engine (data-prompt); the review shows bad code and checks */
+.review { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 50px; align-items: start; }
+
+/* ---------- demos (cr- prefix): every lab runs in the page, with recorded API answers ---------- */
+.cr-lab { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: var(--shadow-1); }
+.cr-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 16px; }
+.cr-btn { font: 700 19px/1 var(--f-body); padding: 12px 16px; border-radius: var(--btn-r); border: 1.5px solid var(--accent); background: #fff; color: var(--accent); cursor: pointer; }
+.cr-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.cr-btn:disabled { opacity: .45; cursor: default; }
+.cr-btn.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cr-btn:focus-visible, .cr-input:focus-visible, .cr-select:focus-visible { outline: 3px solid var(--accent-on-dark); outline-offset: 2px; }
+.cr-seg { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 9px; }
+.cr-seg button { border: 0; background: transparent; padding: 10px 14px; border-radius: 6px; font: 700 17px/1 var(--f-body); color: var(--ink-2); cursor: pointer; }
+.cr-seg button.is-on { background: var(--ink); color: var(--bg); }
+.cr-input, .cr-select { font: 600 21px/1 var(--f-mono); padding: 12px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--field); color: var(--ink); min-width: 260px; }
+.cr-out { font: 700 21px/1.4 var(--f-body); margin: 12px 0 0; color: var(--ink); }
+.cr-out.is-bad { color: #8e2418; } .cr-out.is-good { color: #0d5a3a; }
+.cr-read { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 16px 20px; font: 500 18px/1.55 var(--f-mono); white-space: pre-wrap; min-height: 0; }
+.cr-read .g { color: var(--good-code, #8fd3b4); } .cr-read .b { color: #ff9b8c; } .cr-read .h { color: var(--tok-fn); }
+.cr-kick { font: 700 13px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+
+/* DB and shop (problem) */
+.cr-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+.cr-table { width: 100%; border-collapse: collapse; font: 600 20px/1.3 var(--f-body); }
+.cr-table th, .cr-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.cr-table th { font: 700 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.cr-table td.num { font-family: var(--f-mono); font-weight: 600; }
+.cr-table tr.is-new td { background: #fff4df; }
+.cr-cards-title { font: 800 20px/1.2 var(--f-body); margin: 0 0 10px; }
+
+/* nodes and a packet (first look) */
+.cr-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
+.cr-node { position: relative; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 16px 14px; min-height: 130px; box-shadow: var(--shadow-1); transition: border-color .3s, background-color .3s; }
+.cr-node i { width: 30px; height: 30px; color: var(--accent); }
+.cr-node b { display: block; font: 800 22px/1.15 var(--f-body); margin: 8px 0 4px; }
+.cr-node span { font: 500 16px/1.3 var(--f-body); color: var(--ink-2); }
+.cr-node.is-lit { border-color: var(--out); background: #edf3fb; }
+.cr-node.is-ok { border-color: var(--accent); background: #e7f5ee; }
+.cr-node.is-err { border-color: var(--bad); background: #fbe7e4; }
+.cr-net { width: 100%; border-collapse: collapse; font: 600 18px/1.3 var(--f-mono); }
+.cr-net td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.cr-net td.st-ok { color: #0d5a3a; font-weight: 800; } .cr-net td.st-bad { color: #8e2418; font-weight: 800; }
+.cr-net tr.is-new td { background: #edf3fb; }
+
+/* loading screen (first look) */
+.cr-screen { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-height: 400px; }
+.cr-screen__bar { font: 700 15px/1 var(--f-mono); color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; display: flex; justify-content: space-between; }
+.cr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cr-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--field); min-height: 116px; display: flex; flex-direction: column; gap: 6px; }
+.cr-card b { font: 800 19px/1.2 var(--f-body); }
+.cr-card small { font: 500 15px/1.3 var(--f-body); color: var(--ink-2); }
+.cr-card .pr { margin-top: auto; font: 700 17px/1 var(--f-mono); color: var(--accent); }
+.cr-skel { background: linear-gradient(90deg, #ece7da 25%, #f7f4ec 50%, #ece7da 75%) 0 0 / 200% 100%; border-color: transparent; animation: crShim 1.2s linear infinite; }
+@keyframes crShim { to { background-position: -200% 0; } }
+.cr-msg { font: 700 22px/1.3 var(--f-body); padding: 16px 18px; border-radius: 10px; margin-top: 14px; }
+.cr-msg.is-wait { background: #fff4df; color: #6b4300; }
+.cr-msg.is-bad { background: #fbe7e4; color: #6e1d14; }
+
+/* cold observable log, typed data, url builder */
+.cr-log { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 14px 18px; font: 500 17px/1.55 var(--f-mono); min-height: 170px; white-space: pre-wrap; }
+.cr-count { font: 800 46px/1 var(--f-display); color: var(--accent); }
+.cr-count small { display: block; font: 600 15px/1.3 var(--f-mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; margin-top: 6px; }
+.cr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cr-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: 600 19px/1.25 var(--f-body); }
+.cr-list li b { font-family: var(--f-mono); color: var(--accent); font-size: 17px; }
+.cr-lanes { display: flex; flex-direction: column; gap: 10px; }
+.cr-lane { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; font: 700 17px/1 var(--f-mono); color: var(--ink-2); }
+.cr-lane__track { position: relative; height: 34px; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
+.cr-lane__bar { position: absolute; top: 0; height: 100%; left: 0; width: 0; border-radius: 8px; background: var(--out); color: #fff; display: flex; align-items: center; padding: 0 10px; font: 700 15px/1 var(--f-mono); white-space: nowrap; transition: width .2s linear; }
+.cr-lane__bar.is-old { background: #b8c7dc; color: var(--ink); }
+.cr-lane__bar.is-won { background: var(--accent); }
+.cr-lane__bar.is-dead { background: repeating-linear-gradient(45deg, #d9d4c4 0 8px, #efebe0 8px 16px); color: var(--ink-2); text-decoration: line-through; }
+.cr-scale { display: flex; justify-content: space-between; font: 600 14px/1 var(--f-mono); color: var(--ink-3); margin: 6px 0 0 96px; }
+.cr-real { width: 100%; border-collapse: collapse; font: 600 22px/1.35 var(--f-body); }
+.cr-real th, .cr-real td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cr-real th { font: 700 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.cr-real td.num { font-family: var(--f-mono); font-weight: 700; color: var(--accent); }
+.cr-real .fine { font: 500 16px/1.4 var(--f-body); color: var(--ink-2); }
+
+/* the mistakes (solution) */
+.cr-mistakes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mistake { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--bad); border-radius: var(--card-r); padding: 18px 22px; box-shadow: var(--shadow-1); }
+.mistake h4 { margin: 0 0 8px; font: 800 24px/1.2 var(--f-body); }
+.mistake .bad { font: 500 17px/1.45 var(--f-mono); color: #6e1d14; background: #fbe7e4; border-radius: 6px; padding: 8px 10px; margin: 0 0 8px; white-space: pre-wrap; }
+.mistake .good { font: 500 17px/1.45 var(--f-mono); color: #0d4a2f; background: #e3f3ea; border-radius: 6px; padding: 8px 10px; margin: 0; white-space: pre-wrap; }
+.mistake .err { font: 600 19px/1.35 var(--f-body); color: var(--ink-2); margin: 0 0 8px; }
+
+/* dark slide for the thank-you */
+.merci .display { font-size: 200px; }
+.teaser { border-radius: 12px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(242, 192, 79, .5); padding: 24px 28px; }
+.teaser h3 { font: 800 34px/1.2 var(--f-display); margin: 6px 0 8px; color: #fff; }
+.teaser p { margin: 0; font: 500 22px/1.45 var(--f-body); color: var(--on-dark-dim); }
+.teaser .k { color: var(--accent-on-dark); }
+
+/* motion: things step in from below, once */
+@keyframes crIn { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+.slide.is-active > :not(.notes):not([data-step]):not(.bleed):not(.credit) { animation: crIn .55s cubic-bezier(.2, .8, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .slide.is-active > * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide" data-phase="intro" id="cover" data-title="Courier">
+  <div class="cover">
+    <div class="cover__top">
+      <div class="stack" style="--gap:20px">
+        <p class="eyebrow"><b>NG/HTTP</b> Angular, lecture 2</p>
+        <h1 class="display">Courier</h1>
+      </div>
+      <div class="stack" style="--gap:28px;padding-bottom:20px">
+        <p class="lead">The component shows the data. A service asks for it. HttpClient carries the request, and the controls decide what to ask.</p>
+        <dl class="cover-meta"><div><dt>Theme</dt><dd>Services and HttpClient</dd></div><div><dt>Angular</dt><dd>22, standalone, signals</dd></div><div><dt>Length</dt><dd>2 h, one break</dd></div></dl>
+      </div>
+    </div>
+    <div class="cr-path" aria-label="The route of one request, from the database to the screen">
+      <div class="cr-parcel" aria-hidden="true"></div>
+      <div class="cr-path__stop is-db"><div class="cr-path__dot"><i data-icon="database"></i></div><p class="cr-path__name">Database</p><p class="cr-path__sub">rows of products</p></div>
+      <div class="cr-path__stop is-net"><div class="cr-path__dot"><i data-icon="server"></i></div><p class="cr-path__name">Server</p><p class="cr-path__sub">the API answers in JSON</p></div>
+      <div class="cr-path__stop is-net"><div class="cr-path__dot"><i data-icon="send"></i></div><p class="cr-path__name">HttpClient</p><p class="cr-path__sub">sends the request, reads the answer</p></div>
+      <div class="cr-path__stop"><div class="cr-path__dot"><i data-icon="package"></i></div><p class="cr-path__name">Service</p><p class="cr-path__sub">CatalogService: one method per question</p></div>
+      <div class="cr-path__stop is-now"><div class="cr-path__dot"><i data-icon="layout-grid"></i></div><p class="cr-path__name">Screen</p><p class="cr-path__sub">the template reads a signal</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>The whole lecture on one line. Read it from right to left as a request and from left to right as data: the screen asks, the service asks, HttpClient sends, the server reads the database and answers with JSON. Every stop on this line is a file we write today.</p></aside>
+</section>
+
+<section class="slide" data-phase="intro" data-title="Today's route">
+  <div class="hd"><p class="eyebrow"><b>00</b> 120 minutes, one break</p><h2 class="h1">Problem first. Then the tool.</h2></div>
+  <p class="lead mt-m" style="max-width:1400px">Lecture 1 gave us components, binding and signals. Today the data stops living in the file: it comes from the server, and the controls decide what to ask for. Press B when the room needs the break.</p>
+  <div class="route">
+    <div class="stop"><span class="t">5 min</span><i class="dot"></i><b>Q&amp;A</b><span>Binding and signals</span></div>
+    <div class="stop"><span class="t">7 min</span><i class="dot"></i><b>Recap</b><span>Components and services</span></div>
+    <div class="stop"><span class="t">6 min</span><i class="dot"></i><b>Problem</b><span>The data is in the file</span></div>
+    <div class="stop big"><span class="t">22 min</span><i class="dot"></i><b>First look</b><span>Service, HttpClient, waiting</span></div>
+    <div class="stop"><span class="t">15 min</span><i class="dot"></i><b>Classwork</b><span>Move the list to a service</span></div>
+    <div class="stop big"><span class="t">38 min</span><i class="dot"></i><b>Deep dive</b><span>Controls, race, errors</span></div>
+    <div class="stop"><span class="t">7 min</span><i class="dot"></i><b>Summary</b><span>Every hop, out loud</span></div>
+    <div class="stop"><span class="t">3 min</span><i class="dot"></i><b>Homework</b><span>A catalog from the API</span></div>
+    <div class="stop ai"><span class="t">7 min</span><i class="dot"></i><b>AI lab</b><span>Today in one prompt</span></div>
+  </div>
+  <aside class="notes"><p>110 minutes of stations plus one 10-minute break. There is no break slide: press B or the coffee button when the room needs it.</p></aside>
+</section>
+
+<!-- ============================== 02 Q&A ============================== -->
+<section class="slide" data-phase="qa" data-title="Questions from last time">
+  <div class="qa">
+    <div class="stack" style="--gap:26px"><p class="eyebrow"><b>Q/01</b> Before we start</p><h2 class="display" style="font-size:150px">Questions from last time?</h2><p class="lead">Binding, signals and directives. What did not work at home?</p></div>
+    <div class="qa-list">
+      <div class="qa-card" data-step="1"><span class="pn">01</span><h3>Why does my button stay disabled with <code>disabled="false"</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>A plain attribute is set even when its text says false. Bind the property instead: <code>[disabled]="false"</code>.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="pn">02</span><h3>When is <code>model()</code> better than <code>input()</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>When the child writes the value back to the parent, so the parent can use <code>[(value)]</code>. <code>input()</code> only reads.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="pn">03</span><h3>Where did the product list live in lecture 1?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>In a field of the component's class. Fine for five products, and it ships inside the build. We will fix that today.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Wait for real questions first. Reveal the backup questions one by one if the room is quiet. Question 3 is the bridge into the problem.</p></aside>
+</section>
+
+<!-- ============================== 03 RECAP ============================== -->
+<section class="slide" data-phase="recap" data-title="A component owns its data">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>R/01</b> Recap</p><h2 class="h2">A component owns its data</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="catalog.component.ts" data-walk="1:3-6;2:8-11">
+        import { Component } from '@angular/core';
+
+        @Component({
+          selector: 'app-catalog',
+          template: `@for (p of products; track p.id) { <p>{{ p.title }}</p> }`,
+        })
+        export class CatalogComponent {
+          products = [
+            { id: 1, title: 'Coq au vin', price: 18 },
+            { id: 2, title: 'Crème brûlée', price: 7 },
+          ];
+        }
+      </script>
+    </div>
+    <div class="side">
+      <div class="takeaway"><p class="k">Where the data is</p><p>In a field of the class. The template reads it with <code>{{ }}</code> and <code>@for</code>.</p></div>
+      <div class="takeaway"><p class="k">What breaks at scale</p><p>Two products are fine. Two thousand ship in the build, and every price change needs a new deploy.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> where would you put the price of a dish that changes every day? <b>Expect:</b> "in the database". Keep the answer; the problem slide uses it.</p></aside>
+</section>
+
+<section class="slide" data-phase="recap" data-title="A service is a class that components share">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>R/02</b> Recap</p><h2 class="h2">A service is a class the components share</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="cart.service.ts" data-walk="1:1;2:3-4;3:5;4:7-9">
+        import { Injectable } from '@angular/core';
+
+        @Injectable({ providedIn: 'root' })
+        export class CartService {
+          items: string[] = [];
+
+          add(name: string) {
+            this.items.push(name);
+          }
+        }
+      </script>
+    </div>
+    <div class="side">
+      <div class="takeaway"><p class="k">One instance</p><p><code>providedIn: 'root'</code> makes one shared object for the whole app.</p></div>
+      <div class="takeaway"><p class="k">Components ask for it</p><p><code>private cart = inject(CartService);</code> in any component. No constructor parameters needed.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Students already know this. One sentence is enough: the service is the one place for shared logic, and today it will also be the one place that talks to the server.</p></aside>
+</section>
+
+<!-- ============================== 04 PROBLEM ============================== -->
+<section class="slide" data-phase="problem" id="pb" data-title="The shop's data is in the file">
+  <div class="hd"><p class="eyebrow"><b>Problem</b> Change a price in the database. Then look at the shop.</p><h2 class="h2">The shop's data is in the file</h2></div>
+  <div class="cr-two mt-m">
+    <div class="cr-lab">
+      <p class="cr-kick">Database · the real rows</p>
+      <table class="cr-table" id="pb-db-table">
+        <thead><tr><th>Dish</th><th>Price $</th></tr></thead>
+        <tbody id="pb-db"></tbody>
+      </table>
+      <div class="cr-ctl mt-s"><button type="button" class="cr-btn" id="pb-change">Raise the espresso to 4 $</button></div>
+    </div>
+    <div class="cr-lab">
+      <p class="cr-kick">The shop · built from the file</p>
+      <table class="cr-table" id="pb-shop-table">
+        <thead><tr><th>Dish</th><th>Price $</th></tr></thead>
+        <tbody id="pb-shop"></tbody>
+      </table>
+      <div class="cr-ctl mt-s"><button type="button" class="cr-btn" id="pb-reload">Reload the page</button><button type="button" class="cr-btn" id="pb-deploy">Rebuild and deploy</button></div>
+    </div>
+  </div>
+  <p class="cr-out mt-s" id="pb-out">The shop shows the price that was in the file when it was built.</p>
+  <aside class="notes">
+    <p><b>Do:</b> press "Raise the espresso". The database changes. Reload the shop: still 3. Only "Rebuild and deploy" copies the new price in, and that is a whole new release.</p>
+    <p><b>Say:</b> a real shop has thousands of products and prices that change through the day. Shipping them in the file is the wrong place for them. The database is the right place, and the page must ask it.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem" data-title="What would we need?">
+  <div class="hd"><p class="eyebrow"><b>Problem</b> Your turn</p><h2 class="display" style="font-size:132px;color:var(--accent)">What would we need?</h2></div>
+  <div class="cr-chips">
+    <span class="chip" data-step="1" data-fx="pop"><i data-icon="database"></i>Read the rows from the database</span>
+    <span class="chip" data-step="2" data-fx="pop"><i data-icon="search"></i>Ask again when a filter changes</span>
+    <span class="chip" data-step="3" data-fx="pop"><i data-icon="timer"></i>Show a message while we wait</span>
+    <span class="chip" data-step="4" data-fx="pop"><i data-icon="triangle-alert"></i>Show a message when it fails</span>
+    <span class="chip" data-step="5" data-fx="pop"><i data-icon="route"></i>Keep the URLs out of the components</span>
+    <span class="chip is-answer" data-step="6" data-fx="pop"><i data-icon="send"></i>A service that uses HttpClient</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> each chip is a wish the problem slide created. The first five are what the screen needs. The last one is the tool: HttpClient, used from a service.</p></aside>
+</section>
+
+<!-- ============================== 05 FIRST LOOK ============================== -->
+<section class="slide" data-phase="first" id="flow" data-title="Browser, server, database">
+  <div class="hd"><p class="eyebrow"><b>First look</b> One request, from the screen to the rows · press the button</p><h2 class="h2">Browser, server, database</h2></div>
+  <div class="cr-lab mt-m">
+    <div class="cr-ctl"><button type="button" class="cr-btn" id="pf-send"><i data-icon="send"></i>&nbsp;Send GET /products</button><button type="button" class="cr-btn" id="pf-reset">Clear</button></div>
+    <div class="cr-flow">
+      <div class="cr-node" id="pf-n0"><i data-icon="layout-grid"></i><b>Your app</b><span>the browser runs Angular</span></div>
+      <div class="cr-node" id="pf-n1"><i data-icon="send"></i><b>HttpClient</b><span>sends text over HTTP</span></div>
+      <div class="cr-node" id="pf-n2"><i data-icon="server"></i><b>The API</b><span>reads the request, answers JSON</span></div>
+      <div class="cr-node" id="pf-n3"><i data-icon="database"></i><b>Database</b><span>the rows, never sent as SQL</span></div>
+    </div>
+    <p class="cr-kick" style="margin-top:34px">Network · what the browser shows</p>
+    <table class="cr-net"><tbody id="pf-net"><tr><td colspan="4" style="color:var(--ink-3)">nothing sent yet</td></tr></tbody></table>
+    <p class="cr-out" id="pf-out">The browser never talks SQL. The server reads the database and answers with JSON.</p>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> press Send. Watch the request travel right, then the answer come back. Read the network row: the method, the address with its query, the status, the time, the size.</p>
+    <p><b>Say:</b> the recorded time is the real API's answer time on 7 November; it is slow, and the screen must show a waiting state. The row is recorded, so the slide works without internet.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="first" data-title="A request is text: a line, headers, an answer">
+  <div class="code-right">
+    <pre class="cr-raw" aria-label="One HTTP request and its answer, shortened">GET /products?limit=6&amp;skip=0 HTTP/1.1
+Host: dummyjson.com
+Accept: application/json
+<mark>Origin: http://localhost:4200</mark>
+
+<span class="m">HTTP/1.1 200 OK</span>
+Content-Type: application/json; charset=utf-8
+<mark>Access-Control-Allow-Origin: http://localhost:4200</mark>
+
+{"products":[{"id":1,"title":"Essence Mascara …","price":9.99}, …],
+ "total":194,"skip":0,"limit":6}</pre>
+    <div class="side">
+      <div class="takeaway"><p class="k">The line</p><p><b>GET</b> is the verb. The path is <code>/products</code>. <code>?limit=6&amp;skip=0</code> is the query: the controls will write it.</p></div>
+      <div class="takeaway"><p class="k">The headers</p><p>The browser adds <code>Host</code> and <code>Origin</code> itself. The server answers with <code>Access-Control-Allow-Origin</code>: that line decides whether your page may read the answer.</p></div>
+      <div class="takeaway"><p class="k">The body</p><p>JSON, the rows as the server sends them. <code>total: 194</code> is the whole table; we asked for six.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the block is shortened, and it is the real shape of the answer we recorded on 7 November. Point to the query: the server reads only what the URL says. Point to <mark>Origin</mark> and the matching <mark>Access-Control-Allow-Origin</mark>; they are the CORS handshake, explained later.</p></aside>
+</section>
+
+<section class="slide" data-phase="first" data-title="Set up HttpClient once">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>First look</b> Once, at the start of the app</p><h2 class="h2">Set up HttpClient once</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="app.config.ts" data-walk="1:1-2;2:4-6" style="--code-size:15px">
+        import { ApplicationConfig } from '@angular/core';
+        import { provideHttpClient } from '@angular/common/http';
+
+        export const appConfig: ApplicationConfig = {
+          providers: [provideHttpClient()],
+        };
+      </script>
+      <script type="text/plain" data-lang="ts" data-file="main.ts" data-hl="5" style="--code-size:15px">
+        import { bootstrapApplication } from '@angular/platform-browser';
+        import { AppComponent } from './app/app.component';
+        import { appConfig } from './app/app.config';
+
+        bootstrapApplication(AppComponent, appConfig);
+      </script>
+    </div>
+    <div class="side">
+      <div class="takeaway"><p class="k">Standalone</p><p>The providers list is the whole setup. <code>HttpClientModule</code> still exists; we do not need it here.</p></div>
+      <div class="takeaway"><p class="k">Every service</p><p>From now on any service can <code>inject(HttpClient)</code>. You write this line once.</p></div>
+      <div class="takeaway"><p class="k">Optional</p><p><code>withFetch()</code> switches the engine to the browser's <code>fetch</code>. Same code, a different engine.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> if a student pastes <code>HttpClientModule</code> from an old tutorial, point at the providers list: that is the setup we use. This is the only setup step for HTTP in the whole lecture.</p></aside>
+</section>
+
+<section class="slide" data-phase="first" id="svc" data-title="A service asks the question">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>First look</b> The service: one method per question</p><h2 class="h2">CatalogService asks the API</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="catalog.service.ts" data-walk="1:9-11;2:14;3:15-16;4:17" style="--code-size:15px">
+        import { Injectable, inject } from '@angular/core';
+        import { HttpClient, HttpParams } from '@angular/common/http';
+        import { Observable } from 'rxjs';
+        import { map } from 'rxjs/operators';
+        import { Product, ProductsResponse } from './product.model';
+
+        const API = 'https://dummyjson.com';
+
+        @Injectable({ providedIn: 'root' })
+        export class CatalogService {
+          private http = inject(HttpClient);
+
+          getProducts(limit = 6, skip = 0): Observable<Product[]> {
+            const params = new HttpParams().set('limit', limit).set('skip', skip);
+            return this.http
+              .get<ProductsResponse>(`${API}/products`, { params })
+              .pipe(map((res) => res.products));
+          }
+
+          search(q: string): Observable<Product[]> {
+            const params = new HttpParams().set('q', q).set('limit', 6);
+            return this.http
+              .get<ProductsResponse>(`${API}/products/search`, { params })
+              .pipe(map((res) => res.products));
+          }
+
+        }
+      </script>
+    </div>
+    <div class="side">
+      <div class="takeaway"><p class="k">1 · inject</p><p><code>inject(HttpClient)</code>: Angular hands the service its sender. The component never needs it.</p></div>
+      <div class="takeaway"><p class="k">2 · HttpParams</p><p>The query is built from values, so special characters are encoded for us.</p></div>
+      <div class="takeaway"><p class="k">3 · get&lt;T&gt;</p><p>A request that returns an <code>Observable</code>. Nothing is sent yet.</p></div>
+      <div class="takeaway"><p class="k">4 · map</p><p>Keeps the part the screen needs: <code>res.products</code>, not the whole envelope.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the code is the file we compiled for this lecture (Angular 22, strict TypeScript and strict templates). Walk the four numbers. The file has two more methods, <code>getProduct</code> and <code>getCategories</code>, built the same way; the list of products is the one that needs <code>map</code>. Ask: why? <b>Expect:</b> the list comes wrapped in an envelope with <code>total</code> and <code>skip</code>; one product comes as itself.</p></aside>
+</section>
+
+<section class="slide" data-phase="first" id="wait" data-title="The screen while it waits">
+  <div class="hd"><p class="eyebrow"><b>First look</b> Three states, one list · press reload</p><h2 class="h2">The screen while it waits</h2></div>
+  <div class="cr-two mt-m" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+    <div class="cr-lab">
+      <div class="cr-ctl"><button type="button" class="cr-btn" id="pc-reload"><i data-icon="refresh-cw"></i>&nbsp;Reload the list</button><button type="button" class="cr-btn" id="pc-fail">Make it fail</button></div>
+      <div class="cr-screen" id="pc-screen"><div class="cr-screen__bar"><span>shop.app</span><span id="pc-state">waiting</span></div><div class="cr-grid" id="pc-grid"></div><div id="pc-msg"></div></div>
+    </div>
+    <div class="side">
+      <script type="text/plain" data-lang="ng" data-file="catalog.component.html">
+        @if (products().length === 0) {
+          <p>Loading…</p>
+        }
+        @for (p of products(); track p.id) {
+          <article>{{ p.title }} · {{ p.price }} $</article>
+        }
+      </script>
+      <div class="takeaway"><p class="k">What the user sees</p><p>A placeholder while the request runs, then the cards. The same template handles both: the signal changes, the screen follows.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> Reload shows the grey cards, then the six products from the recorded answer (about a second, like the real API). "Make it fail" shows the message that a failed request must show; the template for it comes in the deep dive.</p><p><b>Say:</b> a list that is empty and a list that is still loading look the same in this template. That is a bug we will fix with an explicit state.</p></aside>
+</section>
+
+<section class="slide" data-phase="first" id="cold" data-title="Nothing is sent until someone subscribes">
+  <div class="hd"><p class="eyebrow"><b>First look</b> Call the method. Count the requests.</p><h2 class="h2">Nothing is sent until someone subscribes</h2></div>
+  <div class="cr-two mt-m" style="grid-template-columns:minmax(0,1fr) 380px">
+    <div class="cr-lab">
+      <div class="cr-ctl"><button type="button" class="cr-btn" id="pd-call">Call getProducts()</button><button type="button" class="cr-btn" id="pd-sub" disabled>Subscribe to it</button><button type="button" class="cr-btn" id="pd-sub2" disabled>Subscribe again</button><button type="button" class="cr-btn" id="pd-reset">Reset</button></div>
+      <pre class="cr-log" id="pd-log">Click "Call getProducts()" a few times.</pre>
+    </div>
+    <div class="cr-lab" style="text-align:center">
+      <p class="cr-kick">Requests sent</p>
+      <p class="cr-count" id="pd-count">0<small>to the server</small></p>
+      <p class="cr-out" id="pd-out" style="text-align:left">A call only builds the request. The request leaves when a subscriber listens.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> call the method three times: the count stays 0, the log says the observable was built. Subscribe once: one request. Subscribe again to the same observable: a second request. Nothing was cached.</p>
+    <p><b>Say:</b> HttpClient calls are cold. The request belongs to the subscription, not to the call. This is the same behaviour we checked on the real Angular 22 code in the lab. Next time you see a service method that does nothing, look for a missing <code>subscribe</code> or <code>toSignal</code>.</p>
+  </aside>
+</section>
+
+<!-- ============================== 06 CLASSWORK ============================== -->
+<section class="slide" data-phase="classwork" data-title="Classwork: move the list into a service">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>C/01</b> Classwork, 15 minutes</p><h2 class="h1">Move the list into a service</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="tiers mt-m">
+    <div class="tier base"><div class="tier__k"><span>Part 1</span><span>everyone</span></div><h3>The service</h3>
+      <ul><li>A <code>CatalogService</code> with <code>getProducts()</code>, from the recorded API.</li><li>The component gets it with <code>inject()</code> and reads it with <code>toSignal</code>.</li><li><code>HttpClient</code> appears in no component.</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Part 2</span><span>most of you</span></div><h3>Loading and failure</h3>
+      <ul><li>A <code>loading</code> signal: true before the request, false after it.</li><li><code>catchError</code> sets a message when the request fails.</li><li>The template shows the message, not an empty list.</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>One product page</h3>
+      <ul><li><code>getProduct(id)</code> for <code>/products/:id</code>. Show the title and the price.</li><li>Ask for id 999: show "No product with that id", not a blank page.</li></ul></div>
+  </div>
+  <div class="precheck mt-m"><span class="pn">Done when</span><span><i data-icon="circle-check"></i>Reload shows the list, the console is clean</span><span><i data-icon="circle-check"></i>No <code>HttpClient</code> in a component</span><span><i data-icon="circle-check"></i>A missing product shows a message</span></div>
+  <aside class="notes"><p><b>Walk around.</b> Look for: <code>HttpClient</code> injected into a component, a <code>subscribe</code> with no error branch, a list that goes blank on failure, and the API URL typed in two places. Ask the two who finish first to explain why <code>getProduct</code> maps nothing.</p></aside>
+</section>
+
+<!-- ============================== 07 DEEP DIVE ============================== -->
+<section class="slide v-center" data-phase="deep" id="part2" data-title="Part 2: the controls ask the server">
+  <div class="hd" style="max-width:1400px"><p class="eyebrow"><b>Part 2</b> Deep dive, 38 minutes</p><h2 class="display" style="font-size:200px">The controls ask the server</h2><p class="lead">Typing, choosing, paging. Every control is a question, and the answer on screen must match the last question asked.</p></div>
+  <aside class="notes"><p>Now the screen is more than a list. Three controls, and a race between them. Give the room a moment: the next slides are the core of the lecture.</p></aside>
+</section>
+
+<section class="slide" data-phase="deep" id="typed" data-title="Typed data is a promise, not a check">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> <code>get&lt;Product[]&gt;()</code> tells TypeScript the shape. The server decides the value.</p><h2 class="h2">Typed data is a promise, not a check</h2></div>
+  <div class="cr-lab mt-m">
+    <div class="cr-ctl"><span class="cr-kick" style="margin:0">The server sends the price as</span><div class="cr-seg" id="pe-seg" role="group" aria-label="The price in the answer"><button type="button" class="is-on" data-v="number" aria-pressed="true">a number: 18</button><button type="button" data-v="string" aria-pressed="false">a string: "18.00"</button></div></div>
+    <pre class="cr-read" id="pe-json"></pre>
+    <pre class="cr-read" id="pe-code" style="margin-top:12px"></pre>
+    <p class="cr-out" id="pe-out"></p>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> keep "a number". The total is 19, as expected. Switch to the string: the same code now prints <code>18.001</code>. Nothing failed, nothing was logged.</p>
+    <p><b>Say:</b> <code>get&lt;Product[]&gt;()</code> is a promise you make to TypeScript. The compiler trusts it; the JSON is checked by nobody. For a real app: validate the answer (a schema library such as Zod) or at least narrow it, and never pretend that a generic is a check.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="deep" data-title="The pipeline in one place">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>Deep dive</b> Controls become signals, signals become a stream</p><h2 class="h2">The pipeline, from the search box</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="product-list.component.ts (the results part)" data-walk="1:1;2:5;3:6;4:8-15;5:4,17-18" style="--code-size:15px">
+        query = signal('');
+        error = signal<string | null>(null);
+
+        results = toSignal(
+          toObservable(this.query).pipe(
+            debounceTime(300),
+            distinctUntilChanged(),
+            switchMap((q) =>
+              this.catalog.search(q).pipe(
+                catchError((err: HttpErrorResponse) => {
+                  this.error.set(err.status === 0 ? 'No connection' : `Server said ${err.status}`);
+                  return of([] as Product[]);
+                }),
+              ),
+            ),
+          ),
+          { initialValue: [] as Product[] },
+        );
+      </script>
+    </div>
+    <div class="side">
+      <div class="takeaway"><p class="k">1 · query</p><p>A signal the input writes. The control's only job.</p></div>
+      <div class="takeaway"><p class="k">2 · toObservable</p><p>Turns each change into a stream value, so rxjs operators can act on it.</p></div>
+      <div class="takeaway"><p class="k">3 · debounceTime</p><p>Waits 300 ms of quiet before it passes a value on.</p></div>
+      <div class="takeaway"><p class="k">4 · switchMap</p><p>Starts the newest request and cancels the older one. The inner <code>catchError</code> keeps the stream alive after a failure.</p></div>
+      <div class="takeaway"><p class="k">5 · toSignal</p><p>Gives the template a signal back, and unsubscribes when the component is destroyed.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> this is the file we compiled (Angular 22, strict templates). Walk the operators in order. Ask: what happens if we move <code>catchError</code> to the end of the outer pipe? <b>Expect:</b> one error ends the whole stream, and the search box stops working after the first failure.</p></aside>
+</section>
+
+<section class="slide" id="controls" data-phase="deep" data-title="Every control changes the request">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> Type, choose a category, page through · the URL follows the controls</p><h2 class="h2">Every control changes the request</h2></div>
+  <div class="cr-lab mt-m" data-keys-local>
+    <div class="cr-ctl">
+      <input class="cr-input" id="pu-q" type="search" placeholder="search, e.g. phone" aria-label="Search" autocomplete="off">
+      <select class="cr-select" id="pu-cat" aria-label="Category">
+        <option value="">all categories</option>
+        <option value="smartphones">smartphones</option>
+        <option value="laptops">laptops</option>
+      </select>
+      <button type="button" class="cr-btn" id="pu-prev" aria-label="Previous page">‹ prev</button>
+      <span class="cr-kick" style="margin:0" id="pu-page">page 1</span>
+      <button type="button" class="cr-btn" id="pu-next" aria-label="Next page">next ›</button>
+    </div>
+    <div class="cr-two" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
+      <div>
+        <p class="cr-kick">The request the service sends</p>
+        <pre class="cr-read" id="pu-url"></pre>
+        <p class="cr-out" id="pu-out"></p>
+      </div>
+      <div>
+        <p class="cr-kick">The answer on screen</p>
+        <ul class="cr-list" id="pu-list"></ul>
+        <p class="small muted" id="pu-total" style="margin:10px 0 0;font:600 17px/1.3 var(--f-mono);color:var(--ink-2)"></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> type "phone" and watch the URL change to <code>/products/search?q=phone</code>. Choose laptops: the category endpoint. Clear the box and page: <code>skip</code> moves by six. Paging is for the full list; the recorded pages are the first three.</p>
+    <p><b>Say:</b> the controls never call HTTP. They write a signal. The pipeline turns the signal into one request per change, and the screen follows the last answer. Next slide: how the parameters get into the URL.</p>
+  </aside>
+</section>
+
+<section class="slide" id="params" data-phase="deep" data-title="Build the URL with HttpParams, not with +">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> A search with an ampersand · pick one</p><h2 class="h2">Build the URL with HttpParams, not with +</h2></div>
+  <div class="cr-lab mt-m">
+    <div class="cr-ctl"><div class="cr-seg" id="pg-seg" role="group" aria-label="The search text"><button type="button" class="is-on" data-v="phone" aria-pressed="true">phone</button><button type="button" data-v="a&b" aria-pressed="false">a&amp;b</button><button type="button" data-v="2 in 1 laptop" aria-pressed="false">2 in 1 laptop</button></div></div>
+    <div class="cr-two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div><p class="cr-kick">String glue · <code>'…?q=' + q</code></p><pre class="cr-read" id="pg-glue"></pre></div>
+      <div><p class="cr-kick">HttpParams · <code>.set('q', q)</code></p><pre class="cr-read" id="pg-safe"></pre></div>
+    </div>
+    <p class="cr-out" id="pg-out"></p>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> start with "a&amp;b". The glued URL is cut: the server reads <code>q = "a"</code> and gets a stray parameter <code>b</code>. HttpParams encodes the ampersand as <code>%26</code>, so the server reads the whole phrase. The third preset shows a space: it survives both ways, so only the ampersand breaks.</p>
+    <p><b>Say:</b> the outputs for the HttpParams column come from Angular 22 itself, run in a test harness on 7 November; the glued column is what the browser's own URL parser reads. Build every query with <code>HttpParams</code> or <code>params</code>, never with <code>+</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" id="race" data-phase="deep" data-title="Two answers race; the last to arrive wins">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> The user types p, ph, pho quickly · the answers come back in another order</p><h2 class="h2">Two answers race; the last to arrive wins</h2></div>
+  <div class="cr-lab mt-m">
+    <div class="cr-ctl">
+      <div class="cr-seg" id="ph-seg" role="group" aria-label="Which operator"><button type="button" class="is-on" data-v="merge" aria-pressed="true">mergeMap: keep every answer</button><button type="button" data-v="switch" aria-pressed="false">switchMap: keep the newest</button></div>
+      <button type="button" class="cr-btn" id="ph-type"><i data-icon="refresh-cw"></i>&nbsp;Type it again</button>
+    </div>
+    <div class="cr-lanes" id="ph-lanes"></div>
+    <div class="cr-scale"><span>0 ms</span><span>500 ms</span><span>1000 ms</span></div>
+    <p class="cr-out" id="ph-out"></p>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> press "Type it again" with mergeMap. The bars for <code>p</code>, <code>ph</code> and <code>pho</code> run in parallel; <code>p</code> finishes last at 900 ms, so the screen shows <code>p</code>, the oldest search. Then switchMap: the older bars are struck through the moment the next key arrives, and only <code>pho</code> reaches the screen.</p>
+    <p><b>Say:</b> the response times are the same in both runs; only the operator changed. The network does not order answers. Tested with the real RxJS 7.8 operators on 7 November: mergeMap ends with "p", switchMap with "pho".</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="deep" data-title="Quick check: which operator?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> Searches arrive out of order</p>
+      <h2 class="h1">Which operator shows only the newest search on screen?</h2>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">mergeMap</button>
+        <button class="quiz__opt">concatMap</button>
+        <button class="quiz__opt" data-correct>switchMap</button>
+        <button class="quiz__opt">forkJoin</button>
+      </div>
+      <p class="quiz__explain"><code>switchMap</code> unsubscribes from the previous inner observable when a new value arrives, so an old response cannot reach the screen. <code>mergeMap</code> keeps all of them, <code>concatMap</code> queues them, and <code>forkJoin</code> waits for all searches to finish.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> why not just check the order of the responses by hand? <b>Expect:</b> it works for two requests, then nobody remembers which answer was the last one typed. The operator is the rule.</p></aside>
+</section>
+
+<section class="slide" data-phase="deep" data-title="Real site: how many requests does a search box send?">
+  <div class="hd"><p class="eyebrow"><b>Real websites</b> Measured on 2026-11-07 in Chrome 156 · en.wikipedia.org, search box, the word "angular"</p><h2 class="h2">One search box, seven letters</h2></div>
+  <table class="cr-real mt-m">
+    <thead><tr><th>Typing speed</th><th>Letters typed</th><th>Requests sent</th><th>Cancelled and reported</th></tr></thead>
+    <tbody>
+      <tr><td>one key every 250 ms</td><td class="num">7</td><td class="num">7</td><td class="num">0</td></tr>
+      <tr><td>one key every 40 ms</td><td class="num">7</td><td class="num">2</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway mt-m"><p class="k">What it tells us</p><p>Slow typing sends a request per letter: <code>a</code>, <code>an</code>, <code>ang</code> … <code>angular</code>. Fast typing sends only <code>angu</code> and <code>angular</code>, so the site waits for a pause. That is the job of <code>debounceTime</code> in our pipeline.</p></div>
+  <p class="fine" style="font:500 17px/1.4 var(--f-body);color:var(--ink-2);margin-top:14px">Chromium headless, the real site's live search, 3 seconds of waiting after the last key. The count changes with every visit and with the site's own changes; the date is the measurement.</p>
+  <aside class="notes"><p><b>Do:</b> ask the room: which speed is most of us? Then point at the two rows. The fast row is the debounce, and the slow row is what happens without one.</p><p><b>Say:</b> nothing was cancelled in this run, so the site does not show a cancel. Our code cancels with <code>switchMap</code> and waits with <code>debounceTime</code>: both, not one of them.</p></aside>
+</section>
+
+<section class="slide" id="states" data-phase="deep" data-title="Four states on the screen">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> Press each answer the server could give</p><h2 class="h2">Loading, data, failure: say which one you show</h2></div>
+  <div class="cr-two mt-m" style="grid-template-columns:minmax(0,1fr) 560px">
+    <div class="cr-lab">
+      <div class="cr-ctl">
+        <button type="button" class="cr-btn pi-btn" data-s="ok">Works</button>
+        <button type="button" class="cr-btn pi-btn" data-s="slow">Slow, 3 s</button>
+        <button type="button" class="cr-btn pi-btn" data-s="404">404 not found</button>
+        <button type="button" class="cr-btn pi-btn" data-s="500">500 server error</button>
+        <button type="button" class="cr-btn pi-btn" data-s="offline">No internet</button>
+      </div>
+      <div class="cr-screen" id="pi-screen" style="min-height:330px"></div>
+    </div>
+    <div class="side">
+      <pre class="cr-read" id="pi-code" style="font-size:17px"></pre>
+      <p class="cr-out" id="pi-out"></p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> each button is one answer. "Slow" first shows the waiting state for three seconds, then the list. "404" comes with the server's own message: <code>err.error.message</code>. "No internet" has status 0: the browser never got an answer at all.</p><p><b>Say:</b> a failure is a state the user must see, like the list. A blank screen is the one result we never ship.</p></aside>
+</section>
+
+<section class="slide" data-phase="deep" data-title="Mistakes I see every year">
+  <div class="hd"><p class="eyebrow"><b>Deep dive</b> The four errors from the homework and the AI lab</p><h2 class="h2">Mistakes I see every year</h2></div>
+  <div class="cr-mistakes mt-m">
+    <div class="mistake" data-step="1"><h4>HTTP in the component</h4><div class="bad">constructor(private http: HttpClient) {
+  this.http.get(url).subscribe(…);
+}</div><p class="err">It runs once, in the constructor. The next search never reaches it.</p><div class="good">results = toSignal(this.catalog.search(q$))</div></div>
+    <div class="mistake" data-step="2"><h4>A method nobody subscribes to</h4><div class="bad">this.catalog.getProducts();   // nothing happens</div><p class="err">The method returned an Observable, and no request leaves until someone subscribes.</p><div class="good">products = toSignal(this.catalog.getProducts(), { initialValue: [] })</div></div>
+    <div class="mistake" data-step="3"><h4>A URL glued with +</h4><div class="bad">`…/search?q=${q}&amp;limit=6`   // q = "a&amp;b"</div><p class="err">The server reads q = "a" and a stray parameter named b.</p><div class="good">new HttpParams().set('q', q).set('limit', 6)</div></div>
+    <div class="mistake" data-step="4"><h4><code>any</code> for the answer</h4><div class="bad">this.http.get&lt;any&gt;(url)</div><p class="err">Nothing is checked. A misspelt field shows up later as an empty screen.</p><div class="good">this.http.get&lt;ProductsResponse&gt;(url)</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 1 is the one students bring from their last project: it works once and breaks on the first change. Number 3 is the one that looks fine in English and fails on a real search phrase. Ask: which of the four would a code review catch in one minute?</p></aside>
+</section>
+
+<section class="slide" data-phase="deep" data-title="CORS: the server decides who may read">
+  <div class="code-right">
+    <div class="side">
+      <div class="hd"><p class="eyebrow"><b>Deep dive</b> The browser asks, the server answers</p><h2 class="h2">CORS: who may read the answer</h2></div>
+      <div class="callout is-warn"><i data-icon="shield-check"></i><div>If the console says <b>blocked by CORS</b>, the fix is the server's <code>Access-Control-Allow-Origin</code>, not your Angular code. You cannot turn it off in the browser.</div></div>
+      <div class="takeaway"><p class="k">Our case</p><p>DummyJSON answers with <code>Access-Control-Allow-Origin: http://localhost:4200</code>, the port <code>ng serve</code> uses. For that origin it echoes your address back, so the page may read the answer.</p></div>
+    </div>
+    <div class="side">
+      <pre class="cr-raw" style="font-size:20px">HTTP/1.1 200 OK
+Content-Type: application/json
+<mark>Access-Control-Allow-Origin: http://localhost:4200</mark>
+Vary: Origin</pre>
+      <div class="takeaway"><p class="k">Check it</p><p>Open the Network tab and click the request: the response headers show the line. No line, no read.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the headers are the ones we recorded on 7 November, shortened. Ask: what would change if the page ran on port 4300? <b>Expect:</b> the same error, because the origin no longer matches. Then the server must list the new origin.</p></aside>
+</section>
+
+<!-- ============================== 08 SUMMARY ============================== -->
+<section class="slide" data-phase="summary" data-title="Every hop from the database to the screen">
+  <div class="hd"><p class="eyebrow"><b>Summary</b> Say the route out loud, then check it</p><h2 class="h2">Every hop from the database to the screen</h2></div>
+  <div class="cr-path mt-m" style="margin-top:44px">
+    <div class="cr-parcel" aria-hidden="true" style="animation:none;left:calc(10% + 30px)"></div>
+    <div class="cr-path__stop is-db"><div class="cr-path__dot"><i data-icon="database"></i></div><p class="cr-path__name">Database</p><p class="cr-path__sub">the table of dishes</p></div>
+    <div class="cr-path__stop is-net"><div class="cr-path__dot"><i data-icon="server"></i></div><p class="cr-path__name">Server</p><p class="cr-path__sub">the API reads it, answers JSON</p></div>
+    <div class="cr-path__stop is-net"><div class="cr-path__dot"><i data-icon="send"></i></div><p class="cr-path__name">HttpClient</p><p class="cr-path__sub">provideHttpClient(), GET, params</p></div>
+    <div class="cr-path__stop"><div class="cr-path__dot"><i data-icon="package"></i></div><p class="cr-path__name">Service</p><p class="cr-path__sub">one method per question, map, catchError</p></div>
+    <div class="cr-path__stop is-now"><div class="cr-path__dot"><i data-icon="layout-grid"></i></div><p class="cr-path__name">Screen</p><p class="cr-path__sub">toSignal, @for, a message on failure</p></div>
+  </div>
+  <div class="takeaway mt-m"><p class="k">The rule</p><p>The controls write a signal. The pipeline turns each change into one request, and <code>switchMap</code> makes the newest answer the only one that can reach the screen.</p></div>
+  <aside class="notes"><p><b>Do:</b> ask one student per stop to say what it does, starting from the database. Then ask the room: which stop would you test first? Expect: the service, because it has the rules.</p></aside>
+</section>
+
+<section class="slide" data-phase="summary" data-title="What does this do?">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>Σ/02</b> Summary</p><h2 class="h2">What does this do?</h2></div>
+    <p class="small muted" style="max-width:520px;color:var(--ink-2)">Answer out loud first. Click a card to check.</p>
+  </div>
+  <div class="flips">
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">01</span><script type="text/plain" data-lang="ts">providers: [provideHttpClient()]</script><span class="flip__q"><i data-icon="circle-help"></i>What does this line make possible?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">01 · answer</span><p>Every service in the app can <code>inject(HttpClient)</code>. Written once, in <code>app.config.ts</code>.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">02</span><script type="text/plain" data-lang="ts">this.http.get<Product[]>(url)</script><span class="flip__q"><i data-icon="circle-help"></i>When is the request sent?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">02 · answer</span><p>When someone subscribes. The <code>&lt;T&gt;</code> is a promise to TypeScript, not a check on the JSON.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">03</span><script type="text/plain" data-lang="ts">.pipe(map((res) => res.products))</script><span class="flip__q"><i data-icon="circle-help"></i>What reaches the component?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">03 · answer</span><p>Only the array of products. The envelope with <code>total</code> and <code>skip</code> stays in the service.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">04</span><script type="text/plain" data-lang="ts">switchMap((q) => this.catalog.search(q))</script><span class="flip__q"><i data-icon="circle-help"></i>Which answer reaches the screen?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">04 · answer</span><p>Only the newest one. The request for the older text is cancelled when a new one starts.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">05</span><script type="text/plain" data-lang="ts">new HttpParams().set('q', q)</script><span class="flip__q"><i data-icon="circle-help"></i>What does a <code>&amp;</code> in <code>q</code> become?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">05 · answer</span><p><code>%26</code> in the URL. The server reads one value: the whole phrase, ampersand included.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">06</span><script type="text/plain" data-lang="ts">toSignal(results$, { initialValue: [] })</script><span class="flip__q"><i data-icon="circle-help"></i>Who unsubscribes?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">06 · answer</span><p>Angular does, when the component is destroyed. The template reads the signal like any other.</p></div>
+    </div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> one student reads, one explains, then flip. Card 04 is the one to stress: the race is the bug that looks like a server problem.</p></aside>
+</section>
+
+<section class="slide v-center" data-phase="summary" data-title="Exit question">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>Exit question</b> Answer in one sentence</p>
+      <h2 class="h1">The POST answered with id 195. Is the new product in the database now?</h2>
+      <p class="lead">Ask the API for it, then decide.</p>
+    </div>
+    <div class="cr-lab">
+      <p class="cr-kick">GET /products/195</p>
+      <pre class="cr-read">404 Not Found
+{"message":"Product with id '195' not found"}</pre>
+      <div class="reveal-box mt-m" data-reveal><button class="reveal-box__cover">[ show the answer ]</button><p style="font:600 22px/1.4 var(--f-body)">No. The POST replies as if it saved the item, and DummyJSON keeps nothing. A real API stores it, and the GET would answer 200. Check the answer, not just the status of your save.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> DummyJSON is a fake database for practice: it answers, but it keeps no new rows. Ask the room how they would know that for a real API. Expect: "read it back".</p></aside>
+</section>
+
+<!-- ============================== 09 HOMEWORK ============================== -->
+<section class="slide" data-phase="outro" data-title="Homework: a catalog from the API">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>Homework</b> Your shop, from the API · due before lecture 3</p><h2 class="h1">A catalog from the API</h2></div>
+    <span class="sticker" style="font:700 16px/1 var(--f-mono);background:var(--accent-on-dark);color:var(--ink);padding:10px 14px;border-radius:8px">Live URL required</span>
+  </div>
+  <div class="cr-two mt-m" style="grid-template-columns:minmax(0,1fr) 520px">
+    <div class="tiers" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>Service and list</h3>
+        <ul><li><code>CatalogService</code> with <code>getProducts()</code> and <code>search(q)</code>.</li><li>A list component with <code>toSignal</code>, and a loading message.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>Controls</h3>
+        <ul><li>Search with <code>debounceTime</code>, <code>distinctUntilChanged</code> and <code>switchMap</code>.</li><li>A category select from <code>/products/categories</code>: objects, not strings.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>optional</span></div><h3>A product page</h3>
+        <ul><li><code>/product/:id</code> with <code>getProduct(id)</code>.</li><li>404 and "server down" each show their own message and a Retry.</li></ul></div>
+    </div>
+    <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>Typing fast never shows an old result</li><li>No <code>HttpClient</code> in a component</li><li>Query values built with <code>HttpParams</code></li><li>The console is clean on reload</li><li><code>npm run build</code> passes</li></ul></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the homework is the lecture's list, done for their own shop on DummyJSON. The race test is the one students skip: type fast, then look at the screen for a second.</p></aside>
+</section>
+
+<!-- ============================== 10 AI LAB ============================== -->
+<section class="slide" data-phase="ai" data-title="AI lab: today in one prompt">
+  <div class="lab-grid">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>M/01</b> AI lab, 7 minutes</p>
+      <h2 class="display" style="font-size:150px">Today, in one prompt.</h2>
+      <p class="lead">We built the catalog by hand. Now one prompt builds it, and you review every request it chose.</p>
+      <p class="small muted" style="color:var(--ink-2)">Any coding assistant works: Claude Code, Cursor, Copilot Chat, or a chat model in the browser.</p>
+    </div>
+    <div class="lab-ticket">
+      <div class="lab-ticket__top"><span>LAB · Catalog from the API</span><span class="chip is-accent">7 min</span></div>
+      <h3>Service, search, state</h3>
+      <p>The homework's catalog, built in one go, in Angular 22 with HttpClient, not the code of old tutorials.</p>
+      <span class="k">Done when</span>
+      <ul class="checks">
+        <li>Typing fast never shows an old result</li>
+        <li>Every request is built with <code>HttpParams</code></li>
+        <li>The list shows loading, failure and empty states</li>
+        <li><code>HttpClient</code> is used in the service only</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>Run the prompt before class and keep the answer in the repo. The review slide shows what a vague prompt usually returns; the room compares it with the prompt on the next slide.</p></aside>
+</section>
+
+<section class="slide" data-phase="ai" data-title="AI lab: the prompt">
+  <div class="code-left">
+    <script type="text/plain" data-prompt="Prompt / LAB · Catalog from the API" class="is-sm">
+      CONTEXT
+      Angular 22 app, [[standalone components]], [[TypeScript]] strict.
+      The shop uses the public DummyJSON API: GET /products?limit&skip,
+      GET /products/search?q=, GET /products/category/:slug,
+      GET /products/categories (objects with slug, name, url), GET /products/:id.
+      A [[service]], CatalogService, is the only place that calls HttpClient.
+
+      TASK
+      A product catalog: a search box, a category select and paging.
+
+      CONSTRAINTS
+      - [[provideHttpClient]] in app.config.ts. Every request goes through [[HttpClient]].
+      - Query values are set with [[HttpParams]], never joined with +.
+      - The controls write [[signals]]. The results are one pipeline:
+        [[toObservable]], [[debounceTime]], [[distinctUntilChanged]], [[switchMap]],
+        and back to a signal with [[toSignal]].
+      - Every failure has its own message. Never a blank list.
+      - Answers are typed as the API sends them. No any.
+
+      FORMAT
+      The service first, then the component, then app.config.ts. Each file complete,
+      with its path. A comment only where a line is not obvious.
+    </script>
+    <div class="side">
+      <div class="takeaway"><p class="k">Look for the marked terms</p><p>Each highlighted word is a thing we taught. If the AI uses a term that is not in the room's vocabulary, ask it to explain that line.</p></div>
+      <div class="takeaway"><p class="k">Watch the first constraint</p><p>The AI must not call HttpClient from a component. If it does, the review slide is the next step.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> highlight the terms with the room: each one names a slide from today. Then give the prompt to the AI, and show the answer only after the review slide.</p></aside>
+</section>
+
+<section class="slide" data-phase="ai" data-title="AI lab: review what came back">
+  <div class="review">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>M/03</b> What a vague prompt got back</p>
+      <h2 class="h2">Five problems, one component</h2>
+      <script type="text/plain" data-lang="ts" data-file="products.component.ts (the AI's answer)" data-walk="1:1-4;2:6;3:9-10" style="--code-size:15px">
+        @Component({
+          selector: 'app-products',
+          template: `<li *ngFor="let p of products">{{ p.title }}</li>`,
+        })
+        export class ProductsComponent {
+          products: any[] = [];
+
+          constructor(private http: HttpClient) {
+            this.http
+              .get('https://dummyjson.com/products/search?q=' + this.query)
+              .subscribe((res: any) => (this.products = res.products));
+          }
+        }
+      </script>
+    </div>
+    <div class="done-when" style="margin-top:86px">
+      <p class="k">Find these in the code</p>
+      <ul class="checks">
+        <li><code>*ngFor</code>: the old syntax, and no CommonModule in a standalone component. Use <code>@for</code>.</li>
+        <li><code>any</code> for the products and the answer: nothing is checked.</li>
+        <li><code>this.query</code> is read once, in the constructor: changing the search sends nothing.</li>
+        <li>The URL is joined with <code>+</code>: a <code>&amp;</code> breaks it.</li>
+        <li>HTTP in the component, with no error branch. Move it to a service.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> let the room find the five, then show the answer key. Each one maps to a slide from today: the signal and <code>toSignal</code> for the first, <code>HttpParams</code> for the fourth, the service for the last.</p><p><b>Say:</b> the AI is not wrong on everything. It compiles in the old setup. Our review is the part of the work the AI cannot do for us.</p></aside>
+</section>
+
+<!-- ============================== 11 THANKS ============================== -->
+<section class="slide v-center" data-phase="outro" data-tone="dark" data-title="Thank you">
+  <div class="merci" style="display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:70px;align-items:center;flex:1">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>NG/HTTP</b> Courier</p>
+      <h2 class="display">Thank you.</h2>
+      <p class="lead" style="color:var(--on-dark-dim)">Questions now, or in the class chat. See you at lecture 3.</p>
+    </div>
+    <div class="teaser" data-step="1">
+      <p class="k">Next time</p>
+      <h3>The address bar is the next controls.</h3>
+      <p>Each product gets its own page, with its id in the address. The <code>getProduct(id)</code> we wrote today is the start of it.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> open the homework's live URL and type a slow search. The point of the homework: the screen must not show yesterday's search.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script src="../_shared/vendor/icons.js"></script>
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="../_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="../_shared/vendor/prism/prism-typescript.min.js"></script>
+<script src="../_shared/music/tracks.js"></script>
+<script>
+/* Angular templates for Prism: "ng" is HTML plus bindings, {{ interpolation }}, @if / @for blocks and $event.
+   TypeScript gets the signal APIs highlighted, as in the Wiring deck. */
+(function () {
+  var P = window.Prism;
+  if (!P || !P.languages.markup || !P.languages.typescript) return;
+  var ng = P.languages.ng = P.languages.extend('markup', {});
+  P.languages.insertBefore('inside', 'attr-name', {
+    'bind-two': /\[\([^\s=>\/]+?\)\]/,
+    'bind-in': /\[[^\s=>\/\]]+\]/,
+    'bind-out': /\([^\s=>\/)]+\)/,
+    'ng-ref': /#[\w-]+/
+  }, ng.tag);
+  P.languages.insertBefore('inside', 'punctuation', {
+    'interp': { pattern: /\{\{[\s\S]*?\}\}/, inside: { 'interp-punct': /^\{\{|\}\}$/, rest: P.languages.typescript } },
+    'ng-event': /\$event\b/
+  }, ng.tag.inside['attr-value']);
+  P.languages.insertBefore('ng', 'entity', {
+    'interp': { pattern: /\{\{[\s\S]*?\}\}/, inside: { 'interp-punct': /^\{\{|\}\}$/, rest: P.languages.typescript } },
+    'ng-block': /@(?:else if|if|else|for|empty|switch|case|default|defer|placeholder|loading|let)\b/
+  });
+  P.languages.insertBefore('typescript', 'keyword', {
+    'sig-api': /\b(?:signal|computed|effect|model|input|output|linkedSignal|toSignal|toObservable)(?=\s*(?:\.\s*required\s*)?(?:<[^>]*>)?\s*\()/
+  });
+  P.languages.insertBefore('typescript', 'template-string', {
+    'ng-template': { pattern: /(\btemplate\s*:\s*)`(?:\\[\s\S]|[^\\`])*`/, lookbehind: true, greedy: true, inside: { 'template-punctuation': /^`|`$/, rest: P.languages.ng } }
+  });
+})();
+
+/* Glossary for the AI-lab prompt: "lec" 0 = known before today, 1 = taught today. */
+window.DECK_TERMS = {
+  'standalone components': { lec: 0, when: 'Known', d: 'Components that list their own imports. No NgModule; the default since Angular 19.' },
+  'TypeScript': { lec: 0, when: 'Known', d: 'Typed JavaScript. In strict mode the AI must type the inputs and the answers, and the build fails when they do not match.' },
+  'service': { lec: 0, when: 'Known', d: 'A class marked @Injectable and shared through inject(). providedIn: root gives one instance for the whole app.' },
+  'signals': { lec: 0, when: 'Known', d: 'Values that tell Angular when they change: signal() holds state, () reads it, set() writes it.' },
+  'provideHttpClient': { lec: 1, when: 'Today', d: 'The one line in app.config.ts that makes HttpClient available to every service. It replaces HttpClientModule.' },
+  'HttpClient': { lec: 1, when: 'Today', d: 'The service that sends HTTP requests. get, post, put and delete return Observables: nothing is sent until someone subscribes.' },
+  'HttpParams': { lec: 1, when: 'Today', d: 'Immutable query parameters. It encodes every value, so an & or a space in a search stays inside its value.' },
+  'toObservable': { lec: 1, when: 'Today', d: 'Turns a signal into an Observable, so each change can go through rxjs operators.' },
+  'debounceTime': { lec: 1, when: 'Today', d: 'Waits for a pause (300 ms here) before it passes a value on. It stops one request per letter.' },
+  'distinctUntilChanged': { lec: 1, when: 'Today', d: 'Drops a value equal to the one before it, so the same search is not sent twice in a row.' },
+  'switchMap': { lec: 1, when: 'Today', d: 'Starts the new inner request and unsubscribes from the previous one. Only the newest answer reaches the screen.' },
+  'toSignal': { lec: 1, when: 'Today', d: 'Turns an Observable into a signal for the template, and unsubscribes when the component is destroyed.' }
+};
+</script>
+<script>
+/* recorded answers of dummyjson.com, 2026-11-07, trimmed to the fields the labs show */
+window.FIX = {"products":{"0":{"total":194,"items":[{"id":1,"title":"Essence Mascara Lash Princess","category":"beauty","price":9.99,"rating":2.56,"stock":99},{"id":2,"title":"Eyeshadow Palette with Mirror","category":"beauty","price":19.99,"rating":2.86,"stock":34},{"id":3,"title":"Powder Canister","category":"beauty","price":14.99,"rating":4.64,"stock":89},{"id":4,"title":"Red Lipstick","category":"beauty","price":12.99,"rating":4.36,"stock":91},{"id":5,"title":"Red Nail Polish","category":"beauty","price":8.99,"rating":4.32,"stock":79},{"id":6,"title":"Calvin Klein CK One","category":"fragrances","price":49.99,"rating":4.37,"stock":29}]},"6":{"total":194,"items":[{"id":7,"title":"Chanel Coco Noir Eau De","category":"fragrances","price":129.99,"rating":4.26,"stock":58},{"id":8,"title":"Dior J'adore","category":"fragrances","price":89.99,"rating":3.8,"stock":98},{"id":9,"title":"Dolce Shine Eau de","category":"fragrances","price":69.99,"rating":3.96,"stock":4},{"id":10,"title":"Gucci Bloom Eau de","category":"fragrances","price":79.99,"rating":2.74,"stock":91},{"id":11,"title":"Annibale Colombo Bed","category":"furniture","price":1899.99,"rating":4.77,"stock":88},{"id":12,"title":"Annibale Colombo Sofa","category":"furniture","price":2499.99,"rating":3.92,"stock":60}]},"12":{"total":194,"items":[{"id":13,"title":"Bedside Table African Cherry","category":"furniture","price":299.99,"rating":2.87,"stock":64},{"id":14,"title":"Knoll Saarinen Executive Conference Chair","category":"furniture","price":499.99,"rating":4.88,"stock":26},{"id":15,"title":"Wooden Bathroom Sink With Mirror","category":"furniture","price":799.99,"rating":3.59,"stock":7},{"id":16,"title":"Apple","category":"groceries","price":1.99,"rating":4.19,"stock":8},{"id":17,"title":"Beef Steak","category":"groceries","price":12.99,"rating":4.47,"stock":86},{"id":18,"title":"Cat Food","category":"groceries","price":8.99,"rating":3.13,"stock":46}]}},"search":{"phone":{"total":23,"items":[{"id":101,"title":"Apple AirPods Max Silver","category":"mobile-accessories","price":549.99,"rating":3.47,"stock":59},{"id":104,"title":"Apple iPhone Charger","category":"mobile-accessories","price":19.99,"rating":4.15,"stock":31},{"id":105,"title":"Apple MagSafe Battery Pack","category":"mobile-accessories","price":99.99,"rating":3.62,"stock":1},{"id":107,"title":"Beats Flex Wireless Earphones","category":"mobile-accessories","price":49.99,"rating":4.24,"stock":50},{"id":108,"title":"iPhone 12 Silicone Case with MagSafe Plum","category":"mobile-accessories","price":29.99,"rating":3.62,"stock":69},{"id":110,"title":"Selfie Lamp with iPhone","category":"mobile-accessories","price":14.99,"rating":3.55,"stock":58}]}},"category":{"smartphones":{"total":16,"items":[{"id":121,"title":"iPhone 5s","category":"smartphones","price":199.99,"rating":2.83,"stock":25},{"id":122,"title":"iPhone 6","category":"smartphones","price":299.99,"rating":3.41,"stock":60},{"id":123,"title":"iPhone 13 Pro","category":"smartphones","price":1099.99,"rating":4.12,"stock":56},{"id":124,"title":"iPhone X","category":"smartphones","price":899.99,"rating":2.51,"stock":37},{"id":125,"title":"Oppo A57","category":"smartphones","price":249.99,"rating":3.94,"stock":19},{"id":126,"title":"Oppo F19 Pro Plus","category":"smartphones","price":399.99,"rating":3.51,"stock":78}]},"laptops":{"total":5,"items":[{"id":78,"title":"Apple MacBook Pro 14 Inch Space Grey","category":"laptops","price":1999.99,"rating":3.65,"stock":24},{"id":79,"title":"Asus Zenbook Pro Dual Screen Laptop","category":"laptops","price":1799.99,"rating":3.95,"stock":45},{"id":80,"title":"Huawei Matebook X Pro","category":"laptops","price":1399.99,"rating":4.98,"stock":75},{"id":81,"title":"Lenovo Yoga 920","category":"laptops","price":1099.99,"rating":2.86,"stock":40},{"id":82,"title":"New DELL XPS 13 9300 Laptop","category":"laptops","price":1499.99,"rating":2.67,"stock":74}]}}};
+</script>
+<script src="../_shared/deck.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  Deck.init({
+    code: 'NG/HTTP',
+    lecture: 2,
+    title: 'Courier',
+    footer: 'Angular / Services and HttpClient',
+    breakMinutes: 10,
+    phases: [
+      { id: 'intro', label: 'Intro' }, { id: 'qa', label: 'Q&A' }, { id: 'recap', label: 'Recap' },
+      { id: 'problem', label: 'Problem' }, { id: 'first', label: 'First look' }, { id: 'classwork', label: 'Classwork' },
+      { id: 'deep', label: 'Deep dive' }, { id: 'summary', label: 'Summary' }, { id: 'outro', label: 'Homework' }, { id: 'ai', label: 'AI lab' }
+    ]
+  });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var sleep = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+  var qs = function (o) { return new URLSearchParams(Object.keys(o).map(function (k) { return [k, String(o[k])]; })).toString(); };
+  var out = function (el, text, cls) { el.textContent = text; el.className = 'cr-out' + (cls ? ' ' + cls : ''); };
+
+  /* a row of buttons: one is on; fn gets the button that was picked */
+  function pick(seg, fn) {
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b || !seg.contains(b)) return;
+      $$('button', seg).forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      fn(b);
+    });
+  }
+
+  /* ---------- problem: the database and the shop built from the file ---------- */
+  var DB = [{ name: 'Coq au vin', price: 18 }, { name: 'Crème brûlée', price: 7 }, { name: 'Espresso', price: 3 }];
+  var SHOP = DB.map(function (r) { return { name: r.name, price: r.price }; });
+  var pbChanged = false;
+  function pbRows(list, changedRow) {
+    return list.map(function (r, i) {
+      return '<tr' + (changedRow && changedRow(i) ? ' class="is-new"' : '') + '><td>' + esc(r.name) + '</td><td class="num">' + r.price + '</td></tr>';
+    }).join('');
+  }
+  function pbRender() {
+    $('#pb-db').innerHTML = pbRows(DB, function (i) { return pbChanged && i === 2; });
+    $('#pb-shop').innerHTML = pbRows(SHOP, null);
+    $('#pb-change').textContent = pbChanged ? 'Put the espresso back to 3 $' : 'Raise the espresso to 4 $';
+  }
+  $('#pb-change').addEventListener('click', function () {
+    pbChanged = !pbChanged;
+    DB[2].price = pbChanged ? 4 : 3;
+    pbRender();
+    out($('#pb-out'), 'The database says ' + DB[2].price + ' $. The shop still says ' + SHOP[2].price + ' $: it reads the file it was built from.', 'is-bad');
+  });
+  $('#pb-reload').addEventListener('click', function () {
+    pbRender();
+    out($('#pb-out'), 'Reload: the shop still shows ' + SHOP[2].price + ' $. A reload reads the same file again.', 'is-bad');
+  });
+  $('#pb-deploy').addEventListener('click', function () {
+    SHOP = DB.map(function (r) { return { name: r.name, price: r.price }; });
+    pbRender();
+    out($('#pb-out'), 'Rebuild and deploy: the shop now shows ' + SHOP[2].price + ' $. That was a whole release, and the next change needs another one.', 'is-good');
+  });
+  pbRender();
+
+  /* ---------- first look: browser, server, database ---------- */
+  var flowBusy = false;
+  $('#pf-send').addEventListener('click', async function () {
+    if (flowBusy) return;
+    flowBusy = true;
+    var send = $('#pf-send');
+    send.disabled = true;
+    var n = [0, 1, 2, 3].map(function (i) { return $('#pf-n' + i); });
+    n.forEach(function (x) { x.className = 'cr-node'; });
+    out($('#pf-out'), 'GET leaves the browser for the server.');
+    for (var i = 0; i < 4; i++) { n[i].classList.add('is-lit'); await sleep(350); }
+    n[3].className = 'cr-node is-ok'; await sleep(250);
+    n[2].className = 'cr-node is-ok'; await sleep(200);
+    n[1].className = 'cr-node is-ok'; await sleep(200);
+    n[0].className = 'cr-node is-ok';
+    $('#pf-net').innerHTML = '<tr class="is-new"><td>GET</td><td>/products?limit=6&amp;skip=0</td><td class="st-ok">200 OK</td><td>1.04 s</td><td>9 KB</td></tr>';
+    out($('#pf-out'), 'The answer came back as JSON. The database was read by the server, never by the browser.', 'is-good');
+    send.disabled = false;
+    flowBusy = false;
+  });
+  $('#pf-reset').addEventListener('click', function () {
+    [0, 1, 2, 3].forEach(function (i) { $('#pf-n' + i).className = 'cr-node'; });
+    $('#pf-net').innerHTML = '<tr><td colspan="5" style="color:var(--ink-3)">nothing sent yet</td></tr>';
+    out($('#pf-out'), 'The browser never talks SQL. The server reads the database and answers with JSON.');
+  });
+
+  /* ---------- first look: the waiting screen ---------- */
+  var waitBusy = false;
+  function pcCards(items) {
+    return items.map(function (p) {
+      return '<div class="cr-card"><b>' + esc(p.title) + '</b><small>' + esc(p.category) + '</small><span class="pr">' + p.price + ' $</span></div>';
+    }).join('');
+  }
+  async function pcRun(kind) {
+    if (waitBusy) return;
+    waitBusy = true;
+    $('#pc-state').textContent = 'waiting';
+    $('#pc-grid').innerHTML = '<div class="cr-card cr-skel"></div><div class="cr-card cr-skel"></div><div class="cr-card cr-skel"></div><div class="cr-card cr-skel"></div><div class="cr-card cr-skel"></div><div class="cr-card cr-skel"></div>';
+    $('#pc-msg').innerHTML = '<p class="cr-msg is-wait">Loading…</p>';
+    await sleep(1000);
+    if (kind === 'fail') {
+      $('#pc-state').textContent = 'failed';
+      $('#pc-grid').innerHTML = '';
+      $('#pc-msg').innerHTML = '<p class="cr-msg is-bad">Server said 500. Try again later.</p>';
+    } else {
+      $('#pc-state').textContent = 'data';
+      $('#pc-grid').innerHTML = pcCards(FIX.products[0].items);
+      $('#pc-msg').innerHTML = '';
+    }
+    waitBusy = false;
+  }
+  $('#pc-reload').addEventListener('click', function () { pcRun('ok'); });
+  $('#pc-fail').addEventListener('click', function () { pcRun('fail'); });
+  $('#pc-state').textContent = 'data';
+  $('#pc-grid').innerHTML = pcCards(FIX.products[0].items);
+
+  /* ---------- first look: nothing is sent until someone subscribes ---------- */
+  var COLD = { built: 0, sent: 0, last: 0 };
+  function coldRender() {
+    $('#pd-count').innerHTML = COLD.sent + '<small>to the server</small>';
+    $('#pd-sub').disabled = COLD.last === 0 || COLD.sentLast === COLD.last;
+    $('#pd-sub2').disabled = !COLD.sentLast;
+  }
+  function coldLog(line) {
+    var el = $('#pd-log');
+    el.textContent = (el.textContent.indexOf('Click') === 0 ? '' : el.textContent + '\n') + line;
+  }
+  $('#pd-call').addEventListener('click', function () {
+    COLD.built++;
+    COLD.last = COLD.built;
+    COLD.sentLast = 0;
+    coldLog('getProducts()  → Observable #' + COLD.last + '  (built, nothing sent)');
+    out($('#pd-out'), 'A call only builds the request. Nothing left the browser.');
+    coldRender();
+  });
+  $('#pd-sub').addEventListener('click', function () {
+    if (!COLD.last) return;
+    COLD.sent++;
+    COLD.sentLast = COLD.last;
+    coldLog('subscribe #' + COLD.last + '  → GET /products?limit=6&skip=0  (request ' + COLD.sent + ')');
+    out($('#pd-out'), 'The request left when someone subscribed. The answer goes to that subscriber only.', 'is-good');
+    coldRender();
+  });
+  $('#pd-sub2').addEventListener('click', function () {
+    if (!COLD.sentLast) return;
+    COLD.sent++;
+    coldLog('subscribe again #' + COLD.last + '  → a new GET  (request ' + COLD.sent + ')');
+    out($('#pd-out'), 'The same observable, a second request: nothing is cached. Use toSignal once, not subscribe twice.', 'is-bad');
+    coldRender();
+  });
+  $('#pd-reset').addEventListener('click', function () {
+    COLD.built = 0; COLD.sent = 0; COLD.last = 0; COLD.sentLast = 0;
+    $('#pd-log').textContent = 'Click "Call getProducts()" a few times.';
+    out($('#pd-out'), 'A call only builds the request. The request leaves when a subscriber listens.');
+    coldRender();
+  });
+  coldRender();
+
+  /* ---------- deep dive: typed data is a promise ---------- */
+  var TRAP = 'number';
+  function trapRender() {
+    var num = TRAP === 'number';
+    $('#pe-json').textContent = '{ "id": 2, "title": "Crème brûlée", "price": ' + (num ? '18' : '"18.00"') + ' }';
+    var price = num ? 18 : '18.00';
+    var total = price + 1;
+    $('#pe-code').textContent = '// get<Product>(url) says price is a number. The server sent the JSON above.\nconst total = product.price + 1;   // 1 $ delivery\n// total = ' + (typeof total === 'string' ? '"' + total + '"' : total) + '  (' + typeof total + ')';
+    if (num) out($('#pe-out'), 'Total 19 $: the type and the data agree.', 'is-good');
+    else out($('#pe-out'), 'Total "18.001": a string. No error, no warning, a wrong price.', 'is-bad');
+  }
+  pick($('#pe-seg'), function (b) { TRAP = b.getAttribute('data-v'); trapRender(); });
+  trapRender();
+
+  /* ---------- deep dive: every control changes the request ---------- */
+  var CT = { page: 0 };
+  function ctRender() {
+    var q = $('#pu-q').value.trim();
+    var cat = $('#pu-cat').value;
+    var pager = !q && !cat;
+    $('#pu-prev').disabled = !pager || CT.page === 0;
+    $('#pu-next').disabled = !pager || CT.page >= 2;
+    $('#pu-page').textContent = pager ? 'page ' + (CT.page + 1) + ' of 33' : (q ? 'search: paging is off' : 'category: first page only');
+    var url, data, note;
+    if (q) {
+      url = 'https://dummyjson.com/products/search?' + qs({ q: q, limit: 6 });
+      data = FIX.search[q.toLowerCase()];
+      note = data ? 'Answer: ' + data.total + ' results, the first 6 shown.' : 'Not recorded in this lab: only "phone" has a recorded answer. The real API would answer here.';
+    } else if (cat) {
+      url = 'https://dummyjson.com/products/category/' + cat + '?' + qs({ limit: 6, skip: 0 });
+      data = FIX.category[cat];
+      note = 'Answer: ' + data.total + ' products in ' + cat + ', the first 6 shown.';
+    } else {
+      url = 'https://dummyjson.com/products?' + qs({ limit: 6, skip: CT.page * 6 });
+      data = FIX.products[String(CT.page * 6)];
+      note = 'Answer: ' + data.total + ' products in total. This page shows ' + (CT.page * 6 + 1) + ' to ' + (CT.page * 6 + 6) + '.';
+    }
+    $('#pu-url').textContent = 'GET ' + url;
+    out($('#pu-out'), note, data ? '' : 'is-bad');
+    $('#pu-list').innerHTML = data ? data.items.map(function (p) { return '<li><span>' + esc(p.title) + '</span><b>' + p.price + ' $</b></li>'; }).join('') : '';
+    $('#pu-total').textContent = data ? 'total ' + data.total + ' · shown ' + data.items.length : '';
+  }
+  $('#pu-q').addEventListener('input', function () { ctRender(); });
+  $('#pu-cat').addEventListener('change', function () { CT.page = 0; ctRender(); });
+  $('#pu-prev').addEventListener('click', function () { CT.page = Math.max(0, CT.page - 1); ctRender(); });
+  $('#pu-next').addEventListener('click', function () { CT.page = Math.min(2, CT.page + 1); ctRender(); });
+  ctRender();
+
+  /* ---------- deep dive: HttpParams or string glue ---------- */
+  var PARAMS = { 'phone': 'q=phone&limit=6', 'a&b': 'q=a%26b&limit=6', '2 in 1 laptop': 'q=2%20in%201%20laptop&limit=6' };
+  function pgRender(q) {
+    var glued = 'https://dummyjson.com/products/search?q=' + q + '&limit=6';
+    var u = new URL(glued);
+    var read = 'server reads: q = "' + u.searchParams.get('q') + '"' + (u.searchParams.has('b') ? '  and a stray parameter b = "' + u.searchParams.get('b') + '"' : '');
+    $('#pg-glue').textContent = 'GET ' + glued + '\n\n' + read;
+    var safe = PARAMS[q];
+    var back = new URLSearchParams(safe).get('q');
+    $('#pg-safe').textContent = 'GET https://dummyjson.com/products/search?' + safe + '\n\nserver reads: q = "' + back + '"';
+    if (back === q) out($('#pg-out'), 'HttpParams: the server gets the whole text, for every preset.', 'is-good');
+    else out($('#pg-out'), 'HttpParams and the glued string disagree: the glued one lost part of the search.', 'is-bad');
+  }
+  pick($('#pg-seg'), function (b) { pgRender(b.getAttribute('data-v')); });
+  pgRender('phone');
+
+  /* ---------- deep dive: two answers race ---------- */
+  var RACE = [{ q: 'p', start: 0, delay: 900 }, { q: 'ph', start: 100, delay: 300 }, { q: 'pho', start: 200, delay: 500 }];
+  var raceMode = 'merge';
+  var raceTimer = null;
+  function raceBuild() {
+    $('#ph-lanes').innerHTML = RACE.map(function (r, i) {
+      return '<div class="cr-lane"><span>' + esc(r.q) + '</span><div class="cr-lane__track"><div class="cr-lane__bar" data-i="' + i + '" style="left:' + (r.start / 10) + '%;width:0%"></div></div></div>';
+    }).join('');
+  }
+  function raceRun() {
+    clearInterval(raceTimer);
+    raceBuild();
+    var t = 0;
+    var cut = RACE.map(function (r, i) {
+      if (raceMode === 'switch' && i < RACE.length - 1 && RACE[i + 1].start < r.start + r.delay) return RACE[i + 1].start;
+      return null;
+    });
+    var shown = null;
+    var shownEnd = -1;
+    out($('#ph-out'), 'Typing p, ph, pho …');
+    raceTimer = setInterval(function () {
+      t += 20;
+      RACE.forEach(function (r, i) {
+        var bar = $('.cr-lane__bar[data-i="' + i + '"]');
+        var end = r.start + r.delay;
+        var cancelled = cut[i] !== null && t >= cut[i];
+        var stop = cut[i] !== null ? Math.min(t, cut[i]) : Math.min(t, end);
+        bar.style.width = Math.max(0, stop - r.start) / 10 + '%';
+        var finished = cut[i] === null && t >= end;
+        if (finished && end > shownEnd) { shown = r.q; shownEnd = end; }
+        bar.textContent = cancelled ? r.q + ' · cancelled' : (finished ? r.q + ' · answer' : r.q);
+        bar.className = 'cr-lane__bar' + (cancelled ? ' is-dead' : '') + (finished ? ' is-old' : '');
+      });
+      if (t >= 1000) {
+        clearInterval(raceTimer);
+        RACE.forEach(function (r, i) { if (cut[i] === null && r.q === shown) $('.cr-lane__bar[data-i="' + i + '"]').classList.add('is-won'); });
+        if (raceMode === 'merge') out($('#ph-out'), 'On screen: "' + shown + '", the oldest search. Its answer came last, after pho.', 'is-bad');
+        else out($('#ph-out'), 'On screen: "' + shown + '". p and ph were cancelled when a newer letter arrived.', 'is-good');
+      }
+    }, 20);
+  }
+  pick($('#ph-seg'), function (b) { raceMode = b.getAttribute('data-v') === 'switch' ? 'switch' : 'merge'; raceRun(); });
+  $('#ph-type').addEventListener('click', raceRun);
+  raceBuild();
+  out($('#ph-out'), 'Press "Type it again".');
+
+  /* ---------- deep dive: four states ---------- */
+  var PI_CODE = [
+    'catchError((err: HttpErrorResponse) => {',
+    '  this.error.set(err.status === 0 ? \'No connection\' : `Server said ${err.status}`);',
+    '  return of([] as Product[]);',
+    '})'
+  ].join('\n');
+  var PI_CASES = {
+    ok: { ms: 900, status: '200 OK', text: null, cls: 'is-good', note: 'Answer 200: the list replaces the loading message.' },
+    slow: { ms: 3000, status: '200 OK, after 3 s', text: null, cls: 'is-good', note: 'Three seconds with a loading message. Without one, the screen looks broken.' },
+    '404': { ms: 500, status: '404', text: 'Server said 404. The server\'s own message: "Product with id \'999\' not found".', cls: 'is-bad', note: 'The status and the server\'s text are both in the error: err.status = 404, err.error.message.' },
+    '500': { ms: 500, status: '500', text: 'Server said 500. Try again later.', cls: 'is-bad', note: 'A server error is not the user\'s fault: say so, and offer a retry.' },
+    offline: { ms: 500, status: '0', text: 'No connection. Check your internet.', cls: 'is-bad', note: 'Status 0: the browser got no answer at all. Also what a CORS block looks like.' }
+  };
+  var piBusy = false;
+  $$('.pi-btn').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      if (piBusy) return;
+      piBusy = true;
+      var key = btn.getAttribute('data-s');
+      var c = PI_CASES[key];
+      var screen = $('#pi-screen');
+      screen.innerHTML = '<div class="cr-msg is-wait">Loading…</div>';
+      $('#pi-code').textContent = PI_CODE + '\n\n// status: ' + c.status;
+      await sleep(c.ms);
+      if (c.text) {
+        screen.innerHTML = '<p class="cr-msg is-bad">' + esc(c.text) + '</p>';
+      } else {
+        screen.innerHTML = '<div class="cr-grid">' + pcCards(FIX.products[0].items.slice(0, 3)) + '</div>';
+      }
+      out($('#pi-out'), c.note, c.cls);
+      piBusy = false;
+    });
+  });
+  $('#pi-screen').innerHTML = '<p class="cr-msg is-wait" style="margin:0">Press one of the answers above.</p>';
+  $('#pi-code').textContent = PI_CODE + '\n\n// press an answer to see its status';
+
+})();
+</script>
+</body>
+</html>

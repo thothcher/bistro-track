@@ -123,6 +123,21 @@
 .loop .typing { position: absolute; left: 330px; top: 230px; width: 340px; z-index: 2; }
 .loop .typing input { width: 100%; font: 500 24px/1 var(--f-body); padding: 14px 20px; border: 2px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
 </style>
+<style id="lab-cards">
+/* React Flow Lab task cards and the warm-up quiz (added to every deck) */
+.labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.labs .lab { display: flex; flex-direction: column; gap: 16px; min-height: 380px; padding: 30px 30px 26px; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; box-shadow: var(--shadow-1, 0 6px 16px -10px rgba(0, 0, 0, .35)); color: inherit; text-decoration: none; transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.labs .lab:hover { translate: 0 -6px; border-color: var(--wine, currentColor); }
+.labs .lab .lab__k { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font: 700 14px/1 var(--f-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--brass, inherit); }
+.labs .lab .lab__k span { flex: none; padding: 6px 9px; border-radius: 4px; background: var(--surface-2, rgba(0, 0, 0, .07)); color: var(--ink-2, inherit); font-size: 13px; letter-spacing: .02em; }
+.labs .lab.is-fix .lab__k span { background: color-mix(in srgb, var(--bad, #c0392b) 16%, transparent); color: var(--bad, #c0392b); }
+.labs .lab h3 { margin: 0; font: 700 38px/1.1 var(--f-display, inherit); letter-spacing: -.02em; color: var(--ink, inherit); }
+.labs .lab > p:not(.lab__k) { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2, inherit); flex: 1; }
+.labs .lab .lab__go { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font: 600 19px/1 var(--f-mono, monospace); color: var(--wine, inherit); }
+.labs .lab .lab__go svg { width: 20px; height: 20px; }
+.labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
+.labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
+</style>
 </head>
 <body>
 <div class="deck">
@@ -246,6 +261,46 @@
     <p><b>Question 3</b> is the bridge to today: if props can't change, what can?</p>
     <p><b>Question 4</b> is a quick win for the quiet room: lowercase is an HTML tag, a capital letter is our component. It also explains the error students meet when they name a file <code>dishCard</code>.</p>
   </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 1 of 2: A child wants to change a prop it received. …">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 1 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">A child wants to change a prop it received. What is right?</h2>
+      <p class="lead">From components and props.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>props.dish.price = 0</code></button>
+        <button class="quiz__opt">Copy the prop into a variable and change the copy</button>
+        <button class="quiz__opt" data-correct>It cannot. Props are read-only: the parent changes the value</button>
+        <button class="quiz__opt"><code>document.querySelector</code> and change the page</button>
+      </div>
+      <p class="quiz__explain">Props travel one way, from parent to child. The parent owns the value; today we learn how a child can ask for a change.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 2 of 2: Which key is right for a list of dishes?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 2 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">Which key is right for a list of dishes?</h2>
+      <p class="lead">From components and props.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>key={index}</code></button>
+        <button class="quiz__opt" data-correct><code>key={dish.id}</code></button>
+        <button class="quiz__opt"><code>key={Math.random()}</code></button>
+        <button class="quiz__opt">No key: React works it out</button>
+      </div>
+      <p class="quiz__explain">A key must be stable and belong to the item. An index moves when the list is sorted or an item is deleted; a random key is new on every render.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
 </section>
 
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.1">
@@ -585,6 +640,29 @@ console.log(next);</div></div>
 </section>
 
 <!-- ============================== CLASSWORK 1 ============================== -->
+
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork" data-title="Classwork 1 · warm-up: the lab">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1 · warm-up</b> 6 minutes · React Flow Lab · it checks your answer</p><h2 class="h1" style="font-size:72px">A click, then a new render</h2></div>
+    <div class="timer" data-timer="360"></div>
+  </div>
+  <div class="labs">
+    <a class="lab" href="../react-lab/index.html#state-1" target="_blank" rel="noopener"><p class="lab__k">Base · everyone<span>7 blocks</span></p><h3>A click changes the screen</h3><p>State, the event, the new value, the second render, the DOM.</p><span class="lab__go">#state-1<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab is-fix" href="../react-lab/index.html#state-2" target="_blank" rel="noopener"><p class="lab__k">Plus · most of you<span>find the bug</span></p><h3>The cart that does not update</h3><p>The dish is added and the screen stays the same. Run it and read the red line.</p><span class="lab__go">#state-2<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab" href="../react-lab/index.html#state-4" target="_blank" rel="noopener"><p class="lab__k">Pro · fast finishers<span>schema · 11 blocks</span></p><h3>Two children, one truth</h3><p>State in the parent: props go down, a function call comes up.</p><span class="lab__go">#state-4<i data-icon="arrow-up-right"></i></span></a>
+  </div>
+  <div class="labs-foot">
+    <p>Drag blocks from the left, connect right port to left port, then <b>Check Answer</b> and <b>Run Flow</b>. Say the flow aloud to your neighbour before you check it.</p>
+    <span class="sticker">A green toast = done</span>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put the link to the lab in the class chat (the cards open it in a new tab; the address ends in the task's name). Start the timer.</p>
+    <p><b>Why first:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck on the Base task after three minutes needs the idea again, not the hint.</p>
+    <p><b>After the timer:</b> open the Base task on the projector, load the matching flow from Reference Schemas, press Run Flow and read the trace with the room. Then go on to the classwork on their own project.</p>
+    <p><b>Short on time:</b> skip this slide and give the three tasks as homework.</p>
+  </aside>
+</section>
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: make it move">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
@@ -954,7 +1032,7 @@ console.log(next);</div></div>
       <li data-step="5" data-on="5-5:is-now;6:is-done"><b>An empty state</b><span>A sentence when nothing matches.</span></li>
     </ol>
     <div class="recipe__right">
-      <script type="text/plain" data-lang="tsx" data-file="src/components/MenuSection.tsx" data-copy data-build="1:1-3,28;2:5-9;3:11-16,19,20;4:17,18;5:21-26" style="--code-size:15px">
+      <script type="text/plain" data-lang="tsx" data-file="src/components/MenuSection.tsx" data-copy data-build="1:1-3,28;2:5-9;3:11-16,19,20;4:17,18;5:21-26" style="--code-size:13.8px">
         export function MenuSection({ cart, onAdd, onChangeQty }: MenuSectionProps) {
           const [category, setCategory] = useState("all");
           const [query, setQuery] = useState("");

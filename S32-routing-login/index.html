@@ -270,6 +270,185 @@
 .sg__ls .hl { background: rgba(246, 185, 138, .25); color: #ffe0c4; }
 .sg__view { min-height: 230px; }
 .sg__q { font: 600 16px/1.4 var(--f-mono); color: var(--ink-2); }
+
+/* why a router: an FAQ, one answer open at a time (→ opens the next one) */
+.fq { display: flex; flex-direction: column; gap: 7px; margin-top: 22px; }
+.fq__item { background: #fff; border: 1px solid var(--line); border-radius: 8px; transition: border-color .3s, box-shadow .3s; }
+.fq__item:hover { border-color: #c9b5d4; }
+.fq__item.is-open { border-color: var(--wine); box-shadow: var(--shadow-1), inset 5px 0 0 var(--wine); }
+.fq__q { width: 100%; display: grid; grid-template-columns: 46px 38px minmax(0, 1fr) auto 34px; gap: 16px; align-items: center; padding: 8px 18px 8px 20px; border: 0; background: transparent; cursor: pointer; text-align: left; color: var(--ink); font: inherit; border-radius: 8px; }
+.fq__q:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.fq__n { height: 30px; display: grid; place-items: center; border: 1.5px solid var(--wine); border-radius: 4px; font: 700 15px/1 var(--f-mono); color: var(--wine); transition: background-color .3s, color .3s; }
+.fq__item.is-open .fq__n { background: var(--wine); color: #fff; }
+.fq__ic { width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); color: var(--wine); }
+.fq__ic svg { width: 21px; height: 21px; }
+.fq__t { font: 800 25px/1.2 var(--f-body); }
+.fq__tag { font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); background: var(--accent-wash); padding: 7px 10px; border-radius: 4px; }
+.fq__x { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--wine); transition: rotate .35s cubic-bezier(.2, .8, .3, 1), background-color .3s; }
+.fq__x svg { width: 20px; height: 20px; }
+.fq__item.is-open .fq__x { rotate: 45deg; background: var(--surface-2); }
+.fq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .8, .3, 1); }
+.fq__item.is-open .fq__a { grid-template-rows: 1fr; }
+.fq__in { min-height: 0; overflow: hidden; }
+.fq__body { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 30px; align-items: center; padding: 2px 22px 16px 140px; opacity: 0; translate: 0 -6px; transition: opacity .35s ease .05s, translate .35s ease .05s; }
+.fq__item.is-open .fq__body { opacity: 1; translate: 0 0; }
+.fq__body p { margin: 0; font: 500 20px/1.45 var(--f-body); }
+.fq__body p + p { margin-top: 8px; }
+.fq__body .code { --code-size: 15px; padding: 14px 0; box-shadow: none; }
+.fq__body .code .line { padding: 0 20px; }
+.fq__warn { display: flex; gap: 10px; align-items: flex-start; font-size: 17px !important; color: var(--bad-ink); }
+.fq__warn svg { width: 20px; height: 20px; flex: none; margin-top: 3px; }
+
+/* from a click to the screen: header → address → route tree → screen */
+.rf-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.rf-ctl { display: flex; gap: 12px; align-items: center; }
+.rf-ctl .btn { height: 44px; padding: 0 16px; font-size: 16px; }
+.rf { position: relative; display: grid; grid-template-columns: 300px 300px minmax(0, 1fr) 440px; gap: 56px; margin-top: 20px; align-items: stretch; }
+.rf__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+.rf__w { fill: none; stroke: var(--wine); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.rf__w.is-page { stroke: var(--brass); }
+.rf__dot { position: absolute; left: 0; top: 0; z-index: 4; width: 18px; height: 18px; border-radius: 50%; background: var(--wine); box-shadow: 0 0 0 5px rgba(95, 42, 115, .2), 0 0 20px 4px rgba(246, 185, 138, .85); translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity .2s, background-color .2s; }
+.rf__dot.is-page { background: var(--brass); box-shadow: 0 0 0 5px rgba(180, 87, 31, .2), 0 0 20px 4px rgba(246, 185, 138, .85); }
+.rf__col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rf__k { margin: 0; display: flex; align-items: center; gap: 12px; font: 800 15px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.rf__k b { width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--wine); border-radius: 4px; color: var(--wine); font-size: 17px; letter-spacing: 0; transition: background-color .3s, color .3s; }
+.rf__k span { font: 600 15px/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.rf__col.is-now .rf__k b { background: var(--wine); color: #fff; }
+.rf__card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.rf__ck { margin: 0; font: 800 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rf__ck code { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.rf__cap { margin: auto 0 0; min-height: 88px; font: 500 16px/1.42 var(--f-body); color: var(--ink-3); transition: color .3s; }
+.rf__cap code { font-size: 14px; }
+.rf__col.is-now .rf__cap, .rf__col.is-done .rf__cap { color: var(--ink); }
+.rf .is-press { animation: rfpress .5s ease; }
+@keyframes rfpress { from { box-shadow: 0 0 0 0 rgba(95, 42, 115, .5); } to { box-shadow: 0 0 0 16px rgba(95, 42, 115, 0); } }
+/* 1 · the links */
+.rf__logo { margin: 0; font: italic 600 26px/1 var(--f-display); color: var(--wine); font-variation-settings: "opsz" 20; }
+.rf__nav { display: flex; flex-direction: column; gap: 6px; }
+.rf__nav button { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 700 18px/1 var(--f-body); cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+.rf__nav button code { background: transparent; padding: 0; font-size: 14px; color: var(--ink-2); }
+.rf__nav button:hover, .rf__dish:hover, .rf__chip:hover, .rf__typed:hover { border-color: var(--wine); }
+.rf__nav button.is-active { background: var(--wine); border-color: var(--wine); color: #fff; }
+.rf__nav button.is-active code { color: rgba(255, 255, 255, .78); }
+.rf__dish { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); text-align: left; cursor: pointer; }
+.rf__dish img { width: 66px; height: 48px; object-fit: cover; border-radius: 4px; display: block; }
+.rf__dish b { display: block; font: 800 17px/1.15 var(--f-body); color: var(--ink); }
+.rf__dish small { font: 600 13px/1.2 var(--f-mono); color: var(--ink-2); }
+.rf__chip { align-self: flex-start; padding: 7px 16px; border: 1.5px solid var(--wine); border-radius: 999px; background: transparent; color: var(--wine); font: 700 15px/1 var(--f-body); cursor: pointer; }
+.rf__typed { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px dashed var(--ink-3); border-radius: 8px; background: transparent; color: var(--ink-2); font: 700 16px/1.2 var(--f-body); text-align: left; cursor: pointer; }
+.rf__typed svg { width: 20px; height: 20px; flex: none; }
+/* 2 · the address */
+.rf__url { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-1); font: 600 18px/1.4 var(--f-mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.rf__url svg { width: 17px; height: 17px; flex: none; margin-top: 4px; color: var(--good); }
+.rf__url .up { color: var(--wine); }
+.rf__url .up b { color: var(--brass); background: var(--accent-wash); border-radius: 3px; padding: 0 2px; }
+.rf__url .uq { color: var(--good-ink); background: #d9efe1; border-radius: 3px; }
+.rf__url.is-flash { animation: rfflash .7s ease; }
+@keyframes rfflash { from { border-color: var(--brass); box-shadow: 0 0 0 7px rgba(180, 87, 31, .22); } }
+.rf__parts p { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; align-items: baseline; font: 600 15px/1.3 var(--f-mono); }
+.rf__parts span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.rf__parts code { background: transparent; padding: 0; word-break: break-all; }
+.rf__hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.rf__hist li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; font: 600 14px/1.2 var(--f-mono); color: var(--ink-2); word-break: break-all; }
+.rf__hist li small { flex: none; font: 700 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.rf__hist li.is-now { background: var(--wine); border-color: var(--wine); color: #fff; }
+.rf__hist li.is-now small { color: rgba(255, 255, 255, .72); }
+.rf__hist li.is-new { animation: s32up .35s ease; }
+.rf__req { margin: 0; display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-radius: 6px; background: var(--surface); box-shadow: var(--shadow-1); font: 600 14px/1 var(--f-mono); color: var(--ink-2); }
+.rf__req b { font-size: 24px; color: var(--wine); }
+.rf__req.is-bump b { animation: rfbump .5s ease; }
+@keyframes rfbump { 40% { scale: 1.5; color: var(--bad); } }
+/* 3 · the route tree */
+.rf__tree { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.rft { position: relative; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border: 1.5px solid transparent; border-radius: 6px; font: 600 15px/1 var(--f-mono); color: var(--ink); transition: background-color .25s, border-color .25s, opacity .25s; }
+.rft small { margin-left: auto; font: 600 13px/1 var(--f-body); color: var(--ink-3); white-space: nowrap; }
+.rft.d1 { margin-left: 24px; } .rft.d2 { margin-left: 48px; } .rft.d3 { margin-left: 72px; }
+.rft::before { content: ""; position: absolute; left: -14px; top: -23px; height: 39px; border-left: 2px solid var(--line); transition: border-color .25s; }
+.rft.f::before { top: -7px; height: 23px; }
+.rft::after { content: ""; position: absolute; left: -14px; top: 14px; width: 12px; border-top: 2px solid var(--line); transition: border-color .25s; }
+.rft.d0::before, .rft.d0::after { content: none; }
+.rft.is-on::before, .rft.is-on::after, .rft.is-via::before, .rft.is-hit::before, .rft.is-hit::after { border-color: var(--wine); }
+.rft.is-on { background: var(--surface); }
+.rft.is-lay.is-on { border-color: var(--wine); background: rgba(95, 42, 115, .07); }
+.rft__p { min-width: 92px; padding: 4px 8px; border-radius: 4px; background: var(--surface-2); color: var(--wine); font-size: 14px; }
+.rft__p b { color: var(--brass); }
+.rft i { margin-left: auto; width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 4px; font: 800 15px/1 var(--f-mono); font-style: normal; }
+.rft.is-test i { background: var(--surface-2); color: var(--ink-2); }
+.rft.is-miss > :not(i) { opacity: .4; } /* not the row itself: its connector line must stay lit */
+.rft.is-miss i { color: var(--bad); }
+.rft.is-also i { background: #fbe9cf; color: var(--warn); }
+.rft.is-hit { border-color: var(--brass); background: var(--accent-wash); }
+.rft.is-hit i { background: var(--good); color: #fff; }
+.rf__legend { margin: -4px 0 0; font: 600 13px/1 var(--f-mono); color: var(--ink-3); }
+.rf__legend b { color: var(--good); } .rf__legend i { color: var(--warn); font-style: normal; font-weight: 800; } .rf__legend s { color: var(--bad); text-decoration: none; font-weight: 800; }
+.rf__read { padding: 12px 16px; border-radius: 8px; background: var(--code-bg); color: var(--code-fg); font: 500 14px/1.6 var(--f-mono); }
+.rf__read p { margin: 0; display: flex; justify-content: space-between; gap: 12px; }
+.rf__read .k { color: var(--code-dim); }
+.rf__read .s { color: var(--tok-string); } .rf__read .n { color: var(--tok-num); }
+.rf__read { transition: opacity .3s; }
+.rf__read.is-stale { opacity: .35; }
+.rf__read.is-flash { animation: rfread .6s ease; }
+@keyframes rfread { from { box-shadow: 0 0 0 6px rgba(246, 185, 138, .5); } }
+/* 4 · the screen */
+.pc { display: flex; flex-direction: column; align-items: center; }
+.pc__screen { position: relative; width: 100%; padding: 13px 12px 15px; background: #1f1027; border-radius: 14px; box-shadow: var(--shadow-2); }
+.pc__screen::before { content: ""; position: absolute; top: 4px; left: 50%; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: #4d3a5c; }
+.pc__bar { display: flex; align-items: center; gap: 5px; padding: 6px 8px; background: #ece2f1; border-radius: 5px 5px 0 0; }
+.pc__bar i { width: 8px; height: 8px; border-radius: 50%; background: #c9b8d4; }
+.pc__bar span { flex: 1; min-width: 0; margin-left: 6px; padding: 4px 8px; border-radius: 4px; background: #fff; font: 600 12px/1 var(--f-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc__site { position: relative; display: flex; flex-direction: column; height: 236px; background: #fbf7f0; border: 2px solid var(--wine); border-top: 0; }
+.pc__site.is-reload { animation: rfreload .6s ease; }
+@keyframes rfreload { 0% { opacity: .1; } 100% { opacity: 1; } }
+.pc__hd { display: flex; align-items: center; gap: 10px; padding: 7px 10px; background: #f1e9f6; border-bottom: 1px solid var(--line); }
+.pc__hd b { margin-right: auto; font: italic 600 17px/1 var(--f-display); color: var(--wine); font-variation-settings: "opsz" 20; }
+.pc__hd span { padding: 3px 0; border-bottom: 2px solid transparent; font: 700 12px/1 var(--f-body); color: var(--ink-2); transition: color .25s, border-color .25s; }
+.pc__hd span.is-on { color: var(--wine); border-bottom-color: var(--wine); }
+.pc__out { position: relative; flex: 1; min-height: 0; margin: 7px 8px; padding: 24px 10px 8px; border: 2px dashed var(--brass); border-radius: 6px; overflow: hidden; }
+.pc__out.is-swap { animation: rfswap .7s ease; }
+@keyframes rfswap { from { background: var(--accent-wash); box-shadow: 0 0 0 4px rgba(180, 87, 31, .25); } }
+.pc__tag { position: absolute; z-index: 2; padding: 4px 7px; border-radius: 3px; font: 700 11px/1 var(--f-mono); color: #fff; white-space: nowrap; }
+.pc__tag.out { right: 5px; top: 4px; background: var(--brass); }
+.pc__ft { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; height: 22px; border-top: 1px solid var(--line); font: 600 11px/1 var(--f-mono); color: var(--ink-3); }
+.pc__ft .pc__tag { position: static; background: var(--wine); }
+.pc__page { animation: rfpage .45s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes rfpage { from { opacity: 0; translate: 16px 0; } }
+.pc__neck { width: 66px; height: 30px; background: linear-gradient(#cfc1d8, #b3a1c0); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.pc__base { width: 190px; height: 12px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#cfc1d8, #a996b6); box-shadow: 0 12px 20px -10px rgba(42, 28, 51, .5); }
+.pc__hello { margin: 4px 0 6px; font: italic 600 30px/1 var(--f-display); color: var(--wine); font-variation-settings: "opsz" 20; }
+.pc__p { margin: 0 0 10px; font: 500 14px/1.35 var(--f-body); color: var(--ink); }
+.pc__btn { display: inline-block; padding: 6px 12px; border-radius: 4px; background: var(--wine); color: #fff; font: 700 12px/1 var(--f-body); }
+.pc__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.pc__chips span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; font: 700 11px/1 var(--f-body); color: var(--ink-2); }
+.pc__chips span.is-on { background: var(--wine); border-color: var(--wine); color: #fff; }
+.pc__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pc__cards div { overflow: hidden; background: #fff; border: 1px solid #eadfce; border-radius: 4px; }
+.pc__cards img { display: block; width: 100%; height: 56px; object-fit: cover; }
+.pc__cards b { display: block; padding: 5px 6px 6px; font: 700 11.5px/1.2 var(--f-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc__dish { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pc__dish img { width: 130px; height: 96px; object-fit: cover; border-radius: 4px; }
+.pc__dish h5 { margin: 0 0 4px; font: 600 20px/1.1 var(--f-display); color: var(--ink); font-variation-settings: "opsz" 20; }
+.pc__dish small { font: 600 12px/1.3 var(--f-body); color: var(--ink-2); }
+.pc__dish .pc__p { margin-top: 6px; font-size: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pc__form { display: flex; flex-direction: column; gap: 6px; max-width: 230px; }
+.pc__form i { display: block; height: 24px; border: 1px solid var(--line); border-radius: 4px; background: #fff; font: 500 11px/22px var(--f-mono); font-style: normal; color: var(--ink-3); padding: 0 8px; }
+.pc__404 { margin: 0; font: 600 54px/1 var(--f-display); color: var(--bad); font-variation-settings: "opsz" 20; }
+.rf__take { margin-top: 16px; padding: 16px 24px; }
+.rf__take p { font-size: 22px; }
+</style>
+<style id="lab-cards">
+/* React Flow Lab task cards and the warm-up quiz (added to every deck) */
+.labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.labs .lab { display: flex; flex-direction: column; gap: 16px; min-height: 380px; padding: 30px 30px 26px; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; box-shadow: var(--shadow-1, 0 6px 16px -10px rgba(0, 0, 0, .35)); color: inherit; text-decoration: none; transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.labs .lab:hover { translate: 0 -6px; border-color: var(--wine, currentColor); }
+.labs .lab .lab__k { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font: 700 14px/1 var(--f-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--brass, inherit); }
+.labs .lab .lab__k span { flex: none; padding: 6px 9px; border-radius: 4px; background: var(--surface-2, rgba(0, 0, 0, .07)); color: var(--ink-2, inherit); font-size: 13px; letter-spacing: .02em; }
+.labs .lab.is-fix .lab__k span { background: color-mix(in srgb, var(--bad, #c0392b) 16%, transparent); color: var(--bad, #c0392b); }
+.labs .lab h3 { margin: 0; font: 700 38px/1.1 var(--f-display, inherit); letter-spacing: -.02em; color: var(--ink, inherit); }
+.labs .lab > p:not(.lab__k) { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2, inherit); flex: 1; }
+.labs .lab .lab__go { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font: 600 19px/1 var(--f-mono, monospace); color: var(--wine, inherit); }
+.labs .lab .lab__go svg { width: 20px; height: 20px; }
+.labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
+.labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
 </style>
 </head>
 <body>
@@ -397,6 +576,46 @@
   </aside>
 </section>
 
+<section class="slide" data-phase="questions" data-title="Quiz 1 of 2: useEffect(load) has no second argument, and …">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 1 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06"><code style="font-size:.6em">useEffect(load)</code> has no second argument, and <code style="font-size:.6em">load</code> calls <code style="font-size:.6em">setState</code>. What happens?</h2>
+      <p class="lead">From effects and data from the API.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">It runs once</button>
+        <button class="quiz__opt" data-correct>It runs after every render: an endless loop</button>
+        <button class="quiz__opt">It never runs</button>
+        <button class="quiz__opt">The build fails</button>
+      </div>
+      <p class="quiz__explain">No dependency array means "after every render". setState renders, the effect runs again, and so on. <code>[]</code> means once.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 2 of 2: In development the Network tab shows two req…">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 2 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">In development the Network tab shows two requests, one marked "(canceled)". Why?</h2>
+      <p class="lead">From effects and data from the API.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">A bug in <code>fetch</code></button>
+        <button class="quiz__opt" data-correct>StrictMode runs effect, cleanup, effect on purpose</button>
+        <button class="quiz__opt">The proxy repeats the request</button>
+        <button class="quiz__opt">Two components asked for it</button>
+      </div>
+      <p class="quiz__explain">StrictMode checks that every effect can be stopped and started again. It happens in development only. Never remove StrictMode to hide it.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
+</section>
+
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.3">
   <div class="split-7-5 fill items-center" style="gap:64px">
     <div class="stack" style="--gap:22px">
@@ -502,8 +721,204 @@
 
 <!-- ============================== SOLUTION 1 ============================== -->
 
+<section class="slide" id="why" data-phase="solution" data-title="Why a router?">
+  <p class="eyebrow"><b>Plat · Solution 1</b> Why a router? · press → to open the next answer, or click a question</p>
+  <h2 class="h2 mt-s">Eight things a router gives you</h2>
+  <div class="fq" id="fq">
+    <div class="fq__item" data-on="1-1:is-open">
+      <button class="fq__q" type="button" id="fq-q1" aria-expanded="false" aria-controls="fq-a1"><span class="fq__n">01</span><span class="fq__ic"><i data-icon="link"></i></span><span class="fq__t">Every page gets its own address</span><span class="fq__tag">share</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a1" role="region" aria-labelledby="fq-q1"><div class="fq__in"><div class="fq__body">
+        <p><code>/menu/5</code> opens the Coq au Vin directly. A guest can send it, bookmark it, or scan it from a QR code on the table. Search engines and analytics see separate pages too.</p>
+        <script type="text/plain" data-lang="tsx">
+          <Link to={`/menu/${dish.id}`}>{dish.name}</Link>
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="2-2:is-open">
+      <button class="fq__q" type="button" id="fq-q2" aria-expanded="false" aria-controls="fq-a2"><span class="fq__n">02</span><span class="fq__ic"><i data-icon="history"></i></span><span class="fq__t">Back, Forward and F5 work again</span><span class="fq__tag">browser</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a2" role="region" aria-labelledby="fq-q2"><div class="fq__in"><div class="fq__body">
+        <p>The router writes every move into the browser's own history (the History API). Back and Forward walk through our pages, and F5 opens the same page again, because the page is in the address.</p>
+        <script type="text/plain" data-lang="tsx">
+          navigate("/thanks", { replace: true });
+          // Back now skips the order form
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="3-3:is-open">
+      <button class="fq__q" type="button" id="fq-q3" aria-expanded="false" aria-controls="fq-a3"><span class="fq__n">03</span><span class="fq__ic"><i data-icon="zap"></i></span><span class="fq__t">No reload: fast, and the state survives</span><span class="fq__tag">speed</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a3" role="region" aria-labelledby="fq-q3"><div class="fq__in"><div class="fq__body">
+        <p><code>&lt;Link&gt;</code> stops the browser's full page load. No new HTML, no new JavaScript: React swaps only what sits in the <code>&lt;Outlet /&gt;</code>. A typed search or an open cart panel stays where it was.</p>
+        <script type="text/plain" data-lang="tsx">
+          <NavLink to="/menu">Menu</NavLink>
+          // Network tab: no new document request
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="4-4:is-open">
+      <button class="fq__q" type="button" id="fq-q4" aria-expanded="false" aria-controls="fq-a4"><span class="fq__n">04</span><span class="fq__ic"><i data-icon="layout-template"></i></span><span class="fq__t">Write the frame once</span><span class="fq__tag">layout</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a4" role="region" aria-labelledby="fq-q4"><div class="fq__in"><div class="fq__body">
+        <p>A layout route holds the header, the footer and the cart panel. Its child routes fill the <code>&lt;Outlet /&gt;</code>. Layouts can nest: a staff area can have its own sidebar inside the site frame.</p>
+        <script type="text/plain" data-lang="tsx">
+          <Route element={<SiteLayout />}>
+            <Route path="menu" element={<MenuPage />} />
+          </Route>
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="5-5:is-open">
+      <button class="fq__q" type="button" id="fq-q5" aria-expanded="false" aria-controls="fq-a5"><span class="fq__n">05</span><span class="fq__ic"><i data-icon="map"></i></span><span class="fq__t">One file is the map of the app</span><span class="fq__tag">code</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a5" role="region" aria-labelledby="fq-q5"><div class="fq__in"><div class="fq__body">
+        <p>Every address and its page sit in one <code>&lt;Routes&gt;</code> table. A new teammate opens <code>App.tsx</code> and sees the whole site. In a code review, a new page is one new line.</p>
+        <script type="text/plain" data-lang="tsx">
+          <Route index element={<HomePage />} />
+          <Route path="menu/:id" element={<DishPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="6-6:is-open">
+      <button class="fq__q" type="button" id="fq-q6" aria-expanded="false" aria-controls="fq-a6"><span class="fq__n">06</span><span class="fq__ic"><i data-icon="braces"></i></span><span class="fq__t">Data travels in the address</span><span class="fq__tag">data</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a6" role="region" aria-labelledby="fq-q6"><div class="fq__in"><div class="fq__body">
+        <p>The path says <b>which</b> thing (<code>/menu/:id</code> → <code>useParams</code>), the query says <b>how</b> to show it (<code>?category=drinks</code> → <code>useSearchParams</code>). TypeScript is honest here: a param is <code>string | undefined</code>, so the page has to check it.</p>
+        <script type="text/plain" data-lang="tsx">
+          const { id } = useParams<"id">(); // string | undefined
+          const dish = dishes.find((d) => d.id === Number(id));
+          if (!dish) return <NotFoundPage />;
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="7-7:is-open">
+      <button class="fq__q" type="button" id="fq-q7" aria-expanded="false" aria-controls="fq-a7"><span class="fq__n">07</span><span class="fq__ic"><i data-icon="shield-check"></i></span><span class="fq__t">Safer: one guard for many doors</span><span class="fq__tag">safety</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a7" role="region" aria-labelledby="fq-q7"><div class="fq__in"><div class="fq__body">
+        <div>
+          <p>One guard route wraps a whole group of pages, so no page can forget its own check. Every unknown address lands on <code>*</code>, never on a blank screen.</p>
+          <p class="fq__warn"><i data-icon="triangle-alert"></i><span>The guard hides the screen; the server protects the data (part 2). And never put a token or a password in the address: it stays in the history and in server logs.</span></p>
+        </div>
+        <script type="text/plain" data-lang="tsx">
+          <Route element={<RequireAuth session={session} />}>
+            {/* every page in here is guarded */}
+            <Route path="account" element={<AccountPage />} />
+          </Route>
+        </script>
+      </div></div></div>
+    </div>
+    <div class="fq__item" data-on="8:is-open">
+      <button class="fq__q" type="button" id="fq-q8" aria-expanded="false" aria-controls="fq-a8"><span class="fq__n">08</span><span class="fq__ic"><i data-icon="package"></i></span><span class="fq__t">A smaller first download</span><span class="fq__tag">size</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <div class="fq__a" id="fq-a8" role="region" aria-labelledby="fq-q8"><div class="fq__in"><div class="fq__body">
+        <p>Each page can be its own file, loaded the first time somebody opens it. A guest never downloads the kitchen's code. We do this for real in L40.</p>
+        <script type="text/plain" data-lang="tsx">
+          const KitchenPage = lazy(() =>
+            import("./pages/KitchenPage")
+              .then((m) => ({ default: m.KitchenPage })),
+          );
+        </script>
+      </div></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> Problem 1 showed three pains: no link to share, Back leaves the site, F5 forgets. A router fixes those three and gives five more things for free.</p>
+    <p><b>Do:</b> press → to open the answers one by one (each press closes the last one), or click any question. One or two sentences each, then move on: about 4 minutes in total. The code is a preview: we type all of it in the next slides.</p>
+    <p><b>Number 6, for the curious:</b> <code>useParams&lt;"id"&gt;()</code> is typed <code>{ readonly id: string | undefined }</code>. Not a number, and maybe missing: TypeScript makes you check it.</p>
+    <p><b>If asked "is a router a security tool?":</b> no. It decides what the screen shows. Anyone can open DevTools and change the code. The data is safe only because the server checks the token on every request. That is part 2, "A sign on the door, not a lock".</p>
+    <p><b>Number 8:</b> <code>lazy</code> wants a default export; our pages export a name, so <code>.then</code> picks it. The full recipe is in L40.</p>
+  </aside>
+</section>
+
+<section class="slide" id="flow" data-phase="solution" data-title="From a click to the screen">
+  <div class="rf-head">
+    <div class="stack" style="--gap:12px">
+      <p class="eyebrow"><b>Solution 1</b> The big picture · press → or click a link, then follow the dot</p>
+      <h2 class="h2">From a click to the screen</h2>
+    </div>
+    <div class="rf-ctl">
+      <div class="switch" id="rf-speed" role="group" aria-label="Speed"><button type="button" class="is-on" data-v="1">Normal</button><button type="button" data-v="2.6">Slow</button></div>
+      <button class="btn is-ghost" type="button" id="rf-replay"><i data-icon="rotate-ccw"></i>Replay</button>
+    </div>
+  </div>
+  <div class="rf" id="rf" data-on="1-1:at1;2-2:at2;3-3:at3;4:at4">
+    <svg class="rf__svg" id="rf-svg" aria-hidden="true"><path class="rf__w" id="rf-wa"></path><path class="rf__w" id="rf-wb"></path><path class="rf__w is-page" id="rf-wc"></path></svg>
+    <i class="rf__dot" id="rf-dot" aria-hidden="true"></i>
+
+    <div class="rf__col" data-s="1">
+      <p class="rf__k"><b>1</b>Click<span>a link</span></p>
+      <div class="rf__card">
+        <p class="rf__ck">Header · <code>NavLink</code></p>
+        <p class="rf__logo">Le Bistro</p>
+        <div class="rf__nav" id="rf-nav">
+          <button type="button" data-to="/"><span>Home</span><code>"/"</code></button>
+          <button type="button" data-to="/menu"><span>Menu</span><code>"/menu"</code></button>
+          <button type="button" data-to="/login"><span>Log in</span><code>"/login"</code></button>
+        </div>
+      </div>
+      <div class="rf__card">
+        <p class="rf__ck">Inside a page · <code>Link</code></p>
+        <button type="button" class="rf__dish" data-to="/menu/5"><img id="rf-dimg" src="" alt=""><span><b>Coq au Vin</b><small>dish.id = 5</small></span></button>
+        <button type="button" class="rf__chip" data-to="/menu?category=drinks">Drinks</button>
+      </div>
+      <button type="button" class="rf__typed" data-to="/nope"><i data-icon="keyboard"></i><span>The guest types <code>/nope</code></span></button>
+      <p class="rf__cap" id="rf-c1"></p>
+    </div>
+
+    <div class="rf__col" data-s="2">
+      <p class="rf__k"><b>2</b>Address<span>the history</span></p>
+      <div class="rf__url" id="rf-url"><i data-icon="lock"></i><span id="rf-urlt"></span></div>
+      <div class="rf__card rf__parts">
+        <p><span>pathname</span><code id="rf-pn"></code></p>
+        <p><span>search</span><code id="rf-sr"></code></p>
+      </div>
+      <div class="rf__card">
+        <p class="rf__ck">History · newest on top</p>
+        <ol class="rf__hist" id="rf-hist"></ol>
+      </div>
+      <p class="rf__req" id="rf-req">requests to the server <b>1</b></p>
+      <p class="rf__cap" id="rf-c2"></p>
+    </div>
+
+    <div class="rf__col" data-s="3">
+      <p class="rf__k"><b>3</b>Match<span>the route tree</span></p>
+      <div class="rf__tree" id="rf-tree">
+        <div class="rft d0" data-n="br"><code>&lt;BrowserRouter&gt;</code><small>reads the address</small></div>
+        <div class="rft d1 f" data-n="rs"><code>&lt;Routes&gt;</code><small>finds the best match</small></div>
+        <div class="rft d2 f is-lay" data-n="ly"><code>&lt;SiteLayout /&gt;</code><small>layout, no path</small></div>
+        <div class="rft d3 f" data-n="0"><span class="rft__p">index</span><code>&lt;HomePage /&gt;</code><i></i></div>
+        <div class="rft d3" data-n="1"><span class="rft__p">menu</span><code>&lt;MenuPage /&gt;</code><i></i></div>
+        <div class="rft d3" data-n="2"><span class="rft__p">menu/<b>:id</b></span><code>&lt;DishPage /&gt;</code><i></i></div>
+        <div class="rft d3" data-n="3"><span class="rft__p">login</span><code>&lt;LoginPage /&gt;</code><i></i></div>
+        <div class="rft d3" data-n="4"><span class="rft__p">*</span><code>&lt;NotFoundPage /&gt;</code><i></i></div>
+      </div>
+      <p class="rf__legend"><b>✓</b> wins · <i>~</i> fits, less specific · <s>✗</s> no</p>
+      <div class="rf__read" id="rf-read"></div>
+      <p class="rf__cap" id="rf-c3"></p>
+    </div>
+
+    <div class="rf__col" data-s="4">
+      <p class="rf__k"><b>4</b>Draw<span>the screen</span></p>
+      <div class="pc">
+        <div class="pc__screen">
+          <div class="pc__bar"><i></i><i></i><i></i><span id="rf-purl"></span></div>
+          <div class="pc__site" id="rf-site">
+            <div class="pc__hd"><b>Le Bistro</b><span data-to="/">Home</span><span data-to="/menu">Menu</span><span data-to="/login">Log in</span></div>
+            <div class="pc__out" id="rf-out"><span class="pc__tag out" id="rf-otag"></span><div class="pc__page" id="rf-page"></div></div>
+            <div class="pc__ft"><span>© Le Bistro</span><span class="pc__tag">&lt;SiteLayout /&gt;</span></div>
+          </div>
+        </div>
+        <div class="pc__neck"></div><div class="pc__base"></div>
+      </div>
+      <p class="rf__cap" id="rf-c4"></p>
+    </div>
+  </div>
+  <div class="takeaway rf__take" data-step="5"><p><b>The address is the source of truth.</b> Links write it, the router reads it, and the <code>&lt;Outlet /&gt;</code> and the active <code>NavLink</code> follow it.</p></div>
+  <aside class="notes">
+    <p><b>Do:</b> press → four times. Each press clicks one link for you: <b>Menu</b> (a NavLink), <b>Coq au Vin</b> (a Link with data in the path), <b>Drinks</b> (data in the query) and <b>/nope</b> (typed by the guest). The fifth press shows the rule. Switch to <b>Slow</b> for the first one, or click any link yourself. Replay repeats the last trip.</p>
+    <p><b>Say, following the dot:</b> 1, the link stops the browser's own page load. 2, the router changes the address with the History API: a new history entry, no request to the server. 3, the router reads only the path and walks the tree: the layout first, then the best page under it. It also hands the page what it found: <code>useParams</code>, <code>useSearchParams</code>. 4, the layout stays on the screen; only the <code>&lt;Outlet /&gt;</code> gets the new page, and the NavLink for this address lights up.</p>
+    <p><b>Ask on Drinks:</b> why does the tree pick <code>menu</code> again? <b>Expect:</b> the router matches only the path. The query is for the page to read. <b>Ask on Coq au Vin:</b> why is "Menu" still active? <b>Expect:</b> a NavLink is active on its path and everything below it. Add <code>end</code> to make it exact.</p>
+    <p><b>On /nope:</b> a typed address is a real request, so the whole app starts again and the counter goes up. That is why Vercel needs the rewrite (a few slides later). <code>useParams()</code> on the <code>*</code> route gives <code>{ "*": "nope" }</code>.</p>
+    <p><b>Next:</b> the next slides zoom in: step 3 (the matcher), steps 1 and 2 (Link), step 4 (the layout).</p>
+  </aside>
+</section>
+
 <section class="slide" id="matcher" data-phase="solution" data-title="The router reads the address">
-  <p class="eyebrow"><b>Plat · Solution 1</b> The tool, from far away first · type an address</p>
+  <p class="eyebrow"><b>Solution 1</b> Zoom in on step 3 · type an address</p>
   <h2 class="h2 mt-s">The router reads the address</h2>
   <div class="mt">
     <div class="stack" style="--gap:14px">
@@ -532,7 +947,7 @@
 </section>
 
 <section class="slide" id="link" data-phase="solution" data-title="Link, not a">
-  <p class="eyebrow"><b>Solution 1</b> Type a note, then click both kinds of link</p>
+  <p class="eyebrow"><b>Solution 1</b> Zoom in on steps 1 and 2 · type a note, then click both kinds of link</p>
   <h2 class="h2 mt-s">Link, not a</h2>
   <div class="lk">
     <div class="stack" style="--gap:14px">
@@ -557,7 +972,7 @@
 </section>
 
 <section class="slide" id="layout" data-phase="solution" data-title="One frame, many pages">
-  <p class="eyebrow"><b>Solution 1</b> Type in the header search, then change the page</p>
+  <p class="eyebrow"><b>Solution 1</b> Zoom in on step 4 · type in the header search, then change the page</p>
   <h2 class="h2 mt-s">One frame, many pages</h2>
   <div class="ly">
     <div class="stack" style="--gap:14px">
@@ -780,6 +1195,29 @@
 </section>
 
 <!-- ============================== CLASSWORK 1 ============================== -->
+
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork" data-title="Classwork 1 · warm-up: the lab">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1 · warm-up</b> 6 minutes · React Flow Lab · it checks your answer</p><h2 class="h1" style="font-size:72px">From an address to a page</h2></div>
+    <div class="timer" data-timer="360"></div>
+  </div>
+  <div class="labs">
+    <a class="lab" href="../react-lab/index.html#routing-1" target="_blank" rel="noopener"><p class="lab__k">Base · everyone<span>6 blocks</span></p><h3>From an address to a page</h3><p>The address, the route that fits, the frame that stays, the page inside it.</p><span class="lab__go">#routing-1<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab is-fix" href="../react-lab/index.html#routing-2" target="_blank" rel="noopener"><p class="lab__k">Plus · most of you<span>find the bug</span></p><h3>"This dish isn't on the menu"</h3><p>Dish 3 exists and the page says "not found". Run it and read the red line.</p><span class="lab__go">#routing-2<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab" href="../react-lab/index.html#routing-3" target="_blank" rel="noopener"><p class="lab__k">Pro · fast finishers<span>13 blocks</span></p><h3>A filter you can send to a friend</h3><p>The category lives in the address and decides which request is sent.</p><span class="lab__go">#routing-3<i data-icon="arrow-up-right"></i></span></a>
+  </div>
+  <div class="labs-foot">
+    <p>Drag blocks from the left, connect right port to left port, then <b>Check Answer</b> and <b>Run Flow</b>. Say the flow aloud to your neighbour before you check it.</p>
+    <span class="sticker">A green toast = done</span>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put the link to the lab in the class chat (the cards open it in a new tab; the address ends in the task's name). Start the timer.</p>
+    <p><b>Why first:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck on the Base task after three minutes needs the idea again, not the hint.</p>
+    <p><b>After the timer:</b> open the Base task on the projector, load the matching flow from Reference Schemas, press Run Flow and read the trace with the room. Then go on to the classwork on their own project.</p>
+    <p><b>Short on time:</b> skip this slide and give the three tasks as homework.</p>
+  </aside>
+</section>
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: your pages">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
@@ -1907,6 +2345,237 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
     }, 500);
   });
   sgJson();
+
+  /* ---------- why a router: one answer open at a time ---------- */
+  var fqItems = document.querySelectorAll('#fq .fq__item');
+  function fqSync() { each(fqItems, function (it) { it.querySelector('.fq__q').setAttribute('aria-expanded', it.classList.contains('is-open') ? 'true' : 'false'); }); }
+  each(fqItems, function (it) {
+    it.querySelector('.fq__q').addEventListener('click', function () {
+      var open = !it.classList.contains('is-open');
+      each(fqItems, function (x) { x.classList.remove('is-open'); });
+      if (open) it.classList.add('is-open');
+      fqSync();
+    });
+  });
+  Deck.onSlide('why', { enter: fqSync, step: fqSync });
+
+  /* ---------- from a click to the screen: link → address → route tree → screen ---------- */
+  var RF = {
+    '/': { from: 'nav', leaf: 0, page: 'HomePage', link: '<NavLink to="/">' },
+    '/menu': { from: 'nav', leaf: 1, page: 'MenuPage', link: '<NavLink to="/menu">' },
+    '/login': { from: 'nav', leaf: 3, page: 'LoginPage', link: '<NavLink to="/login">' },
+    '/menu/5': { from: 'link', leaf: 2, page: 'DishPage', link: '<Link to={`/menu/${dish.id}`}>' },
+    '/menu?category=drinks': { from: 'link', leaf: 1, page: 'MenuPage', link: '<Link to="/menu?category=drinks">' },
+    '/nope': { from: 'typed', leaf: 4, page: 'NotFoundPage' }
+  };
+  var RF_SEQ = ['/menu', '/menu/5', '/menu?category=drinks', '/nope'];   // what → plays, press by press
+  var NAV_NAME = { '/': 'Home', '/menu': 'Menu', '/login': 'Log in' };
+  var rf = $('rf'), rfSvg = $('rf-svg'), rfDot = $('rf-dot'), rfW = [$('rf-wa'), $('rf-wb'), $('rf-wc')];
+  var rfCols = rf.querySelectorAll('.rf__col'), rfRows = $('rf-tree').querySelectorAll('.rft'), rfLeaves = $('rf-tree').querySelectorAll('.rft.d3');
+  var rfSpeed = 1, rfRun = 0, rfAt = '/', rfStep = 0, rfFresh = true, rfHist = [], rfReqs = 1;
+  var rfReduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  $('rf-dimg').src = Track.img(Track.byId(5));
+
+  function rfSplit(to) { var i = to.indexOf('?'); return { path: i < 0 ? to : to.slice(0, i), search: i < 0 ? '' : to.slice(i) }; }
+  function rfCode(s) { return '<code>' + esc(s) + '</code>'; }
+  /* NavLink's own rule (react-router 8): active on its path and on every path below it, the query is ignored */
+  function rfActive(linkTo, pathname) { return pathname === linkTo || (linkTo !== '/' && pathname.indexOf(linkTo) === 0 && pathname.charAt(linkTo.length) === '/'); }
+  function rfSource(to) { return rf.querySelector('button[data-to="' + to + '"]'); }
+
+  function rfCaps(to, kind) {
+    var t = RF[to], u = rfSplit(to);
+    var c1 = t.from === 'typed' ? 'No link: the guest typed the address and pressed Enter. The browser loads the page for real.'
+      : rfCode(t.link) + (to === '/menu/5' ? ' puts data into the path: <code>dish.id</code> 5 becomes <code>/menu/5</code>.'
+        : u.search ? ' carries the filter in the query string.'
+        : ' is an <code>&lt;a&gt;</code> that cancels the page load and tells the router where to go.');
+    var c2 = t.from === 'typed' ? 'A real request: the server sends <code>index.html</code>, the app starts again and reads the address.'
+      : kind === 'replace' ? 'The same address again, so the Link <b>replaces</b> the entry instead of adding one. No request.'
+      : '<code>history.pushState</code>: a new address and a new history entry. <b>No request</b> to the server.';
+    var c3 = [
+      '<code>index</code> is the layout\'s own address: <code>/</code>.',
+      u.search ? 'Only the path counts: <code>menu</code> fits. The query is for the page to read.' : '<code>/menu</code>: the route <code>menu</code> fits exactly.',
+      '<code>menu/:id</code> wins with <code>id = "5"</code>. <code>*</code> fits too, but it is less specific.',
+      '<code>/login</code>: the route <code>login</code> fits exactly.',
+      'Nothing else fits, so <code>*</code> catches it: the 404 page.'
+    ][t.leaf];
+    var active = ['/', '/menu', '/login'].filter(function (l) { return rfActive(l, u.path); })[0];
+    var c4 = (t.from === 'typed' ? 'A fresh start: the whole app is drawn once. ' : 'Header and footer stay, only the ' + rfCode('<Outlet />') + ' changes. ')
+      + 'It shows ' + rfCode('<' + t.page + ' />') + '. '
+      + (!active ? 'No NavLink is active: none points here.'
+        : u.search ? 'The <b>Menu</b> NavLink is active: it compares only the path.'
+        : active !== u.path ? 'The <b>Menu</b> NavLink is active too: <code>' + esc(u.path) + '</code> is under <code>/menu</code>.'
+        : 'The <b>' + NAV_NAME[active] + '</b> NavLink is active.');
+    return [c1, c2, c3, c4];
+  }
+  function rfSetCaps(caps) { ['rf-c1', 'rf-c2', 'rf-c3', 'rf-c4'].forEach(function (id, i) { $(id).innerHTML = caps[i]; }); }
+
+  function rfAddr(to) {
+    var u = rfSplit(to), p = to === '/menu/5' ? '/menu/<b>5</b>' : esc(u.path);
+    $('rf-urlt').innerHTML = 'lebistro.app<wbr><span class="up">' + p + '</span>' + (u.search ? '<wbr><span class="uq">' + esc(u.search) + '</span>' : '');
+    $('rf-pn').textContent = '"' + u.path + '"';
+    $('rf-sr').textContent = '"' + u.search + '"';
+    $('rf-purl').textContent = 'lebistro.app' + to;
+    $('rf-req').querySelector('b').textContent = rfReqs;
+  }
+  function rfHistDraw(isNew) {
+    $('rf-hist').innerHTML = rfHist.slice(-4).reverse().map(function (h, i) {
+      return '<li class="' + (i === 0 ? 'is-now' + (isNew ? ' is-new' : '') : '') + '"><span>' + esc(h.u) + '</span><small>' + h.k + '</small></li>';
+    }).join('');
+  }
+  function rfTreeReset() {
+    each(rfRows, function (r) { r.classList.remove('is-on', 'is-via', 'is-hit', 'is-miss', 'is-also', 'is-test'); var i = r.querySelector('i'); if (i) i.textContent = ''; });
+  }
+  function rfTreeResult(leaf) {
+    each(rfLeaves, function (r, k) {
+      var i = r.querySelector('i');
+      r.classList.remove('is-test');
+      if (k === leaf) { r.classList.add('is-hit'); i.textContent = '✓'; }
+      else if (k === 4) { r.classList.add('is-also'); i.textContent = '~'; }   // * fits every address, but loses to any other match
+      else { r.classList.add('is-miss'); i.textContent = '✗'; }
+      if (k < leaf) r.classList.add('is-via');
+    });
+  }
+  function rfRead(to) {
+    var t = RF[to], u = rfSplit(to), cat = /[?&]category=([^&]*)/.exec(u.search);
+    var params = t.leaf === 2 ? '{ id: <span class="s">"5"</span> }' : t.leaf === 4 ? '{ "*": <span class="s">"' + esc(u.path.slice(1)) + '"</span> }' : '{ }';
+    $('rf-read').innerHTML =
+      '<p><span class="k">pathname</span><span class="s">"' + esc(u.path) + '"</span></p>' +
+      '<p><span class="k">useParams()</span><span>' + params + '</span></p>' +
+      '<p><span class="k">searchParams.get("category")</span>' + (cat ? '<span class="s">"' + esc(cat[1]) + '"</span>' : '<span class="n">null</span>') + '</p>';
+  }
+  function rfPageHtml(to) {
+    var leaf = RF[to].leaf;
+    if (leaf === 0) return '<p class="pc__hello">Bonjour!</p><p class="pc__p">The kitchen is open tonight.</p><span class="pc__btn">See the menu</span>';
+    if (leaf === 1) {
+      var drinks = to.indexOf('category=drinks') > -1;
+      var list = Track.dishes.filter(function (d) { return !drinks || d.categorySlug === 'drinks'; }).slice(0, 3);
+      return '<div class="pc__chips"><span' + (drinks ? '' : ' class="is-on"') + '>All</span><span>Starters</span><span>Mains</span><span>Desserts</span><span' + (drinks ? ' class="is-on"' : '') + '>Drinks</span></div>' +
+        '<div class="pc__cards">' + list.map(function (d) { return '<div><img src="' + Track.img(d) + '" alt=""><b>' + esc(d.name) + '</b></div>'; }).join('') + '</div>';
+    }
+    if (leaf === 2) {
+      var d = Track.byId(5);
+      return '<div class="pc__dish"><img src="' + Track.img(d) + '" alt=""><div><h5>' + esc(d.name) + '</h5><small>' + Track.price(d.price) + ' · ' + esc(d.categoryName) + '</small><p class="pc__p">' + esc(d.description) + '</p></div></div>';
+    }
+    if (leaf === 3) return '<p class="pc__p"><b>Log in</b></p><div class="pc__form"><i>email</i><i>password</i><span class="pc__btn" style="align-self:flex-start">Log in</span></div>';
+    return '<p class="pc__404">404</p><p class="pc__p">This page doesn’t exist.</p>';
+  }
+  function rfScreen(to, animate) {
+    var pn = rfSplit(to).path, page = $('rf-page'), fresh = page.cloneNode(false);
+    $('rf-otag').textContent = '<Outlet /> → <' + RF[to].page + ' />';
+    fresh.innerHTML = rfPageHtml(to);
+    if (!animate) fresh.style.animation = 'none';
+    page.parentNode.replaceChild(fresh, page);   // a new node replays the entrance animation
+    each(rf.querySelectorAll('.pc__hd span'), function (s) { s.classList.toggle('is-on', rfActive(s.getAttribute('data-to'), pn)); });
+    each($('rf-nav').querySelectorAll('button'), function (b) { b.classList.toggle('is-active', rfActive(b.getAttribute('data-to'), pn)); });
+  }
+  function rfCol(n) { each(rfCols, function (c, i) { c.classList.toggle('is-now', i + 1 === n); c.classList.toggle('is-done', i + 1 < n); }); }
+
+  /* the wires: measured in the slide's own (unscaled) pixels, so the deck's zoom doesn't matter */
+  function rfBox(el) { var R = rf.getBoundingClientRect(), r = el.getBoundingClientRect(), s = R.width / rf.offsetWidth || 1; return { x: (r.left - R.left) / s, y: (r.top - R.top) / s, w: r.width / s, h: r.height / s }; }
+  function rfCurve(a, b, edge) {
+    var A = rfBox(a), B = rfBox(b), x0 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x, y2 = B.y + B.h / 2;
+    var x1 = edge ? Math.max(x0, rfBox(edge).x + rfBox(edge).w) : x0, dx = Math.max(34, (x2 - x1) * .55);
+    return 'M' + x0.toFixed(1) + ' ' + y1.toFixed(1) + (x1 > x0 ? ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1) : '') +
+      ' C' + (x1 + dx).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 - dx).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+  }
+  function rfColOf(el) { return el.closest('.rf__col'); }
+  function rfEnds(to) { var src = rfSource(to); return [[src, $('rf-url'), rfColOf(src)], [$('rf-url'), rfRows[0]], [rfLeaves[RF[to].leaf], $('rf-out')]]; }
+  function rfViewBox() { rfSvg.setAttribute('viewBox', '0 0 ' + rf.offsetWidth + ' ' + rf.offsetHeight); }
+  function rfWiresStatic(to) {
+    rfViewBox();
+    var e = rfEnds(to);
+    rfW.forEach(function (w, i) { w.setAttribute('d', rfCurve(e[i][0], e[i][1], e[i][2])); w.style.strokeDasharray = 'none'; w.style.strokeDashoffset = '0'; w.style.opacity = '1'; });
+  }
+  function rfWait(ms, me) { return new Promise(function (res) { setTimeout(function () { res(me === rfRun); }, rfReduce ? 0 : ms * rfSpeed); }); }
+  function rfTravel(w, d, ms, me) {
+    w.setAttribute('d', d);
+    var len = w.getTotalLength(), dur = rfReduce ? 0 : ms * rfSpeed;
+    w.style.strokeDasharray = len + ' ' + len; w.style.strokeDashoffset = String(len); w.style.opacity = '1';
+    rfDot.classList.toggle('is-page', w === rfW[2]);
+    rfDot.style.opacity = rfReduce ? '0' : '1';
+    return new Promise(function (res) {
+      var t0 = performance.now();
+      function frame(now) {
+        if (me !== rfRun) { res(false); return; }
+        var k = dur ? Math.min(1, (now - t0) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = w.getPointAtLength(len * e);
+        w.style.strokeDashoffset = String(len * (1 - e));
+        rfDot.style.left = p.x + 'px'; rfDot.style.top = p.y + 'px';
+        if (k < 1) requestAnimationFrame(frame); else res(true);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* one trip, four stages; a newer click cancels an older trip (rfRun) */
+  async function rfPlay(to) {
+    var me = ++rfRun, t = RF[to], src = rfSource(to), top = rfHist[rfHist.length - 1];
+    var kind = t.from === 'typed' ? 'load' : top && top.u === to ? 'replace' : 'push';   // a Link to the current address replaces
+    var caps = rfCaps(to, kind);
+    rfAt = to;
+    rfViewBox();
+    rfW.forEach(function (w) { w.style.opacity = '.12'; });
+    rfTreeReset(); rfSetCaps(['', '', '', '']); $('rf-read').classList.add('is-stale');
+    // 1 · the click
+    rfCol(1); $('rf-c1').innerHTML = caps[0];
+    Track.replay(src, 'is-press');
+    if (!(await rfWait(380, me))) return;
+    if (!(await rfTravel(rfW[0], rfCurve(src, $('rf-url'), rfColOf(src)), 650, me))) return;
+    // 2 · the address and the history
+    rfCol(2);
+    if (kind === 'replace') rfHist[rfHist.length - 1] = { u: to, k: 'replace' }; else rfHist.push({ u: to, k: kind });
+    if (kind === 'load') { rfReqs++; Track.replay($('rf-req'), 'is-bump'); }
+    rfAddr(to); rfHistDraw(true); Track.replay($('rf-url'), 'is-flash');
+    $('rf-c2').innerHTML = caps[1];
+    if (!(await rfWait(520, me))) return;
+    if (!(await rfTravel(rfW[1], rfCurve($('rf-url'), rfRows[0]), 600, me))) return;
+    rfDot.style.opacity = '0';
+    // 3 · the match, from the root down
+    rfCol(3);
+    for (var i = 0; i < 3; i++) { rfRows[i].classList.add('is-on'); if (!(await rfWait(200, me))) return; }
+    each(rfLeaves, function (r) { r.classList.add('is-test'); r.querySelector('i').textContent = '?'; });
+    if (!(await rfWait(420, me))) return;
+    rfTreeResult(t.leaf); rfRead(to); $('rf-read').classList.remove('is-stale'); Track.replay($('rf-read'), 'is-flash');
+    $('rf-c3').innerHTML = caps[2];
+    if (!(await rfWait(450, me))) return;
+    if (!(await rfTravel(rfW[2], rfCurve(rfLeaves[t.leaf], $('rf-out')), 650, me))) return;
+    // 4 · the screen
+    rfCol(4); rfDot.style.opacity = '0';
+    rfScreen(to, true);
+    Track.replay($('rf-out'), 'is-swap');
+    if (kind === 'load') Track.replay($('rf-site'), 'is-reload');
+    $('rf-c4').innerHTML = caps[3];
+  }
+  /* the state after k presses of →, drawn at once (going back, or arriving from a later slide) */
+  function rfPaint(k) {
+    var to = k ? RF_SEQ[k - 1] : '/';
+    rfRun++; rfAt = to;
+    rfHist = [{ u: '/', k: 'start' }].concat(RF_SEQ.slice(0, k).map(function (u) { return { u: u, k: RF[u].from === 'typed' ? 'load' : 'push' }; }));
+    rfReqs = 1 + RF_SEQ.slice(0, k).filter(function (u) { return RF[u].from === 'typed'; }).length;
+    rfTreeReset(); rfAddr(to); rfHistDraw(false); $('rf-read').classList.remove('is-stale');
+    for (var i = 0; i < 3; i++) rfRows[i].classList.add('is-on');
+    rfTreeResult(RF[to].leaf); rfRead(to); rfScreen(to, false);
+    var caps = rfCaps(to, 'push');
+    if (!k) { caps[0] = 'Click a link in the header or inside the page, or press →.'; caps[1] = 'The first visit: the server sent <code>index.html</code> once. That is request number 1.'; }
+    rfSetCaps(caps);
+    rfCol(5); rfDot.style.opacity = '0';
+    requestAnimationFrame(function () { rfWiresStatic(to); });
+  }
+  rf.addEventListener('click', function (e) { var b = e.target.closest('button[data-to]'); if (b) rfPlay(b.getAttribute('data-to')); });
+  $('rf-speed').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; setSeg(this, b); rfSpeed = Number(b.getAttribute('data-v')); });
+  $('rf-replay').addEventListener('click', function () { rfPlay(rfAt); });
+  Deck.onSlide('flow', {
+    enter: function () { rfFresh = true; },
+    leave: function () { rfRun++; rfDot.style.opacity = '0'; },
+    step: function (slide, n) {
+      var k = Math.min(n, RF_SEQ.length);
+      if (rfFresh) rfPaint(k);
+      else if (k === rfStep + 1) rfPlay(RF_SEQ[k - 1]);
+      else if (k !== rfStep) rfPaint(k);
+      rfFresh = false; rfStep = k;
+    }
+  });
+  rfPaint(0);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (rfDot.style.opacity !== '1') rfWiresStatic(rfAt); });
 })();
 </script>
 </body>

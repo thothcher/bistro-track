@@ -1,0 +1,2635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="../_shared/deck.css">
+<style>
+/* Wiring: a patch bay on a light lab bench. The class and the template are two panels of jacks;
+   bindings are cables, coloured by direction: violet goes in (class to page), red comes out
+   (page to class), the red-to-violet cable does both. Signals are green, directives amber,
+   components blue, control flow teal. The slide ground is a breadboard: faint holes every 36px. */
+:root {
+  --bg: #f2f0f5;
+  --surface: #ffffff;
+  --surface-2: #e8e4ee;
+  --ink: #17121f;
+  --ink-2: #4f4862;
+  --ink-3: #857d96;
+  --accent: #b8157f;
+  --accent-ink: #ffffff;
+  --accent-on-dark: #ff7cc0;
+  --in: #6a2fe0;
+  --out: #e0243c;
+  --two: #b8157f;
+  --sig: #0b8a62;
+  --dir: #c46a00;
+  --cmp: #1f5fc4;
+  --flow: #0b7285;
+  --good: #11845a;
+  --bad: #d0263f;
+  --warn: #b86200;
+  --letterbox: #17121f;
+  --field: #f5f3f8;
+
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Spline Sans Mono", ui-monospace, Consolas, monospace;
+
+  --card-r: 8px;
+  --tag-r: 5px;
+  --btn-r: 6px;
+  --code-r: 10px;
+  --shadow-1: 0 1px 1px rgba(23, 18, 31, .04), 0 2px 8px rgba(23, 18, 31, .05), 0 18px 34px -20px rgba(23, 18, 31, .24);
+  --shadow-2: 0 2px 6px rgba(23, 18, 31, .06), 0 30px 60px -30px rgba(23, 18, 31, .38);
+
+  --code-bg: #ffffff;
+  --code-fg: #241d33;
+  --code-dim: #958ca8;
+  --tok-keyword: #2c2440;
+  --tok-string: #8a4f12;
+  --tok-fn: #1f5f8b;
+  --tok-tag: #26335a;
+  --tok-attr: #6d6383;
+  --tok-num: #a3401c;
+  --tok-punct: #9a92ab;
+  --tok-class: #0e6070;
+  --tok-hl: rgba(184, 21, 127, .07);
+  --tok-add: rgba(17, 132, 90, .1);
+  --tok-del: rgba(208, 38, 63, .08);
+  --accent-code: #b8157f;
+  --code-chip: rgba(23, 18, 31, .07);
+  --code-chip-hover: rgba(23, 18, 31, .13);
+  --code-chip-ink: #17121f;
+  --code-ghost: rgba(23, 18, 31, .04);
+  --code-ghost-hover: rgba(23, 18, 31, .1);
+  --code-blank: rgba(23, 18, 31, .06);
+  --term-fill: #ffd3ec;
+  --term-ink: #4b0634;
+  --flip-back: #fbe6f2;
+  --flip-back-ink: #17121f;
+}
+.slide { background-image: radial-gradient(circle, rgba(23, 18, 31, .07) 1.4px, transparent 1.9px); background-size: 36px 36px; }
+.slide.plain { background-image: none; }
+.display, .h1, .h2, .h3 { font-family: var(--f-display); font-weight: 720; letter-spacing: -.018em; font-stretch: 92%; }
+.display { font-weight: 780; letter-spacing: -.026em; line-height: .88; font-stretch: 86%; }
+.h1 { font-size: 100px; line-height: .94; }
+.h2 { font-size: 68px; line-height: 1.02; }
+.h3 { font-size: 44px; }
+.h4 { font-family: var(--f-body); }
+.lead { font-size: 34px; }
+.h1 code, .h2 code, .display code { font-size: .78em; padding: .02em .22em; border-radius: 10px; letter-spacing: -.02em; }
+.pn { font: 500 14px/1 var(--f-mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
+.hd { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow .dir { margin-left: 4px; }
+.mt-xs { margin-top: 10px; }
+
+/* direction and kind colours */
+.c-in { color: var(--in) !important; font-weight: 600; }
+.c-out { color: var(--out) !important; font-weight: 600; }
+.c-two { color: var(--two) !important; font-weight: 700; }
+.c-sig { color: var(--sig) !important; font-weight: 600; }
+.c-dir { color: var(--dir) !important; font-weight: 600; }
+.c-cmp { color: var(--cmp) !important; font-weight: 600; }
+.c-flow { color: var(--flow) !important; font-weight: 600; }
+code.c-in, code.c-out, code.c-two, code.c-sig, code.c-dir, code.c-cmp, code.c-flow { background: color-mix(in srgb, currentColor 9%, transparent); }
+.dir {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  font: 600 15px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 8px 11px; border-radius: 5px;
+  color: var(--c, var(--ink-2)); background: color-mix(in srgb, var(--c, var(--ink)) 10%, transparent);
+}
+.dir.in { --c: var(--in); } .dir.out { --c: var(--out); } .dir.two { --c: var(--two); } .dir.sig { --c: var(--sig); }
+.dir.dk { --c: var(--dir); } .dir.cmp { --c: var(--cmp); } .dir.flow { --c: var(--flow); } .dir.mute { --c: var(--ink-3); }
+.list li > svg.no, .no { color: var(--bad); }
+.list li > svg.yes { color: var(--good); }
+b.no { color: var(--bad); } b.yes { color: var(--good); }
+
+/* code: light panels, bindings coloured by direction */
+.code .token.keyword { font-weight: 600; }
+.code .token.bind-in { color: var(--in); font-weight: 650; }
+.code .token.bind-out { color: var(--out); font-weight: 650; }
+.code .token.bind-two { color: var(--two); font-weight: 700; }
+.code .token.ng-ref { color: var(--flow); font-weight: 600; }
+.code .token.interp { color: var(--in); background: color-mix(in srgb, var(--in) 7%, transparent); border-radius: 4px; }
+.code .token.interp .token.interp-punct { color: var(--in); font-weight: 700; }
+.code .token.ng-block { color: var(--flow); font-weight: 700; }
+.code .token.ng-event { color: var(--out); font-weight: 650; }
+.code .token.sig-api { color: var(--sig); font-weight: 650; }
+.code .token.ng-template > .token.template-punctuation { color: var(--tok-string); }
+.code.is-xxs { --code-size: 16px; }
+.code.tight { line-height: 1.46; }
+.code.flat { box-shadow: var(--shadow-1); }
+
+/* layouts */
+.code-left { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 60px; align-items: start; flex: 1; min-height: 0; }
+.code-left > .side, .side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.code-right { display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 60px; align-items: start; flex: 1; min-height: 0; }
+.cols-gap { --gap: 18px; }
+
+/* cover */
+.cover { display: flex; flex-direction: column; justify-content: center; gap: 46px; flex: 1; }
+.cover__top { display: grid; grid-template-columns: minmax(0, 1fr) 720px; gap: 60px; align-items: end; }
+.cover .display { font-size: 300px; }
+.cover-meta { display: flex; gap: 44px; margin: 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 500 13px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.cover-meta dd { margin: 0; font: 650 24px/1.15 var(--f-body); }
+
+/* patch bay */
+.bay { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+.bay__panel { position: relative; z-index: 2; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-2); padding: 8px 0 6px; }
+.bay__head { display: flex; align-items: center; gap: 10px; padding: 10px 26px 14px; font: 500 15px/1 var(--f-mono); color: var(--ink-3); letter-spacing: .03em; }
+.bay__head svg { width: 17px; height: 17px; }
+.bay__head span { margin-left: auto; padding-left: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.bay__row { display: flex; align-items: center; height: 64px; padding: 0 30px; font: 500 21px/1 var(--f-mono); white-space: nowrap; color: var(--ink); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent); }
+.bay__row code { background: none; padding: 0; font-size: 1em; border-radius: 0; }
+.bay__ts .bay__row { padding-right: 46px; }
+.bay__html .bay__row { padding-left: 46px; }
+.bay--cover .bay__ts { width: 470px; } .bay--cover .bay__html { width: 560px; }
+.bay--sm .bay__row { height: 76px; font-size: 22px; }
+.bay--sm .bay__ts { width: 270px; } .bay--sm .bay__html { width: 380px; }
+.wires { position: absolute !important; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+.wire { fill: none; stroke-width: 9; stroke-linecap: round; }
+.wire__hi { fill: none; stroke: rgba(255, 255, 255, .42); stroke-width: 2.2; stroke-linecap: round; }
+.thin .wire { stroke-width: 5; }
+.thin .wire__hi { stroke-width: 1.4; }
+.w-in { stroke: var(--in); } .w-out { stroke: var(--out); } .w-sig { stroke: var(--sig); } .w-dir { stroke: var(--dir); } .w-cmp { stroke: var(--cmp); } .w-mute { stroke: #cfc8d9; }
+.sock { fill: #2a2236; stroke: #fff; stroke-width: 3; }
+.pl-in { fill: var(--in); } .pl-out { fill: var(--out); } .pl-two { fill: var(--two); } .pl-sig { fill: var(--sig); } .pl-dir { fill: var(--dir); } .pl-cmp { fill: var(--cmp); }
+.pulse { fill: #fff; stroke-width: 4.5; }
+.thin .pulse { stroke-width: 3.5; }
+.pu-in { stroke: var(--in); } .pu-out { stroke: var(--out); } .pu-two { stroke: var(--two); } .pu-sig { stroke: var(--sig); } .pu-dir { stroke: var(--dir); } .pu-cmp { stroke: var(--cmp); }
+.wlabel rect { fill: #fff; filter: drop-shadow(0 3px 8px rgba(23, 18, 31, .16)); }
+.wlabel text { font: 600 19px var(--f-mono); }
+.thin .wlabel text { font-size: 15px; }
+.wl-in { fill: var(--in); } .wl-out { fill: var(--out); } .wl-two { fill: var(--two); } .wl-sig { fill: var(--sig); } .wl-dir { fill: var(--dir); } .wl-cmp { fill: var(--cmp); }
+.wires g[data-step] { transition: opacity .5s ease; }
+.wires g[data-step]:not(.is-shown) { transform: none; }
+.wire-g.is-hot .wire { stroke-width: 12; transition: stroke-width .2s ease; }
+.thin .wire-g.is-hot .wire { stroke-width: 7; }
+
+/* route */
+.route { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 96px; }
+.route::before { content: ""; position: absolute; left: 5.6%; right: 5.6%; top: 46px; height: 9px; border-radius: 9px; background: linear-gradient(90deg, var(--out), var(--two) 50%, var(--in)); }
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stop .t { font: 500 17px/1 var(--f-mono); color: var(--ink-3); height: 17px; }
+.stop .dot { width: 46px; height: 46px; margin: 10px 0 16px; display: grid; place-items: center; }
+.stop .dot::after { content: ""; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 7px var(--ink); }
+.stop.big .dot::after { width: 46px; height: 46px; box-shadow: inset 0 0 0 10px var(--accent); }
+.stop.ai .dot::after { width: 40px; height: 40px; background: var(--ink); box-shadow: inset 0 0 0 9px var(--in); }
+.stop b { font: 760 30px/1 var(--f-display); letter-spacing: -.02em; font-stretch: 88%; }
+.stop span:last-child { margin-top: 8px; font-size: 19px; line-height: 1.3; color: var(--ink-2); max-width: 170px; }
+.stop.big b { color: var(--accent); }
+
+/* q&a */
+.qa { display: grid; grid-template-columns: 720px minmax(0, 1fr); gap: 90px; flex: 1; align-items: center; }
+.qa-list { display: flex; flex-direction: column; gap: 14px; }
+.qa-card { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+.qa-card h3 { margin: 0; font: 650 29px/1.25 var(--f-body); }
+.qa-card .reveal-box { min-height: 70px; }
+.qa-card .reveal-box p { margin: 0; font-size: 22px; line-height: 1.45; color: var(--ink-2); }
+.qa-card .reveal-box__cover { background: var(--surface); color: var(--accent); place-items: center start; }
+
+/* anatomy list */
+.anat { display: flex; flex-direction: column; gap: 14px; }
+.anat > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-bottom: 14px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
+.anat b { font: 700 16px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.anat span { font-size: 23px; line-height: 1.42; color: var(--ink-2); }
+
+/* error output */
+.err { background: var(--surface); border-radius: var(--card-r); box-shadow: inset 5px 0 0 var(--bad), var(--shadow-1); padding: 22px 28px 22px 32px; font: 500 21px/1.55 var(--f-mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.err b { color: var(--bad); font-weight: 600; }
+.err .dim { color: var(--ink-3); }
+.err u { text-decoration: none; color: var(--bad); }
+
+/* mock browser and form controls */
+.mock { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow-2); overflow: hidden; min-width: 0; }
+.mock__bar { display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 16px; background: #ece8f1; }
+.mock__url { flex: 1; height: 30px; display: flex; align-items: center; padding: 0 12px; border-radius: 7px; background: #fff; font: 500 16px/1 var(--f-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.mock__page { padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; }
+.fld { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fld > span { font: 600 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.inp {
+  height: 52px; padding: 0 16px; border: 0; border-radius: 7px; width: 100%; min-width: 0;
+  background: var(--field); box-shadow: inset 0 0 0 1.5px #ddd6e6;
+  font: 500 22px/1 var(--f-body); color: var(--ink); outline: none;
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+.inp:focus { box-shadow: inset 0 0 0 2px var(--accent); background: #fff; }
+.inp::placeholder { color: #aaa2b8; }
+select.inp { appearance: none; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+input[type="number"].inp { font-family: var(--f-mono); }
+.chk { display: inline-flex; align-items: center; gap: 12px; font: 500 21px/1.2 var(--f-body); color: var(--ink); cursor: pointer; }
+.chk input { width: 24px; height: 24px; accent-color: var(--accent); margin: 0; }
+.sw { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; padding: 0; font: 500 19px/1 var(--f-mono); color: var(--ink); }
+.sw i { width: 56px; height: 32px; border-radius: 99px; background: #d8d1e2; position: relative; transition: background-color .2s ease; flex: none; }
+.sw i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .25s var(--ease); }
+.sw.is-on i { background: var(--in); }
+.sw.is-on i::after { transform: translateX(24px); }
+.sw b { font-weight: 600; min-width: 56px; text-align: left; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 9px; background: #e7e2ee; }
+.seg button { border: 0; padding: 10px 15px; border-radius: 6px; background: transparent; font: 500 17px/1 var(--f-mono); color: var(--ink-2); }
+.seg button.is-on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23, 18, 31, .15); }
+.tbtn { height: 50px; padding: 0 24px; border: 0; border-radius: 7px; background: var(--ink); color: #fff; font: 650 19px/1 var(--f-body); transition: opacity .2s ease, transform .15s ease; }
+.tbtn:active { transform: scale(.97); }
+.tbtn:disabled { opacity: .32; cursor: not-allowed; }
+.btn.is-sig { background: var(--sig); color: #fff; }
+.btn.is-in { background: var(--in); color: #fff; }
+.btn.is-out { background: var(--out); color: #fff; }
+.ctl { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.ctl .pn { min-width: 120px; }
+.flash { animation: flash .9s ease; }
+@keyframes flash { 0% { background-color: #fff2a8; } 100% { background-color: transparent; } }
+
+/* problem: preview card + sync table */
+.prob { display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 48px; margin-top: 26px; align-items: start; }
+.pv { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; align-items: start; }
+.pv__form { display: flex; flex-direction: column; gap: 14px; }
+.pv__form .btn { align-self: flex-start; }
+.pcard { background: linear-gradient(160deg, #fff 0%, #fbf4f9 100%); border-radius: 10px; box-shadow: var(--shadow-1), inset 0 6px 0 var(--accent); padding: 30px 24px 26px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+.pcard__k { font: 600 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+.pcard h3 { margin: 0; font: 760 34px/1.05 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pcard p { margin: 0; font-size: 21px; color: var(--ink-2); overflow-wrap: anywhere; }
+.sync { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 8px 0; }
+.sync__head, .sync__row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) 150px; gap: 14px; align-items: center; padding: 12px 22px; }
+.sync__head { font: 600 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.sync__row { font: 500 20px/1.2 var(--f-mono); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent); transition: background-color .3s ease; }
+.sync__row code { background: none; padding: 0; font-size: 1em; overflow: hidden; text-overflow: ellipsis; }
+.sync__row i { justify-self: end; width: 14px; height: 14px; border-radius: 50%; background: var(--good); }
+.sync__row.is-bad { background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.sync__row.is-bad i { background: var(--bad); }
+.sync__row.is-bad .iv { color: var(--bad); }
+.sync-badge { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 5px; color: var(--good); background: color-mix(in srgb, var(--good) 11%, transparent); text-transform: uppercase; }
+.sync-badge svg { width: 16px; height: 16px; }
+.sync-badge.is-bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 11%, transparent); }
+.issues2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.issues2 > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.issues2 .n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--bad); color: #fff; font: 700 15px/1 var(--f-mono); }
+.issues2 .n.ok { background: var(--good); }
+.issues2 p { margin: 0; font-size: 21px; line-height: 1.38; color: var(--ink-2); }
+.issues2 b { color: var(--ink); }
+
+/* four wires */
+.fw { display: grid; grid-template-columns: 860px minmax(0, 1fr); gap: 70px; margin-top: 44px; align-items: start; }
+.btab { display: flex; flex-direction: column; }
+.btab__row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 170px; gap: 16px; align-items: center; padding: 26px 0; font-size: 24px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+.btab__row > span:first-child { font-weight: 650; }
+.btab__row code { justify-self: start; font-size: 21px; padding: 6px 10px; }
+.btab__row .dir { justify-self: start; }
+.btab__head { font: 600 14px/1 var(--f-mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); box-shadow: none; padding-top: 0; }
+.btab__head span:first-child { font-weight: 600 !important; }
+.mnemo { margin: 46px 0 0; font: 720 54px/1.1 var(--f-display); letter-spacing: -.015em; font-stretch: 92%; }
+.mnemo span { font-family: var(--f-mono); font-weight: 600; letter-spacing: 0; font-size: .86em; }
+
+/* interpolation */
+.live2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); overflow: hidden; }
+.live2__col { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px; min-width: 0; }
+.live2__col.out { background: #faf8fc; box-shadow: inset 1px 0 0 color-mix(in srgb, var(--ink) 8%, transparent); }
+.live2__col.out h4 { margin: 4px 0 0; font: 760 40px/1.1 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.live2__col.out p { margin: 0; font-size: 26px; overflow-wrap: anywhere; }
+.kv { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: center; }
+.kv code { background: none; padding: 0; font-size: 19px; color: var(--ink-2); }
+.kv .inp { height: 46px; font-size: 20px; }
+
+/* property binding */
+.propdemo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.dish { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #eee; }
+.dish img { width: 100%; height: 100%; object-fit: cover; }
+.dish figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 10px; border-radius: 5px; background: rgba(255, 255, 255, .9); font: 600 15px/1 var(--f-mono); color: var(--ink); }
+.ctlcol { display: flex; flex-direction: column; gap: 20px; }
+.ctlcol .seg { flex-wrap: wrap; }
+.readout { background: #faf8fc; border-radius: 8px; box-shadow: var(--shadow-1); padding: 16px 20px; font: 500 19px/1.65 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.readout b { color: var(--in); font-weight: 600; }
+.readout .s { color: var(--tok-string); }
+
+/* attribute vs property */
+.attr { display: flex; flex-direction: column; gap: 16px; margin-top: 44px; }
+.attr__row { display: grid; grid-template-columns: 600px 300px minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px 30px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.attr__row > code { background: none; padding: 0; font-size: 24px; white-space: nowrap; }
+.attr__live { display: flex; align-items: center; gap: 16px; }
+.attr__live em { font: 500 16px/1 var(--f-mono); font-style: normal; color: var(--ink-3); }
+.attr__row p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
+.attr__row p b { color: var(--ink); }
+.attr__eq { font: 500 18px/1.3 var(--f-mono); color: var(--ink-2); }
+
+/* special bindings */
+.tabsdemo { display: flex; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.tabsdemo li { padding: 12px 18px; border-radius: 6px; font: 600 20px/1 var(--f-body); color: var(--ink-2); background: var(--field); transition: background-color .25s ease, color .25s ease; }
+.tabsdemo li.active { background: var(--ink); color: #fff; }
+.saved { margin: 0; font: 650 28px/1.2 var(--f-body); transition: color .25s ease; }
+.mtable { border-collapse: collapse; width: 100%; font: 500 19px/1 var(--f-body); }
+.mtable td, .mtable th { padding: 12px 14px; text-align: left; box-shadow: inset 0 0 0 1px #e6e1ec; }
+.mtable th { font: 600 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); background: #faf8fc; }
+.mtable td.total { background: color-mix(in srgb, var(--in) 9%, #fff); font-weight: 700; color: var(--in); }
+.domview { background: #faf8fc; border-radius: 8px; box-shadow: var(--shadow-1); padding: 16px 20px; font: 500 18px/1.7 var(--f-mono); color: var(--ink-2); white-space: pre; overflow: hidden; }
+.domview .t { color: var(--tok-tag); } .domview .a { color: var(--tok-attr); } .domview .v { color: var(--tok-string); }
+.domview .v.chg { background: #fff2a8; border-radius: 3px; }
+
+/* event log */
+.evdemo { display: flex; flex-direction: column; gap: 14px; }
+.evrow { display: flex; align-items: center; gap: 14px; }
+.counter { font: 700 40px/1 var(--f-display); min-width: 60px; text-align: center; }
+.log { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 12px 0; font: 500 18px/1.45 var(--f-mono); min-height: 286px; overflow: hidden; }
+.log__empty { padding: 8px 22px; color: var(--ink-3); }
+.log__row { display: grid; grid-template-columns: 186px minmax(0, 1fr); gap: 14px; padding: 7px 22px; animation: logIn .45s var(--ease-out); }
+.log__row .ev { color: var(--out); font-weight: 600; }
+.log__row .call { color: var(--ink); }
+.log__row small { display: block; color: var(--ink-3); font-size: 16px; overflow-wrap: anywhere; }
+@keyframes logIn { from { opacity: 0; transform: translateY(-6px); background: #fff2f4; } to { opacity: 1; transform: none; } }
+
+/* annotations */
+.ann { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ann > div { padding: 18px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 8px; }
+.ann code { align-self: flex-start; font-size: 20px; }
+.ann p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+
+/* banana in a box */
+.banana { display: flex; align-items: baseline; font: 600 170px/1 var(--f-mono); letter-spacing: -.04em; margin: 4px 0 0; }
+.banana .bx { color: var(--in); }
+.banana .bn { color: var(--out); }
+.banana .bw { font: 760 92px/1 var(--f-display); letter-spacing: -.03em; color: var(--ink); margin: 0 10px; font-stretch: 88%; }
+.bcap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bcap > div { padding: 16px 18px; border-radius: var(--card-r); background: var(--surface); box-shadow: var(--shadow-1); font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+.bcap b { display: block; font: 600 22px/1.2 var(--f-mono); margin-bottom: 6px; }
+.hello { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: center; padding: 18px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.hello p { margin: 0; font: 700 34px/1.1 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+
+/* desugar */
+.sugar { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+.sugar code { background: none; padding: 0; }
+.sugar__line { font: 500 46px/1.2 var(--f-mono); padding: 28px 36px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-2); align-self: flex-start; }
+.sugar__eq { font: 600 18px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); padding-left: 38px; display: flex; align-items: center; gap: 12px; }
+.sugar__eq svg { width: 22px; height: 22px; }
+.sugar__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sugar__half { display: flex; flex-direction: column; gap: 14px; padding: 26px 30px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.sugar__half.in { box-shadow: inset 0 5px 0 var(--in), var(--shadow-1); }
+.sugar__half.out { box-shadow: inset 0 5px 0 var(--out), var(--shadow-1); }
+.sugar__half code { font: 500 31px/1.3 var(--f-mono); }
+.sugar__half p { margin: 0; font-size: 23px; line-height: 1.42; color: var(--ink-2); }
+.sugar__half p b { color: var(--ink); }
+.rulebar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); font: 500 25px/1.2 var(--f-mono); }
+.rulebar > span:not(.pn):not(.muted) { color: var(--ink-3); }
+.rulebar .muted { font: 400 21px/1.3 var(--f-body); margin-left: 8px; }
+
+/* forms error toggle */
+.hcode .tk-k { color: var(--tok-keyword); font-weight: 600; } .hcode .tk-s { color: var(--tok-string); } .hcode .tk-f { color: var(--tok-fn); } .hcode .tk-p { color: var(--tok-punct); }
+.fm-chip { display: inline-block; padding: 0 6px; border-radius: 5px; color: var(--sig); font-weight: 650; background: color-mix(in srgb, var(--sig) 11%, transparent); transition: opacity .3s ease, transform .3s ease; }
+.fm-off .fm-chip { display: none; }
+.fm-gone { display: none; }
+.fmout { display: grid; }
+.fmout > * { grid-area: 1 / 1; transition: opacity .35s ease, transform .45s var(--ease-out); }
+.fm-off .fmout .mock, .fmout .err { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.fm-off .fmout .err { opacity: 1; transform: none; pointer-events: auto; }
+
+/* tiers */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.tier { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tier.base { box-shadow: inset 0 5px 0 var(--accent), var(--shadow-1); }
+.tier__k { display: flex; justify-content: space-between; font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.tier__k span:first-child { color: var(--accent); }
+.tier h3 { margin: 0; font: 760 38px/1.05 var(--f-display); letter-spacing: -.025em; font-stretch: 88%; }
+.tier ul { margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.precheck { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; padding: 20px 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.precheck span:not(.pn) { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; }
+.precheck svg { width: 22px; height: 22px; color: var(--good); }
+
+/* part 2 divider */
+.bigwire { position: absolute !important; inset: 0; width: 100%; height: 100%; z-index: 0 !important; pointer-events: none; }
+.chips-lg { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips-lg .dir { font-size: 17px; padding: 11px 14px; }
+
+/* signal demo */
+.sgd { position: relative; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 34px 110px; align-items: center; }
+.sgd__node { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; padding: 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: inset 0 5px 0 var(--sig), var(--shadow-2); }
+.sgd__node code { background: none; padding: 0; font: 600 28px/1 var(--f-mono); color: var(--sig); }
+.sgd__node b { font: 800 110px/.9 var(--f-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.sgd__node .btn { height: 46px; padding: 0 16px; font-size: 15px; text-transform: none; letter-spacing: .02em; }
+.sgd__readers { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
+.rd { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 6px 16px; align-items: center; padding: 16px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); transition: box-shadow .3s ease; }
+.rd code { background: none; padding: 0; font-size: 20px; }
+.rd__out { justify-self: end; font: 700 30px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.rd small { grid-column: 1 / -1; font: 500 15px/1.2 var(--f-mono); color: var(--ink-3); }
+.rd.is-mute { opacity: .6; box-shadow: var(--hairline); background: transparent; }
+.rd.is-hit { box-shadow: inset 0 0 0 2px var(--sig), var(--shadow-1); }
+.sgd__note { grid-column: 1 / -1; margin: 0; font: 500 18px/1.4 var(--f-mono); color: var(--ink-3); position: relative; z-index: 2; }
+.mini-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mini-rules > div { padding: 14px 16px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); font-size: 19px; line-height: 1.35; color: var(--ink-2); }
+.mini-rules b { display: block; font: 600 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sig); margin-bottom: 8px; }
+
+/* three tools */
+.tools3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.tool { display: flex; flex-direction: column; gap: 16px; padding: 28px 30px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); min-width: 0; }
+.tool__k { display: flex; justify-content: space-between; align-items: center; }
+.tool h3 { margin: 0; font: 600 34px/1 var(--f-mono); letter-spacing: -.01em; color: var(--sig); }
+.tool .code { --code-size: 18px; padding: 16px 0; box-shadow: none; background: var(--field); }
+.tool .code .line { padding: 0 18px; }
+.tool p { margin: 0; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.tool p b { color: var(--ink); }
+.rulestrip { display: flex; gap: 34px; align-items: center; margin-top: 22px; padding: 22px 28px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); font: 760 34px/1.1 var(--f-display); letter-spacing: -.02em; font-stretch: 88%; }
+.rulestrip .pn { font-stretch: normal; }
+
+/* signal + ngModel */
+.mistakes { display: flex; flex-direction: column; gap: 12px; }
+.mistake { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding: 18px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.mistake > svg { width: 30px; height: 30px; }
+.mistake code { font-size: 20px; }
+.mistake p { margin: 6px 0 0; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
+.sigbox { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 16px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: inset 5px 0 0 var(--sig), var(--shadow-1); font: 500 20px/1.3 var(--f-mono); }
+.sigbox b { color: var(--sig); }
+.sigbox span:last-child { color: var(--ink-3); font-size: 16px; }
+
+/* input types */
+.typeform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.typeform .radios { display: flex; gap: 18px; }
+.types { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 8px 0; }
+.types__row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 120px; gap: 14px; align-items: center; padding: 12px 22px; font: 500 20px/1.2 var(--f-mono); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent); }
+.types__row:first-child { box-shadow: none; }
+.types__row em { justify-self: end; font-style: normal; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 5px; color: var(--c, var(--ink-2)); background: color-mix(in srgb, var(--c, var(--ink)) 10%, transparent); }
+.types__row em.boolean { --c: var(--in); } .types__row em.number { --c: var(--out); } .types__row em.string { --c: var(--sig); } .types__row em.null { --c: var(--ink-3); }
+.types__row .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* directives */
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.kind { display: flex; flex-direction: column; gap: 14px; padding: 28px 30px; background: var(--surface); border-radius: var(--card-r); box-shadow: inset 0 5px 0 var(--c), var(--shadow-1); min-width: 0; }
+.kind.k-cmp { --c: var(--cmp); } .kind.k-dir { --c: var(--dir); } .kind.k-old { --c: #b7aec4; }
+.kind__k { font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.kind h3 { margin: 0; font: 760 40px/1.05 var(--f-display); letter-spacing: -.025em; font-stretch: 88%; }
+.kind p { margin: 0; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.kind .chip-row code { font-size: 18px; }
+.kind.k-old h3 { color: var(--ink-2); }
+.testbar { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 22px; align-items: center; margin-top: 22px; padding: 22px 28px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.testbar > svg { width: 44px; height: 44px; color: var(--dir); }
+.testbar p { margin: 0; font-size: 26px; line-height: 1.4; }
+
+/* sorter */
+.sorter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+.scard { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 142px; padding: 18px 20px; text-align: left; border: 0; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); transition: box-shadow .3s ease, transform .2s var(--ease); }
+.scard:hover { transform: translateY(-2px); }
+.scard code { background: none; padding: 0; font: 500 20px/1.35 var(--f-mono); color: var(--ink); white-space: normal; }
+.scard .ans { display: flex; flex-direction: column; gap: 5px; opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .4s var(--ease-out); }
+.scard .ans b { font: 600 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.scard .ans span { font-size: 17px; line-height: 1.3; color: var(--ink-2); }
+.scard .q { position: absolute; right: 16px; top: 16px; font: 600 13px/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); transition: opacity .3s ease; }
+.scard.is-open { box-shadow: inset 0 5px 0 var(--c), var(--shadow-1); }
+.scard.is-open .ans { opacity: 1; transform: none; }
+.scard.is-open .q { opacity: 0; }
+.scard[data-kind="dom"] { --c: #6f6782; } .scard[data-kind="dir"] { --c: var(--dir); } .scard[data-kind="cmp"] { --c: var(--cmp); } .scard[data-kind="flow"] { --c: var(--flow); }
+.legend { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font: 500 17px/1.2 var(--f-mono); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 10px; }
+.legend i { width: 22px; height: 8px; border-radius: 4px; background: var(--c); }
+
+/* matrix */
+.mx { display: grid; grid-template-columns: 1090px minmax(0, 1fr); gap: 56px; margin-top: 30px; align-items: start; }
+.mx__grid { display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mx__h { font: 600 14px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 4px 4px; display: flex; align-items: flex-end; gap: 8px; }
+.mx__h svg { width: 18px; height: 18px; }
+.mx__rowh { display: grid; place-items: center; font: 600 34px/1 var(--f-mono); border-radius: var(--card-r); background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--c); }
+.mx__cell { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); min-height: 122px; min-width: 0; }
+.mx__cell code { background: none; padding: 0; font-size: 19px; white-space: normal; overflow-wrap: anywhere; }
+.mx__cell span { font-size: 18px; line-height: 1.35; color: var(--ink-2); }
+.mx__cell.is-none { background: transparent; box-shadow: var(--hairline); justify-content: center; }
+.mx__cell.is-none span { color: var(--ink-3); }
+.mx-row { display: contents; }
+.mx-row.r-in { --c: var(--in); } .mx-row.r-out { --c: var(--out); } .mx-row.r-two { --c: var(--two); }
+.mx-row[data-step]:not(.is-shown) > * { opacity: 0; transform: translateY(12px); }
+.mx-row > * { transition: opacity .45s ease, transform .6s var(--ease-out); }
+.flow3 { display: flex; flex-direction: column; gap: 10px; }
+.flow3 > div { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; padding: 16px 18px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.flow3 .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 15px/1 var(--f-mono); color: #fff; background: var(--ink); }
+.flow3 .n.bad { background: var(--bad); }
+.flow3 p { margin: 0; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
+.flow3 p b { color: var(--ink); }
+
+/* highlight directive demo */
+.hl-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hl-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-1); font: 600 23px/1.2 var(--f-body); transition: background-color .25s ease; cursor: default; }
+.hl-list li code { background: none; padding: 0; font-size: 15px; color: var(--ink-3); font-weight: 500; }
+
+/* control flow */
+.cf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 30px; align-items: start; }
+.cf__k { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cf__k b { font: 760 34px/1 var(--f-display); letter-spacing: -.02em; font-stretch: 88%; }
+.cf-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.cf-notes > div { padding: 18px 20px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); font-size: 20px; line-height: 1.42; color: var(--ink-2); }
+.cf-notes b { display: block; font: 600 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--flow); margin-bottom: 8px; }
+
+/* model() demo */
+.mdl { position: relative; display: flex; flex-direction: column; gap: 150px; padding: 4px 0; }
+.mdl__box { position: relative; z-index: 2; padding: 22px 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-2); display: flex; flex-direction: column; gap: 14px; }
+.mdl__box.parent { box-shadow: inset 0 5px 0 var(--ink), var(--shadow-2); }
+.mdl__box.child { box-shadow: inset 0 5px 0 var(--cmp), var(--shadow-2); margin: 0 40px; }
+.mdl__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mdl__top .pn b { color: var(--ink); }
+.mdl__chip { align-self: stretch; font: 500 20px/1 var(--f-mono); padding: 10px 12px; border-radius: 6px; background: var(--field); }
+.mdl__val { font: 800 64px/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.mdl__ctl { display: flex; align-items: center; gap: 14px; }
+.mdl__ctl .tbtn { width: 56px; padding: 0; font-size: 26px; }
+.mdl__ctl .btn { height: 46px; padding: 0 16px; font-size: 14px; text-transform: none; letter-spacing: .02em; }
+.mdl__lab { position: absolute; z-index: 4; font: 600 17px/1 var(--f-mono); padding: 8px 10px; border-radius: 5px; background: #fff; box-shadow: var(--shadow-1); }
+
+/* old vs new */
+.maptab { display: flex; flex-direction: column; }
+.maptab__row { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 16px; align-items: center; padding: 16px 0; font-size: 22px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+.maptab__row code { justify-self: start; font-size: 19px; white-space: normal; }
+.maptab__row.head { font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); box-shadow: none; padding-top: 0; }
+
+/* filters live */
+.fl { display: grid; grid-template-columns: minmax(0, 1fr) 610px; gap: 36px; margin-top: 22px; align-items: start; }
+.shop { display: flex; flex-direction: column; gap: 14px; }
+.shop__filters { display: grid; grid-template-columns: 1.3fr 1.1fr .9fr; gap: 10px; }
+.shop__filters .inp { height: 48px; font-size: 19px; }
+.shop__row2 { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.shop__found { font: 500 18px/1 var(--f-mono); color: var(--ink-2); }
+.shop__found b { color: var(--in); }
+.shop__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 262px; align-content: start; }
+.pc { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px #ebe6f0; animation: pcIn .45s var(--ease-out); }
+.pc h4 { margin: 0; font: 700 21px/1.15 var(--f-body); }
+.pc p { margin: 0; font-size: 16px; color: var(--ink-3); }
+.pc strong { font: 600 19px/1.2 var(--f-mono); margin-top: 4px; }
+.pc .badge { align-self: flex-start; margin-top: 4px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 7px; border-radius: 4px; color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.pc-empty { grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--ink-3); font: 500 20px/1.3 var(--f-mono); }
+@keyframes pcIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.graph { position: relative; display: flex; flex-direction: column; gap: 92px; padding: 18px 0 0; }
+.graph__row { position: relative; z-index: 2; display: flex; justify-content: center; gap: 10px; }
+.gn { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; min-width: 0; flex: 1 1 0; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); transition: box-shadow .25s ease, background-color .25s ease; }
+.gn .pn { font-size: 12px; }
+.gn code { background: none; padding: 0; font: 600 16px/1.1 var(--f-mono); color: var(--sig); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gn .gv { font: 500 16px/1.2 var(--f-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gn.comp { flex: 0 0 300px; box-shadow: inset 0 5px 0 var(--sig), var(--shadow-2); }
+.gn.comp .gv b { color: var(--sig); }
+.gn.tpl code { color: var(--in); }
+.gn.tpl { flex: 0 0 292px; }
+.gn.is-hot { box-shadow: inset 0 0 0 2px var(--sig), var(--shadow-2); background: #f0fbf6; }
+.graph__note { position: relative; z-index: 2; margin: 0; font: 500 17px/1.45 var(--f-mono); color: var(--ink-2); padding: 14px 16px; border-radius: var(--card-r); background: #faf8fc; box-shadow: var(--hairline); min-height: 76px; }
+
+/* temperature */
+.temp { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 50px; margin-top: 26px; align-items: start; }
+.tfields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.tfield { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.tfield .inp { height: 84px; font: 600 50px/1 var(--f-mono); }
+.tfield b { font: 760 30px/1 var(--f-display); }
+.tlog { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 10px 0; font: 500 18px/1.45 var(--f-mono); min-height: 150px; }
+.tlog div { padding: 6px 22px; animation: logIn .45s var(--ease-out); }
+.tlog .m { color: var(--out); font-weight: 600; }
+.tlog .s { color: var(--sig); }
+.solution .reveal-box__cover { background: color-mix(in srgb, var(--surface-2) 94%, transparent); color: var(--accent); border-radius: var(--code-r); }
+
+/* the whole picture */
+.map { position: relative; display: grid; grid-template-columns: 420px minmax(0, 1fr) 400px; gap: 0 150px; margin-top: 26px; align-items: start; }
+.mpanel { position: relative; z-index: 2; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-2); padding: 6px 0 4px; }
+.mpanel + .mpanel { margin-top: 26px; }
+.mpanel__h { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 20px 10px; font: 600 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.mpanel__h b { color: var(--ink); letter-spacing: .02em; text-transform: none; font-size: 15px; }
+.mrow { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; font: 500 17px/1.2 var(--f-mono); white-space: nowrap; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent); }
+.mrow code { background: none; padding: 0; font-size: 1em; }
+.mrow .tg { font: 600 12px/1 var(--f-mono); letter-spacing: .06em; padding: 5px 7px; border-radius: 4px; background: var(--field); color: var(--ink-3); }
+.mrow.is-comp { background: #f0fbf6; }
+.mcap { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 30px; padding: 18px 24px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); min-height: 84px; }
+.mcap b { font: 800 44px/1 var(--f-display); color: var(--accent); }
+.mcap p { margin: 0; font-size: 24px; line-height: 1.38; }
+
+/* flips */
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; --flip-h: 300px; }
+.flips .flip .code { --code-size: 21px; background: var(--field); }
+.flip__front .q { margin-top: auto; font: 600 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.flip__front .q svg { width: 18px; height: 18px; }
+.flip__back p { font-size: 24px; line-height: 1.42; margin: 0; }
+.flip__back { box-shadow: inset 0 5px 0 var(--accent), var(--shadow-1); }
+
+/* homework / thanks */
+.bigline { font: 780 150px/.9 var(--f-display); letter-spacing: -.026em; font-stretch: 86%; margin: 0; }
+.bigline .m { font: 600 .74em/1 var(--f-mono); letter-spacing: -.04em; }
+.sumline { display: flex; gap: 34px; flex-wrap: wrap; font: 600 44px/1 var(--f-mono); }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide" data-phase="intro" id="cover" data-title="Wiring">
+  <div class="cover">
+    <div class="cover__top">
+      <div class="stack" style="--gap:20px">
+        <p class="eyebrow"><b>NG/BIND</b> Angular, one lecture</p>
+        <h1 class="display">Wiring</h1>
+      </div>
+      <div class="stack" style="--gap:30px;padding-bottom:22px">
+        <p class="lead">Data binding, signals and directives: how the class and the template talk, and why all three are one idea.</p>
+        <dl class="cover-meta"><div><dt>Theme</dt><dd>Bindings, signals, directives</dd></div><div><dt>Angular</dt><dd>20+, standalone</dd></div><div><dt>Length</dt><dd>2 h, one break</dd></div></dl>
+      </div>
+    </div>
+    <div class="bay bay--cover" id="bay-cover">
+      <div class="bay__panel bay__ts">
+        <div class="bay__head"><i data-icon="file-code"></i>profile.component.ts<span>class</span></div>
+        <div class="bay__row" data-j="t1"><code>title = 'Profile'</code></div>
+        <div class="bay__row" data-j="t2"><code>isLoading = true</code></div>
+        <div class="bay__row" data-j="t3"><code>save() { … }</code></div>
+        <div class="bay__row" data-j="t4"><code>name = <span class="c-sig">signal</span>('')</code></div>
+      </div>
+      <div class="bay__panel bay__html">
+        <div class="bay__head"><i data-icon="code"></i>profile.component.html<span>template</span></div>
+        <div class="bay__row" data-j="h1"><code>&lt;h1&gt;<span class="c-in">{{ title }}</span>&lt;/h1&gt;</code></div>
+        <div class="bay__row" data-j="h2"><code>&lt;button <span class="c-in">[disabled]</span>="isLoading"&gt;</code></div>
+        <div class="bay__row" data-j="h3"><code>&lt;button <span class="c-out">(click)</span>="save()"&gt;</code></div>
+        <div class="bay__row" data-j="h4"><code>&lt;input <span class="c-two">[(ngModel)]</span>="name"&gt;</code></div>
+      </div>
+      <svg class="wires" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="notes"><p>The whole lecture on one picture: the class on the left, the template on the right, four cables between them. Violet carries a value into the page, red carries an event back, the red-violet cable does both. By the end of the lecture every cable has a name, and we know what flows through it.</p></aside>
+</section>
+
+<!-- ============================== 02 ROUTE ============================== -->
+<section class="slide" data-phase="intro" data-title="Today's route">
+  <div class="hd"><p class="eyebrow"><b>00</b> 120 minutes, one break</p><h2 class="h1">Problem first. Then the tool.</h2></div>
+  <p class="lead mt-m" style="max-width:1320px">Two passes over one idea. First the four bindings, then what flows through them: signals, directives and your own components. Press B when the room needs the break.</p>
+  <div class="route">
+    <div class="stop"><span class="t">5 min</span><i class="dot"></i><b>Q&amp;A</b><span>Components, last time</span></div>
+    <div class="stop"><span class="t">7 min</span><i class="dot"></i><b>Recap</b><span>Class and template</span></div>
+    <div class="stop"><span class="t">6 min</span><i class="dot"></i><b>Problem</b><span>The page drifts</span></div>
+    <div class="stop big"><span class="t">22 min</span><i class="dot"></i><b>First look</b><span>Four bindings</span></div>
+    <div class="stop"><span class="t">15 min</span><i class="dot"></i><b>Classwork</b><span>Live preview card</span></div>
+    <div class="stop big"><span class="t">38 min</span><i class="dot"></i><b>Deep dive</b><span>Signals, directives, model()</span></div>
+    <div class="stop"><span class="t">7 min</span><i class="dot"></i><b>Summary</b><span>You explain it</span></div>
+    <div class="stop"><span class="t">3 min</span><i class="dot"></i><b>Homework</b><span>Product catalog</span></div>
+    <div class="stop ai"><span class="t">7 min</span><i class="dot"></i><b>AI lab</b><span>Today in one prompt</span></div>
+  </div>
+  <aside class="notes"><p>110 minutes of stations plus one 10-minute break. There is no break slide: press B or the coffee button when the room needs it.</p></aside>
+</section>
+
+<!-- ============================== 03 Q&A ============================== -->
+<section class="slide" data-phase="qa" data-title="Questions from last time">
+  <div class="qa">
+    <div class="stack" style="--gap:26px"><p class="eyebrow"><b>Q/01</b> Before we start</p><h2 class="display" style="font-size:156px">Questions from last time?</h2><p class="lead">Components. What did not work at home?</p></div>
+    <div class="qa-list">
+      <div class="qa-card" data-step="1"><span class="pn">01</span><h3>What are the parts of a component?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>A class with the data and methods, a template with the HTML, and <code>@Component</code> with the selector that names its tag.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="pn">02</span><h3>How does a parent show a child component?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>It writes the child's selector as a tag, <code>&lt;app-card /&gt;</code>, and adds <code>CardComponent</code> to its own <code>imports</code>.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="pn">03</span><h3>Where do a component's styles apply?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button><p>Only inside its own template. Angular scopes them, so <code>.card</code> in one component does not restyle another.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Wait for real questions first. Reveal the backup questions one by one only if the room is quiet.</p></aside>
+</section>
+
+<!-- ============================== 04 RECAP: ANATOMY ============================== -->
+<section class="slide" data-phase="recap" data-title="A component is a class plus a template">
+  <div class="code-left">
+    <div class="stack" style="--gap:24px">
+      <div class="hd"><p class="eyebrow"><b>R/01</b> Recap</p><h2 class="h2">A component is a class plus a template</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="profile.component.ts" data-walk="1:5;2:6;3:7-8;4:10-13">
+        import { Component } from '@angular/core';
+        import { CardComponent } from './card.component';
+
+        @Component({
+          selector: 'app-profile',
+          imports: [CardComponent],
+          templateUrl: './profile.component.html',
+          styleUrl: './profile.component.css',
+        })
+        export class ProfileComponent {
+          name = 'Nino';
+          role = 'Frontend developer';
+        }
+      </script>
+    </div>
+    <div class="side" style="padding-top:150px">
+      <div class="anat">
+        <div data-step="1"><b>selector</b><span>The tag a parent writes: <code>&lt;app-profile /&gt;</code>.</span></div>
+        <div data-step="2"><b>imports</b><span>Every component and directive this template uses. Anything else does not exist for it.</span></div>
+        <div data-step="3"><b>template</b><span>The HTML, here in its own file. What the user sees.</span></div>
+        <div data-step="4"><b>class</b><span>The data and the methods. What the template is allowed to use.</span></div>
+      </div>
+      <div class="callout" data-step="5"><i data-icon="cable"></i><div><p class="h4">Today: the wires</p><p class="small muted mt-s">How a value gets from the class into the template, and how a click gets back.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Press next to walk through the four parts. Stress "imports": it comes back twice today, in the most common error and in the directive test.</p></aside>
+</section>
+
+<!-- ============================== 05 RECAP QUIZ ============================== -->
+<section class="slide" data-phase="recap" data-title="Why is the card missing?">
+  <div class="split-5-7 items-center" style="flex:1">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>R/02</b> Recap question</p>
+      <h2 class="h2">The page is empty. The terminal says:</h2>
+      <div class="err"><b>✘ [ERROR] NG8001:</b> 'app-card' is not a known element:
+<span class="dim">1. If 'app-card' is an Angular component, then verify that it is included in the '@Component.imports' of this component.</span></div>
+    </div>
+    <div class="quiz" data-quiz>
+      <p class="quiz__q">What did we forget?</p>
+      <div class="quiz__opts">
+        <button class="quiz__opt">The <code>app-</code> prefix is reserved for Angular itself</button>
+        <button class="quiz__opt" data-correct>Adding <code>CardComponent</code> to the parent's <code>imports</code></button>
+        <button class="quiz__opt">A <code>styleUrl</code> for the card</button>
+        <button class="quiz__opt">Writing <code>&lt;app-card&gt;&lt;/app-card&gt;</code> instead of <code>&lt;app-card /&gt;</code></button>
+      </div>
+      <p class="quiz__explain">A template only knows the components and directives listed in its <code>imports</code>. Keep this rule in mind: today's most common error comes from the same place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 PROBLEM: DRIFT ============================== -->
+<section class="slide" data-phase="problem" id="s-sync" data-title="Type a name. Then press Reset.">
+  <div class="hd"><p class="eyebrow"><b>P/01</b> The problem</p><h2 class="h2">Type a name. Then press Reset.</h2></div>
+  <div class="prob">
+    <div class="stack" style="--gap:14px">
+      <script type="text/plain" data-lang="ng" data-file="profile.component.html" class="is-xs">
+        <input (input)="onName($event)" placeholder="Name">
+        <input (input)="onJob($event)" placeholder="Job">
+        <button (click)="reset()">Reset</button>
+
+        <article class="card">
+          <h3>{{ name || 'Your name' }}</h3>
+          <p>{{ job || 'Your job' }}</p>
+        </article>
+      </script>
+      <script type="text/plain" data-lang="ts" data-file="profile.component.ts" class="is-xs">
+        name = '';
+        job = '';
+
+        onName(e: Event) { this.name = (e.target as HTMLInputElement).value; }
+        onJob(e: Event) { this.job = (e.target as HTMLInputElement).value; }
+        reset() { this.name = ''; this.job = ''; }
+      </script>
+      <div class="issues2" data-step="1">
+        <div><span class="n">1</span><p><b>Glue code.</b> One method and one cast for every field.</p></div>
+        <div><span class="n">2</span><p><b>One direction only.</b> The class changed. The input box never heard about it.</p></div>
+      </div>
+    </div>
+    <div class="stack" style="--gap:14px" id="sync1">
+      <div class="mock">
+        <div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/profile</span></div>
+        <div class="mock__page pv">
+          <div class="pv__form">
+            <label class="fld"><span>Name</span><input class="inp" data-f="name" placeholder="Name" autocomplete="off" spellcheck="false"></label>
+            <label class="fld"><span>Job</span><input class="inp" data-f="job" placeholder="Job" autocomplete="off" spellcheck="false"></label>
+            <button class="btn is-ghost" type="button" data-act="reset"><i data-icon="rotate-ccw"></i>Reset</button>
+          </div>
+          <article class="pcard"><span class="pcard__k">Preview</span><h3 data-o="name">Your name</h3><p data-o="job">Your job</p></article>
+        </div>
+      </div>
+      <div class="sync">
+        <div class="sync__head"><span>Field</span><span>In the class</span><span>In the box</span><span class="sync-badge"></span></div>
+        <div class="sync__row" data-row="name"><span>name</span><code class="cv"></code><code class="iv"></code><i></i></div>
+        <div class="sync__row" data-row="job"><span>job</span><code class="cv"></code><code class="iv"></code><i></i></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Let a student type a name: the card follows, because (input) carries every keystroke to the class. Now press Reset: the class is empty again and the card shows "Your name", but the box still says the name. The class and the page drifted apart. Press next for the two problems.</p></aside>
+</section>
+
+<!-- ============================== 07 FOUR WIRES ============================== -->
+<section class="slide" data-phase="first" id="s-wires" data-title="Four wires">
+  <div class="hd"><p class="eyebrow"><b>F/01</b> First look</p><h2 class="h2">A binding is a wire between the class and the template</h2></div>
+  <div class="fw">
+    <div class="bay bay--sm" id="bay-wires">
+      <div class="bay__panel bay__ts">
+        <div class="bay__head"><i data-icon="file-code"></i>.ts<span>class</span></div>
+        <div class="bay__row" data-j="t1"><code>title</code></div>
+        <div class="bay__row" data-j="t2"><code>isLoading</code></div>
+        <div class="bay__row" data-j="t3"><code>save()</code></div>
+        <div class="bay__row" data-j="t4"><code>name</code></div>
+      </div>
+      <div class="bay__panel bay__html">
+        <div class="bay__head"><i data-icon="code"></i>.html<span>template</span></div>
+        <div class="bay__row" data-j="h1"><code><span class="c-in">{{ title }}</span></code></div>
+        <div class="bay__row" data-j="h2"><code><span class="c-in">[disabled]</span>="isLoading"</code></div>
+        <div class="bay__row" data-j="h3"><code><span class="c-out">(click)</span>="save()"</code></div>
+        <div class="bay__row" data-j="h4"><code><span class="c-two">[(ngModel)]</span>="name"</code></div>
+      </div>
+      <svg class="wires" aria-hidden="true"></svg>
+    </div>
+    <div class="btab">
+      <div class="btab__row btab__head"><span>Binding</span><span>Syntax</span><span>Direction</span></div>
+      <div class="btab__row" data-step="1"><span>Interpolation</span><code class="c-in">{{ value }}</code><span class="dir in">TS → HTML</span></div>
+      <div class="btab__row" data-step="2"><span>Property binding</span><code class="c-in">[prop]="value"</code><span class="dir in">TS → HTML</span></div>
+      <div class="btab__row" data-step="3"><span>Event binding</span><code class="c-out">(event)="handler()"</code><span class="dir out">HTML → TS</span></div>
+      <div class="btab__row" data-step="4"><span>Two-way binding</span><code class="c-two">[(ngModel)]="value"</code><span class="dir two">TS ⇄ HTML</span></div>
+    </div>
+  </div>
+  <p class="mnemo" data-step="5"><span class="c-in">[ ]</span> goes in. <span class="c-out">( )</span> comes out. <span class="c-two">[( )]</span> does both.</p>
+  <aside class="notes"><p>Four kinds of binding, sorted by direction. Each press plugs in one cable. The colours stay the same for the rest of the lecture: violet into the page, red back to the class.</p></aside>
+</section>
+
+<!-- ============================== 08 INTERPOLATION ============================== -->
+<section class="slide" data-phase="first" id="s-interp" data-title="Interpolation">
+  <div class="hd"><p class="eyebrow"><b>F/02</b> Interpolation <span class="dir in">TS → HTML</span></p><h2 class="h2"><code class="c-in">{{ }}</code> turns a value into text</h2></div>
+  <div class="split-7-5 mt-l" style="gap:64px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-sm">
+        <h1>{{ title }}</h1>
+        <p>{{ price * 2 }} ₾</p>
+        <p>{{ user.name.toUpperCase() }}</p>
+        <p>{{ count() }}</p>   <!-- a signal: call it -->
+      </script>
+      <div class="live2">
+        <div class="live2__col"><span class="pn">In the class</span>
+          <label class="kv"><code>title</code><input class="inp" id="ip-title" value="Menu" autocomplete="off" spellcheck="false"></label>
+          <label class="kv"><code>price</code><input class="inp" id="ip-price" type="number" value="12"></label>
+          <label class="kv"><code>user.name</code><input class="inp" id="ip-name" value="Nino" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="live2__col out"><span class="pn">On the page</span>
+          <h4 id="io-title"></h4>
+          <p id="io-price"></p>
+          <p id="io-name"></p>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <ul class="list is-tight" style="--gap:22px">
+        <li><i data-icon="circle-check" class="yes"></i>Any expression: math, method calls, <code>a ? b : c</code>.</li>
+        <li><i data-icon="circle-check" class="yes"></i>Always text. Type <code>&lt;b&gt;hi&lt;/b&gt;</code> as the title: Angular escapes it, nothing gets injected.</li>
+        <li><i data-icon="circle-x" class="no"></i>No statements: no <code>=</code>, no <code>;</code>, no <code>new</code>.</li>
+        <li><i data-icon="circle-x" class="no"></i>Nothing heavy. Filtering or sorting a list belongs in a <code class="c-sig">computed</code>. Part 2.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>Change the values on the left: the page follows. The last line of code is a signal: it is read by calling it. We get there in part 2; for now just notice the brackets.</p></aside>
+</section>
+
+<!-- ============================== 09 PROPERTY BINDING ============================== -->
+<section class="slide" data-phase="first" id="s-prop" data-title="Property binding">
+  <div class="hd"><p class="eyebrow"><b>F/03</b> Property binding <span class="dir in">TS → HTML</span></p><h2 class="h2"><code class="c-in">[prop]</code> sets a property of the DOM element</h2></div>
+  <div class="split-5-7 mt-l" style="gap:56px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-sm">
+        <img [src]="imageUrl" [alt]="title">
+        <button [disabled]="isLoading">Send</button>
+      </script>
+      <script type="text/plain" data-lang="ts" data-file="what Angular runs after every change" class="is-sm">
+        img.src = this.imageUrl;
+        img.alt = this.title;
+        button.disabled = this.isLoading;
+      </script>
+      <p class="small muted"><code>src</code>, <code>alt</code> and <code>disabled</code> are real properties of these elements. Nothing to import: the browser already has them.</p>
+    </div>
+    <div class="propdemo">
+      <div class="mock">
+        <div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/dish</span></div>
+        <div class="mock__page">
+          <figure class="dish" style="margin:0"><img id="pp-img" src="../_shared/img/dishes/ratatouille.jpg" alt="Ratatouille"><figcaption id="pp-cap">Ratatouille</figcaption></figure>
+          <button class="tbtn" id="pp-send" type="button" disabled>Send</button>
+        </div>
+      </div>
+      <div class="ctlcol">
+        <div class="stack" style="--gap:10px"><span class="pn">imageUrl</span>
+          <div class="seg" id="pp-seg"><button type="button" class="is-on" data-img="ratatouille" data-t="Ratatouille">ratatouille</button><button type="button" data-img="creme-brulee" data-t="Crème brûlée">creme-brulee</button><button type="button" data-img="coq-au-vin" data-t="Coq au vin">coq-au-vin</button></div></div>
+        <div class="stack" style="--gap:10px"><span class="pn">isLoading</span><button class="sw is-on" type="button" id="pp-load"><i></i><b>true</b></button></div>
+        <div class="readout" id="pp-read"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Switch the dish and the loading flag. On the right you see exactly what Angular does: it assigns the DOM property. That is why the next slide's trap exists.</p></aside>
+</section>
+
+<!-- ============================== 10 ATTRIBUTE VS PROPERTY ============================== -->
+<section class="slide" data-phase="first" id="s-attr" data-title="disabled=false still disables the button">
+  <div class="hd"><p class="eyebrow"><b>F/04</b> Attribute or property?</p><h2 class="h2"><code>disabled="false"</code> still disables the button</h2></div>
+  <div class="attr">
+    <div class="attr__row"><code>&lt;button disabled="false"&gt;Send&lt;/button&gt;</code>
+      <span class="attr__live"><button type="button" class="tbtn" disabled="false" data-clicks>Send</button><em>0 clicks</em></span>
+      <p data-step="1"><b class="no">Disabled.</b> An HTML attribute counts by being there. Its text, even "false", is ignored.</p></div>
+    <div class="attr__row"><code>&lt;button <span class="c-in">[disabled]</span>="false"&gt;Send&lt;/button&gt;</code>
+      <span class="attr__live"><button type="button" class="tbtn" id="at-b2" data-clicks>Send</button><em>0 clicks</em></span>
+      <p data-step="2"><b class="yes">Enabled.</b> <code>[disabled]</code> sets the property <code>button.disabled</code> to the boolean <code>false</code>.</p></div>
+    <div class="attr__row"><code>&lt;button <span class="c-in">[disabled]</span>="isLoading"&gt;Send&lt;/button&gt;</code>
+      <span class="attr__live"><button type="button" class="tbtn" id="at-b3" data-clicks>Send</button><button class="sw" type="button" id="at-sw"><i></i><b>false</b></button></span>
+      <p data-step="3"><b>Follows the class.</b> Flip <code>isLoading</code> and the button follows it, both ways.</p></div>
+    <div class="attr__row"><code>&lt;img src="<span class="c-in">{{ url }}</span>"&gt;</code>
+      <span class="attr__eq">same as<br><code>&lt;img <span class="c-in">[src]</span>="url"&gt;</code></span>
+      <p data-step="4"><b>Same result for text.</b> Interpolation in an attribute becomes a property binding. For booleans, numbers and objects, use <code>[ ]</code>.</p></div>
+  </div>
+  <aside class="notes"><p>Ask first: which of these buttons can you click? Let them try. The first one is the classic bug: the attribute exists, so the button is disabled, whatever text it holds.</p></aside>
+</section>
+
+<!-- ============================== 11 CLASS / STYLE / ATTR ============================== -->
+<section class="slide" data-phase="first" id="s-special" data-title="One class, one style, one attribute">
+  <div class="hd"><p class="eyebrow"><b>F/05</b> Special property bindings <span class="dir in">TS → HTML</span></p><h2 class="h2">One class, one style, one attribute</h2></div>
+  <div class="split mt-l" style="gap:56px">
+    <div class="stack" style="--gap:20px">
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-sm">
+        <li class="tab" [class.active]="isActive">Menu</li>
+        <p [style.color]="isError ? 'red' : 'green'">Saved</p>
+        <td [attr.colspan]="span">Total</td>
+      </script>
+      <div class="stack" style="--gap:14px">
+        <div class="ctl"><span class="pn">isActive</span><button class="sw is-on" type="button" id="sp-act"><i></i><b>true</b></button></div>
+        <div class="ctl"><span class="pn">isError</span><button class="sw" type="button" id="sp-err"><i></i><b>false</b></button></div>
+        <div class="ctl"><span class="pn">span</span><div class="seg" id="sp-span"><button type="button" data-v="1">1</button><button type="button" class="is-on" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
+      </div>
+      <ul class="list is-tight" style="--gap:12px">
+        <li><i data-icon="brackets"></i><code>[class.x]</code> adds or removes one class. The other classes stay.</li>
+        <li><i data-icon="brackets"></i><code>[style.x]</code> sets one style. With a unit: <code>[style.width.px]="w"</code>.</li>
+        <li><i data-icon="brackets"></i><code>[attr.x]</code> writes an HTML attribute, for the ones with no DOM property: <code>colspan</code>, <code>data-*</code>.</li>
+      </ul>
+    </div>
+    <div class="stack" style="--gap:16px">
+      <div class="mock"><div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/orders</span></div>
+        <div class="mock__page">
+          <ul class="tabsdemo"><li class="tab">Starters</li><li class="tab active" id="sp-tab">Menu</li><li class="tab">Drinks</li></ul>
+          <p class="saved" id="sp-p">Saved</p>
+          <table class="mtable"><tr><th>Dish</th><th>Qty</th><th>Price</th></tr><tr><td>Ratatouille</td><td>2</td><td>36 ₾</td></tr><tr><td class="total" id="sp-td">Total</td><td id="sp-fill">36 ₾</td></tr></table>
+        </div>
+      </div>
+      <span class="pn">The DOM Angular produced</span>
+      <div class="domview" id="sp-dom"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 12 EVENT BINDING ============================== -->
+<section class="slide" data-phase="first" id="s-event" data-title="Event binding">
+  <div class="hd"><p class="eyebrow"><b>F/06</b> Event binding <span class="dir out">HTML → TS</span></p><h2 class="h2"><code class="c-out">(event)</code> runs your code when something happens</h2></div>
+  <div class="split mt-l" style="gap:56px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-sm">
+        <button (click)="increment()">+</button>
+        <input (input)="onType($event)">
+        <input (keyup.enter)="submit()">
+      </script>
+      <script type="text/plain" data-lang="ts" data-file="component.ts" class="is-sm">
+        onType(e: Event) {
+          this.text = (e.target as HTMLInputElement).value;
+        }
+      </script>
+      <div class="callout"><i data-icon="zap"></i><div><p class="h4"><code class="c-out">$event</code> is whatever the event sends</p><p class="small muted mt-s">For a DOM event, the Event object. Remember this for <code>ngModelChange</code> later, where it is something else.</p></div></div>
+      <div class="chip-row"><span class="pn" style="align-self:center;margin-right:8px">Key filters</span><code>(keyup.enter)</code><code>(keydown.escape)</code><code>(keydown.shift.tab)</code></div>
+    </div>
+    <div class="evdemo">
+      <div class="evrow"><button class="tbtn" type="button" id="ev-plus" style="width:64px;padding:0;font-size:28px">+</button><span class="counter" id="ev-count">0</span><span class="pn">count</span></div>
+      <input class="inp" id="ev-type" placeholder="Type here: (input)" autocomplete="off" spellcheck="false">
+      <input class="inp" id="ev-enter" placeholder="Type, then press Enter: (keyup.enter)" autocomplete="off" spellcheck="false">
+      <div class="log" id="ev-log"><div class="log__empty">Events appear here as they fire.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 13 BOTH DIRECTIONS BY HAND ============================== -->
+<section class="slide" data-phase="first" id="s-hand" data-title="Both directions, by hand">
+  <div class="hd"><p class="eyebrow"><b>F/07</b> Back to the problem</p><h2 class="h2">Both directions, by hand</h2></div>
+  <div class="prob">
+    <div class="stack" style="--gap:16px">
+      <script type="text/plain" data-lang="ng" data-file="profile.component.html" class="is-xs">
+        <input [value]="name" (input)="onName($event)" placeholder="Name">
+        <input [value]="job" (input)="onJob($event)" placeholder="Job">
+        <button (click)="reset()">Reset</button>
+      </script>
+      <div class="ann">
+        <div><code class="c-in">[value]="name"</code><p><b>Class to box.</b> Reset empties name, and the box follows.</p></div>
+        <div><code class="c-out">(input)="onName($event)"</code><p><b>Box to class.</b> Every keystroke updates name.</p></div>
+      </div>
+      <div class="issues2">
+        <div><span class="n">1</span><p><b>Still there:</b> one method and one cast per field.</p></div>
+        <div><span class="n ok">2</span><p><b>Fixed:</b> both directions. Try Reset now.</p></div>
+      </div>
+      <div class="callout" data-step="1"><i data-icon="lightbulb"></i><div><p class="h4">Every form field needs this pair</p><p class="small muted mt-s">So Angular has a shortcut for it.</p></div></div>
+    </div>
+    <div class="stack" style="--gap:14px" id="sync2">
+      <div class="mock">
+        <div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/profile</span></div>
+        <div class="mock__page pv">
+          <div class="pv__form">
+            <label class="fld"><span>Name</span><input class="inp" data-f="name" placeholder="Name" autocomplete="off" spellcheck="false"></label>
+            <label class="fld"><span>Job</span><input class="inp" data-f="job" placeholder="Job" autocomplete="off" spellcheck="false"></label>
+            <button class="btn is-ghost" type="button" data-act="reset"><i data-icon="rotate-ccw"></i>Reset</button>
+          </div>
+          <article class="pcard"><span class="pcard__k">Preview</span><h3 data-o="name">Your name</h3><p data-o="job">Your job</p></article>
+        </div>
+      </div>
+      <div class="sync">
+        <div class="sync__head"><span>Field</span><span>In the class</span><span>In the box</span><span class="sync-badge"></span></div>
+        <div class="sync__row" data-row="name"><span>name</span><code class="cv"></code><code class="iv"></code><i></i></div>
+        <div class="sync__row" data-row="job"><span>job</span><code class="cv"></code><code class="iv"></code><i></i></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>The same demo as the problem slide, with one more binding per input: [value]. Type, press Reset: the box empties too. Property binding brings the value in, event binding takes it out. Together they are two-way.</p></aside>
+</section>
+
+<!-- ============================== 14 BANANA IN A BOX ============================== -->
+<section class="slide" data-phase="first" id="s-banana" data-title="Banana in a box">
+  <div class="hd"><p class="eyebrow"><b>F/08</b> Two-way binding <span class="dir two">TS ⇄ HTML</span></p><h2 class="h2">The shortcut: banana in a box</h2></div>
+  <div class="split mt-m" style="gap:60px">
+    <div class="stack" style="--gap:22px">
+      <div class="banana" aria-label="[(ngModel)]"><span class="bx">[</span><span class="bn">(</span><span class="bw">ngModel</span><span class="bn">)</span><span class="bx">]</span></div>
+      <div class="bcap">
+        <div><b class="c-in">[ ] the box</b>Property binding: the value goes into the input.</div>
+        <div><b class="c-out">( ) the banana</b>Event binding: every change comes back to the class.</div>
+      </div>
+      <p class="p">The box goes outside: <code class="c-two">[( )]</code>, never <code>([ ])</code>.</p>
+      <div class="hello"><input class="inp" id="bn-in" placeholder="Your name" autocomplete="off" spellcheck="false"><p id="bn-out">Hello, !</p></div>
+    </div>
+    <script type="text/plain" data-lang="ts" data-file="profile.component.ts" class="is-sm" data-hl="6">
+      import { Component } from '@angular/core';
+      import { FormsModule } from '@angular/forms';
+
+      @Component({
+        selector: 'app-profile',
+        imports: [FormsModule],   // required!
+        template: `
+          <input [(ngModel)]="name" placeholder="Your name">
+          <p>Hello, {{ name }}!</p>
+        `,
+      })
+      export class ProfileComponent {
+        name = '';
+      }
+    </script>
+  </div>
+  <aside class="notes"><p>The name comes from the shape: a banana (round brackets) inside a box (square brackets). No methods, no casts. The one price: ngModel lives in FormsModule, so it must be imported.</p></aside>
+</section>
+
+<!-- ============================== 15 DESUGAR ============================== -->
+<section class="slide" data-phase="first" id="s-desugar" data-title="One line, two bindings">
+  <div class="hd"><p class="eyebrow"><b>F/09</b> Behind the shortcut</p><h2 class="h2">One line, two bindings</h2></div>
+  <div class="sugar">
+    <div class="sugar__line"><code>&lt;input <span class="c-two">[(ngModel)]</span>="name"&gt;</code></div>
+    <div class="sugar__eq" data-step="1"><i data-icon="corner-down-right"></i>is exactly the same as</div>
+    <div class="sugar__pair">
+      <div class="sugar__half in" data-step="2"><code>&lt;input <span class="c-in">[ngModel]</span>="name"</code><p><b>Class to input.</b> When <code>name</code> changes, NgModel writes it into the box.</p></div>
+      <div class="sugar__half out" data-step="3"><code>&nbsp;&nbsp;<span class="c-out">(ngModelChange)</span>="name = <span class="c-out">$event</span>"&gt;</code><p><b>Input to class.</b> On every change NgModel emits the new value. Here <code>$event</code> is that value, not a DOM Event.</p></div>
+    </div>
+    <div class="rulebar" data-step="4"><span class="pn">The rule</span><code><span class="c-two">[(x)]</span>="v"</code><span>=</span><code><span class="c-in">[x]</span>="v"</code><span>+</span><code><span class="c-out">(xChange)</span>="v = $event"</code><span class="muted">Your own components can follow it too. Part 2.</span></div>
+  </div>
+  <aside class="notes"><p>This one slide explains the "magic". Angular rewrites the banana into two ordinary bindings. Compare with the hand-made version two slides back: [value] became [ngModel], (input) became (ngModelChange), and the method disappeared because $event already is the text.</p></aside>
+</section>
+
+<!-- ============================== 16 FORMSMODULE ERROR ============================== -->
+<section class="slide" data-phase="first" id="s-forms" data-title="Can't bind to ngModel">
+  <div class="hd"><p class="eyebrow"><b>F/10</b> The most common error</p><h2 class="h2">Forget one import, lose the input</h2></div>
+  <div class="split mt-l" style="gap:56px">
+    <div class="stack" style="--gap:20px">
+      <pre class="code is-sm" id="fm-code"><div class="code__file"><i data-icon="file-code"></i><span>profile.component.ts</span></div><code><span class="line"><span class="tk-f">@Component</span><span class="tk-p">({</span></span>
+<span class="line">  selector<span class="tk-p">:</span> <span class="tk-s">'app-profile'</span><span class="tk-p">,</span></span>
+<span class="line is-hl">  imports<span class="tk-p">: [</span><span class="fm-chip">FormsModule</span><span class="tk-p">],</span></span>
+<span class="line">  template<span class="tk-p">:</span> <span class="tk-s">`&lt;input </span><span class="c-two">[(ngModel)]</span><span class="tk-s">="name"&gt;`</span><span class="tk-p">,</span></span>
+<span class="line"><span class="tk-p">})</span></span></code></pre>
+      <div class="row" style="--gap:12px"><button class="btn" type="button" id="fm-toggle"><i data-icon="unplug"></i>Remove FormsModule</button><span class="small muted">or press next</span></div>
+      <p class="p muted">How to read the error: <code>&lt;input&gt;</code> has no <code>ngModel</code> property, and no imported directive has an <code>ngModel</code> input either.</p>
+    </div>
+    <div class="stack" style="--gap:20px">
+      <div class="fmout">
+        <div class="mock" id="fm-ok"><div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/profile</span></div>
+          <div class="mock__page"><input class="inp" id="fm-in" placeholder="Your name" autocomplete="off" spellcheck="false"><p class="p" id="fm-out">name = ''</p></div></div>
+        <div class="err" id="fm-err"><b>✘ [ERROR] NG8002:</b> Can't bind to 'ngModel' since it isn't a known property of 'input'. <span class="dim">[plugin angular-compiler]</span>
+
+<span class="dim">    src/app/profile.component.ts:4:20:</span>
+<span class="dim">      4 │   template: `&lt;input</span> <u>[(ngModel)]</u><span class="dim">="name"&gt;`,</span></div>
+      </div>
+      <div class="callout"><i data-icon="link"></i><div><p class="h4">Same rule as the recap</p><p class="small muted mt-s">NG8001 and NG8002 say the same thing: a template only knows what its component imports.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Press next (or the button) to remove FormsModule and show the error, next again to put it back. Read the message aloud: Angular looked for a native property called ngModel on input, and for an imported directive with that input. It found neither.</p></aside>
+</section>
+
+<!-- ============================== 17 QUIZ ============================== -->
+<section class="slide" data-phase="first" data-title="Which line is two-way?">
+  <div class="split-5-7 items-center" style="flex:1">
+    <div class="stack" style="--gap:22px"><p class="eyebrow"><b>F/11</b> Check yourself</p><h2 class="h1">Which line is a two-way binding?</h2><p class="lead">Answer with 1 to 4 on the keyboard, or click.</p></div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>&lt;input ([ngModel])="name"&gt;</code></button>
+        <button class="quiz__opt" data-correct><code>&lt;input [(ngModel)]="name"&gt;</code></button>
+        <button class="quiz__opt"><code>&lt;input [ngModel]="name"&gt;</code></button>
+        <button class="quiz__opt"><code>&lt;input (ngModel)="name"&gt;</code></button>
+      </div>
+      <p class="quiz__explain">Box outside, banana inside. <code>[ngModel]</code> alone only goes in: typing never reaches <code>name</code>. <code>(ngModel)</code> is not an event at all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 18 CLASSWORK ============================== -->
+<section class="slide" data-phase="classwork" data-title="Classwork: a live preview card">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>C/01</b> Classwork, 15 minutes</p><h2 class="h1">A live preview card, twice</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="tiers">
+    <div class="tier base"><div class="tier__k"><span>Part 1</span><span>everyone</span></div><h3>By hand</h3>
+      <ul><li>Three fields: name, job and a colour (<code>type="color"</code>).</li><li><code>(input)</code> and <code>$event</code>, one method per field.</li><li>A card that changes as you type, the colour on <code>[style.borderColor]</code>.</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Part 2</span><span>everyone</span></div><h3>Refactor to ngModel</h3>
+      <ul><li>Replace every pair with <code>[(ngModel)]</code> and import <code>FormsModule</code>.</li><li>Delete the methods. Count the lines you saved.</li><li>Add a Reset button: it must clear the fields too.</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>More controls</h3>
+      <ul><li>A checkbox "open to work" that adds <code>[class.open]</code> to the card.</li><li>A <code>&lt;select&gt;</code> for the level: Junior, Middle, Senior.</li><li><code>{{ name.length }} / 20</code> that turns red past 20.</li></ul></div>
+  </div>
+  <div class="precheck mt-m"><span class="pn">Done when</span><span><i data-icon="circle-check"></i>Typing updates the card at once</span><span><i data-icon="circle-check"></i>Reset clears the card and the fields</span><span><i data-icon="circle-check"></i>No <code>(e.target as HTMLInputElement)</code> left</span></div>
+  <aside class="notes"><p>Part 1 first, with what they knew before today, so the refactor in part 2 feels like a relief. Ask two students to compare their line counts at the end.</p></aside>
+</section>
+
+<!-- ============================== 19 PART 2 ============================== -->
+<section class="slide v-center" data-phase="deep" id="s-part2" data-title="Part 2: what flows through the wires">
+  <svg class="bigwire" data-allow-overflow viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="bw-g" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6a2fe0"/><stop offset="1" stop-color="#e0243c"/></linearGradient></defs>
+    <path id="bw-p" d="M -60 940 C 380 1020 640 770 990 850 S 1580 1010 1990 860" fill="none" stroke="url(#bw-g)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M -60 940 C 380 1020 640 770 990 850 S 1580 1010 1990 860" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+    <circle r="10" fill="#fff" stroke="#6a2fe0" stroke-width="5"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#bw-p"/></animateMotion></circle>
+    <circle r="10" fill="#fff" stroke="#e0243c" stroke-width="5"><animateMotion dur="6s" begin="3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#bw-p"/></animateMotion></circle>
+  </svg>
+  <p class="eyebrow"><b>D/00</b> Deep dive</p>
+  <h2 class="display mt-m" style="font-size:180px;max-width:1500px">Part 2: what flows through the wires.</h2>
+  <div class="chips-lg mt-l">
+    <span class="dir sig">signal()</span><span class="dir sig">computed()</span><span class="dir two">ngModel + signals</span><span class="dir dk">Directives</span><span class="dir flow">@if and @for</span><span class="dir cmp">model()</span><span class="dir in">Parent to child</span><span class="dir sig">Filters</span>
+  </div>
+</section>
+
+<!-- ============================== 20 SIGNALS ============================== -->
+<section class="slide" data-phase="deep" id="s-signal" data-title="A signal is a value that tells Angular when it changes">
+  <div class="hd"><p class="eyebrow"><b>D/01</b> Signals <span class="dir sig">reactive values</span></p><h2 class="h2">A signal is a value that tells Angular when it changes</h2></div>
+  <div class="mt-m" style="display:grid;grid-template-columns:640px minmax(0,1fr);gap:50px;align-items:start">
+    <div class="stack" style="--gap:14px">
+      <script type="text/plain" data-lang="ts" data-file="cart.component.ts" class="is-xs">
+        import { computed, signal } from '@angular/core';
+
+        export class CartComponent {
+          title = 'Cart';
+          count = signal(0);
+          total = computed(() => this.count() * 12);
+
+          add()   { this.count.update(n => n + 1); }
+          clear() { this.count.set(0); }
+        }
+      </script>
+      <script type="text/plain" data-lang="ng" data-file="cart.component.html" class="is-xs">
+        <h2>{{ title }}</h2>
+        <p>{{ count() }} items, {{ total() }} ₾</p>
+        <button (click)="add()"
+                [disabled]="count() >= 5">Add</button>
+        <button (click)="clear()">Clear</button>
+      </script>
+    </div>
+    <div class="sgd" id="sg-host">
+      <div class="sgd__node" id="sg-node"><span class="pn">signal</span><code>count</code><b id="sg-val">0</b>
+        <div class="row" style="--gap:8px"><button class="btn is-sig" type="button" id="sg-add">add()</button><button class="btn is-ghost" type="button" id="sg-clear">clear()</button></div></div>
+      <div class="sgd__readers">
+        <div class="rd" id="rd1"><code><span class="c-in">{{ count() }}</span></code><span class="rd__out" id="rd1o">0</span></div>
+        <div class="rd" id="rd2"><code><span class="c-in">{{ total() }}</span></code><span class="rd__out" id="rd2o">0 ₾</span><small>through total = computed(...)</small></div>
+        <div class="rd" id="rd3"><code><span class="c-in">[disabled]</span>="count() &gt;= 5"</code><span class="rd__out"><button class="tbtn" type="button" id="rd3b">Add</button></span></div>
+        <div class="rd is-mute" id="rd4"><code>{{ title }}</code><span class="rd__out">Cart</span><small>reads no signal, so it is never notified</small></div>
+      </div>
+      <p class="sgd__note" id="sg-note">Press add(). Only the places that read count() update.</p>
+      <div class="mini-rules" style="grid-column:1 / -1;position:relative;z-index:2">
+        <div><b>Read</b>Call it: <code>count()</code></div>
+        <div><b>Write</b><code>set(v)</code> or <code>update(fn)</code></div>
+        <div><b>Track</b>Angular notes who read it</div>
+      </div>
+      <svg class="wires thin" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="notes"><p>A plain field changes silently: Angular has to check the whole component to find out. A signal remembers every place that read it, and tells exactly those places. Press clear() twice: the second time the value does not change, so nobody is notified.</p></aside>
+</section>
+
+<!-- ============================== 21 THREE TOOLS ============================== -->
+<section class="slide" data-phase="deep" data-title="signal, computed, effect">
+  <div class="hd"><p class="eyebrow"><b>D/02</b> Three tools</p><h2 class="h2">Store the minimum. Compute the rest.</h2></div>
+  <div class="tools3">
+    <div class="tool"><div class="tool__k"><span class="pn">writable state</span><span class="dir sig">set / update</span></div><h3>signal()</h3>
+      <script type="text/plain" data-lang="ts">
+        search = signal('');
+
+        search.set('soup');
+        search.update(s => s.trim());
+      </script>
+      <p><b>State you own.</b> The user or your code writes it. Everyone reads it with <code>search()</code>.</p></div>
+    <div class="tool"><div class="tool__k"><span class="pn">derived, read-only</span><span class="dir sig">cached</span></div><h3>computed()</h3>
+      <script type="text/plain" data-lang="ts">
+        filtered = computed(() =>
+          this.products.filter(p =>
+            p.name.includes(this.search())
+          )
+        );
+      </script>
+      <p><b>A value made from other signals.</b> Recalculated only when a signal it read changes. It has no <code>set()</code>.</p></div>
+    <div class="tool"><div class="tool__k"><span class="pn">side effects</span><span class="dir mute">use rarely</span></div><h3>effect()</h3>
+      <script type="text/plain" data-lang="ts">
+        constructor() {
+          effect(() => {
+            const q = this.search();
+            localStorage.setItem('q', q);
+          });
+        }
+      </script>
+      <p><b>For the world outside Angular:</b> storage, logging, a chart library. Never to copy one signal into another. That is a <code>computed</code>.</p></div>
+  </div>
+  <div class="rulestrip"><span class="pn">The rule</span>If you can calculate it from other signals, do not store it.</div>
+  <aside class="notes"><p>The filter example later uses exactly this: four signals the user writes, one computed for the visible list, no effect at all.</p></aside>
+</section>
+
+<!-- ============================== 22 SIGNALS + NGMODEL ============================== -->
+<section class="slide" data-phase="deep" id="s-sigmodel" data-title="ngModel with a signal">
+  <div class="hd"><p class="eyebrow"><b>D/03</b> Signals meet ngModel <span class="dir two">Angular 17.2+</span></p><h2 class="h2">Give ngModel the signal. Read it with ()</h2></div>
+  <div class="split mt-l" style="gap:60px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="ts" data-file="component.ts" class="is-sm">
+        name = signal('');
+      </script>
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-sm">
+        <input [(ngModel)]="name">     <!-- the signal itself -->
+        <p>Hello, {{ name() }}!</p>    <!-- read it: call it -->
+      </script>
+      <div class="hello"><input class="inp" id="sm-in" placeholder="Your name" autocomplete="off" spellcheck="false"><p id="sm-out">Hello, !</p></div>
+      <div class="sigbox"><span class="pn">signal</span><span><b>name()</b> = <span id="sm-val">''</span></span><span id="sm-sets">set() called 0 times</span></div>
+    </div>
+    <div class="mistakes">
+      <div class="mistake"><i data-icon="circle-x" class="no"></i><div><code>[(ngModel)]="name()"</code><p>Two-way needs something it can write to. <code>name()</code> is just the current text, so this does not compile. Pass <code>name</code>.</p></div></div>
+      <div class="mistake"><i data-icon="circle-x" class="no"></i><div><code>{{ name }}</code><p>Shows the signal, not its value. The compiler warns you: call it, <code>name()</code>.</p></div></div>
+      <div class="mistake"><i data-icon="circle-check" class="yes"></i><div><code><span class="c-in">[ngModel]</span>="name()" <span class="c-out">(ngModelChange)</span>="name.set($event)"</code><p>The long form. Use it when the value must change on the way, like the price filter later.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Angular calls set() on the signal for you on every keystroke: watch the counter. In the template, signals are always called, except as the target of a two-way binding.</p></aside>
+</section>
+
+<!-- ============================== 23 INPUT TYPES ============================== -->
+<section class="slide" data-phase="deep" id="s-types" data-title="ngModel on every kind of input">
+  <div class="hd"><p class="eyebrow"><b>D/04</b> Every kind of input</p><h2 class="h2">ngModel gives each input the right type</h2></div>
+  <div class="split mt-m" style="gap:56px">
+    <div class="stack" style="--gap:16px">
+      <script type="text/plain" data-lang="ng" data-file="template" class="is-xs">
+        <input type="checkbox" [(ngModel)]="agree">
+        <input type="number" [(ngModel)]="age">
+        <select [(ngModel)]="city">
+          @for (c of cities; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+        <input type="radio" name="level" value="junior" [(ngModel)]="level">
+        <input type="radio" name="level" value="senior" [(ngModel)]="level">
+      </script>
+      <div class="callout is-warn"><i data-icon="triangle-alert"></i><div><p class="h4">Inside a &lt;form&gt;, every ngModel needs a name</p><p class="small muted mt-s"><code>&lt;input name="email" [(ngModel)]="email"&gt;</code>. Without it: "If ngModel is used within a form tag, either the name attribute must be set or the form control must be defined as 'standalone' in ngModelOptions."</p></div></div>
+    </div>
+    <div class="stack" style="--gap:16px">
+      <div class="mock"><div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/signup</span></div>
+        <div class="mock__page typeform">
+          <label class="chk" style="grid-column:1 / -1"><input type="checkbox" id="ty-agree"> I agree to the rules</label>
+          <label class="fld"><span>Age</span><input class="inp" type="number" id="ty-age" value="21"></label>
+          <label class="fld"><span>City</span><select class="inp" id="ty-city"><option>Tbilisi</option><option>Batumi</option><option>Kutaisi</option></select></label>
+          <div class="radios" style="grid-column:1 / -1"><label class="chk"><input type="radio" name="ty-lvl" value="junior" checked> Junior</label><label class="chk"><input type="radio" name="ty-lvl" value="senior"> Senior</label></div>
+        </div>
+      </div>
+      <span class="pn">In the class</span>
+      <div class="types" id="ty-read"></div>
+      <p class="small muted">Clear the age field: the number becomes <code>null</code>, not <code>""</code>. Remember it for the price filter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 24 DIRECTIVES ============================== -->
+<section class="slide" data-phase="deep" data-title="What is a directive?">
+  <div class="hd"><p class="eyebrow"><b>D/05</b> Directives <span class="dir dk">behaviour you attach</span></p><h2 class="h2">A directive is a class that gives an element new behaviour</h2></div>
+  <div class="kinds">
+    <div class="kind k-cmp"><span class="kind__k">@Component</span><h3>Component</h3><p>A directive with its own template. You use it as a tag.</p><div class="chip-row"><code>&lt;app-counter /&gt;</code><code>&lt;app-product-card /&gt;</code></div></div>
+    <div class="kind k-dir"><span class="kind__k">@Directive</span><h3>Attribute directive</h3><p>Sits on an element you already have and changes how it looks or behaves.</p><div class="chip-row"><code>ngModel</code><code>ngClass</code><code>routerLink</code><code>appHighlight</code></div></div>
+    <div class="kind k-old"><span class="kind__k">Structural, the old way</span><h3>*ngIf, *ngFor</h3><p>Added and removed elements. Deprecated since Angular 20. Today: <code>@if</code> and <code>@for</code>, which are template syntax, not directives.</p><div class="chip-row"><code>*ngIf</code><code>*ngFor</code><code>*ngSwitch</code></div></div>
+  </div>
+  <div class="testbar"><i data-icon="puzzle"></i><p><b>The quick test:</b> does it need an import to work? Then a directive (or a component) is doing the work. <code>[disabled]</code> works with no import. <code>[(ngModel)]</code> breaks without <code>FormsModule</code>.</p></div>
+</section>
+
+<!-- ============================== 25 DIRECTIVE OR NOT ============================== -->
+<section class="slide" data-phase="deep" id="s-sort" data-title="Directive or not?">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>D/06</b> Your turn</p><h2 class="h2">Directive or not? Say it, then click</h2></div>
+    <div class="row" style="--gap:10px"><button class="btn is-ghost" type="button" id="so-all"><i data-icon="eye"></i>Reveal all</button><button class="btn is-ghost" type="button" id="so-reset"><i data-icon="rotate-ccw"></i>Reset</button></div>
+  </div>
+  <div class="legend mt-m"><span style="--c:#6f6782"><i></i>Binding to the DOM, no import</span><span style="--c:var(--dir)"><i></i>Directive, imported</span><span style="--c:var(--cmp)"><i></i>Component, imported</span><span style="--c:var(--flow)"><i></i>Control flow block, no import</span></div>
+  <div class="sorter">
+    <button class="scard" type="button" data-kind="dom"><code>[src]="url"</code><span class="q">[?]</span><span class="ans"><b>DOM property</b><span>img has a src property</span></span></button>
+    <button class="scard" type="button" data-kind="dom"><code>(click)="save()"</code><span class="q">[?]</span><span class="ans"><b>DOM event</b><span>a native browser event</span></span></button>
+    <button class="scard" type="button" data-kind="dom"><code>[class.active]="on"</code><span class="q">[?]</span><span class="ans"><b>Binding syntax</b><span>built in, no import</span></span></button>
+    <button class="scard" type="button" data-kind="dir"><code>[(ngModel)]="name"</code><span class="q">[?]</span><span class="ans"><b>Directive</b><span>NgModel, from FormsModule</span></span></button>
+    <button class="scard" type="button" data-kind="dir"><code>[ngClass]="{ on: ok }"</code><span class="q">[?]</span><span class="ans"><b>Directive</b><span>NgClass, import it</span></span></button>
+    <button class="scard" type="button" data-kind="cmp"><code>&lt;app-counter /&gt;</code><span class="q">[?]</span><span class="ans"><b>Component</b><span>CounterComponent in imports</span></span></button>
+    <button class="scard" type="button" data-kind="flow"><code>@for (p of list; track p.id)</code><span class="q">[?]</span><span class="ans"><b>Control flow</b><span>template syntax, Angular 17+</span></span></button>
+    <button class="scard" type="button" data-kind="dir"><code>*ngFor="let p of list"</code><span class="q">[?]</span><span class="ans"><b>Directive, old</b><span>NgFor, deprecated since v20</span></span></button>
+    <button class="scard" type="button" data-kind="dom"><code>[style.color]="c"</code><span class="q">[?]</span><span class="ans"><b>Binding syntax</b><span>built in, no import</span></span></button>
+    <button class="scard" type="button" data-kind="dir"><code>routerLink="/menu"</code><span class="q">[?]</span><span class="ans"><b>Directive</b><span>RouterLink, from the router</span></span></button>
+    <button class="scard" type="button" data-kind="flow"><code>@if (loading) { … }</code><span class="q">[?]</span><span class="ans"><b>Control flow</b><span>template syntax, no import</span></span></button>
+    <button class="scard" type="button" data-kind="dir"><code>appHighlight</code><span class="q">[?]</span><span class="ans"><b>Directive, yours</b><span>HighlightDirective, two slides on</span></span></button>
+  </div>
+  <aside class="notes"><p>Point at a card, let the room answer, then click. The import test decides every one of them.</p></aside>
+</section>
+
+<!-- ============================== 26 SAME SYNTAX, THREE TARGETS ============================== -->
+<section class="slide" data-phase="deep" id="s-matrix" data-title="Same brackets, three kinds of target">
+  <div class="hd"><p class="eyebrow"><b>D/07</b> The connection</p><h2 class="h2">Same brackets, three kinds of target</h2></div>
+  <div class="mx">
+    <div class="mx__grid">
+      <span></span><span class="mx__h"><i data-icon="code"></i>DOM element</span><span class="mx__h"><i data-icon="puzzle"></i>Directive</span><span class="mx__h"><i data-icon="component"></i>Your component</span>
+      <div class="mx-row r-in" data-step="1">
+        <span class="mx__rowh">[ ]</span>
+        <div class="mx__cell"><code class="c-in">[disabled]="busy"</code><span>sets <code>button.disabled</code></span></div>
+        <div class="mx__cell"><code class="c-in">[ngModel]="name"</code><span>an input of NgModel</span></div>
+        <div class="mx__cell"><code class="c-in">[product]="p"</code><span>the child's <code>input()</code></span></div>
+      </div>
+      <div class="mx-row r-out" data-step="2">
+        <span class="mx__rowh">( )</span>
+        <div class="mx__cell"><code class="c-out">(click)="save()"</code><span><code>$event</code>: the MouseEvent</span></div>
+        <div class="mx__cell"><code class="c-out">(ngModelChange)="name = $event"</code><span><code>$event</code>: the new value</span></div>
+        <div class="mx__cell"><code class="c-out">(added)="onAdd($event)"</code><span><code>$event</code>: what <code>output()</code> emits</span></div>
+      </div>
+      <div class="mx-row r-two" data-step="3">
+        <span class="mx__rowh">[( )]</span>
+        <div class="mx__cell is-none"><span>Plain elements have no two-way binding of their own.</span></div>
+        <div class="mx__cell"><code class="c-two">[(ngModel)]="name"</code><span>input + Change output</span></div>
+        <div class="mx__cell"><code class="c-two">[(count)]="total"</code><span>a <code>model()</code> in the child</span></div>
+      </div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <span class="pn">How Angular reads <code>[x]</code></span>
+      <div class="flow3">
+        <div data-step="4"><span class="n">1</span><p>Does an <b>imported directive or component</b> on this element have an input <code>x</code>? Bind to it.</p></div>
+        <div data-step="5"><span class="n">2</span><p>If not: does the <b>element</b> have a DOM property <code>x</code>? Set it.</p></div>
+        <div data-step="6"><span class="n bad">3</span><p>If not: <b>NG8002</b>, "Can't bind to 'x' since it isn't a known property of …". Now you can read that error.</p></div>
+      </div>
+      <p class="small muted" data-step="6"><code>( )</code> never fails like this: a name that no directive outputs becomes a plain DOM event listener.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>This is the slide that ties the lecture together. Square brackets, round brackets and the banana work the same way whether the other end is the browser, a directive or your own component. Only the target changes, and so does what $event carries.</p></aside>
+</section>
+
+<!-- ============================== 27 CUSTOM DIRECTIVE ============================== -->
+<section class="slide" data-phase="deep" id="s-hl" data-title="Your own directive">
+  <div class="code-left">
+    <div class="stack" style="--gap:16px">
+      <script type="text/plain" data-lang="ts" data-file="highlight.directive.ts" class="is-sm" data-walk="1:4;2:5-9;3:12-13">
+        import { Directive, input, signal } from '@angular/core';
+
+        @Directive({
+          selector: '[appHighlight]',
+          host: {
+            '[style.backgroundColor]': "active() ? color() || '#fde68a' : null",
+            '(mouseenter)': 'active.set(true)',
+            '(mouseleave)': 'active.set(false)',
+          },
+        })
+        export class HighlightDirective {
+          color = input('', { alias: 'appHighlight' });
+          active = signal(false);
+        }
+      </script>
+      <script type="text/plain" data-lang="ng" data-file="menu.component.html  ·  imports: [HighlightDirective]" class="is-sm">
+        <li appHighlight="#c9f2e3">Ratatouille</li>
+        <li appHighlight="#ffd9ec">Crème brûlée</li>
+        <li appHighlight>Coq au vin</li>   <!-- default colour -->
+      </script>
+    </div>
+    <div class="side">
+      <div class="hd"><p class="eyebrow"><b>D/08</b> Your own directive</p><h2 class="h2" style="font-size:60px">appHighlight</h2></div>
+      <ul class="hl-list" id="hl-list">
+        <li data-color="#c9f2e3">Ratatouille<code>#c9f2e3</code></li>
+        <li data-color="#ffd9ec">Crème brûlée<code>#ffd9ec</code></li>
+        <li data-color="">Coq au vin<code>default</code></li>
+      </ul>
+      <div class="readout" id="hl-read">Hover a dish.</div>
+      <div class="anat" style="--gap:10px">
+        <div data-step="1"><b>selector</b><span>An attribute: it matches any element with <code>appHighlight</code>.</span></div>
+        <div data-step="2"><b>host</b><span>The same <code class="c-in">[ ]</code> and <code class="c-out">( )</code> bindings, on the element it sits on.</span></div>
+        <div data-step="3"><b>signals</b><span>Its input and its state are signals, like in a component.</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Hover the dishes. Then walk through the code: a directive is bindings plus signals, packaged so any element can reuse them. That is the whole idea.</p></aside>
+</section>
+
+<!-- ============================== 28 CONTROL FLOW ============================== -->
+<section class="slide" data-phase="deep" data-title="@if and @for are not directives">
+  <div class="hd"><p class="eyebrow"><b>D/09</b> Control flow <span class="dir flow">Angular 17+</span></p><h2 class="h2">@if and @for are template syntax, not directives</h2></div>
+  <div class="cf">
+    <div><div class="cf__k"><b>Before: structural directives</b><span class="dir mute">deprecated in v20</span></div>
+      <script type="text/plain" data-lang="ng" data-file="imports: [NgIf, NgFor]" class="is-xs">
+        <p *ngIf="loading; else list">Loading...</p>
+
+        <ng-template #list>
+          <li *ngFor="let p of products; trackBy: byId">
+            {{ p.name }}
+          </li>
+        </ng-template>
+      </script></div>
+    <div><div class="cf__k"><b>Today: control flow blocks</b><span class="dir flow">no import</span></div>
+      <script type="text/plain" data-lang="ng" data-file="imports: []" class="is-xs">
+        @if (loading) {
+          <p>Loading...</p>
+        } @else {
+          @for (p of products; track p.id) {
+            <li>{{ p.name }}</li>
+          } @empty {
+            <li>Nothing found</li>
+          }
+        }
+      </script></div>
+  </div>
+  <div class="cf-notes">
+    <div><b>track</b>Required. It tells Angular which element belongs to which item, so a filtered list moves elements instead of rebuilding them.</div>
+    <div><b>@empty</b>What to show when the list has no items. No extra <code>@if</code>.</div>
+    <div><b>Read signals</b><code>@for (p of filtered(); …)</code>: inside blocks, signals are called like anywhere else.</div>
+  </div>
+</section>
+
+<!-- ============================== 29 MODEL() ============================== -->
+<section class="slide" data-phase="deep" id="s-model" data-title="Two-way binding for your own component">
+  <div class="code-left" style="grid-template-columns:minmax(0,1fr) 640px">
+    <div class="stack" style="--gap:16px">
+      <div class="hd"><p class="eyebrow"><b>D/10</b> Your own two-way <span class="dir cmp">model()</span></p><h2 class="h2">model() gives your component a banana</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="counter.component.ts" class="is-xs" data-hl="13">
+        import { Component, model } from '@angular/core';
+
+        @Component({
+          selector: 'app-counter',
+          template: `
+            <button (click)="count.set(count() - 1)">−</button>
+            {{ count() }}
+            <button (click)="count.set(count() + 1)">+</button>
+          `,
+        })
+        export class CounterComponent {
+          // an input and an output in one signal
+          count = model(0);
+        }
+      </script>
+      <script type="text/plain" data-lang="ng" data-file="parent.component.html" class="is-xs">
+        <app-counter [(count)]="total" />
+        <p>Parent sees: {{ total }}</p>
+      </script>
+    </div>
+    <div class="mdl" id="md-host">
+      <div class="mdl__box parent">
+        <div class="mdl__top"><span class="pn"><b>ParentComponent</b></span><button class="btn is-in" type="button" id="md-set">total = 10</button></div>
+        <div class="row" style="--gap:16px;align-items:baseline"><span class="pn">total</span><span class="mdl__val" id="md-total">0</span></div>
+        <code class="mdl__chip" id="md-pchip">&lt;app-counter <span class="c-two">[(count)]</span>="total" /&gt;</code>
+      </div>
+      <div class="mdl__box child">
+        <code class="mdl__chip" id="md-cchip">count = <span class="c-cmp">model</span>(0)</code>
+        <div class="mdl__top"><span class="pn"><b>CounterComponent</b></span>
+          <div class="mdl__ctl"><button class="tbtn" type="button" id="md-minus">−</button><span class="mdl__val" id="md-count">0</span><button class="tbtn" type="button" id="md-plus">+</button></div></div>
+      </div>
+      <svg class="wires" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="notes"><p>Press + in the child: the red cable carries countChange up and the parent's total follows. Press "total = 10" in the parent: the violet cable carries it down into the child. [(count)] is [count] plus (countChange), the same rule as ngModel.</p></aside>
+</section>
+
+<!-- ============================== 30 OLD WAY ============================== -->
+<section class="slide" data-phase="deep" data-title="Before signals: @Input and @Output">
+  <div class="hd"><p class="eyebrow"><b>D/11</b> You will meet this in old code</p><h2 class="h2">Before signals: @Input + @Output with one name</h2></div>
+  <div class="split-5-7 mt-l" style="gap:56px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="ts" data-file="counter.component.ts, the old way" class="is-sm" data-hl="4-5">
+        import { Component, EventEmitter, Input, Output } from '@angular/core';
+
+        export class CounterComponent {
+          @Input() count = 0;
+          @Output() countChange = new EventEmitter<number>();
+
+          inc() {
+            this.count++;
+            this.countChange.emit(this.count);
+          }
+        }
+      </script>
+      <div class="callout"><i data-icon="equal"></i><div><p class="h4">Output name = input name + Change</p><p class="small muted mt-s">That is exactly <code>ngModel</code> + <code>ngModelChange</code>. Follow it, and the parent can write <code class="c-two">[(count)]</code>.</p></div></div>
+    </div>
+    <div class="maptab">
+      <div class="maptab__row head"><span>Today, signals</span><span>Before signals</span><span>The parent writes</span></div>
+      <div class="maptab__row"><code class="c-sig">input()</code><code>@Input()</code><code class="c-in">[product]="p"</code></div>
+      <div class="maptab__row"><code class="c-sig">input.required&lt;T&gt;()</code><code>@Input({ required: true })</code><code class="c-in">[product]="p"</code></div>
+      <div class="maptab__row"><code class="c-sig">output&lt;T&gt;()</code><code>@Output() x = new EventEmitter&lt;T&gt;()</code><code class="c-out">(x)="on($event)"</code></div>
+      <div class="maptab__row"><code class="c-sig">model()</code><code>@Input() x + @Output() xChange</code><code class="c-two">[(x)]="value"</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 31 FILTERS: THE CHILD ============================== -->
+<section class="slide" data-phase="deep" data-title="Filters 1: the child gets one product">
+  <div class="code-left">
+    <script type="text/plain" data-lang="ts" data-file="product-card.component.ts" class="is-sm" data-walk="1:6-14;2:17">
+      import { Component, input } from '@angular/core';
+      import { Product } from './product.model';
+
+      @Component({
+        selector: 'app-product-card',
+        template: `
+          <article class="card">
+            <h3>{{ product().name }}</h3>
+            <p>{{ product().category }}</p>
+            <strong>{{ product().price }} ₾</strong>
+            @if (!product().inStock) {
+              <span class="badge">Out of stock</span>
+            }
+          </article>
+        `,
+      })
+      export class ProductCardComponent {
+        product = input.required<Product>();
+        // before signals: @Input({ required: true }) product!: Product;
+      }
+    </script>
+    <div class="side">
+      <div class="hd"><p class="eyebrow"><b>D/12</b> Filters, part 1 of 4</p><h2 class="h2" style="font-size:60px">The child gets one product</h2></div>
+      <script type="text/plain" data-lang="ts" data-file="product.model.ts" class="is-xs">
+        export interface Product {
+          id: number;
+          name: string;
+          category: string;
+          price: number;
+          inStock: boolean;
+        }
+      </script>
+      <ul class="list is-tight" style="--gap:12px">
+        <li><i data-icon="arrow-down"></i><code class="c-sig">input.required</code>: the parent must pass a product, or the build fails.</li>
+        <li><i data-icon="variable"></i>Read it like any signal: <code>product().name</code>.</li>
+        <li><i data-icon="split"></i>No filters here. The card only shows what it gets.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>The product example from the notes, in four slides: the child, the parent's class, the parent's template, and then the whole thing running.</p></aside>
+</section>
+
+<!-- ============================== 32 FILTERS: PARENT CLASS ============================== -->
+<section class="slide" data-phase="deep" data-title="Filters 2: signals in, one computed out">
+  <div class="code-left">
+    <script type="text/plain" data-lang="ts" data-file="product-list.component.ts" class="is-xs tight" data-walk="1:2-3;2:5-8;3:10-18;4:20-25">
+      export class ProductListComponent {
+        products = PRODUCTS;              // the 5 products, from product.data.ts
+        categories = [...new Set(this.products.map(p => p.category))];
+
+        search = signal('');
+        category = signal('');
+        maxPrice = signal(0);             // 0 = no limit
+        onlyInStock = signal(false);
+
+        filtered = computed(() => {
+          const s = this.search().toLowerCase().trim();
+          return this.products.filter(p =>
+            p.name.toLowerCase().includes(s) &&
+            (!this.category() || p.category === this.category()) &&
+            (!this.maxPrice() || p.price <= this.maxPrice()) &&
+            (!this.onlyInStock() || p.inStock)
+          );
+        });
+
+        reset() {
+          this.search.set('');
+          this.category.set('');
+          this.maxPrice.set(0);
+          this.onlyInStock.set(false);
+        }
+      }
+    </script>
+    <div class="side">
+      <div class="hd"><p class="eyebrow"><b>D/13</b> Filters, part 2 of 4</p><h2 class="h2" style="font-size:60px">Signals in, one computed out</h2></div>
+      <p class="small muted">Above the class: <code style="white-space:normal">@Component({ imports: [FormsModule, ProductCardComponent] })</code>.</p>
+      <div class="anat">
+        <div data-step="1"><b>data</b><span>A plain array. It never changes, so it does not need to be a signal.</span></div>
+        <div data-step="2"><b>signals</b><span>One per filter. ngModel writes them.</span></div>
+        <div data-step="3"><b>computed</b><span>Reads all four. Any change makes it recalculate; nothing to call by hand.</span></div>
+        <div data-step="4"><b>reset</b><span>Four <code>set()</code> calls, one recalculation.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 33 FILTERS: TEMPLATE ============================== -->
+<section class="slide" data-phase="deep" data-title="Filters 3: the template plugs it together">
+  <div class="code-left">
+    <script type="text/plain" data-lang="ng" data-file="product-list.component.html" class="is-xs tight" data-walk="1:2,4;2:11-13;3:15;4:19;5:22-26">
+      <div class="filters">
+        <input [(ngModel)]="search" placeholder="Search...">
+
+        <select [(ngModel)]="category">
+          <option value="">All categories</option>
+          @for (c of categories; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+
+        <input type="number" placeholder="Max price"
+          [ngModel]="maxPrice() || null"
+          (ngModelChange)="maxPrice.set($event ?? 0)">
+
+        <label><input type="checkbox" [(ngModel)]="onlyInStock"> In stock only</label>
+        <button (click)="reset()">Clear</button>
+      </div>
+
+      <p>Found: {{ filtered().length }} / {{ products.length }}</p>
+
+      <div class="grid">
+        @for (p of filtered(); track p.id) {
+          <app-product-card [product]="p" />
+        } @empty {
+          <p>Nothing found</p>
+        }
+      </div>
+    </script>
+    <div class="side">
+      <div class="hd"><p class="eyebrow"><b>D/14</b> Filters, part 3 of 4</p><h2 class="h2" style="font-size:60px">The template plugs it together</h2></div>
+      <div class="anat">
+        <div data-step="1"><b class="c-two">[( )]</b><span>Search and category: two-way into their signals.</span></div>
+        <div data-step="2"><b class="c-two">split</b><span>Price, in two halves. In: <code>0</code> shows as an empty field. Out: an empty field sends <code>null</code>, which becomes <code>0</code>.</span></div>
+        <div data-step="3"><b class="c-two">[( )]</b><span>The checkbox gives a boolean.</span></div>
+        <div data-step="4"><b class="c-in">{{ }}</b><span>Read the computed. Call it.</span></div>
+        <div data-step="5"><b class="c-flow">@for</b><span>One card per product, <code class="c-in">[product]</code> into the child.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 34 FILTERS: LIVE ============================== -->
+<section class="slide" data-phase="deep" id="s-flive" data-title="Filters 4: watch the signals">
+  <div class="hd"><p class="eyebrow"><b>D/15</b> Filters, part 4 of 4</p><h2 class="h2">Use it, and watch the signals</h2></div>
+  <div class="fl">
+    <div class="mock"><div class="mock__bar"><span class="frame__dots"><i></i><i></i><i></i></span><span class="mock__url">localhost:4200/products</span></div>
+      <div class="mock__page shop">
+        <div class="shop__filters">
+          <input class="inp" id="fl-search" placeholder="Search..." autocomplete="off" spellcheck="false">
+          <select class="inp" id="fl-cat"><option value="">All categories</option></select>
+          <input class="inp" id="fl-max" type="number" placeholder="Max price">
+        </div>
+        <div class="shop__row2">
+          <label class="chk"><input type="checkbox" id="fl-stock"> In stock only</label>
+          <span class="shop__found" id="fl-found"></span>
+          <button class="btn is-ghost" type="button" id="fl-clear"><i data-icon="rotate-ccw"></i>Clear</button>
+        </div>
+        <div class="shop__grid" id="fl-grid"></div>
+      </div>
+    </div>
+    <div class="graph" id="fl-graph">
+      <div class="graph__row">
+        <div class="gn" data-n="search"><span class="pn">signal</span><code>search</code><span class="gv"></span></div>
+        <div class="gn" data-n="category"><span class="pn">signal</span><code>category</code><span class="gv"></span></div>
+        <div class="gn" data-n="maxPrice"><span class="pn">signal</span><code>maxPrice</code><span class="gv"></span></div>
+        <div class="gn" data-n="onlyInStock"><span class="pn">signal</span><code>onlyInStock</code><span class="gv"></span></div>
+      </div>
+      <div class="graph__row">
+        <div class="gn comp" data-n="filtered"><span class="pn">computed</span><code>filtered</code><span class="gv" id="fl-runs"></span></div>
+      </div>
+      <div class="graph__row">
+        <div class="gn tpl" data-n="for"><span class="pn">template</span><code>@for (p of filtered(); …)</code><span class="gv" id="fl-cards"></span></div>
+        <div class="gn tpl" data-n="count"><span class="pn">template</span><code>{{ filtered().length }}</code><span class="gv" id="fl-len"></span></div>
+      </div>
+      <p class="graph__note" id="fl-note">Type in the search. Then press Clear: four signals change, filtered recalculates once.</p>
+      <svg class="wires thin" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="notes"><p>The graph is real: the demo runs a small signal engine. Type "a": one signal changes, one recalculation. Press Clear: four signals change in one click, Angular recalculates once when the template reads filtered(). Press Clear again: nothing changed, nothing runs.</p></aside>
+</section>
+
+<!-- ============================== 35 TEMPERATURE ============================== -->
+<section class="slide" data-phase="deep" id="s-temp" data-title="Two fields, one value">
+  <div class="hd"><p class="eyebrow"><b>D/16</b> Try it, 5 minutes</p><h2 class="h2">Two fields, one temperature</h2></div>
+  <div class="temp">
+    <div class="stack" style="--gap:18px">
+      <div class="tfields">
+        <label class="tfield"><b>°C</b><input class="inp" type="number" id="t-c" value="20"></label>
+        <label class="tfield"><b>°F</b><input class="inp" type="number" id="t-f" value="68"></label>
+      </div>
+      <div class="tlog" id="t-log"></div>
+      <div class="callout"><i data-icon="lightbulb"></i><div><p class="h4">Hint: split the banana</p><p class="small muted mt-s"><code class="c-in">[ngModel]</code> + <code class="c-out">(ngModelChange)</code> on each field, so a change can run a method that updates the other one.</p></div></div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <div class="row" style="justify-content:space-between"><span class="pn">One solution</span><div class="timer" data-timer="300"></div></div>
+      <div class="reveal-box solution" data-reveal><button class="reveal-box__cover">[ show the solution ]</button>
+        <script type="text/plain" data-lang="ts" data-file="converter.component.ts" class="is-xxs">
+          celsius = signal(20);
+          fahrenheit = signal(68);
+
+          onCelsius(c: number | null) {
+            if (c === null) return;
+            this.celsius.set(c);
+            this.fahrenheit.set(round(c * 9 / 5 + 32));
+          }
+          onFahrenheit(f: number | null) {
+            if (f === null) return;
+            this.fahrenheit.set(f);
+            this.celsius.set(round((f - 32) * 5 / 9));
+          }
+          // const round = (n: number) => Math.round(n * 10) / 10;
+        </script>
+        <script type="text/plain" data-lang="ng" data-file="template" class="is-xxs">
+          <input type="number" [ngModel]="celsius()"
+                 (ngModelChange)="onCelsius($event)"> °C
+          <input type="number" [ngModel]="fahrenheit()"
+                 (ngModelChange)="onFahrenheit($event)"> °F
+        </script>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Why not [(ngModel)] on both? Because a change in one field must also update the other: that is code, so it needs a method, so it needs the split form. Why not computed? A computed cannot be typed into. Let them try for five minutes, then reveal.</p></aside>
+</section>
+
+<!-- ============================== 36 THE WHOLE PICTURE ============================== -->
+<section class="slide" data-phase="summary" id="s-map" data-title="Every wire from today">
+  <div class="hd"><p class="eyebrow"><b>Σ/01</b> Summary</p><h2 class="h2">Every wire from today, in one example</h2></div>
+  <div class="map" id="map-host">
+    <div>
+      <div class="mpanel">
+        <div class="mpanel__h"><b>ProductListComponent</b><span>class</span></div>
+        <div class="mrow" id="ma1"><code>search = <span class="c-sig">signal</span>('')</code></div>
+        <div class="mrow" id="ma2"><code>category = <span class="c-sig">signal</span>('')</code></div>
+        <div class="mrow" id="ma3"><code>maxPrice = <span class="c-sig">signal</span>(0)</code></div>
+        <div class="mrow" id="ma4"><code>onlyInStock = <span class="c-sig">signal</span>(false)</code></div>
+        <div class="mrow is-comp" id="ma5"><code>filtered = <span class="c-sig">computed</span>(…)</code></div>
+      </div>
+    </div>
+    <div>
+      <div class="mpanel">
+        <div class="mpanel__h"><b>product-list.component.html</b><span>template</span></div>
+        <div class="mrow" id="mm1"><span class="tg">input</span><code><span class="c-two">[(ngModel)]</span>="search"</code></div>
+        <div class="mrow" id="mm2"><span class="tg">select</span><code><span class="c-two">[(ngModel)]</span>="category"</code></div>
+        <div class="mrow" id="mm3"><span class="tg">input</span><code><span class="c-in">[ngModel]</span>="maxPrice() || null"</code></div>
+        <div class="mrow" id="mm4"><span class="tg">input</span><code><span class="c-out">(ngModelChange)</span>="maxPrice.set(…)"</code></div>
+        <div class="mrow" id="mm5"><span class="tg">checkbox</span><code><span class="c-two">[(ngModel)]</span>="onlyInStock"</code></div>
+        <div class="mrow" id="mm6"><code><span class="c-flow">@for</span> (p of filtered(); track p.id)</code></div>
+        <div class="mrow" id="mm7"><span class="tg">app-product-card</span><code><span class="c-in">[product]</span>="p"</code></div>
+        <div class="mrow" id="mm8"><span class="tg">app-product-card</span><code><span class="c-dir">appHighlight</span>="#ffe3f1"</code></div>
+        <div class="mrow" id="mm9"><code>Found: <span class="c-in">{{ filtered().length }}</span></code></div>
+      </div>
+    </div>
+    <div>
+      <div class="mpanel">
+        <div class="mpanel__h"><b>ProductCardComponent</b><span>child</span></div>
+        <div class="mrow" id="mc1"><code>product = <span class="c-sig">input.required</span>()</code></div>
+        <div class="mrow" id="mc2"><code><span class="c-in">{{ product().name }}</span></code></div>
+        <div class="mrow" id="mc3"><code><span class="c-flow">@if</span> (!product().inStock)</code></div>
+      </div>
+      <div class="mpanel">
+        <div class="mpanel__h"><b>HighlightDirective</b><span>directive</span></div>
+        <div class="mrow" id="md1"><code>selector: '[appHighlight]'</code></div>
+        <div class="mrow" id="md2"><code>host: <span class="c-out">(mouseenter)</span> <span class="c-in">[style…]</span></code></div>
+      </div>
+    </div>
+    <svg class="wires thin" aria-hidden="true"></svg>
+  </div>
+  <div class="mcap"><b id="map-n">0</b><p id="map-cap">One example, every connection from today. Press next to plug in the wires one by one.</p></div>
+  <span data-step="7" style="display:none"></span>
+  <aside class="notes"><p>Seven steps, one per kind of connection. Ask the room to name each wire before you press next.</p></aside>
+</section>
+
+<!-- ============================== 37 FLIPS ============================== -->
+<section class="slide" data-phase="summary" data-title="What does this do?">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="hd"><p class="eyebrow"><b>Σ/02</b> Summary</p><h2 class="h2">What does this do?</h2></div>
+    <p class="small muted" style="max-width:520px">Answer out loud first. Click a card to check.</p>
+  </div>
+  <div class="flips">
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">01</span><script type="text/plain" data-lang="ng"><input [(ngModel)]="name"></script><span class="q"><i data-icon="circle-help"></i>Which two bindings?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">01 / answer</span><p><code>[ngModel]="name"</code> writes into the box, <code>(ngModelChange)="name = $event"</code> writes back. Needs <code>FormsModule</code>.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">02</span><script type="text/plain" data-lang="ng"><button disabled="false"></script><span class="q"><i data-icon="circle-help"></i>Can you click it?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">02 / answer</span><p>No. The attribute is there, so it is disabled. <code>[disabled]="false"</code> sets the real boolean.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">03</span><script type="text/plain" data-lang="ng"><p>{{ count() }}</p></script><span class="q"><i data-icon="circle-help"></i>Why the ()?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">03 / answer</span><p><code>count</code> is a signal. Calling it reads the value and tells Angular this place depends on it.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">04</span><script type="text/plain" data-lang="ts">count = model(0);</script><span class="q"><i data-icon="circle-help"></i>What does the parent get?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">04 / answer</span><p>An input <code>count</code> and an output <code>countChange</code> in one signal, so it can write <code>[(count)]="total"</code>.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">05</span><script type="text/plain" data-lang="ts">filtered = computed(() => …);</script><span class="q"><i data-icon="circle-help"></i>When does it run?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">05 / answer</span><p>Only when a signal it read has changed, and only when someone reads it. You never call it by hand, and you cannot <code>set()</code> it.</p></div>
+    </div></div>
+    <div class="flip" data-flip><div class="flip__inner">
+      <div class="flip__face flip__front"><span class="flip__k">06</span><script type="text/plain" data-lang="ng"><li appHighlight>Soup</li></script><span class="q"><i data-icon="circle-help"></i>Why does it need an import?</span></div>
+      <div class="flip__face flip__back"><span class="flip__k">06 / answer</span><p><code>appHighlight</code> is a directive. A template only knows the directives in its component's <code>imports</code>.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============================== 38 EXIT ============================== -->
+<section class="slide v-center" data-phase="summary" data-title="Exit question">
+  <p class="eyebrow"><b>Σ/03</b> Exit question</p>
+  <h2 class="display mt-m" style="font-size:118px;max-width:1600px">Why does <code>[(ngModel)]</code> break without an import, while <code>[disabled]</code> never does?</h2>
+  <div class="reveal-box mt-xl" data-reveal style="max-width:1400px">
+    <button class="reveal-box__cover">[ one possible answer ]</button>
+    <p class="lead" style="color:var(--ink)"><code>disabled</code> is a property the browser's button already has. <code>ngModel</code> is the input of a directive, and a template only knows the directives its component imports.</p>
+  </div>
+  <p class="sumline mt-xl" data-step="1"><span class="c-in">[ ] in</span><span class="c-out">( ) out</span><span class="c-two">[( )] both</span><span class="c-sig">signals: call them</span></p>
+</section>
+
+<!-- ============================== 39 HOMEWORK ============================== -->
+<section class="slide" data-phase="outro" data-title="Homework">
+  <p class="eyebrow"><b>H/01</b> Due before the next lecture</p>
+  <h2 class="h1 mt-s">Homework: a product catalog</h2>
+  <div class="tiers">
+    <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>Filters that work</h3>
+      <ul><li>A <code>Product[]</code> in the parent, <code>ProductCard</code> with <code>input.required</code>.</li><li><code>@for</code> with <code>track</code> and <code>@empty</code>.</li><li>Search, category and in stock, as signals, with one <code>computed</code>. "Found: n / total".</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>Price and sorting</h3>
+      <ul><li>Max price with <code>[ngModel]</code> + <code>(ngModelChange)</code>: an empty field means no limit.</li><li>A sort select (price up, price down), in the same <code>computed</code> after <code>.filter()</code>.</li><li>A Clear button.</li></ul></div>
+    <div class="tier"><div class="tier__k"><span>Pro</span><span>stretch</span></div><h3>Your own wires</h3>
+      <ul><li><code>&lt;app-rating&gt;</code> with <code>model()</code>, five stars; the parent writes <code>[(rating)]="score"</code>.</li><li>An <code>appHighlight</code> directive on the product cards, the colour as its input.</li></ul></div>
+  </div>
+  <div class="precheck mt-m"><span class="pn">Before you submit</span><span><i data-icon="circle-check"></i>No <code>*ngFor</code> or <code>*ngIf</code></span><span><i data-icon="circle-check"></i>Every signal is called in the template</span><span><i data-icon="circle-check"></i>No filtering in the template</span></div>
+</section>
+
+<!-- ============================== 40 AI LAB 1 ============================== -->
+<section class="slide" data-phase="ai" data-title="AI lab: today in one prompt">
+  <div class="lab-grid">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>M/01</b> AI lab, 7 minutes</p>
+      <h2 class="display" style="font-size:150px">Today, in one prompt.</h2>
+      <p class="lead">We wired the catalog by hand. Now one prompt builds it, and you review every binding it chose.</p>
+      <p class="small muted">Any coding assistant works: Claude Code, Cursor, Copilot Chat, or a chat model in the browser.</p>
+    </div>
+    <div class="lab-ticket">
+      <div class="lab-ticket__top"><span>LAB · Product catalog</span><span class="chip is-accent">7 min</span></div>
+      <h3>Filters, cards, a rating</h3>
+      <p>The homework's catalog, built in one go, in today's Angular, not the Angular of old tutorials.</p>
+      <span class="k">Done when</span>
+      <ul class="checks">
+        <li>Typing in a filter updates the list at once</li>
+        <li>An empty price field means no limit</li>
+        <li>The card is its own component with <code>input.required</code></li>
+        <li><code>[(rating)]</code> works on the rating component</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 41 AI LAB 2 ============================== -->
+<section class="slide" data-phase="ai" data-title="AI lab: the prompt">
+  <div class="code-left">
+    <script type="text/plain" data-prompt="Prompt / LAB · Product catalog" class="is-sm">
+      CONTEXT
+      Angular 20+ app, [[standalone components]], [[TypeScript]] strict.
+      A Product[] (id, name, category, price, inStock) lives in the parent.
+
+      TASK
+      A product catalog: filters on top, a grid of product cards below.
+
+      CONSTRAINTS
+      - State in [[signals]]: search, category, maxPrice, onlyInStock.
+      - The visible list is one [[computed]]. No getter, no pipe, no filtering
+        in the template.
+      - Filters use [[two-way binding]] with [[ngModel]]. Import [[FormsModule]].
+      - Max price uses the [[split form|split ngModel]]: an empty field means no limit.
+      - ProductCardComponent receives one product with [[input.required]].
+      - The list uses [[control flow]]: @for with [[track]] p.id, and @empty.
+      - A RatingComponent with [[model]] for 5 stars; the parent uses [(rating)].
+      - No @Input, @Output, EventEmitter, NgModule, *ngFor or *ngIf.
+
+      OUTPUT
+      The component tree first, then one file per component.
+      Last: a table of every binding you used: element, syntax, direction.
+    </script>
+    <div class="side">
+      <p class="eyebrow"><b>M/02</b> How a developer asks</p>
+      <h2 class="h2">Name today's Angular, or get 2018</h2>
+      <div class="anat-list">
+        <div><b>Context</b><span>The version and the data shape. Facts, not guesses.</span></div>
+        <div><b>Task</b><span>What the user sees, in one sentence.</span></div>
+        <div><b>Constraints</b><span>Today's terms. Each one replaces a paragraph, and the last line bans the old syntax.</span></div>
+        <div><b>Output</b><span>A plan first, and a binding table you can check against this lecture.</span></div>
+      </div>
+      <div class="term-legend"><span><i></i>New today</span><span><i class="is-known"></i>Known before</span><span>Hover a term</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Most Angular code on the internet predates signals and control flow. Without the last constraint, expect *ngFor, @Input and EventEmitter. Copy it, run it, then check the binding table against the matrix slide.</p></aside>
+</section>
+
+<!-- ============================== 42 AI LAB 3 ============================== -->
+<section class="slide" data-phase="ai" data-title="AI lab: review what came back">
+  <div class="code-left">
+    <script type="text/plain" data-lang="ts" data-file="What a vague prompt got back" class="is-sm" data-walk="1:5;2:5;3:4;4:16-18;5:1-3,13-14">
+      @Component({
+        selector: 'app-product-list',
+        template: `
+          <input (keyup)="search = $any($event.target).value">
+          <div *ngFor="let p of products | filter: search">
+            <app-product-card [product]="p"></app-product-card>
+          </div>
+        `,
+      })
+      export class ProductListComponent {
+        products: Product[] = PRODUCTS;
+        search = '';
+        @Input() title = 'Products';
+        @Output() selected = new EventEmitter<Product>();
+
+        get filtered() {
+          return this.products.filter(p => p.name.includes(this.search));
+        }
+      }
+    </script>
+    <div class="side">
+      <p class="eyebrow"><b>M/03</b> You are the reviewer</p>
+      <h2 class="h2">Find five problems</h2>
+      <div class="problems">
+        <div data-step="1"><span class="n">1</span><span><b>The old loop, no track</b><span class="t"><code>*ngFor</code> is deprecated. Use <code>@for (…; track p.id)</code>.</span></span></div>
+        <div data-step="2"><span class="n">2</span><span><b>A pipe that does not exist</b><span class="t">Angular has no <code>filter</code> pipe. That was AngularJS. Filtering belongs in a <code>computed</code>.</span></span></div>
+        <div data-step="3"><span class="n">3</span><span><b>One-way input</b><span class="t"><code>(keyup)</code> + <code>$any</code>, no <code>[value]</code>: Clear never empties the box. Use <code>[(ngModel)]</code>.</span></span></div>
+        <div data-step="4"><span class="n">4</span><span><b>A getter nobody reads</b><span class="t">The template filters with the pipe instead. A getter would rerun on every check anyway; one <code>computed</code> replaces both.</span></span></div>
+        <div data-step="5"><span class="n">5</span><span><b>No imports, old decorators</b><span class="t">No <code>imports: [ProductCardComponent]</code>, so NG8001. <code>@Input</code>/<code>@Output</code> become <code>input()</code>/<code>output()</code>.</span></span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Ask: which of these would you have caught yesterday? Problems 2 and 5 are the ones an AI produces most often, because so much old Angular code exists.</p></aside>
+</section>
+
+<!-- ============================== 43 THANKS ============================== -->
+<section class="slide v-center" data-phase="outro" id="s-thanks" data-title="Thank you">
+  <svg class="bigwire" data-allow-overflow viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tk-g" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e0243c"/><stop offset="1" stop-color="#6a2fe0"/></linearGradient></defs>
+    <path id="tk-p" d="M -60 150 C 520 90 760 330 1180 230 S 1700 60 1990 180" fill="none" stroke="url(#tk-g)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M -60 150 C 520 90 760 330 1180 230 S 1700 60 1990 180" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+    <circle r="10" fill="#fff" stroke="#e0243c" stroke-width="5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#tk-p"/></animateMotion></circle>
+  </svg>
+  <p class="eyebrow"><b>NG/BIND</b> End of lecture</p>
+  <h2 class="display mt-m" style="font-size:200px">Thank you for your attention.</h2>
+  <p class="sumline mt-l"><span class="c-in">[ ] in</span><span class="c-out">( ) out</span><span class="c-two">[( )] both</span></p>
+  <p class="lead mt-m" style="max-width:1200px">And <code>ngModel</code> needs <code>FormsModule</code>. Questions?</p>
+</section>
+
+</div>
+</div>
+
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="../_shared/vendor/icons.js"></script>
+<script src="../_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="../_shared/vendor/prism/prism-typescript.min.js"></script>
+<script src="../_shared/music/tracks.js"></script>
+<script>
+/* Angular templates for Prism: "ng" is HTML plus bindings coloured by direction,
+   {{ interpolation }}, @if / @for blocks and $event. TypeScript gets signal APIs in green
+   and highlighted inline templates. */
+(function () {
+  var P = window.Prism;
+  if (!P || !P.languages.markup || !P.languages.typescript) return;
+  var ng = P.languages.ng = P.languages.extend('markup', {});
+  P.languages.insertBefore('inside', 'attr-name', {
+    'bind-two': /\[\([^\s=>\/]+?\)\]/,
+    'bind-in': /\[[^\s=>\/\]]+\]/,
+    'bind-out': /\([^\s=>\/)]+\)/,
+    'ng-ref': /#[\w-]+/
+  }, ng.tag);
+  P.languages.insertBefore('inside', 'punctuation', {
+    'interp': { pattern: /\{\{[\s\S]*?\}\}/, inside: { 'interp-punct': /^\{\{|\}\}$/, rest: P.languages.typescript } },
+    'ng-event': /\$event\b/
+  }, ng.tag.inside['attr-value']);
+  P.languages.insertBefore('ng', 'entity', {
+    'interp': { pattern: /\{\{[\s\S]*?\}\}/, inside: { 'interp-punct': /^\{\{|\}\}$/, rest: P.languages.typescript } },
+    'ng-block': /@(?:else if|if|else|for|empty|switch|case|default|defer|placeholder|loading|let)\b/
+  });
+  P.languages.insertBefore('typescript', 'keyword', {
+    'sig-api': /\b(?:signal|computed|effect|model|input|output|linkedSignal)(?=\s*(?:\.\s*required\s*)?(?:<[^>]*>)?\s*\()/
+  });
+  P.languages.insertBefore('typescript', 'template-string', {
+    'ng-template': { pattern: /(\btemplate\s*:\s*)`(?:\\[\s\S]|[^\\`])*`/, lookbehind: true, greedy: true, inside: { 'template-punctuation': /^`|`$/, rest: P.languages.ng } }
+  });
+})();
+
+/* Glossary for the AI-lab prompt. "when" is the label in the tooltip. */
+window.DECK_TERMS = {
+  'TypeScript': { lec: 0, when: 'Known', d: 'Typed JavaScript. In strict mode the AI has to type inputs and data, and the build fails when they do not match.' },
+  'standalone components': { lec: 0, when: 'Known', d: 'Components that list their own imports. No NgModule; the default since Angular 19.' },
+  'signals': { lec: 1, when: 'Today', d: 'Values that tell Angular when they change: signal() holds state, () reads it, set() and update() write it. The AI keeps state in signals, not plain fields.' },
+  'computed': { lec: 1, when: 'Today', d: 'A read-only signal made from other signals, cached until one of them changes. Stops the AI from filtering in the template or in a getter.' },
+  'two-way binding': { lec: 1, when: 'Today', d: '[( )]: a property binding and an event binding in one, so the field and the class stay in sync.' },
+  'ngModel': { lec: 1, when: 'Today', d: 'The FormsModule directive behind [(ngModel)] on inputs, selects and checkboxes.' },
+  'FormsModule': { lec: 1, when: 'Today', d: 'The import that brings ngModel. Without it: Can\'t bind to \'ngModel\' since it isn\'t a known property of \'input\'.' },
+  'split ngModel': { lec: 1, when: 'Today', d: '[ngModel] and (ngModelChange) written separately, so a change can run code on the way: convert, clamp, turn null into a default.' },
+  'input.required': { lec: 1, when: 'Today', d: 'A signal input the parent must pass, or the build fails. The child reads it as product().' },
+  'control flow': { lec: 1, when: 'Today', d: '@if, @for and @switch blocks, built into the template syntax with no imports. They replace *ngIf and *ngFor.' },
+  'track': { lec: 1, when: 'Today', d: 'The key @for uses to tell items apart, usually the id. Required in every @for.' },
+  'model': { lec: 1, when: 'Today', d: 'A signal that is an input and an output at once, so a parent can write [(x)] on your component.' }
+};
+</script>
+<script src="../_shared/deck.js"></script>
+<script>
+(function () {
+  /* the manual code panel on the FormsModule slide: drop the whitespace between its lines */
+  Array.prototype.slice.call(document.querySelectorAll('#fm-code code')).forEach(function (c) {
+    Array.prototype.slice.call(c.childNodes).forEach(function (n) { if (n.nodeType === 3 && !n.textContent.trim()) n.remove(); });
+  });
+
+  Deck.init({
+    code: 'NG/BIND',
+    lecture: 1,
+    title: 'Wiring',
+    footer: 'Angular / Data binding, signals and directives',
+    breakMinutes: 10,
+    phases: [
+      { id: 'qa', label: 'Q&A' }, { id: 'recap', label: 'Recap' }, { id: 'problem', label: 'Problem' },
+      { id: 'first', label: 'First look' }, { id: 'classwork', label: 'Classwork' }, { id: 'deep', label: 'Deep dive' }, { id: 'summary', label: 'Summary' }, { id: 'ai', label: 'AI lab' }
+    ]
+  });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var byId = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
+  var NS = 'http://www.w3.org/2000/svg';
+  var cssVar = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  function svg(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  if (reduced) $$('animateMotion').forEach(function (a) { a.parentNode.remove(); });
+
+  /* ---------- cables between elements ----------
+     A spec: { from, to, fs, ts (sides: l r t b), kind: in|out|two|sig|dir|cmp, label, flow: fwd|back|both, step, name }.
+     Positions are measured in stage pixels, so the drawing does not depend on the zoom. */
+  var gradN = 0;
+  function box(node, host) {
+    var h = host.getBoundingClientRect(), r = node.getBoundingClientRect(), k = host.offsetWidth / (h.width || 1);
+    return { x: (r.left - h.left) * k, y: (r.top - h.top) * k, w: r.width * k, h: r.height * k };
+  }
+  function anchor(node, host, side) {
+    var b = box(node, host);
+    if (side === 'l') return [b.x, b.y + b.h / 2];
+    if (side === 'r') return [b.x + b.w, b.y + b.h / 2];
+    if (side === 't') return [b.x + b.w / 2, b.y];
+    return [b.x + b.w / 2, b.y + b.h];
+  }
+  function pathD(a, b, sa, sb, sag) {
+    var r = function (v) { return Math.round(v * 10) / 10; };
+    var dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]), c1, c2;
+    var dir = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
+    var k = (sa === sb) ? 46 + dy * .3 : ((sa === 'l' || sa === 'r') ? Math.max(70, dx * .45) : Math.max(50, dy * .45));
+    c1 = [a[0] + dir[sa][0] * k, a[1] + dir[sa][1] * k + (sag || 0)];
+    c2 = [b[0] + dir[sb][0] * k, b[1] + dir[sb][1] * k + (sag || 0)];
+    return 'M' + r(a[0]) + ' ' + r(a[1]) + ' C' + r(c1[0]) + ' ' + r(c1[1]) + ' ' + r(c2[0]) + ' ' + r(c2[1]) + ' ' + r(b[0]) + ' ' + r(b[1]);
+  }
+  function drawWires(host, specs) {
+    var layer = $('svg.wires', host);
+    if (!layer) return [];
+    layer.innerHTML = '';
+    var thin = layer.classList.contains('thin');
+    var defs = svg('defs', {}, layer);
+    host._wires = specs.map(function (w) {
+      var from = typeof w.from === 'string' ? $(w.from, host) : w.from;
+      var to = typeof w.to === 'string' ? $(w.to, host) : w.to;
+      if (!from || !to) return null;
+      var sa = w.fs || 'r', sb = w.ts || 'l';
+      var a = anchor(from, host, sa), b = anchor(to, host, sb);
+      var g = svg('g', { 'class': 'wire-g' }, layer);
+      if (w.step) g.setAttribute('data-step', w.step);
+      var d = pathD(a, b, sa, sb, w.sag);
+      var p = svg('path', { d: d, 'class': 'wire' + (w.kind === 'two' ? '' : ' w-' + w.kind) }, g);
+      if (w.kind === 'two') {
+        var id = 'wg' + (++gradN);
+        var lg = svg('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, defs);
+        svg('stop', { offset: '0', 'stop-color': cssVar('--in') }, lg);
+        svg('stop', { offset: '1', 'stop-color': cssVar('--out') }, lg);
+        p.style.stroke = 'url(#' + id + ')';
+      }
+      svg('path', { d: d, 'class': 'wire__hi' }, g);
+      [a, b].forEach(function (pt) {
+        svg('circle', { cx: pt[0], cy: pt[1], r: thin ? 7 : 11, 'class': 'sock' }, g);
+        svg('circle', { cx: pt[0], cy: pt[1], r: thin ? 3.5 : 5.5, 'class': 'plug pl-' + w.kind }, g);
+      });
+      if (w.label) {
+        var len = p.getTotalLength(), m = p.getPointAtLength(len * (w.at || .5));
+        var lb = svg('g', { 'class': 'wlabel', transform: 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')' }, g);
+        var rect = svg('rect', { rx: 6 }, lb);
+        var t = svg('text', { 'class': 'wl-' + w.kind, 'text-anchor': 'middle', dy: '.35em' }, lb);
+        t.textContent = w.label;
+        var bb = t.getBBox();
+        rect.setAttribute('x', bb.x - 12); rect.setAttribute('y', bb.y - 7);
+        rect.setAttribute('width', bb.width + 24); rect.setAttribute('height', bb.height + 14);
+      }
+      return { path: p, g: g, kind: w.kind, flow: w.flow, spec: w };
+    }).filter(Boolean);
+    restep(host);
+    return host._wires;
+  }
+  function restep(host) {
+    var slide = host.closest('.slide');
+    var cur = slide && slide.classList.contains('is-active') ? Deck.step : 0;
+    $$('svg.wires [data-step]', host).forEach(function (el) { el.classList.toggle('is-shown', Number(el.getAttribute('data-step')) <= cur); });
+  }
+  function wire(host, name) { return (host._wires || []).filter(function (w) { return w.spec.name === name; })[0]; }
+  function pulse(w, reverse, dur, kind) {
+    if (reduced || !w) return;
+    var p = w.path;
+    if (!p.isConnected || !p.ownerSVGElement) return;
+    var len = p.getTotalLength();
+    if (!len) return;
+    var c = svg('circle', { r: w.path.ownerSVGElement.classList.contains('thin') ? 6 : 8, 'class': 'pulse pu-' + (kind || w.kind), cx: -99, cy: -99 }, w.g);
+    var t0 = performance.now();
+    dur = dur || 900;
+    (function f(now) {
+      var k = Math.max(0, Math.min(1, (now - t0) / dur));
+      var q = p.getPointAtLength((reverse ? 1 - k : k) * len);
+      c.setAttribute('cx', q.x.toFixed(1)); c.setAttribute('cy', q.y.toFixed(1));
+      if (k < 1 && c.isConnected) requestAnimationFrame(f); else c.remove();
+    })(t0);
+  }
+  function hot(w, ms) {
+    if (!w) return;
+    w.g.classList.add('is-hot');
+    clearTimeout(w._hot);
+    w._hot = setTimeout(function () { w.g.classList.remove('is-hot'); }, ms || 500);
+  }
+  /* ambient pulses while a slide is open */
+  var amb = null;
+  function ambient(host, every) {
+    stopAmbient();
+    if (reduced) return;
+    var tick = function () {
+      (host._wires || []).forEach(function (w, k) {
+        if (!w.flow) return;
+        setTimeout(function () {
+          if (w.g.hasAttribute('data-step') && !w.g.classList.contains('is-shown')) return;
+          if (w.flow === 'fwd' || w.flow === 'both') pulse(w, false, 1700, w.kind === 'two' ? 'in' : w.kind);
+          if (w.flow === 'back' || w.flow === 'both') setTimeout(function () { pulse(w, true, 1700, w.kind === 'two' ? 'out' : w.kind); }, w.flow === 'both' ? 850 : 0);
+        }, k * 240);
+      });
+    };
+    tick();
+    amb = setInterval(tick, every || 2800);
+  }
+  function stopAmbient() { clearInterval(amb); amb = null; }
+
+  var WIRES = {
+    'bay-cover': [
+      { from: '[data-j=t1]', to: '[data-j=h1]', kind: 'in', label: '{{ }}', flow: 'fwd', sag: 30 },
+      { from: '[data-j=t2]', to: '[data-j=h2]', kind: 'in', label: '[ ]', flow: 'fwd', sag: 70 },
+      { from: '[data-j=t3]', to: '[data-j=h3]', kind: 'out', label: '( )', flow: 'back', sag: 110 },
+      { from: '[data-j=t4]', to: '[data-j=h4]', kind: 'two', label: '[( )]', flow: 'both', sag: 150 }
+    ],
+    'bay-wires': [
+      { from: '[data-j=t1]', to: '[data-j=h1]', kind: 'in', label: '{{ }}', flow: 'fwd', step: 1, sag: 20 },
+      { from: '[data-j=t2]', to: '[data-j=h2]', kind: 'in', label: '[ ]', flow: 'fwd', step: 2, sag: 40 },
+      { from: '[data-j=t3]', to: '[data-j=h3]', kind: 'out', label: '( )', flow: 'back', step: 3, sag: 60 },
+      { from: '[data-j=t4]', to: '[data-j=h4]', kind: 'two', label: '[( )]', flow: 'both', step: 4, sag: 80 }
+    ],
+    'sg-host': [
+      { name: 'r1', from: '#sg-node', to: '#rd1', kind: 'sig' },
+      { name: 'r2', from: '#sg-node', to: '#rd2', kind: 'sig' },
+      { name: 'r3', from: '#sg-node', to: '#rd3', kind: 'sig' }
+    ],
+    'md-host': [
+      { name: 'down', from: '#md-pchip', to: '#md-cchip', fs: 'b', ts: 't', kind: 'in', label: '[count]', at: .5, sag: 0, ox: -1 },
+      { name: 'up', from: '#md-cchip', to: '#md-pchip', fs: 't', ts: 'b', kind: 'out', label: '(countChange)', at: .5, sag: 0, ox: 1 }
+    ],
+    'fl-graph': [
+      { name: 'search', from: '[data-n=search]', to: '[data-n=filtered]', fs: 'b', ts: 't', kind: 'sig' },
+      { name: 'category', from: '[data-n=category]', to: '[data-n=filtered]', fs: 'b', ts: 't', kind: 'sig' },
+      { name: 'maxPrice', from: '[data-n=maxPrice]', to: '[data-n=filtered]', fs: 'b', ts: 't', kind: 'sig' },
+      { name: 'onlyInStock', from: '[data-n=onlyInStock]', to: '[data-n=filtered]', fs: 'b', ts: 't', kind: 'sig' },
+      { name: 'for', from: '[data-n=filtered]', to: '[data-n=for]', fs: 'b', ts: 't', kind: 'in' },
+      { name: 'count', from: '[data-n=filtered]', to: '[data-n=count]', fs: 'b', ts: 't', kind: 'in' }
+    ],
+    'map-host': [
+      { from: '#ma1', to: '#mm1', kind: 'two', step: 1, flow: 'both' },
+      { from: '#ma2', to: '#mm2', kind: 'two', step: 1, flow: 'both' },
+      { from: '#ma4', to: '#mm5', kind: 'two', step: 1, flow: 'both' },
+      { from: '#ma3', to: '#mm3', kind: 'in', step: 2, flow: 'fwd' },
+      { from: '#mm4', to: '#ma3', fs: 'l', ts: 'r', kind: 'out', step: 2, flow: 'fwd' },
+      { from: '#ma1', to: '#ma5', fs: 'l', ts: 'l', kind: 'sig', step: 3, flow: 'fwd' },
+      { from: '#ma2', to: '#ma5', fs: 'l', ts: 'l', kind: 'sig', step: 3, flow: 'fwd' },
+      { from: '#ma3', to: '#ma5', fs: 'l', ts: 'l', kind: 'sig', step: 3, flow: 'fwd' },
+      { from: '#ma4', to: '#ma5', fs: 'l', ts: 'l', kind: 'sig', step: 3, flow: 'fwd' },
+      { from: '#ma5', to: '#mm6', kind: 'in', step: 4, flow: 'fwd' },
+      { from: '#ma5', to: '#mm9', kind: 'in', step: 4, flow: 'fwd' },
+      { from: '#mm7', to: '#mc1', kind: 'in', step: 5, flow: 'fwd' },
+      { from: '#mc1', to: '#mc2', fs: 'r', ts: 'r', kind: 'sig', step: 6, flow: 'fwd' },
+      { from: '#mc1', to: '#mc3', fs: 'r', ts: 'r', kind: 'sig', step: 6, flow: 'fwd' },
+      { from: '#mm8', to: '#md1', kind: 'dir', step: 7, flow: 'fwd' }
+    ]
+  };
+  /* the model() cables run side by side: shift their ends left and right */
+  function drawHost(id) {
+    var host = byId(id);
+    if (!host || !WIRES[id]) return;
+    if (id === 'md-host') return drawModel(host);
+    drawWires(host, WIRES[id]);
+  }
+  function drawModel(host) {
+    var pc = byId('md-pchip'), cc = byId('md-cchip');
+    var pins = [['md-p1', pc, .3], ['md-p2', pc, .7], ['md-c1', cc, .3], ['md-c2', cc, .7]];
+    pins.forEach(function (p) {
+      var el = byId(p[0]);
+      if (!el) { el = document.createElement('span'); el.id = p[0]; el.style.cssText = 'position:absolute;width:2px;height:2px;pointer-events:none'; host.appendChild(el); }
+      var b = box(p[1], host);
+      el.style.left = (b.x + b.w * p[2] - 1) + 'px';
+      el.style.top = (p[0].indexOf('md-p') === 0 ? b.y + b.h : b.y - 2) + 'px';
+    });
+    drawWires(host, [
+      { name: 'down', from: '#md-p1', to: '#md-c1', fs: 'b', ts: 't', kind: 'in', label: '[count]' },
+      { name: 'up', from: '#md-c2', to: '#md-p2', fs: 't', ts: 'b', kind: 'out', label: '(countChange)' }
+    ]);
+  }
+  function drawAll() { Object.keys(WIRES).forEach(drawHost); }
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawAll(); });
+
+  function wiredSlide(slideId, hostId, opts) {
+    opts = opts || {};
+    Deck.onSlide(slideId, {
+      enter: function () { drawHost(hostId); if (opts.ambient) ambient(byId(hostId), opts.every); if (opts.enter) opts.enter(); },
+      leave: function () { stopAmbient(); if (opts.leave) opts.leave(); },
+      step: function (s, n) { restep(byId(hostId)); if (opts.step) opts.step(n); }
+    });
+  }
+  wiredSlide('cover', 'bay-cover', { ambient: true });
+  wiredSlide('s-wires', 'bay-wires', { ambient: true, every: 3000 });
+
+  /* ---------- problem / fix: the preview card ---------- */
+  function syncDemo(id, twoWay) {
+    var root = byId(id);
+    if (!root) return;
+    var st = { name: '', job: '' };
+    var ins = $$('[data-f]', root);
+    var badge = $('.sync-badge', root);
+    function render() {
+      $('[data-o=name]', root).textContent = st.name || 'Your name';
+      $('[data-o=job]', root).textContent = st.job || 'Your job';
+      if (twoWay) ins.forEach(function (i) { var v = st[i.getAttribute('data-f')]; if (i.value !== v) i.value = v; });
+      var ok = true;
+      ins.forEach(function (i) {
+        var f = i.getAttribute('data-f'), row = $('[data-row=' + f + ']', root), same = i.value === st[f];
+        ok = ok && same;
+        $('.cv', row).textContent = "'" + st[f] + "'";
+        $('.iv', row).textContent = "'" + i.value + "'";
+        row.classList.toggle('is-bad', !same);
+      });
+      badge.classList.toggle('is-bad', !ok);
+      badge.innerHTML = Deck.icon(ok ? 'plug' : 'unplug') + (ok ? 'In sync' : 'Out of sync');
+    }
+    ins.forEach(function (i) { i.addEventListener('input', function () { st[i.getAttribute('data-f')] = i.value; render(); }); });
+    $('[data-act=reset]', root).addEventListener('click', function () { st.name = ''; st.job = ''; render(); });
+    render();
+  }
+  syncDemo('sync1', false);
+  syncDemo('sync2', true);
+
+  /* ---------- interpolation ---------- */
+  (function () {
+    var t = byId('ip-title'), p = byId('ip-price'), n = byId('ip-name');
+    if (!t) return;
+    function render() {
+      byId('io-title').textContent = t.value;
+      var v = p.value === '' ? 0 : Number(p.value);
+      byId('io-price').textContent = (isFinite(v) ? v * 2 : 'NaN') + ' ₾';
+      byId('io-name').textContent = n.value.toUpperCase();
+    }
+    [t, p, n].forEach(function (i) { i.addEventListener('input', render); });
+    render();
+  })();
+
+  /* ---------- property binding ---------- */
+  (function () {
+    var img = byId('pp-img'), send = byId('pp-send'), seg = byId('pp-seg'), sw = byId('pp-load'), read = byId('pp-read');
+    if (!img) return;
+    var st = { imageUrl: 'ratatouille', title: 'Ratatouille', isLoading: true };
+    function render() {
+      img.src = '../_shared/img/dishes/' + st.imageUrl + '.jpg';
+      img.alt = st.title;
+      byId('pp-cap').textContent = st.title;
+      send.disabled = st.isLoading;
+      sw.classList.toggle('is-on', st.isLoading);
+      $('b', sw).textContent = String(st.isLoading);
+      read.innerHTML = 'img.src = <span class="s">\'dishes/' + esc(st.imageUrl) + '.jpg\'</span>\nimg.alt = <span class="s">\'' + esc(st.title) + '\'</span>\nbutton.disabled = <b>' + st.isLoading + '</b>';
+    }
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('button', seg).forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      st.imageUrl = b.getAttribute('data-img'); st.title = b.getAttribute('data-t'); render();
+    });
+    sw.addEventListener('click', function () { st.isLoading = !st.isLoading; render(); });
+    send.addEventListener('click', function () { Deck.toast('Sent. The button is enabled because isLoading is false.'); });
+    render();
+  })();
+
+  /* ---------- attribute vs property ---------- */
+  (function () {
+    var b2 = byId('at-b2'), b3 = byId('at-b3'), sw = byId('at-sw');
+    if (!b2) return;
+    b2.disabled = false;
+    var loading = false;
+    function render() { b3.disabled = loading; sw.classList.toggle('is-on', loading); $('b', sw).textContent = String(loading); }
+    sw.addEventListener('click', function () { loading = !loading; render(); });
+    $$('#s-attr [data-clicks]').forEach(function (b) {
+      var n = 0;
+      b.addEventListener('click', function () { n++; var em = b.parentNode.querySelector('em'); if (em) em.textContent = n + (n === 1 ? ' click' : ' clicks'); });
+    });
+    render();
+  })();
+
+  /* ---------- class, style, attr ---------- */
+  (function () {
+    var act = byId('sp-act'), err = byId('sp-err'), seg = byId('sp-span');
+    if (!act) return;
+    var st = { isActive: true, isError: false, span: 2 }, prev = {};
+    function attr(n, v, changed) { return ' <span class="a">' + n + '</span>="<span class="v' + (changed ? ' chg' : '') + '">' + esc(v) + '</span>"'; }
+    function render() {
+      byId('sp-tab').classList.toggle('active', st.isActive);
+      byId('sp-p').style.color = st.isError ? 'red' : 'green';
+      var td = byId('sp-td');
+      td.setAttribute('colspan', st.span);
+      byId('sp-fill').style.display = st.span >= 3 ? 'none' : '';
+      $$('#s-special .mtable tr').forEach(function (tr, k) { if (k === 1) tr.lastElementChild.style.display = ''; });
+      act.classList.toggle('is-on', st.isActive); $('b', act).textContent = String(st.isActive);
+      err.classList.toggle('is-on', st.isError); $('b', err).textContent = String(st.isError);
+      $$('button', seg).forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-v')) === st.span); });
+      var cls = 'tab' + (st.isActive ? ' active' : '');
+      byId('sp-dom').innerHTML =
+        '&lt;<span class="t">li</span>' + attr('class', cls, prev.isActive !== undefined && prev.isActive !== st.isActive) + '&gt;Menu&lt;/<span class="t">li</span>&gt;\n' +
+        '&lt;<span class="t">p</span>' + attr('style', 'color: ' + (st.isError ? 'red' : 'green') + ';', prev.isError !== undefined && prev.isError !== st.isError) + '&gt;Saved&lt;/<span class="t">p</span>&gt;\n' +
+        '&lt;<span class="t">td</span>' + attr('colspan', String(st.span), prev.span !== undefined && prev.span !== st.span) + '&gt;Total&lt;/<span class="t">td</span>&gt;';
+      prev = { isActive: st.isActive, isError: st.isError, span: st.span };
+    }
+    act.addEventListener('click', function () { st.isActive = !st.isActive; render(); });
+    err.addEventListener('click', function () { st.isError = !st.isError; render(); });
+    seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.span = Number(b.getAttribute('data-v')); render(); });
+    render();
+  })();
+
+  /* ---------- event log ---------- */
+  (function () {
+    var log = byId('ev-log'), count = 0;
+    if (!log) return;
+    function add(ev, call, detail) {
+      var empty = $('.log__empty', log); if (empty) empty.remove();
+      var row = document.createElement('div');
+      row.className = 'log__row';
+      row.innerHTML = '<span class="ev">' + esc(ev) + '</span><span><span class="call">' + esc(call) + '</span><small>' + esc(detail) + '</small></span>';
+      log.insertBefore(row, log.firstChild);
+      while (log.children.length > 5) log.lastChild.remove();
+    }
+    byId('ev-plus').addEventListener('click', function (e) { count++; byId('ev-count').textContent = count; add('(click)', 'increment()', '$event: ' + e.constructor.name + ', count is now ' + count); });
+    byId('ev-type').addEventListener('input', function (e) { add('(input)', 'onType($event)', '$event: ' + e.constructor.name + ', target.value = "' + e.target.value + '"'); });
+    byId('ev-enter').addEventListener('keyup', function (e) { if (e.key === 'Enter') add('(keyup.enter)', 'submit()', 'only Enter: the other keys are filtered out'); });
+  })();
+
+  /* ---------- banana in a box ---------- */
+  (function () {
+    var i = byId('bn-in');
+    if (!i) return;
+    i.addEventListener('input', function () { byId('bn-out').textContent = 'Hello, ' + i.value + '!'; });
+  })();
+
+  /* ---------- FormsModule on / off ---------- */
+  (function () {
+    var slide = byId('s-forms'), btn = byId('fm-toggle'), on = true;
+    if (!slide) return;
+    function set(v) {
+      on = v;
+      slide.classList.toggle('fm-off', !on);
+      btn.innerHTML = Deck.icon(on ? 'unplug' : 'plug') + (on ? 'Remove FormsModule' : 'Add FormsModule');
+    }
+    btn.addEventListener('click', function () { set(!on); });
+    var inp = byId('fm-in');
+    inp.addEventListener('input', function () { byId('fm-out').textContent = "name = '" + inp.value + "'"; });
+    Deck.onSlide('s-forms', { enter: function () { set(Deck.step !== 1); }, step: function (s, n) { set(n !== 1); } });
+    var bar = document.createElement('span'); bar.setAttribute('data-step', '2'); bar.style.display = 'none'; slide.appendChild(bar);
+    var bar1 = document.createElement('span'); bar1.setAttribute('data-step', '1'); bar1.style.display = 'none'; slide.appendChild(bar1);
+  })();
+
+  /* ---------- a signal and its readers ---------- */
+  (function () {
+    var host = byId('sg-host');
+    if (!host) return;
+    var count = 0;
+    function show() {
+      byId('sg-val').textContent = count;
+      byId('rd1o').textContent = count;
+      byId('rd2o').textContent = (count * 12) + ' ₾';
+      byId('rd3b').disabled = count >= 5;
+    }
+    function set(v) {
+      if (Object.is(v, count)) { byId('sg-note').textContent = 'count.set(' + v + '): the same value. Nobody is notified, nothing re-renders.'; return; }
+      count = v;
+      byId('sg-val').textContent = count;
+      ['r1', 'r2', 'r3'].forEach(function (n, k) { var w = wire(host, n); setTimeout(function () { pulse(w, false, 650); hot(w, 700); }, k * 60); });
+      setTimeout(function () {
+        show();
+        ['rd1', 'rd2', 'rd3'].forEach(function (id) { var el = byId(id); el.classList.add('is-hit'); setTimeout(function () { el.classList.remove('is-hit'); }, 600); });
+      }, reduced ? 0 : 620);
+      byId('sg-note').textContent = 'count = ' + count + '. Three readers notified. {{ title }} was not touched.';
+    }
+    byId('sg-add').addEventListener('click', function () { set(count + 1); });
+    byId('rd3b').addEventListener('click', function () { set(count + 1); });
+    byId('sg-clear').addEventListener('click', function () { set(0); });
+    show();
+    wiredSlide('s-signal', 'sg-host');
+  })();
+
+  /* ---------- signal + ngModel ---------- */
+  (function () {
+    var i = byId('sm-in'), sets = 0;
+    if (!i) return;
+    i.addEventListener('input', function () {
+      sets++;
+      byId('sm-out').textContent = 'Hello, ' + i.value + '!';
+      byId('sm-val').textContent = "'" + i.value + "'";
+      byId('sm-sets').textContent = 'set() called ' + sets + (sets === 1 ? ' time' : ' times');
+    });
+  })();
+
+  /* ---------- input types ---------- */
+  (function () {
+    var read = byId('ty-read');
+    if (!read) return;
+    function row(name, value, type) { return '<div class="types__row"><span>' + name + '</span><span class="v">' + esc(value) + '</span><em class="' + type + '">' + type + '</em></div>'; }
+    function render() {
+      var agree = byId('ty-agree').checked;
+      var raw = byId('ty-age').value, age = raw === '' ? null : parseFloat(raw);
+      var city = byId('ty-city').value;
+      var lvl = ($('input[name=ty-lvl]:checked') || {}).value || null;
+      read.innerHTML = row('agree', String(agree), 'boolean') +
+        row('age', age === null ? 'null' : String(age), age === null ? 'null' : 'number') +
+        row('city', "'" + city + "'", 'string') +
+        row('level', lvl === null ? 'null' : "'" + lvl + "'", lvl === null ? 'null' : 'string');
+    }
+    $$('#s-types input, #s-types select').forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });
+    render();
+  })();
+
+  /* ---------- directive or not ---------- */
+  (function () {
+    var cards = $$('#s-sort .scard');
+    if (!cards.length) return;
+    cards.forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('is-open'); }); });
+    byId('so-all').addEventListener('click', function () { cards.forEach(function (c) { c.classList.add('is-open'); }); });
+    byId('so-reset').addEventListener('click', function () { cards.forEach(function (c) { c.classList.remove('is-open'); }); });
+  })();
+
+  /* ---------- appHighlight ---------- */
+  (function () {
+    var list = byId('hl-list'), read = byId('hl-read');
+    if (!list) return;
+    $$('li', list).forEach(function (li) {
+      li.addEventListener('mouseenter', function () {
+        var c = li.getAttribute('data-color') || '#fde68a';
+        li.style.backgroundColor = c;
+        read.innerHTML = '<span class="c-out">(mouseenter)</span> → active.set(true)\n<b>[style.backgroundColor]</b> = <span class="s">\'' + c + '\'</span>' + (li.getAttribute('data-color') ? '' : '   <span class="faint">no colour given: the default</span>');
+      });
+      li.addEventListener('mouseleave', function () {
+        li.style.backgroundColor = '';
+        read.innerHTML = '<span class="c-out">(mouseleave)</span> → active.set(false)\n<b>[style.backgroundColor]</b> = null';
+      });
+    });
+  })();
+
+  /* ---------- model(): parent and child ---------- */
+  (function () {
+    var host = byId('md-host');
+    if (!host) return;
+    var total = 0, count = 0;
+    function show() { byId('md-total').textContent = total; byId('md-count').textContent = count; }
+    function childSet(v) {
+      count = v; show();
+      var w = wire(host, 'up'); pulse(w, false, 700); hot(w, 700);
+      setTimeout(function () { total = count; show(); byId('md-total').classList.add('flash'); setTimeout(function () { byId('md-total').classList.remove('flash'); }, 900); }, reduced ? 0 : 680);
+    }
+    byId('md-plus').addEventListener('click', function () { childSet(count + 1); });
+    byId('md-minus').addEventListener('click', function () { childSet(count - 1); });
+    byId('md-set').addEventListener('click', function () {
+      total = 10; show();
+      var w = wire(host, 'down'); pulse(w, false, 700); hot(w, 700);
+      setTimeout(function () { count = total; show(); byId('md-count').classList.add('flash'); setTimeout(function () { byId('md-count').classList.remove('flash'); }, 900); }, reduced ? 0 : 680);
+    });
+    show();
+    wiredSlide('s-model', 'md-host');
+  })();
+
+  /* ---------- filters: a tiny signal engine drives the demo and the graph ---------- */
+  (function () {
+    var root = byId('s-flive');
+    if (!root) return;
+    var graph = byId('fl-graph');
+    var PRODUCTS = [
+      { id: 1, name: 'iPhone 15', category: 'Phone', price: 2800, inStock: true },
+      { id: 2, name: 'Galaxy S24', category: 'Phone', price: 2400, inStock: false },
+      { id: 3, name: 'MacBook Air', category: 'Laptop', price: 3500, inStock: true },
+      { id: 4, name: 'ThinkPad X1', category: 'Laptop', price: 4100, inStock: true },
+      { id: 5, name: 'AirPods Pro', category: 'Audio', price: 750, inStock: false }
+    ];
+    var changed = [], scheduled = false, dirty = true, cache = [], runs = 0, batchRuns = 0;
+    function signal(name, v) {
+      var s = function () { return v; };
+      s.set = function (nv) {
+        if (Object.is(nv, v)) return;
+        v = nv; dirty = true; changed.push(name); nodeVal(name, v);
+        if (!scheduled) { scheduled = true; Promise.resolve().then(render); }
+      };
+      return s;
+    }
+    var search = signal('search', ''), category = signal('category', ''), maxPrice = signal('maxPrice', 0), onlyInStock = signal('onlyInStock', false);
+    function filtered() {
+      if (dirty) {
+        var s = search().toLowerCase().trim();
+        cache = PRODUCTS.filter(function (p) {
+          return p.name.toLowerCase().indexOf(s) > -1 &&
+            (!category() || p.category === category()) &&
+            (!maxPrice() || p.price <= maxPrice()) &&
+            (!onlyInStock() || p.inStock);
+        });
+        dirty = false; runs++; batchRuns++;
+      }
+      return cache;
+    }
+    function fmt(v) { return typeof v === 'string' ? "'" + v + "'" : String(v); }
+    function nodeVal(name, v) { var n = $('[data-n=' + name + '] .gv', graph); if (n) n.textContent = fmt(v); }
+    function flashNode(name) { var n = $('[data-n=' + name + ']', graph); if (!n) return; n.classList.add('is-hot'); clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove('is-hot'); }, 650); }
+    var cat = byId('fl-cat');
+    PRODUCTS.map(function (p) { return p.category; }).filter(function (c, k, a) { return a.indexOf(c) === k; }).forEach(function (c) {
+      var o = document.createElement('option'); o.value = c; o.textContent = c; cat.appendChild(o);
+    });
+    function drawList(list) {
+      byId('fl-grid').innerHTML = list.length ? list.map(function (p) {
+        return '<article class="pc"><h4>' + esc(p.name) + '</h4><p>' + esc(p.category) + '</p><strong>' + p.price + ' ₾</strong>' + (p.inStock ? '' : '<span class="badge">Out of stock</span>') + '</article>';
+      }).join('') : '<p class="pc-empty">Nothing found</p>';
+      byId('fl-found').innerHTML = 'Found: <b>' + list.length + '</b> / ' + PRODUCTS.length;
+      byId('fl-cards').textContent = list.length + (list.length === 1 ? ' card' : ' cards');
+      byId('fl-len').textContent = String(list.length);
+      byId('fl-runs').innerHTML = 'ran <b>' + runs + '</b>' + (runs === 1 ? ' time' : ' times');
+    }
+    /* [ngModel] side: write the signals back into the fields */
+    function syncFields() {
+      var s = byId('fl-search'), c = byId('fl-cat'), m = byId('fl-max'), k = byId('fl-stock');
+      if (s.value !== search()) s.value = search();
+      if (c.value !== category()) c.value = category();
+      var mv = maxPrice() || null; /* [ngModel]="maxPrice() || null" */
+      if ((m.value === '' ? null : parseFloat(m.value)) !== mv) m.value = mv === null ? '' : mv;
+      if (k.checked !== onlyInStock()) k.checked = onlyInStock();
+    }
+    function render() {
+      scheduled = false;
+      var names = changed.slice(); changed = []; batchRuns = 0;
+      names.forEach(function (n) { flashNode(n); var w = wire(graph, n); pulse(w, false, 520); hot(w, 600); });
+      var list = filtered(); /* the template reads filtered(): it recalculates once for the whole batch */
+      drawList(list);
+      syncFields();
+      setTimeout(function () {
+        flashNode('filtered');
+        ['for', 'count'].forEach(function (n) { var w = wire(graph, n); pulse(w, false, 480); hot(w, 520); });
+        setTimeout(function () { flashNode('for'); flashNode('count'); }, reduced ? 0 : 460);
+      }, reduced ? 0 : 500);
+      byId('fl-note').textContent = names.length === 1 ? names[0] + ' changed. filtered recalculated once, the template re-rendered.' :
+        names.length + ' signals changed in one click (' + names.join(', ') + '). filtered recalculated ' + batchRuns + (batchRuns === 1 ? ' time.' : ' times.');
+    }
+    byId('fl-search').addEventListener('input', function (e) { search.set(e.target.value); });
+    cat.addEventListener('change', function (e) { category.set(e.target.value); });
+    byId('fl-max').addEventListener('input', function (e) { var v = e.target.value === '' ? null : parseFloat(e.target.value); maxPrice.set(v === null || isNaN(v) ? 0 : v); /* $event ?? 0 */ });
+    byId('fl-stock').addEventListener('change', function (e) { onlyInStock.set(e.target.checked); });
+    byId('fl-clear').addEventListener('click', function () {
+      var before = changed.length;
+      search.set(''); category.set(''); maxPrice.set(0); onlyInStock.set(false);
+      if (changed.length === before && !scheduled) byId('fl-note').textContent = 'Clear set four signals to the values they already had. Nothing changed, nothing recalculated.';
+    });
+    ['search', 'category', 'maxPrice', 'onlyInStock'].forEach(function (n) { nodeVal(n, { search: '', category: '', maxPrice: 0, onlyInStock: false }[n]); });
+    drawList(filtered());
+    wiredSlide('s-flive', 'fl-graph');
+  })();
+
+  /* ---------- °C and °F ---------- */
+  (function () {
+    var c = byId('t-c'), f = byId('t-f'), log = byId('t-log');
+    if (!c) return;
+    var round = function (n) { return Math.round(n * 10) / 10; };
+    function add(html) {
+      var d = document.createElement('div'); d.innerHTML = html;
+      log.insertBefore(d, log.firstChild);
+      while (log.children.length > 4) log.lastChild.remove();
+    }
+    c.addEventListener('input', function () {
+      if (c.value === '') { add('<span class="m">(ngModelChange)</span> onCelsius(null) → nothing to do'); return; }
+      var v = parseFloat(c.value), out = round(v * 9 / 5 + 32);
+      f.value = out;
+      add('<span class="m">(ngModelChange)</span> onCelsius(' + v + ') → <span class="s">fahrenheit.set(' + out + ')</span>');
+    });
+    f.addEventListener('input', function () {
+      if (f.value === '') { add('<span class="m">(ngModelChange)</span> onFahrenheit(null) → nothing to do'); return; }
+      var v = parseFloat(f.value), out = round((v - 32) * 5 / 9);
+      c.value = out;
+      add('<span class="m">(ngModelChange)</span> onFahrenheit(' + v + ') → <span class="s">celsius.set(' + out + ')</span>');
+    });
+    add('<span class="faint">Type in either field.</span>');
+  })();
+
+  /* ---------- the whole picture ---------- */
+  (function () {
+    var caps = [
+      'One example, every connection from today. Press next to plug in the wires one by one.',
+      'Two-way: ngModel writes search, category and onlyInStock into their signals, and back into the fields.',
+      'The price, split: [ngModel] shows 0 as an empty field, (ngModelChange) turns an empty field back into 0.',
+      'filtered is a computed. It reads the four signals, so any change makes it recalculate.',
+      'The template reads filtered(): @for draws one card per product, the counter shows the length.',
+      '[product]="p" passes one product into the child\'s input.required.',
+      'The child reads product() in its own template. The same rule: call the signal.',
+      'appHighlight adds behaviour to the card element. Its host bindings are the same [ ] and ( ).'
+    ];
+    function cap(n) { byId('map-n').textContent = n; byId('map-cap').textContent = caps[n] || caps[0]; }
+    wiredSlide('s-map', 'map-host', { ambient: true, every: 3200, step: cap, enter: function () { cap(Deck.step); } });
+  })();
+
+  /* thanks: nothing interactive; overview and presenter titles come from data-title */
+})();
+</script>
+</body>
+</html>

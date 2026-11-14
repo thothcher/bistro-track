@@ -118,6 +118,21 @@
 .nest .is-wine { border-color: color-mix(in srgb, var(--wine) 55%, transparent); }
 .nest small { font: 500 15px/1.3 var(--f-body); color: var(--ink-3); margin-left: 8px; }
 </style>
+<style id="lab-cards">
+/* React Flow Lab task cards and the warm-up quiz (added to every deck) */
+.labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.labs .lab { display: flex; flex-direction: column; gap: 16px; min-height: 380px; padding: 30px 30px 26px; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; box-shadow: var(--shadow-1, 0 6px 16px -10px rgba(0, 0, 0, .35)); color: inherit; text-decoration: none; transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.labs .lab:hover { translate: 0 -6px; border-color: var(--wine, currentColor); }
+.labs .lab .lab__k { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font: 700 14px/1 var(--f-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--brass, inherit); }
+.labs .lab .lab__k span { flex: none; padding: 6px 9px; border-radius: 4px; background: var(--surface-2, rgba(0, 0, 0, .07)); color: var(--ink-2, inherit); font-size: 13px; letter-spacing: .02em; }
+.labs .lab.is-fix .lab__k span { background: color-mix(in srgb, var(--bad, #c0392b) 16%, transparent); color: var(--bad, #c0392b); }
+.labs .lab h3 { margin: 0; font: 700 38px/1.1 var(--f-display, inherit); letter-spacing: -.02em; color: var(--ink, inherit); }
+.labs .lab > p:not(.lab__k) { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2, inherit); flex: 1; }
+.labs .lab .lab__go { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font: 600 19px/1 var(--f-mono, monospace); color: var(--wine, inherit); }
+.labs .lab .lab__go svg { width: 20px; height: 20px; }
+.labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
+.labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
+</style>
 </head>
 <body>
 <div class="deck">
@@ -253,6 +268,46 @@
     <p><b>Do:</b> Press next to post a question in the chat, then click Reply to show the answer. Read the question out and let the room answer before you reply.</p>
     <p><b>Question 3</b> sets up the second half of the day: a sign is not a lock, so where do the rules of the cart live?</p>
   </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 1 of 2: Three pages call useApi with the same path. …">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 1 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">Three pages call <code style="font-size:.6em">useApi</code> with the same path. How many requests are sent?</h2>
+      <p class="lead">From architecture and custom hooks.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">One: hooks share their data</button>
+        <button class="quiz__opt" data-correct>Three: each caller gets its own state and its own effect</button>
+        <button class="quiz__opt">Two</button>
+        <button class="quiz__opt">None, until someone clicks</button>
+      </div>
+      <p class="quiz__explain">A custom hook shares logic, not data. To share the data itself it has to live in one place above the pages. That is today's topic.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 2 of 2: May lib/format.ts call useCart()?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 2 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">May <code style="font-size:.6em">lib/format.ts</code> call <code style="font-size:.6em">useCart()</code>?</h2>
+      <p class="lead">From architecture and custom hooks.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">Yes, any file may call any function</button>
+        <button class="quiz__opt" data-correct>No: a plain function cannot call a hook, and lib sits below hooks</button>
+        <button class="quiz__opt">Only if the function is exported</button>
+        <button class="quiz__opt">Only inside <code>try</code> / <code>catch</code></button>
+      </div>
+      <p class="quiz__explain">Hooks work only inside components and other hooks. And on our map imports go down: lib knows nothing about React.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
 </section>
 
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.4">
@@ -1044,7 +1099,7 @@
       <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Trigger and Panel only read</b><span>The panel hides itself when its item is closed.</span></li>
     </ol>
     <div class="recipe__right">
-      <script type="text/plain" data-lang="tsx" data-file="Accordion.tsx (excerpt)" data-build="1:1-2;2:4-14" style="--code-size:15px">
+      <script type="text/plain" data-lang="tsx" data-file="Accordion.tsx (excerpt)" data-build="1:1-2;2:4-14" style="--code-size:14px">
         const AccordionContext = createContext<AccordionContextValue | null>(null);
         const ItemContext = createContext<ItemContextValue | null>(null);
 
@@ -1060,7 +1115,7 @@
           );
         }
       </script>
-      <script type="text/plain" data-lang="tsx" data-file="Accordion.tsx (excerpt)" data-build="4:1-9" style="--code-size:15px">
+      <script type="text/plain" data-lang="tsx" data-file="Accordion.tsx (excerpt)" data-build="4:1-9" style="--code-size:14px">
         export function AccordionPanel({ children }: { children: ReactNode }) {
           const { isOpen, panelId } = useItem();
 
@@ -1130,9 +1185,32 @@
 
 <!-- ============================== CLASSWORK 2 · WITH AI ============================== -->
 
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork2" data-title="Classwork 2 · warm-up: the lab">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · warm-up</b> 6 minutes · React Flow Lab · it checks your answer</p><h2 class="h1" style="font-size:72px">A value around the tree</h2></div>
+    <div class="timer" data-timer="360"></div>
+  </div>
+  <div class="labs">
+    <a class="lab is-fix" href="../react-lab/index.html#context-1" target="_blank" rel="noopener"><p class="lab__k">Base · everyone<span>find the bug</span></p><h3>"must be used inside"</h3><p>The header wants the cart count and the page is white. Add the missing block.</p><span class="lab__go">#context-1<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab" href="../react-lab/index.html#context-2" target="_blank" rel="noopener"><p class="lab__k">Plus · most of you<span>9 blocks</span></p><h3>A ticket for the kitchen</h3><p>The component says what happened. One function decides what the cart becomes.</p><span class="lab__go">#context-2<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab" href="../react-lab/index.html#context-3" target="_blank" rel="noopener"><p class="lab__k">Pro · fast finishers<span>schema · 12 blocks</span></p><h3>One cart, three readers</h3><p>One click, one provider, three components. Count how many render again.</p><span class="lab__go">#context-3<i data-icon="arrow-up-right"></i></span></a>
+  </div>
+  <div class="labs-foot">
+    <p>Drag blocks from the left, connect right port to left port, then <b>Check Answer</b> and <b>Run Flow</b>. Say the flow aloud to your neighbour before you check it.</p>
+    <span class="sticker">A green toast = done</span>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put the link to the lab in the class chat (the cards open it in a new tab; the address ends in the task's name). Start the timer.</p>
+    <p><b>Why first:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck on the Base task after three minutes needs the idea again, not the hint.</p>
+    <p><b>After the timer:</b> open the Base task on the projector, load the matching flow from Reference Schemas, press Run Flow and read the trace with the room. Then go on to the classwork on their own project.</p>
+    <p><b>Short on time:</b> skip this slide and give the three tasks as homework.</p>
+  </aside>
+</section>
+
 <section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: one cart, one reducer">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · with AI</b> 15 minutes, on your own project</p><h2 class="h1">Prompt it: one cart, one reducer</h2></div>
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · with AI</b> 15 minutes, on your own project</p><h2 class="h1" style="font-size:70px">Prompt it: one cart, one reducer</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">

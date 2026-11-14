@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flexbox Refinement · H/08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="_shared/deck.css">
+<style>
+/* The Rail: flexbox. Mint paper with a dot rail, navy ink, tomato for the main axis, cobalt for the cross axis.
+   Thick ink outlines and hard offset shadows. Every demo is a real flex container. */
+:root {
+  --bg: #dcf1e3;
+  --surface: #ffffff;
+  --surface-2: #c6e7d3;
+  --ink: #131a33;
+  --ink-2: #3a4364;
+  --ink-3: #59637f;
+  --accent: #2e44ff;
+  --accent-ink: #ffffff;
+  --accent-on-dark: #9aa6ff;
+  --tomato: #ff6a45;
+  --tomato-d: #c93a17;
+  --cobalt: #2e44ff;
+  --butter: #ffd23f;
+  --lilac: #b9a6ff;
+  --mintd: #4fcf93;
+  --good: #0b8a52;
+  --bad: #d3263c;
+  --warn: #a96300;
+  --letterbox: #131a33;
+
+  --f-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Space Mono", ui-monospace, Consolas, monospace;
+
+  --card-r: 14px;
+  --tag-r: 8px;
+  --code-r: 14px;
+  --btn-r: 10px;
+  --shadow-1: 0 0 0 3px #131a33, 6px 6px 0 3px #131a33;
+  --shadow-2: 0 0 0 3px #131a33, 10px 10px 0 3px #131a33;
+  --hairline: inset 0 0 0 2px rgba(19, 26, 51, .18);
+  --ring: 0 0 0 3px #131a33;
+
+  --code-bg: #131a33;
+  --code-fg: #eef1ff;
+  --code-dim: #8a93b8;
+  --tok-keyword: #ff9a7f;
+  --tok-string: #ffd23f;
+  --tok-fn: #9fb0ff;
+  --tok-tag: #8fe3bd;
+  --tok-attr: #ffb59f;
+  --tok-num: #ffd23f;
+  --tok-punct: #8f98bd;
+  --tok-class: #ffd23f;
+  --accent-code: #ff6a45;
+}
+
+/* ---------- type ---------- */
+.display, .h1, .h2, .h3 { font-family: var(--f-display); }
+.display { font-weight: 850; letter-spacing: -.045em; font-variation-settings: "wdth" 110; }
+.h1 { font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -.035em; font-variation-settings: "wdth" 104; }
+.h2 { font-size: 62px; font-weight: 800; letter-spacing: -.03em; font-variation-settings: "wdth" 100; }
+.h3 { font-weight: 750; letter-spacing: -.02em; }
+.eyebrow { color: var(--ink-2); }
+.eyebrow b { background: var(--tomato); color: var(--ink); padding: 6px 10px 5px; border-radius: 6px; box-shadow: 0 0 0 2px var(--ink); font-weight: 700; }
+code { background: rgba(19, 26, 51, .08); border-radius: 5px; }
+.h1 code, .h2 code { background: none; padding: 0; color: var(--tomato-d); font-size: .8em; letter-spacing: -.03em; }
+.pn { font: 700 15px/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; }
+.card { box-shadow: var(--shadow-1); }
+.card .h3, .card .h4 { font: 750 28px/1.2 var(--f-body); letter-spacing: -.01em; }
+.card__k { color: var(--ink-3); font-weight: 700; }
+.callout { box-shadow: var(--ring); background: color-mix(in srgb, var(--cobalt) 8%, var(--surface)); }
+.callout.is-warn { background: color-mix(in srgb, var(--butter) 34%, var(--surface)); }
+.callout.is-good { background: color-mix(in srgb, var(--mintd) 22%, var(--surface)); }
+.code { box-shadow: 8px 8px 0 0 var(--tomato), 0 0 0 3px var(--ink); }
+.code.is-cobalt { box-shadow: 8px 8px 0 0 var(--cobalt), 0 0 0 3px var(--ink); }
+
+.slide.mint {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 2px 2px, rgba(19, 26, 51, .15) 1.5px, transparent 1.7px);
+  background-size: 32px 32px;
+}
+.slide[data-tone="dark"] { --slide-bg: #131a33; --ink: #f1f4ff; --ink-2: rgba(241, 244, 255, .74); --ink-3: rgba(241, 244, 255, .5); --surface: #1d2547; }
+
+/* ---------- axis arrows (the signature) ---------- */
+.arrow { position: relative; display: flex; align-items: center; gap: 14px; font: 700 16px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.arrow i { flex: 1; height: 5px; border-radius: 3px; background: currentColor; position: relative; }
+.arrow i::after { content: ""; position: absolute; right: -4px; top: 50%; transform: translateY(-50%); border: 12px solid transparent; border-left: 18px solid currentColor; border-right: 0; }
+.arrow.is-main { color: var(--tomato-d); }
+.arrow.is-cross { color: var(--cobalt); }
+
+/* ---------- cover ---------- */
+.s-cover { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+.cover-copy { display: flex; flex-direction: column; gap: 34px; max-width: 960px; }
+.cover-copy .display { font-size: 170px; line-height: .86; }
+.cover-copy .display em { font-style: italic; color: var(--tomato-d); display: inline-block; animation: wdth 5s ease-in-out infinite; }
+@keyframes wdth { 0%, 100% { font-variation-settings: "wdth" 72; } 50% { font-variation-settings: "wdth" 125; } }
+.cover-meta { display: grid; grid-template-columns: repeat(2, max-content); gap: 22px 80px; margin: 6px 0 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 700 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.cover-meta dd { margin: 0; font-size: 26px; font-weight: 650; }
+.rig { width: 640px; flex: none; display: flex; flex-direction: column; gap: 26px; }
+.rig__label { align-self: flex-start; font: 700 26px/1 var(--f-mono); padding: 14px 18px; background: var(--surface); border-radius: 10px; box-shadow: var(--ring); }
+.rig__label b { color: var(--tomato-d); }
+.rig__row { display: flex; gap: 22px; align-items: stretch; }
+.rig__cross { width: 34px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--cobalt); font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.rig__cross i { flex: 1; width: 5px; border-radius: 3px; background: currentColor; position: relative; }
+.rig__cross i::after { content: ""; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); border: 12px solid transparent; border-top: 18px solid currentColor; border-bottom: 0; }
+.rig__cross span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.rig__box { flex: 1; height: 300px; display: flex; align-items: center; padding: 0 22px; background: var(--surface); border-radius: 18px; box-shadow: var(--shadow-2); }
+.pill { width: 100px; height: 100px; flex: none; border-radius: 999px; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--ink); font: 700 32px/1 var(--f-mono); color: var(--ink); }
+.c1 { background: var(--tomato); } .c2 { background: var(--butter); } .c3 { background: var(--lilac); } .c4 { background: var(--mintd); } .c5 { background: var(--cobalt); color: #fff; } .c6 { background: #ffb3c7; }
+.rig .arrow { margin-left: 56px; }
+
+/* ---------- route ---------- */
+.route { position: relative; margin-top: 64px; }
+.route__track { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); position: relative; }
+.route__track::before { content: ""; position: absolute; left: 5%; right: 3%; top: 55px; height: 4px; border-radius: 2px; background: var(--ink); }
+.route__track::after { content: ""; position: absolute; right: 2%; top: 47px; border: 10px solid transparent; border-left: 16px solid var(--ink); border-right: 0; }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; padding: 0 6px; }
+.stop__t { font: 700 18px/1 var(--f-mono); color: var(--ink-3); }
+.stop__dot { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3px var(--ink); margin: 10px 0 2px; position: relative; z-index: 1; }
+.stop__l { font: 800 22px/1.15 var(--f-display); letter-spacing: -.02em; }
+.stop__d { font-size: 17px; line-height: 1.35; color: var(--ink-2); }
+.stop.is-key .stop__dot { background: var(--tomato); box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px var(--ink); }
+.stop.is-break .stop__dot { background: var(--butter); }
+.method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.method div { display: flex; flex-direction: column; gap: 12px; padding: 24px 28px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.method p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
+.method b { color: var(--ink); }
+
+/* ---------- Q&A ---------- */
+.qa-grid { display: grid; grid-template-columns: 720px minmax(0, 1fr); gap: 96px; align-items: center; flex: 1; }
+.qa-big { font-family: var(--f-display); font-size: 118px; line-height: .9; letter-spacing: -.045em; font-weight: 850; font-variation-settings: "wdth" 108; margin: 0; }
+.qa-list { display: flex; flex-direction: column; gap: 24px; }
+.qa-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 18px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); padding: 24px 30px; }
+.qa-item .pn { padding-top: 8px; color: var(--tomato-d); }
+.qa-item h3 { font: 700 27px/1.25 var(--f-body); margin: 0; }
+.qa-item .reveal-box { grid-column: 2; min-height: 72px; }
+.qa-item .reveal-box p { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin: 0; padding: 4px 0; }
+.qa-item .reveal-box__cover { justify-content: start; padding-left: 0; background: var(--surface); place-items: center start; color: var(--cobalt); }
+
+/* ---------- labs ---------- */
+.lab { display: grid; gap: 56px; align-items: start; margin-top: 30px; }
+.lab-h { font: 700 14px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 0; margin-bottom: 14px; }
+.lab-h.mt-s { margin-top: 16px; } .lab-h.mt-m { margin-top: 32px; } .lab-h.mt-l { margin-top: 56px; }
+iframe.live { display: block; width: 100%; border: 0; background: #fff; border-radius: 12px; box-shadow: var(--shadow-1); }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0 0; }
+.readout.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.readout.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.readout div { padding: 14px 18px; background: var(--surface); border-radius: 12px; box-shadow: var(--ring); min-width: 0; }
+.readout dt { font: 700 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.readout dd { margin: 8px 0 0; font: 700 30px/1.35 var(--f-mono); color: var(--ink); white-space: nowrap; }
+.readout.cols-1 { grid-template-columns: minmax(0, 1fr); }
+.readout dd.is-bad { color: var(--bad); }
+.readout dd.is-good { color: var(--good); }
+.verdict-box { margin-top: 18px; padding: 18px 22px 18px 30px; background: var(--surface); border-radius: 12px; box-shadow: var(--ring), inset 10px 0 0 var(--cobalt); font-size: 23px; line-height: 1.42; color: var(--ink-2); min-height: 88px; }
+.verdict-box b { color: var(--ink); }
+.verdict-box.is-bad { box-shadow: var(--ring), inset 10px 0 0 var(--tomato); }
+.verdict-box.is-good { box-shadow: var(--ring), inset 10px 0 0 var(--mintd); }
+.ctl { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+.ctl + .ctl { margin-top: 16px; }
+.sw-label { font: 700 14px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); min-width: 200px; }
+.sw { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.sw button, .btn-s { border: 0; padding: 12px 16px; font: 700 18px/1 var(--f-mono); background: var(--surface); color: var(--ink); border-radius: 10px; box-shadow: var(--ring); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.sw button:hover, .btn-s:hover { transform: translate(-2px, -2px); box-shadow: var(--ring), 3px 3px 0 3px var(--ink); }
+.sw button.is-on { background: var(--tomato); transform: translate(-2px, -2px); box-shadow: var(--ring), 4px 4px 0 3px var(--ink); }
+.sw.is-cross button.is-on { background: var(--cobalt); color: #fff; }
+.sw.is-big button { font-size: 20px; padding: 14px 18px; }
+.btn-s { background: var(--ink); color: #fff; letter-spacing: .04em; }
+.btn-s.is-ghost { background: var(--surface); color: var(--ink); }
+.btn-s.is-tomato { background: var(--tomato); color: var(--ink); }
+.slider { display: grid; grid-template-columns: 210px minmax(0, 1fr) 96px; align-items: center; gap: 18px; padding: 6px 0; }
+.slider label { font: 700 18px/1.2 var(--f-mono); color: var(--ink-2); }
+.slider output { font: 700 22px/1 var(--f-mono); color: var(--ink); text-align: right; }
+.slider input[type=range] { width: 100%; accent-color: var(--tomato-d); height: 28px; }
+.css-now { font: 700 21px/1.55 var(--f-mono); background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 16px 22px; box-shadow: 6px 6px 0 0 var(--tomato), var(--ring); margin: 0; white-space: pre; }
+.css-now b { color: var(--butter); font-weight: 700; }
+.css-now i { color: var(--tok-tag); font-style: normal; }
+
+/* in-slide trays (real flex containers) */
+.tray { position: relative; display: flex; background-color: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1);
+  background-image: linear-gradient(rgba(19, 26, 51, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(19, 26, 51, .06) 1px, transparent 1px);
+  background-size: 40px 40px; }
+.plate { flex: none; width: 120px; height: 120px; border-radius: 999px; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--ink); font: 700 34px/1 var(--f-mono); color: var(--ink); }
+.marks { position: absolute; inset: 0; pointer-events: none; }
+.mark { position: absolute; height: 26px; top: calc(50% - 13px); display: grid; place-items: center; font: 700 15px/1 var(--f-mono); color: var(--tomato-d);
+  background: repeating-linear-gradient(135deg, rgba(255, 106, 69, .32) 0 6px, transparent 6px 12px); border-left: 2px solid var(--tomato-d); border-right: 2px solid var(--tomato-d);
+  transition: left .45s cubic-bezier(.2, .7, .2, 1), width .45s cubic-bezier(.2, .7, .2, 1); }
+.mark span { background: var(--surface); padding: 2px 6px; border-radius: 4px; box-shadow: 0 0 0 2px var(--tomato-d); }
+.mark.is-zero { border: 0; background: none; }
+.mark.is-zero span { display: none; }
+
+/* compass (axes slide) */
+.compass { position: relative; width: 330px; height: 330px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-1); flex: none; }
+.compass__a { position: absolute; left: 50%; top: 50%; width: 132px; height: 0; transform-origin: 0 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.compass__a i { position: absolute; left: 0; top: -3px; width: 120px; height: 6px; border-radius: 3px; background: currentColor; }
+.compass__a i::after { content: ""; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); border: 13px solid transparent; border-left: 20px solid currentColor; border-right: 0; }
+.compass__a.is-main { color: var(--tomato-d); }
+.compass__a.is-cross { color: var(--cobalt); }
+.compass__dot { position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+.compass__k { position: absolute; left: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; font: 700 14px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.compass__k span:first-child { color: var(--tomato-d); }
+.compass__k span:last-child { color: var(--cobalt); }
+
+/* align-items cards */
+.ai-card { flex: none; width: 250px; padding: 16px 18px; border-radius: 14px; box-shadow: 0 0 0 3px var(--ink); margin: 0 12px; display: block; }
+.ai-card b { display: block; font-family: var(--f-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.ai-card small { display: block; font: 700 15px/1.3 var(--f-mono); margin-top: 8px; }
+.base-line { position: absolute; left: 0; right: 0; height: 0; border-top: 3px dashed var(--cobalt); opacity: 0; transition: opacity .3s ease, top .45s cubic-bezier(.2, .7, .2, 1); }
+.base-line.is-on { opacity: 1; }
+
+/* chips (gap slide) */
+.chip-x { flex: none; padding: 16px 22px; border-radius: 999px; box-shadow: 0 0 0 3px var(--ink); font: 700 22px/1 var(--f-mono); background: var(--butter); }
+
+/* picture quiz */
+.pq .quiz__opts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pq .quiz__opt { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px 16px; }
+.pq .quiz__opt .quiz__key { width: 38px; height: 38px; }
+.pq .quiz__opt .quiz__mark { position: absolute; right: 12px; top: 12px; }
+.pq .quiz__text { display: block; }
+.pq.is-codeopts .quiz__opts { grid-template-columns: 1fr; gap: 12px; }
+.pq.is-codeopts .quiz__opt { flex-direction: row; align-items: center; padding: 12px 16px; }
+.pq.is-codeopts .quiz__opt code { display: block; padding: 0; font-size: 19px; line-height: 1.5; white-space: pre; background: none; }
+.pq .quiz__explain { font-size: 20px; line-height: 1.38; }
+.pq .quiz__reset { display: none; }
+.mini { display: flex; height: 140px; border-radius: 10px; background-color: #f4f6ff; box-shadow: inset 0 0 0 2px rgba(19, 26, 51, .22); padding: 0; }
+.mini i { flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
+.mini i:nth-child(1) { background: var(--tomato); } .mini i:nth-child(2) { background: var(--butter); } .mini i:nth-child(3) { background: var(--lilac); }
+.pic { display: flex; height: 190px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-1); padding: 0; justify-content: space-between; align-items: flex-end; }
+.pic i { flex: none; width: 90px; border-radius: 12px; box-shadow: 0 0 0 3px var(--ink); }
+.pic i:nth-child(1) { height: 70px; background: var(--tomato); } .pic i:nth-child(2) { height: 150px; background: var(--butter); } .pic i:nth-child(3) { height: 105px; background: var(--lilac); }
+
+/* plate game */
+.game { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 56px; margin-top: 28px; align-items: start; }
+.stackz { display: grid; }
+.stackz > .tray { grid-area: 1 / 1; height: 470px; }
+.tray.is-ghost { box-shadow: none; background: none; }
+.tray.is-ghost .plate { background: none; box-shadow: none; outline: 4px dashed var(--ink-3); outline-offset: -4px; color: var(--ink-3); }
+.tray.is-live { background-color: transparent; }
+.tray.is-live .plate { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+.tray.is-live .plate.is-on { box-shadow: 0 0 0 3px var(--ink), 0 0 0 10px rgba(11, 138, 82, .35); }
+.round { display: flex; align-items: center; gap: 16px; font: 700 18px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.round b { color: var(--ink); font-size: 26px; letter-spacing: 0; }
+.game-ctl { display: flex; flex-direction: column; gap: 18px; }
+
+/* sizing steps */
+.share { margin-top: 26px; display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 60px; align-items: start; }
+.steps4 { display: flex; flex-direction: column; gap: 14px; }
+.step4 { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 4px 16px; padding: 18px 22px; background: var(--surface); border-radius: 14px; box-shadow: var(--ring); }
+.step4 .n { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 22px/1 var(--f-mono); background: var(--butter); box-shadow: 0 0 0 3px var(--ink); }
+.step4 h3 { margin: 0; font: 800 26px/1.15 var(--f-display); letter-spacing: -.02em; }
+.step4 p { margin: 0; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
+.bars { display: flex; flex-direction: column; gap: 22px; }
+.bar-row { display: flex; flex-direction: column; gap: 8px; }
+.bar-row .lab-h { margin: 0; }
+.bar-track { position: relative; height: 92px; width: 900px; border-radius: 12px; background: var(--surface); box-shadow: var(--ring); display: flex; overflow: visible; }
+.bar-track.is-450 { width: 450px; }
+.seg-b { flex: none; height: 100%; display: grid; place-items: center; font: 700 20px/1.1 var(--f-mono); text-align: center; box-shadow: inset 0 0 0 3px var(--ink); border-radius: 12px; transition: width .7s cubic-bezier(.2, .7, .2, 1), background-color .4s ease; }
+.seg-b.free { background: repeating-linear-gradient(135deg, rgba(255, 106, 69, .35) 0 8px, transparent 8px 16px); box-shadow: inset 0 0 0 3px var(--tomato-d); color: var(--tomato-d); }
+.seg-b.over { background: repeating-linear-gradient(135deg, rgba(211, 38, 60, .3) 0 8px, transparent 8px 16px); box-shadow: inset 0 0 0 3px var(--bad); color: var(--bad); }
+
+/* grow / shrink labs */
+.gl { display: grid; grid-template-columns: 90px minmax(0, 1fr) 300px; gap: 10px 24px; align-items: center; }
+.gl .who { font: 800 30px/1 var(--f-display); }
+.gl .slider { grid-template-columns: 150px minmax(0, 1fr) 80px; padding: 0; }
+.row-live { display: flex; height: 120px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-1); overflow: visible; }
+.row-live > div { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; box-shadow: inset 0 0 0 3px var(--ink); border-radius: 14px; font: 700 18px/1.1 var(--f-mono); text-align: center; }
+#gw-row > div { min-width: 0; overflow: hidden; white-space: nowrap; }
+#sh-row > div { white-space: nowrap; }
+#fx-row > div { padding: 0 12px; white-space: normal; }
+#fx-row > div b { font-size: 24px; line-height: 1.1; }
+.bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.seg-b { overflow: hidden; white-space: nowrap; }
+.seg-b .v1 { display: none; } .seg-b.is-g .v0 { display: none; } .seg-b.is-g .v1 { display: inline; }
+.bar-track .seg-b.is-g { width: 300px !important; }
+.seg-b.free.is-gone { width: 0 !important; box-shadow: none; color: transparent; }
+.row-live > div b { font: 800 28px/1 var(--f-display); }
+.calc { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; font: 700 20px/1.4 var(--f-mono); }
+.calc span { color: var(--ink-2); }
+.calc b { color: var(--good); }
+.long-row { display: flex; gap: 12px; align-items: center; width: 460px; padding: 14px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-1); outline: 3px dashed var(--tomato-d); outline-offset: 6px; }
+.long-row .t { flex: 1; font: 700 22px/1.2 var(--f-mono); padding: 10px 12px; background: var(--butter); border-radius: 10px; box-shadow: 0 0 0 3px var(--ink); }
+.long-row .pr { flex: none; font: 800 26px/1 var(--f-display); padding: 10px 14px; background: var(--tomato); border-radius: 10px; box-shadow: 0 0 0 3px var(--ink); }
+.long-row.is-fixed .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* shorthand table */
+.ftable { display: grid; grid-template-columns: 200px 210px minmax(0, 1fr); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-1); background: var(--surface); }
+.ftable > div { padding: 14px 18px; font-size: 20px; line-height: 1.35; border-bottom: 2px solid rgba(19, 26, 51, .12); }
+.ftable > div:nth-last-child(-n+3) { border-bottom: 0; }
+.ftable .th { font: 700 13px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); }
+.ftable code { font-size: 19px; }
+.ftable .is-row-on { background: color-mix(in srgb, var(--butter) 40%, var(--surface)); }
+
+/* align-self board */
+.self-tray { height: 330px; align-items: flex-start; gap: 18px; padding: 0 22px; }
+.self-tray .it { flex: none; width: 190px; min-height: 90px; border-radius: 14px; box-shadow: 0 0 0 3px var(--ink); display: flex; flex-direction: column; justify-content: center; padding: 10px 12px; cursor: pointer; font: 700 16px/1.25 var(--f-mono); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.self-tray .it b { font: 800 24px/1 var(--f-display); display: block; margin-bottom: 4px; }
+.self-tray .it:hover { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+.navmini { display: flex; align-items: center; gap: 18px; padding: 14px 18px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-1); }
+.navmini span { font: 700 20px/1 var(--f-mono); padding: 10px 12px; border-radius: 8px; box-shadow: 0 0 0 2px var(--ink); background: var(--surface); }
+.navmini .logo { font: 850 24px/1 var(--f-display); box-shadow: none; padding: 0 8px 0 0; }
+.navmini .bk { background: var(--tomato); transition: margin .5s cubic-bezier(.2, .7, .2, 1); }
+
+/* predict */
+.pred { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+.pred__row { display: grid; grid-template-columns: 640px 250px minmax(0, 1fr); gap: 26px; align-items: center; padding: 16px 20px; background: var(--surface); border-radius: 14px; box-shadow: var(--ring); }
+.pred__code { font: 700 19px/1.5 var(--f-mono); white-space: pre; margin: 0; background: var(--code-bg); color: var(--code-fg); padding: 12px 16px; border-radius: 10px; }
+.pred__code b { color: var(--butter); font-weight: 700; }
+.pred__ask { display: flex; flex-direction: column; gap: 10px; font: 700 18px/1.3 var(--f-mono); color: var(--ink-2); }
+.pred__ask b { color: var(--ink); }
+.pred__in { display: flex; gap: 8px; align-items: center; }
+.pred__in input { width: 120px; font: 700 26px/1 var(--f-mono); padding: 10px 12px; border: 0; border-radius: 10px; box-shadow: var(--ring); background: #fffbea; color: var(--ink); }
+.pred__in span { font: 700 22px/1 var(--f-mono); }
+.pred__out { font-size: 21px; line-height: 1.4; color: var(--ink-2); min-height: 60px; }
+.pred__out b.ok { color: var(--good); } .pred__out b.no { color: var(--bad); }
+
+/* layout tabs */
+.lt { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; margin-top: 30px; }
+.lt__tabs { display: flex; flex-direction: column; gap: 12px; }
+.lt__tabs button { text-align: left; border: 0; padding: 18px 20px; border-radius: 12px; background: var(--surface); box-shadow: var(--ring); font: 750 24px/1.15 var(--f-display); letter-spacing: -.02em; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.lt__tabs button small { font: 700 13px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.lt__tabs button.is-on { background: var(--tomato); box-shadow: var(--ring), 5px 5px 0 3px var(--ink); transform: translate(-2px, -2px); }
+.lt__tabs button.is-on small { color: var(--ink); }
+.lt__pane { display: none; grid-template-columns: minmax(0, 1fr) 480px; gap: 36px; align-items: start; }
+.lt__pane.is-on { display: grid; animation: fadeUp .45s cubic-bezier(.16, 1, .3, 1); }
+.lt__pane p.small { color: var(--ink-2); }
+
+/* real sites */
+.sites { display: grid; grid-template-columns: 250px 420px minmax(0, 1fr); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-1); background: var(--surface); margin-top: 26px; }
+.sites > div { padding: 12px 18px; border-bottom: 2px solid rgba(19, 26, 51, .1); font-size: 20px; line-height: 1.35; display: flex; align-items: center; min-width: 0; }
+.sites > div:nth-last-child(-n+3) { border-bottom: 0; }
+.sites .th { font: 700 13px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); background: var(--surface-2); }
+.sites .nm { font: 800 24px/1.1 var(--f-display); letter-spacing: -.02em; }
+.sites code { font-size: 18px; }
+.duo { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.duo span { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--f-mono); }
+.duo i { display: block; height: 14px; border-radius: 3px; box-shadow: 0 0 0 2px var(--ink); flex: none; }
+.duo .f i { background: var(--tomato); }
+.duo .g i { background: var(--cobalt); }
+
+/* classwork, flips, homework */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 40px; }
+.tier { display: flex; flex-direction: column; gap: 16px; padding: 32px 32px 34px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--shadow-1); }
+.tier__k { display: flex; justify-content: space-between; align-items: center; font: 700 15px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.tier__k span:last-child { color: var(--ink-3); }
+.tier.base .tier__k span:first-child { background: var(--tomato); padding: 6px 10px; border-radius: 6px; box-shadow: 0 0 0 2px var(--ink); }
+.tier h3 { font: 800 31px/1.08 var(--f-display); letter-spacing: -.03em; margin: 0; }
+.tier ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.tier ul code { color: var(--ink); }
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 34px; --flip-h: 320px; }
+.flip__face { box-shadow: var(--shadow-1); }
+.flip__back { --flip-back: var(--butter); --flip-back-ink: #131a33; }
+.flip__back p { font-size: 24px; line-height: 1.42; margin: 0; }
+.flip__back code { background: rgba(19, 26, 51, .1); }
+.flip__front .q { margin-top: auto; font: 700 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); display: flex; align-items: center; gap: 8px; }
+.flip__front .q svg { width: 18px; height: 18px; }
+.flips .h3 { font: 750 27px/1.25 var(--f-body); letter-spacing: -.01em; }
+.flips .h3 code { font-size: .8em; white-space: normal; }
+.hw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 34px; }
+.hw .tier ul { font-size: 21px; }
+.submit { margin-top: 30px; display: flex; gap: 22px; align-items: center; font-size: 23px; color: var(--ink-2); }
+.submit b { color: var(--ink); }
+.submit svg { width: 28px; height: 28px; color: var(--cobalt); flex: none; }
+.s-thanks .display { font-size: 200px; }
+.s-thanks .display em { font-style: italic; color: var(--tomato); display: inline-block; animation: wdth 5s ease-in-out infinite; }
+.s-thanks .rig__box { height: 160px; background: #1d2547; box-shadow: 0 0 0 3px #f1f4ff, 10px 10px 0 3px var(--tomato); }
+.s-quiz2 .lead { font-size: 26px; }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide s-cover mint" id="s-cover" data-phase="intro" data-title="Flexbox Refinement">
+  <div class="cover-copy">
+    <p class="eyebrow"><b>H/08</b> HTML &amp; CSS module, lecture 8</p>
+    <h1 class="display">Flexbox,<br><em>refined.</em></h1>
+    <p class="lead">One container, two axes, and a fair way to share the space. Every value in this deck runs live, so you see it before you learn it.</p>
+    <dl class="cover-meta">
+      <div><dt>Theme</dt><dd>Flexbox, one line at a time</dd></div>
+      <div><dt>Problem</dt><dd>Three cards, one row</dd></div>
+      <div><dt>Tool</dt><dd>display: flex</dd></div>
+      <div><dt>Length</dt><dd>2 hours, one break</dd></div>
+    </dl>
+  </div>
+  <div class="rig" aria-hidden="true">
+    <div class="rig__label">justify-content: <b id="rig-val">flex-start</b></div>
+    <div class="rig__row">
+      <div class="rig__cross"><span>cross axis</span><i></i></div>
+      <div class="rig__box" id="rig-box"><span class="pill c1">1</span><span class="pill c2">2</span><span class="pill c3">3</span></div>
+    </div>
+    <div class="arrow is-main"><span>main axis</span><i></i></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "Last lecture you could measure every box. Today we arrange boxes in a row." The box on the right is a real flex container. It cycles through the six <code>justify-content</code> values while you talk. Ask: "what is changing, and what never changes?" (The spaces change, the circles never do.)</p></aside>
+</section>
+
+<!-- ============================== 02 ROUTE ============================== -->
+<section class="slide mint" data-phase="intro" data-title="Today's route">
+  <p class="eyebrow"><b>H/08</b> Today's route, 120 minutes</p>
+  <h2 class="h1 mt-s">Problem first. Then the switches.</h2>
+  <p class="lead mt-m">Three cards refuse to sit in one row. We fix it with one line, then learn the two axes, then the rules that share the space.</p>
+  <div class="route" style="margin-top:80px">
+    <div class="route__track">
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Q&amp;A</span><span class="stop__d">Questions from H/07</span></div>
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Recap</span><span class="stop__d">The box in 60 s</span></div>
+      <div class="stop"><span class="stop__t">6 min</span><span class="stop__dot"></span><span class="stop__l">Problem</span><span class="stop__d">Three cards, one row</span></div>
+      <div class="stop is-key"><span class="stop__t">26 min</span><span class="stop__dot"></span><span class="stop__l">Axes</span><span class="stop__d">Direction and alignment</span></div>
+      <div class="stop"><span class="stop__t">12 min</span><span class="stop__dot"></span><span class="stop__l">CW 1</span><span class="stop__d">Top bar and hero</span></div>
+      <div class="stop is-key"><span class="stop__t">26 min</span><span class="stop__dot"></span><span class="stop__l">Sizing</span><span class="stop__d">Wrap, grow, shrink, basis</span></div>
+      <div class="stop is-key"><span class="stop__t">8 min</span><span class="stop__dot"></span><span class="stop__l">Layouts</span><span class="stop__d">Five patterns, real sites</span></div>
+      <div class="stop"><span class="stop__t">14 min</span><span class="stop__dot"></span><span class="stop__l">CW 2</span><span class="stop__d">Rebuild a real top bar</span></div>
+      <div class="stop"><span class="stop__t">8 min</span><span class="stop__dot"></span><span class="stop__l">Wrap-up</span><span class="stop__d">Summary, homework</span></div>
+      <div class="stop is-break"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Break</span><span class="stop__d">Coffee</span></div>
+    </div>
+  </div>
+  <div class="method mt-auto">
+    <div><span class="pn">Rule 01</span><p><b>Problem first.</b> The pain before the property.</p></div>
+    <div><span class="pn">Rule 02</span><p><b>Click it.</b> Every value has a live switch.</p></div>
+    <div><span class="pn">Rule 03</span><p><b>Measure it.</b> Numbers come from the browser.</p></div>
+    <div><span class="pn">Rule 04</span><p><b>Classwork.</b> You type it, I watch.</p></div>
+  </div>
+  <aside class="notes"><p>Same structure as every lecture. The break is on demand: press B, ideally right after Classwork 1, before the sizing block.</p></aside>
+</section>
+
+<!-- ============================== 03 Q&A ============================== -->
+<section class="slide mint" data-phase="qa" data-title="Questions from last time">
+  <div class="qa-grid">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Q/01</b> Before we start</p>
+      <h2 class="qa-big">Questions from H/07?</h2>
+      <p class="lead">Anything about the box model or units still unclear. If the room is quiet, we answer these three.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item" data-step="1">
+        <span class="pn">01</span>
+        <h3>Why does <code>width</code> do nothing on my <code>&lt;a&gt;</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>A link is an inline box, and inline boxes ignore <code>width</code> and <code>height</code>. Today you meet a second fix: every child of a flex container becomes a flex item, and flex items accept a width.</p></div>
+      </div>
+      <div class="qa-item" data-step="2">
+        <span class="pn">02</span>
+        <h3>My cards have <code>margin: 16px</code>. Why is the gap 16px, not 32px?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>Vertical margins between block siblings collapse to the larger one. Inside a flex container they never collapse, and today one property replaces most of those margins: <code>gap</code>.</p></div>
+      </div>
+      <div class="qa-item" data-step="3">
+        <span class="pn">03</span>
+        <h3>Is <code>100vw</code> safe for a full-width band?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>No. <code>100vw</code> is the whole window and ignores the parent's padding, so the band sticks out and the page scrolls sideways. Use <code>width: 100%</code>, or no width at all.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>5 minutes. Questions 01 and 02 are bridges: both come back today (flex items accept a width, margins do not collapse in flex).</p></aside>
+</section>
+
+<!-- ============================== 04 RECAP ============================== -->
+<section class="slide mint" data-phase="recap" data-title="Recap: H/07 in 60 seconds">
+  <p class="eyebrow"><b>R/01</b> Recap</p>
+  <h2 class="h1 mt-s">H/07 in 60 seconds</h2>
+  <div class="grid cols-3 mt-l" style="--gap:30px">
+    <div class="card">
+      <p class="card__k">01 / Four layers</p>
+      <h3 class="h3">Content, padding, border, margin</h3>
+      <p class="small muted">By default <code>width</code> sizes only the content layer, so padding and border make the box wider.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+.card {
+  width: 300px;
+  padding: 40px;
+  border: 10px solid;
+} /* 400px on screen */
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">02 / The reset</p>
+      <h3 class="h3">border-box everywhere</h3>
+      <p class="small muted">With <code>border-box</code> the width you write is the width you see.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">03 / Units</p>
+      <h3 class="h3">rem, %, px</h3>
+      <p class="small muted"><code>rem</code> for text, <code>%</code> for fluid widths, <code>px</code> for fine lines.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+h2    { font-size: 1.5rem; }
+.half { width: 50%; }
+hr    { border-top: 1px solid; }
+      </script>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> "What did the homework teaser ask?" (How do I put three cards in one row?) "Who tried it? What did you use?" Take two answers, then go to the problem.</p></aside>
+</section>
+
+<!-- ============================== 05 PROBLEM ============================== -->
+<section class="slide mint" id="s-problem" data-phase="problem" data-title="Three cards, one row">
+  <p class="eyebrow"><b>P/01</b> Problem first</p>
+  <h2 class="h1 mt-s">Three cards. One row. Same height.</h2>
+  <div class="lab" style="grid-template-columns: 600px minmax(0, 1fr)">
+    <div>
+      <p class="lab-h">Try what you know from H/07</p>
+      <div class="sw is-big" id="pr-sw" style="flex-direction:column;align-items:flex-start">
+        <button type="button" data-v="a" class="is-on">nothing (block boxes)</button>
+        <button type="button" data-v="b">.card { display: inline-block }</button>
+        <button type="button" data-v="c">… + width: 33.33%</button>
+        <button type="button" data-v="d">.menu { display: flex }</button>
+      </div>
+      <div class="readout" style="grid-template-columns: 120px minmax(0, 1fr) 150px">
+        <div><dt>Rows used</dt><dd id="pr-rows">?</dd></div>
+        <div><dt>Card heights (px)</dt><dd id="pr-h" style="font-size:26px">?</dd></div>
+        <div><dt>Same height?</dt><dd id="pr-same">?</dd></div>
+      </div>
+      <div class="verdict-box" id="pr-verdict"></div>
+    </div>
+    <div>
+      <p class="lab-h">A real page. Every card has <code>width: 280px</code></p>
+      <iframe class="live" id="pr-frame" title="Three cards" style="height:640px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> before each click, ask for a show of hands: "one row or not?" Block boxes stack (H/07). Inline-block gets one row, but each card is as tall as its own text and they line up by the last line of text. 33.33% should fit exactly, but the spaces between the tags in the HTML are real text, so the third card wraps. Then click the last one: one line on the parent, the cards did not change. <b>Do not explain flex yet.</b> The next slides do.</p></aside>
+</section>
+
+<!-- ============================== 06 CONTAINER AND ITEMS ============================== -->
+<section class="slide mint" id="s-items" data-phase="axes" data-title="Container and items">
+  <p class="eyebrow"><b>Flex/01</b> First look</p>
+  <h2 class="h2 mt-s">You write it on the parent. The children obey.</h2>
+  <div class="lab" style="grid-template-columns: minmax(0, 1fr) 560px">
+    <div>
+      <div class="ctl"><span class="sw-label">Le Bistro top bar</span><span class="sw" id="it-bar"><button type="button" data-v="0" class="is-on">.bar normal</button><button type="button" data-v="1">.bar { display: flex }</button></span></div>
+      <div class="ctl"><span class="sw-label">The link list</span><span class="sw is-cross" id="it-ul"><button type="button" data-v="0" class="is-on">.links normal</button><button type="button" data-v="1">.links { display: flex }</button></span></div>
+      <iframe class="live mt-m" id="it-frame" title="Top bar" style="height:330px"></iframe>
+      <div class="readout">
+        <div><dt>Flex items of .bar</dt><dd id="it-n">?</dd></div>
+        <div><dt>Rows used by the links</dt><dd id="it-rows">?</dd></div>
+        <div><dt>Computed display of a.logo</dt><dd id="it-disp">?</dd></div>
+      </div>
+    </div>
+    <div class="stack" style="--gap:22px">
+      <div class="card"><p class="card__k">Container</p><h3 class="h4">The element you write <code>display: flex</code> on</h3><p class="small muted">Dashed tomato outline in the frame. It now lines up its children.</p></div>
+      <div class="card"><p class="card__k">Items</p><h3 class="h4">Its direct children, never grandchildren</h3><p class="small muted">The <code>li</code> elements stay stacked until <code>.links</code> becomes a flex container too.</p></div>
+      <div class="callout"><i data-icon="lightbulb"></i><div><p class="small">Flex items become blocks: the inline <code>a.logo</code> reports <code>display: block</code> and would now accept a width (Q&amp;A 01).</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> switch on <code>.bar</code> only. Three items line up: logo, the whole list, the button. The links are still stacked because they are grandchildren. Then switch on <code>.links</code>. The links touch each other: "ugly, and we fix it with one property in four slides". All three readouts are measured in the frame.</p></aside>
+</section>
+
+<!-- ============================== 07 TWO AXES ============================== -->
+<section class="slide mint" id="s-axes" data-phase="axes" data-title="Two axes and flex-direction">
+  <p class="eyebrow"><b>Flex/02</b> The idea everything rests on</p>
+  <h2 class="h2 mt-s">Two axes. <span style="color:var(--tomato-d)">Main</span> follows the direction, <span style="color:var(--cobalt)">cross</span> goes across.</h2>
+  <div class="lab" style="grid-template-columns: minmax(0, 1fr) 330px; gap:48px; margin-top:26px">
+    <div>
+      <div class="ctl"><span class="sw-label">flex-direction</span><span class="sw" id="ax-dir"><button type="button" data-v="row" class="is-on">row</button><button type="button" data-v="row-reverse">row-reverse</button><button type="button" data-v="column">column</button><button type="button" data-v="column-reverse">column-reverse</button></span></div>
+      <div class="ctl"><span class="sw-label">justify-content</span><span class="sw" id="ax-jc"><button type="button" data-v="flex-start" class="is-on">flex-start</button><button type="button" data-v="center">center</button><button type="button" data-v="flex-end">flex-end</button></span></div>
+      <div class="tray mt-m" id="ax-tray" style="height:390px;padding:16px"><span class="plate c1">1</span><span class="plate c2">2</span><span class="plate c3">3</span></div>
+    </div>
+    <div class="stack" style="--gap:18px">
+      <div class="compass" aria-hidden="true"><span class="compass__a is-cross" id="ax-cross"><i></i></span><span class="compass__a is-main" id="ax-main"><i></i></span><span class="compass__dot"></span><span class="compass__k"><span>main axis</span><span>cross axis</span></span></div>
+      <div class="readout cols-1" style="margin:0">
+        <div><dt>Main axis</dt><dd id="ax-m" style="font-size:22px">?</dd></div>
+        <div><dt>Visual order</dt><dd id="ax-o" style="font-size:22px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="ax-v" style="margin:0;font-size:21px"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> set <code>justify-content: center</code> first, then change the direction to <code>column</code>. The plates move from the horizontal centre to the vertical centre: <code>justify-content</code> always works on the main axis, so when the direction turns, so does justify. Reverse values flip the visual order (measured) but not the HTML order: screen readers and the Tab key still follow the HTML.</p></aside>
+</section>
+
+<!-- ============================== 08 JUSTIFY-CONTENT ============================== -->
+<section class="slide mint" id="s-jc" data-phase="axes" data-title="justify-content">
+  <p class="eyebrow"><b>Flex/03</b> Along the main axis</p>
+  <h2 class="h2 mt-s"><code>justify-content</code> decides where the leftover space goes</h2>
+  <div class="ctl mt-m"><span class="sw is-big" id="jc-sw"><button type="button" data-v="flex-start" class="is-on">flex-start</button><button type="button" data-v="center">center</button><button type="button" data-v="flex-end">flex-end</button><button type="button" data-v="space-between">space-between</button><button type="button" data-v="space-around">space-around</button><button type="button" data-v="space-evenly">space-evenly</button></span></div>
+  <div class="tray mt-l" id="jc-tray" style="height:230px;align-items:center"><span class="plate c1">1</span><span class="plate c2">2</span><span class="plate c3">3</span><div class="marks" id="jc-marks"></div></div>
+  <div class="grid mt-m" style="grid-template-columns: 620px minmax(0, 1fr); --gap:40px; align-items:start">
+    <div class="readout" style="margin:0">
+      <div><dt>Before plate 1</dt><dd id="jc-a">?</dd></div>
+      <div><dt>Between plates</dt><dd id="jc-b">?</dd></div>
+      <div><dt>After plate 3</dt><dd id="jc-c">?</dd></div>
+    </div>
+    <div class="verdict-box" id="jc-v" style="margin:0"></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> click through all six. The hatched strips are measured from the live row. The tray is 1632px wide and the three plates take 360px, so 1272px are left over: justify-content only decides where those 1272px go. <b>Ask</b> before clicking space-around: "how big will the edges be?" (half the gap between). The default is <code>normal</code>, which acts like <code>flex-start</code> in a flex container.</p></aside>
+</section>
+
+<!-- ============================== 09 ALIGN-ITEMS ============================== -->
+<section class="slide mint" id="s-ai" data-phase="axes" data-title="align-items">
+  <p class="eyebrow"><b>Flex/04</b> Across the main axis</p>
+  <h2 class="h2 mt-s"><code>align-items</code> places items on the cross axis</h2>
+  <div class="ctl mt-m"><span class="sw is-big is-cross" id="ai-sw"><button type="button" data-v="stretch" class="is-on">stretch (default)</button><button type="button" data-v="flex-start">flex-start</button><button type="button" data-v="center">center</button><button type="button" data-v="flex-end">flex-end</button><button type="button" data-v="baseline">baseline</button></span></div>
+  <div class="grid mt-l" style="grid-template-columns: 900px minmax(0, 1fr); --gap:48px; align-items:start">
+    <div class="tray" id="ai-tray" style="height:380px;padding:0 6px">
+      <div class="ai-card c2"><b style="font-size:54px"><i class="bl"></i>Soup</b><small>€7 · ask the waiter</small></div>
+      <div class="ai-card c3"><b style="font-size:34px"><i class="bl"></i>Coq au vin</b><small>€18 · red wine, mushrooms, lardons</small></div>
+      <div class="ai-card c4"><b style="font-size:22px"><i class="bl"></i>Mint tea</b><small>€3</small></div>
+      <div class="base-line" id="ai-line"></div>
+    </div>
+    <div>
+      <div class="readout cols-2" style="margin:0">
+        <div><dt>Card heights</dt><dd id="ai-h" style="font-size:22px">?</dd></div>
+        <div><dt>Card tops</dt><dd id="ai-t" style="font-size:22px">?</dd></div>
+        <div style="grid-column:span 2"><dt>First-line text baselines</dt><dd id="ai-b" style="font-size:22px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="ai-v"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "<code>stretch</code> is the default. That is why the three cards on slide 5 became the same height." <b>Do:</b> baseline: the dashed line is drawn at the measured text baseline, and the three titles sit on it although their sizes differ. Useful for a row of a big price and a small label.</p></aside>
+</section>
+
+<!-- ============================== 10 GAP ============================== -->
+<section class="slide mint" id="s-gap" data-phase="axes" data-title="gap">
+  <p class="eyebrow"><b>Flex/05</b> Space between, never at the edges</p>
+  <h2 class="h2 mt-s">Spacing items: margins or <code>gap</code>?</h2>
+  <div class="ctl mt-m"><span class="sw is-big" id="gp-sw"><button type="button" data-v="m" class="is-on">.chip { margin-right: 24px }</button><button type="button" data-v="mf">… + .chip:last-child { margin-right: 0 }</button><button type="button" data-v="g">.chips { gap: 24px }</button></span></div>
+  <p class="lab-h mt-m">The chips are pushed to the right edge with <code>justify-content: flex-end</code></p>
+  <div class="tray" id="gp-tray" style="height:150px;align-items:center;justify-content:flex-end;padding:0"><span class="chip-x">Starters</span><span class="chip-x">Mains</span><span class="chip-x">Desserts</span><span class="chip-x">Drinks</span><div class="marks" id="gp-marks"></div></div>
+  <div class="grid mt-m" style="grid-template-columns: 820px minmax(0, 1fr); --gap:40px; align-items:start">
+    <div class="readout" style="margin:0">
+      <div><dt>Between chips</dt><dd id="gp-a">?</dd></div>
+      <div><dt>After the last chip</dt><dd id="gp-b">?</dd></div>
+      <div><dt>Rules you wrote</dt><dd id="gp-c">?</dd></div>
+    </div>
+    <div class="verdict-box" id="gp-v" style="margin:0"></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> with margins, the last chip keeps its 24px and no longer touches the edge. The old fix is a second rule for the last child. <code>gap</code> only puts space <b>between</b> items: one rule, nothing at the edges. When items wrap onto several lines (after the break), gap also spaces the lines, which the margin fix cannot do. <code>gap</code> works in grid too. Real sites use it a lot: on github.com 295 of the 505 flex containers had a gap (measured 2026-10-30).</p></aside>
+</section>
+
+<!-- ============================== 11 QUIZ: PICK THE PICTURE ============================== -->
+<section class="slide mint s-quiz2" data-phase="axes" data-title="Quiz: pick the picture">
+  <p class="eyebrow"><b>Flex/06</b> Predict, then click</p>
+  <h2 class="h2 mt-s">Code to picture, then picture to code</h2>
+  <div class="grid cols-2 mt-m" style="--gap:56px">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="css" data-file="style.css" class="is-xs">
+.tray {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 140px;
+}
+.tray i { width: 34px; height: 34px; }
+      </script>
+      <p class="lead">Which picture does this code draw?</p>
+      <div class="quiz pq" data-quiz>
+        <div class="quiz__opts">
+          <button class="quiz__opt"><span class="mini" style="justify-content:center;align-items:flex-start"><i></i><i></i><i></i></span></button>
+          <button class="quiz__opt" data-correct><span class="mini" style="flex-direction:column;justify-content:center"><i></i><i></i><i></i></span></button>
+          <button class="quiz__opt"><span class="mini" style="flex-direction:column;align-items:center"><i></i><i></i><i></i></span></button>
+        </div>
+        <p class="quiz__explain"><code>column</code> turns the main axis vertical, so <code>justify-content: center</code> centres the dots <b>top to bottom</b>. Nothing moves them sideways: <code>align-items</code> is still the default, and a fixed width cannot stretch.</p>
+      </div>
+    </div>
+    <div class="stack" style="--gap:18px">
+      <div class="pic" aria-label="Three boxes of different heights, spread to both edges, bottoms lined up"><i></i><i></i><i></i></div>
+      <p class="lead">Which code draws this row?</p>
+      <div class="quiz pq is-codeopts" data-quiz>
+        <div class="quiz__opts">
+          <button class="quiz__opt"><code>justify-content: space-evenly;
+align-items: flex-end;</code></button>
+          <button class="quiz__opt" data-correct><code>justify-content: space-between;
+align-items: flex-end;</code></button>
+          <button class="quiz__opt"><code>justify-content: flex-end;
+align-items: space-between;</code></button>
+        </div>
+        <p class="quiz__explain">The boxes touch both edges: <b>space-between</b> (space-evenly would leave space at the edges). Bottoms line up: <b>align-items: flex-end</b>. <code>align-items</code> has no <code>space-between</code> value.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Show of hands before each click. The pictures in the first quiz are real flex containers, not images. Keys 1 to 3 answer the quiz under the mouse.</p></aside>
+</section>
+
+<!-- ============================== 12 LAB: PLATE IT ============================== -->
+<section class="slide mint" id="s-game" data-phase="axes" data-title="Lab: plate it">
+  <p class="eyebrow"><b>Flex/07</b> Lab</p>
+  <h2 class="h2 mt-s">Plate it: put every dish on its dashed spot</h2>
+  <div class="game">
+    <div class="game-ctl">
+      <div class="round"><span>Round</span><b id="pg-round">1 / 4</b><span id="pg-name" style="color:var(--ink-2);letter-spacing:.04em;text-transform:none;font-size:20px"></span></div>
+      <div class="ctl"><span class="sw-label">flex-direction</span><span class="sw" id="pg-dir"><button type="button" data-v="row" class="is-on">row</button><button type="button" data-v="column">column</button></span></div>
+      <div class="ctl"><span class="sw-label">justify-content</span><span class="sw" id="pg-jc"><button type="button" data-v="flex-start" class="is-on">flex-start</button><button type="button" data-v="center">center</button><button type="button" data-v="flex-end">flex-end</button><button type="button" data-v="space-between">space-between</button><button type="button" data-v="space-evenly">space-evenly</button></span></div>
+      <div class="ctl"><span class="sw-label">align-items</span><span class="sw is-cross" id="pg-ai"><button type="button" data-v="flex-start" class="is-on">flex-start</button><button type="button" data-v="center">center</button><button type="button" data-v="flex-end">flex-end</button></span></div>
+      <pre class="css-now" id="pg-css"></pre>
+      <div class="ctl"><button class="btn-s" type="button" id="pg-next">Next round →</button><button class="btn-s is-ghost" type="button" id="pg-show">Show the answer</button><span class="lead" id="pg-score" style="font-size:26px"></span></div>
+    </div>
+    <div class="stackz">
+      <div class="tray is-ghost" id="pg-ghost"><span class="plate">1</span><span class="plate">2</span><span class="plate">3</span></div>
+      <div class="tray is-live" id="pg-live"><span class="plate c1">1</span><span class="plate c2">2</span><span class="plate c3">3</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Pairs, about five minutes. A plate glows green when it sits exactly on its spot (positions are measured, 1px tolerance). Round 3 is the trap: in a column, justify-content moves things up and down and align-items moves them sideways. Let a student drive the switches.</p></aside>
+</section>
+
+<!-- ============================== 13 CLASSWORK 1 ============================== -->
+<section class="slide mint" data-phase="axes" data-title="Classwork 1 · Top bar and hero">
+  <p class="eyebrow"><b>CW/01</b> 12 minutes</p>
+  <h2 class="h1 mt-s">Build the Le Bistro top bar</h2>
+  <p class="lead mt-m">Only today's properties: <code>display: flex</code>, the two axes, <code>justify-content</code>, <code>align-items</code>, <code>gap</code>. No floats, no margins between items.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>The top bar</h3>
+      <ul>
+        <li>Logo, a list of three links, a "Book" button</li>
+        <li>One row, everything centred vertically</li>
+        <li>Logo left, button right: <code>space-between</code></li>
+        <li>Links spaced with <code>gap: 24px</code></li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>A centred hero</h3>
+      <ul>
+        <li>A section, <code>min-height: 60vh</code></li>
+        <li>Heading, one sentence, two buttons</li>
+        <li>Centred both ways with flex</li>
+        <li>The two buttons in a row with a gap</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>Three cards, one height</h3>
+      <ul>
+        <li>Three menu cards in one row, gap 24px</li>
+        <li>Equal heights without writing a height</li>
+        <li>Each card is a flex column with the price at the bottom</li>
+        <li>Test with one very long description</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>12 minutes, then the break (press B). Starter HTML is in classwork.md. Watch for <code>display: flex</code> on the links instead of on the bar, and for <code>align-items</code> written on a child.</p></aside>
+</section>
+
+<!-- ============================== 14 FLEX-WRAP (PROBLEM 2) ============================== -->
+<section class="slide mint" id="s-wrap" data-phase="sizing" data-title="flex-wrap">
+  <p class="eyebrow"><b>Size/01</b> After the break: a new problem</p>
+  <h2 class="h2 mt-s">I wrote <code>width: 260px</code>. Why is the card 150px?</h2>
+  <div class="lab" style="grid-template-columns: 560px minmax(0, 1fr)" data-keys-local>
+    <div>
+      <div class="slider"><label for="wr-w">window width</label><input id="wr-w" type="range" min="560" max="1000" value="1000"><output id="wr-w-o"></output></div>
+      <div class="ctl mt-s"><span class="sw-label">flex-wrap</span><span class="sw" id="wr-sw"><button type="button" data-v="nowrap" class="is-on">nowrap (default)</button><button type="button" data-v="wrap">wrap</button></span></div>
+      <script type="text/plain" data-lang="css" data-file="style.css" class="is-xs mt-m">
+.menu { display: flex; gap: 16px; }
+.card { width: 260px; }
+      </script>
+      <div class="readout cols-2">
+        <div><dt>You wrote</dt><dd>260px</dd></div>
+        <div><dt>Card width</dt><dd id="wr-cw">?</dd></div>
+        <div><dt>Lines</dt><dd id="wr-lines">?</dd></div>
+        <div><dt>Sticks out</dt><dd id="wr-over">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">A real page in a window you resize</p>
+      <div style="background:rgba(19,26,51,.08);border-radius:14px;padding:8px">
+        <iframe class="live" id="wr-frame" title="Squeezed menu" style="height:470px;width:1000px;max-width:none"></iframe>
+      </div>
+      <div class="verdict-box" id="wr-v"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start at 1000px with nowrap: six cards of 260px plus gaps need 1640px, so every card is squeezed to about 150px. Drag narrower: at some point "Bouillabaisse" cannot get any narrower and the row sticks out (measured). Switch to wrap: the cards keep 260px and move to new lines, and the gap now spaces the lines too. <b>Say:</b> "Why did the browser ignore my width? Because flex items are allowed to shrink by default. Next slide: how the browser shares space."</p></aside>
+</section>
+
+<!-- ============================== 15 HOW FLEX SHARES SPACE ============================== -->
+<section class="slide mint" id="s-share" data-phase="sizing" data-title="How flex shares the space">
+  <p class="eyebrow"><b>Size/02</b> The algorithm, in four steps</p>
+  <h2 class="h2 mt-s">Start from a base size, then share what is left</h2>
+  <div class="share">
+    <div class="steps4">
+      <div class="step4" data-step="1"><span class="n">1</span><h3>Base size</h3><p>Each item starts at its <code>flex-basis</code>. <code>auto</code> means "use my width, or my content".</p></div>
+      <div class="step4" data-step="2"><span class="n">2</span><h3>Free space</h3><p>Container minus all base sizes minus the gaps. It can be positive or negative.</p></div>
+      <div class="step4" data-step="3"><span class="n">3</span><h3>Positive: <code>flex-grow</code> shares it</h3><p>Default <code>0</code>: nobody grows, and <code>justify-content</code> places the leftover.</p></div>
+      <div class="step4" data-step="4"><span class="n">4</span><h3>Negative: <code>flex-shrink</code> takes it</h3><p>Default <code>1</code>, weighted by base size. Nothing shrinks below its longest word.</p></div>
+    </div>
+    <div class="bars">
+      <div class="bar-row" data-step="1">
+        <p class="lab-h">Container 900px · three items, <code>flex-basis: 200px</code></p>
+        <div class="bar-track">
+          <span class="seg-b c1" style="width:200px" data-on="3:is-g"><i class="v0">A · 200</i><i class="v1">A · 300</i></span>
+          <span class="seg-b c2" style="width:200px" data-on="3:is-g"><i class="v0">B · 200</i><i class="v1">B · 300</i></span>
+          <span class="seg-b c3" style="width:200px" data-on="3:is-g"><i class="v0">C · 200</i><i class="v1">C · 300</i></span>
+          <span class="seg-b free" style="width:300px" data-step="2" data-on="3:is-gone">free: +300</span>
+        </div>
+        <p class="small muted" data-step="3"><b>flex-grow: 1</b> on all three: +100 each, so <b>300 · 300 · 300</b>.</p>
+      </div>
+      <div class="bar-row" data-step="4">
+        <p class="lab-h">Same items in a 450px container: −150px</p>
+        <div class="bar-track is-450">
+          <span class="seg-b c1" style="width:150px">A · 150</span>
+          <span class="seg-b c2" style="width:150px">B · 150</span>
+          <span class="seg-b c3" style="width:150px">C · 150</span>
+          <span class="seg-b over" style="width:150px">−150 taken</span>
+        </div>
+        <p class="small muted"><b>flex-shrink: 1</b> on all three, equal bases: −50 each.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Press → four times, one step per press. The green question every time: "what is the free space?". This is the whole of flex sizing; the next three slides each zoom into one step. Real browsers repeat the loop when an item hits its <code>min-width</code> or <code>max-width</code>, which is why a long word can stop shrinking.</p></aside>
+</section>
+
+<!-- ============================== 16 FLEX-GROW LAB ============================== -->
+<section class="slide mint" id="s-grow" data-phase="sizing" data-title="flex-grow">
+  <p class="eyebrow"><b>Size/03</b> Step 3, live</p>
+  <h2 class="h2 mt-s"><code>flex-grow</code> shares the leftover, not the whole row</h2>
+  <div class="gl mt-m" data-keys-local>
+    <span class="who" style="color:var(--tomato-d)">A</span><div class="slider"><label for="gw-a">flex-basis</label><input id="gw-a" type="range" min="0" max="300" step="10" value="100"><output id="gw-a-o"></output></div><span class="sw" id="gw-ga"><button type="button" data-v="0">0</button><button type="button" data-v="1" class="is-on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span>
+    <span class="who" style="color:#9a7a00">B</span><div class="slider"><label for="gw-b">flex-basis</label><input id="gw-b" type="range" min="0" max="300" step="10" value="200"><output id="gw-b-o"></output></div><span class="sw" id="gw-gb"><button type="button" data-v="0">0</button><button type="button" data-v="1" class="is-on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span>
+    <span class="who" style="color:#6b52d9">C</span><div class="slider"><label for="gw-c">flex-basis</label><input id="gw-c" type="range" min="0" max="300" step="10" value="100"><output id="gw-c-o"></output></div><span class="sw" id="gw-gc"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2" class="is-on">2</button><button type="button" data-v="3">3</button></span>
+  </div>
+  <p class="lab-h mt-m">A real flex row, 1000px wide. Right column: flex-grow</p>
+  <div class="row-live" id="gw-row" style="width:1000px"><div class="c1" id="gw-ia"></div><div class="c2" id="gw-ib"></div><div class="c3" id="gw-ic"></div></div>
+  <div class="grid mt-m" style="grid-template-columns: 1000px minmax(0, 1fr); --gap:40px">
+    <div class="calc" id="gw-calc"></div>
+    <div class="callout"><i data-icon="lightbulb"></i><div><p class="small"><code>flex-grow: 2</code> is <b>not</b> "twice as wide". It is "twice the share of the leftover". Equal shares of the whole row need <code>flex-basis: 0</code>: that is <code>flex: 1</code>, two slides on.</p></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the default values give A 250, B 350, C 400 (measured). Ask: "C has grow 2, A has grow 1. Is C twice as wide?" No: they started from the same base, and C got twice A's share of the 600px leftover. Now set all bases to 0: widths become 250 · 250 · 500, and grow 2 really means twice as wide. Set every grow to 0: the leftover stays empty.</p></aside>
+</section>
+
+<!-- ============================== 17 FLEX-SHRINK ============================== -->
+<section class="slide mint" id="s-shrink" data-phase="sizing" data-title="flex-shrink and min-width">
+  <p class="eyebrow"><b>Size/04</b> Step 4, live</p>
+  <h2 class="h2 mt-s"><code>flex-shrink</code>: who gives up space, and how much</h2>
+  <div class="lab" style="grid-template-columns: minmax(0, 1fr) 560px; gap:60px" data-keys-local>
+    <div>
+      <div class="slider"><label for="sh-w">container</label><input id="sh-w" type="range" min="300" max="1000" step="10" value="600"><output id="sh-w-o"></output></div>
+      <div class="ctl mt-s"><span class="sw-label">A flex-shrink</span><span class="sw" id="sh-sa"><button type="button" data-v="1" class="is-on">1 (default)</button><button type="button" data-v="0">0 (never shrink)</button></span></div>
+      <p class="lab-h mt-m">A: flex-basis 500px · B: flex-basis 300px</p>
+      <div class="row-live" id="sh-row" style="width:600px;outline:3px dashed var(--tomato-d);outline-offset:6px"><div class="c1" id="sh-ia"></div><div class="c2" id="sh-ib"></div></div>
+      <div class="readout">
+        <div><dt>Space missing</dt><dd id="sh-miss">?</dd></div>
+        <div><dt>A gave up</dt><dd id="sh-la">?</dd></div>
+        <div><dt>B gave up</dt><dd id="sh-lb">?</dd></div>
+      </div>
+      <div class="verdict-box" id="sh-v" style="font-size:21px"></div>
+    </div>
+    <div class="stack" style="--gap:20px">
+      <p class="lab-h" style="margin:0">The word that will not shrink</p>
+      <div class="long-row" id="sh-long"><span class="t">reservations@lebistrotbilisi.ge</span><span class="pr">€18</span></div>
+      <div class="ctl" style="margin-top:12px"><span class="sw" id="sh-fix"><button type="button" data-v="0" class="is-on">.t { flex: 1 }</button><button type="button" data-v="1">+ min-width: 0 + ellipsis</button></span></div>
+      <div class="readout cols-2" style="margin-top:0"><div><dt>Row sticks out</dt><dd id="sh-out">?</dd></div><div><dt>Text box width</dt><dd id="sh-tw">?</dd></div></div>
+      <div class="callout"><i data-icon="globe"></i><div><p class="small">Real site: Stack Overflow's search box has <code>flex-grow: 1; flex-shrink: 10000</code> (measured 2026-10-30), so when the bar gets narrow it gives up space long before the logo and links do.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> at 600px, 200px are missing. A loses 125 and B loses 75: shrink is weighted by the base size, so the big item gives up more (measured: 375 and 225). Set A to <code>flex-shrink: 0</code>: B alone pays, and below 800px the row sticks out. Right side: a flex item will not shrink below its longest word, because flex items default to <code>min-width: auto</code>. <code>min-width: 0</code> allows it, and the ellipsis keeps the text tidy.</p></aside>
+</section>
+
+<!-- ============================== 18 FLEX SHORTHAND ============================== -->
+<section class="slide mint" id="s-flex" data-phase="sizing" data-title="flex-basis and the flex shorthand">
+  <p class="eyebrow"><b>Size/05</b> One property for all three</p>
+  <h2 class="h2 mt-s"><code>flex</code> is grow, shrink and basis in one line</h2>
+  <div class="grid mt-m" style="grid-template-columns: minmax(0, 1fr) 820px; --gap:56px; align-items:start">
+    <div>
+      <div class="ctl"><span class="sw is-big" id="fx-sw"><button type="button" data-v="1" class="is-on">flex: 1</button><button type="button" data-v="auto">flex: auto</button><button type="button" data-v="none">flex: none</button><button type="button" data-v="initial">flex: initial</button></span></div>
+      <p class="lab-h mt-m">A real row, 760px wide, same three items</p>
+      <div class="row-live" id="fx-row" style="width:760px;height:110px"><div class="c2"><b>Soup</b><span></span></div><div class="c3"><b>Coq au vin with mushrooms</b><span></span></div><div class="c4"><b>Tea</b><span></span></div></div>
+      <div class="verdict-box" id="fx-v" style="font-size:22px"></div>
+    </div>
+    <div class="ftable" id="fx-table">
+      <div class="th">You write</div><div class="th">Computed</div><div class="th">Means</div>
+      <div data-r="1"><code>flex: 1</code></div><div data-r="1"><code>1 1 0%</code></div><div data-r="1">Equal shares of the whole row. Content ignored.</div>
+      <div data-r="auto"><code>flex: auto</code></div><div data-r="auto"><code>1 1 auto</code></div><div data-r="auto">Start from the content, then share the rest.</div>
+      <div data-r="none"><code>flex: none</code></div><div data-r="none"><code>0 0 auto</code></div><div data-r="none">Exactly its content. Never grows, never squeezed.</div>
+      <div data-r="initial"><code>flex: initial</code></div><div data-r="initial"><code>0 1 auto</code></div><div data-r="initial">The default. Content size, may shrink.</div>
+    </div>
+  </div>
+  <div class="callout mt-m" style="max-width:1632px"><i data-icon="bookmark"></i><div><p class="small"><code>flex-basis</code> beats <code>width</code> on the main axis, and in a <code>column</code> it sets the height. Write the shorthand <code>flex</code>, not the three long names: the computed values in the table were read from Chrome.</p></div></div>
+  <aside class="notes"><p><b>Do:</b> click the four values and read the measured widths in each box. flex: 1 gives three equal boxes even though the texts differ. flex: auto gives the long name more. flex: none and initial look the same here because there is room; make the window small at home and initial shrinks, none overflows.</p></aside>
+</section>
+
+<!-- ============================== 19 ALIGN-SELF ============================== -->
+<section class="slide mint" id="s-self" data-phase="sizing" data-title="align-self and auto margins">
+  <p class="eyebrow"><b>Size/06</b> One item breaks the rule</p>
+  <h2 class="h2 mt-s"><code>align-self</code> overrides <code>align-items</code> for one item</h2>
+  <p class="lab-h mt-m">Container: <code>align-items: flex-start</code>. Click a card to change its <code>align-self</code></p>
+  <div class="tray self-tray" id="as-tray" data-keys-local>
+    <div class="it c1" tabindex="0"><b>Soup</b><span></span></div>
+    <div class="it c2" tabindex="0"><b>Coq au vin</b><span></span></div>
+    <div class="it c3" tabindex="0"><b>Chef's pick</b><span></span></div>
+    <div class="it c4" tabindex="0"><b>Tarte</b><span></span></div>
+    <div class="it c6" tabindex="0"><b>Tea</b><span></span></div>
+  </div>
+  <div class="grid mt-l" style="grid-template-columns: 1fr 1fr; --gap:48px; align-items:start">
+    <div class="stack" style="--gap:14px">
+      <p class="lab-h" style="margin:0">Bonus: push one item away with an auto margin</p>
+      <div class="navmini" id="as-nav"><span class="logo">Le Bistro</span><span>Menu</span><span>Reserve</span><span class="bk" id="as-bk">Book</span></div>
+      <div class="ctl"><span class="sw" id="as-ml"><button type="button" data-v="0" class="is-on">.book { }</button><button type="button" data-v="1">.book { margin-left: auto }</button></span><span class="lead" id="as-mlv" style="font-size:24px"></span></div>
+    </div>
+    <div class="callout"><i data-icon="globe"></i><div><p class="small">An auto margin eats all the free space on its side. dev.to's top bar pushes its right-hand buttons this way: their computed <code>margin-left</code> was 353.8px on 2026-10-30. MDN does the mirror image with <code>margin-right: auto</code>.</p></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> click "Chef's pick" until it says center, then flex-end: only that card moves. <code>stretch</code> makes it as tall as the row because it has no fixed height. Then the bonus: one auto margin pushes "Book" to the far end; the readout is the browser's computed margin. This is the most common trick in real top bars (next block).</p></aside>
+</section>
+
+<!-- ============================== 20 PREDICT THE PIXELS ============================== -->
+<section class="slide mint" id="s-pred" data-phase="sizing" data-title="Predict the pixels">
+  <p class="eyebrow"><b>Size/07</b> Type a number, the browser checks it</p>
+  <h2 class="h2 mt-s">Predict the pixels</h2>
+  <div class="pred" data-keys-local>
+    <div class="pred__row" data-q="0">
+      <pre class="pred__code">.row { display: flex; width: 600px; }
+.a   { flex: 1 1 100px; }
+.b   { flex: 1 1 200px; }</pre>
+      <div class="pred__ask"><span>Width of <b>.b</b>?</span><span class="pred__in"><input type="number" inputmode="numeric" aria-label="Width of .b in pixels"><span>px</span><button class="btn-s" type="button">Check</button></span></div>
+      <div class="pred__out"></div>
+    </div>
+    <div class="pred__row" data-q="1">
+      <pre class="pred__code">.row { display: flex; width: 600px; }
+.a   { flex: 0 1 500px; }
+.b   { flex: 0 1 300px; }</pre>
+      <div class="pred__ask"><span>Width of <b>.a</b>?</span><span class="pred__in"><input type="number" inputmode="numeric" aria-label="Width of .a in pixels"><span>px</span><button class="btn-s" type="button">Check</button></span></div>
+      <div class="pred__out"></div>
+    </div>
+    <div class="pred__row" data-q="2">
+      <pre class="pred__code">.row { display: flex; width: 600px; gap: 30px; }
+.a   { flex: 1; }
+.b   { flex: 2; }</pre>
+      <div class="pred__ask"><span>Width of <b>.b</b>?</span><span class="pred__in"><input type="number" inputmode="numeric" aria-label="Width of .b in pixels"><span>px</span><button class="btn-s" type="button">Check</button></span></div>
+      <div class="pred__out"></div>
+    </div>
+  </div>
+  <div class="ctl mt-m"><button class="btn-s is-ghost" type="button" id="pd-all">Show all answers</button><button class="btn-s is-ghost" type="button" id="pd-reset">Reset</button></div>
+  <iframe id="pd-frame" title="Answer checker" style="position:absolute;width:800px;height:200px;left:0;top:0;border:0;visibility:hidden" aria-hidden="true" tabindex="-1"></iframe>
+  <aside class="notes"><p>Pairs, three minutes, paper allowed. The answers are not typed into this page: each Check renders the code in a hidden frame and reads the width. Expected: 350 (free 300, +150 each), 375 (missing 200, shared 5 : 3), 380 (the gap comes off first: 570 shared 1 : 2).</p></aside>
+</section>
+
+<!-- ============================== 21 FIVE LAYOUTS ============================== -->
+<section class="slide mint" id="s-layouts" data-phase="layouts" data-title="Five layouts">
+  <p class="eyebrow"><b>Lay/01</b> Patterns you will build again and again</p>
+  <h2 class="h2 mt-s">Five layouts, each a few lines of flex</h2>
+  <div class="lt" data-keys-local>
+    <div class="lt__tabs" id="lt-tabs">
+      <button type="button" data-p="nav" class="is-on"><small>01 · grow or push</small>Top bar</button>
+      <button type="button" data-p="center"><small>02 · both axes</small>Centre anything</button>
+      <button type="button" data-p="cards"><small>03 · wrap + basis</small>Card row</button>
+      <button type="button" data-p="side"><small>04 · fixed + flexible</small>Sidebar</button>
+      <button type="button" data-p="foot"><small>05 · column + grow</small>Sticky footer</button>
+    </div>
+    <div>
+      <div class="slider" style="max-width:860px;margin-bottom:14px"><label for="lt-w">window width</label><input id="lt-w" type="range" min="360" max="790" value="790"><output id="lt-w-o"></output></div>
+      <div class="lt__pane is-on" data-pane="nav">
+        <div style="overflow:hidden"><iframe class="live" data-frame="nav" title="Top bar layout" style="height:440px;width:790px;max-width:100%"></iframe></div>
+        <div class="stack" style="--gap:18px">
+          <script type="text/plain" data-lang="css" data-file="layout.css" class="is-xs" data-lt="nav">
+.bar   { display: flex;
+         align-items: center;
+         gap: 24px; }
+.links { display: flex; gap: 20px; }
+.book  { margin-left: auto; }
+          </script>
+          <p class="small">One auto margin pushes the button to the end, whatever the logo or links measure.</p>
+        </div>
+      </div>
+      <div class="lt__pane" data-pane="center">
+        <div style="overflow:hidden"><iframe class="live" data-frame="center" title="Centred layout" style="height:440px;width:790px;max-width:100%"></iframe></div>
+        <div class="stack" style="--gap:18px">
+          <script type="text/plain" data-lang="css" data-file="layout.css" class="is-xs" data-lt="center">
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+          </script>
+          <p class="small">Three lines centre anything in both directions. No margins, no maths.</p>
+        </div>
+      </div>
+      <div class="lt__pane" data-pane="cards">
+        <div style="overflow:hidden"><iframe class="live" data-frame="cards" title="Card row layout" style="height:440px;width:790px;max-width:100%"></iframe></div>
+        <div class="stack" style="--gap:18px">
+          <script type="text/plain" data-lang="css" data-file="layout.css" class="is-xs" data-lt="cards">
+.cards { display: flex;
+         flex-wrap: wrap;
+         gap: 16px; }
+.card  { flex: 1 1 180px; }
+          </script>
+          <p class="small">Each card wants 180px, grows to fill the line, and wraps when the line is full. Drag the window.</p>
+        </div>
+      </div>
+      <div class="lt__pane" data-pane="side">
+        <div style="overflow:hidden"><iframe class="live" data-frame="side" title="Sidebar layout" style="height:440px;width:790px;max-width:100%"></iframe></div>
+        <div class="stack" style="--gap:18px">
+          <script type="text/plain" data-lang="css" data-file="layout.css" class="is-xs" data-lt="side">
+.page { display: flex; gap: 20px; }
+aside { flex: 0 0 200px; }
+main  { flex: 1; min-width: 0; }
+          </script>
+          <p class="small">The sidebar never grows or shrinks. The main column takes the rest, and <code>min-width: 0</code> lets long content shrink.</p>
+        </div>
+      </div>
+      <div class="lt__pane" data-pane="foot">
+        <div style="overflow:hidden"><iframe class="live" data-frame="foot" title="Sticky footer layout" style="height:440px;width:790px;max-width:100%"></iframe></div>
+        <div class="stack" style="--gap:18px">
+          <script type="text/plain" data-lang="css" data-file="layout.css" class="is-xs" data-lt="foot">
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+          </script>
+          <p class="small">A short page still has its footer at the bottom: <code>main</code> grows into the empty space.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Click through the five. The CSS on the right is the exact layout CSS the frame uses (read from the code block at load time); only colours are added. Drag the window width for "Card row" and "Sidebar". "Sticky footer" here means "stays at the bottom of a short page", not position: sticky (next lecture).</p></aside>
+</section>
+
+<!-- ============================== 22 REAL SITES ============================== -->
+<section class="slide mint" data-phase="layouts" data-title="Real websites, measured">
+  <p class="eyebrow"><b>Lay/02</b> Real websites, measured 2026-10-30</p>
+  <h2 class="h2 mt-s">How six real top bars share their space</h2>
+  <div class="sites">
+    <div class="th">Site</div><div class="th">Flex vs grid containers on the page</div><div class="th">How the top bar spreads out</div>
+    <div class="nm">GitHub</div><div><div class="duo"><span class="f"><i style="width:300px"></i>505 flex</span><span class="g"><i style="width:84px"></i>142 grid</span></div></div><div>The menu box has <code>flex-grow: 1</code>: 1200 of 1280px.</div>
+    <div class="nm">Wikipedia</div><div><div class="duo"><span class="f"><i style="width:284px"></i>478 flex</span><span class="g"><i style="width:2px"></i>2 grid</span></div></div><div><code>gap: 16px</code>, and the search box has <code>flex-grow: 1</code> (954px).</div>
+    <div class="nm">Stack Overflow</div><div><div class="duo"><span class="f"><i style="width:205px"></i>≈ 345 flex</span><span class="g"><i style="width:0"></i>0 grid</span></div></div><div>Search box: <code>flex-grow: 1; flex-shrink: 10000</code>.</div>
+    <div class="nm">dev.to</div><div><div class="duo"><span class="f"><i style="width:233px"></i>≈ 392 flex</span><span class="g"><i style="width:14px"></i>23 grid</span></div></div><div>Search: <code>flex-grow: 1</code>. Right group: <code>margin-left: auto</code>.</div>
+    <div class="nm">MDN</div><div><div class="duo"><span class="f"><i style="width:23px"></i>39 flex</span><span class="g"><i style="width:42px"></i>71 grid</span></div></div><div><code>justify-content: end; gap: 16px</code>. Breadcrumbs: <code>margin-right: auto</code>.</div>
+    <div class="nm">CSS-Tricks</div><div><div class="duo"><span class="f"><i style="width:58px"></i>97 flex</span><span class="g"><i style="width:27px"></i>45 grid</span></div></div><div>Two halves with <code>flex: 1 1 0%</code>: 691px each.</div>
+  </div>
+  <div class="grid cols-2 mt-m" style="--gap:28px">
+    <div class="callout is-warn"><i data-icon="lightbulb"></i><div><p class="small"><b>None of the six bars used <code>space-between</code>.</b> One item grows, or an auto margin pushes. And MDN has more grid than flex: grid for the page, flex for the rows inside it.</p></div></div>
+    <div class="callout"><i data-icon="search"></i><div><p class="small"><b>Try it:</b> open DevTools on any of them. In Elements, flex containers carry a small <code>flex</code> badge: click it and the items and gaps are drawn on the page.</p></div></div>
+  </div>
+  <p class="tiny faint mt-s">Chrome, window 1440 × 900, home pages (Stack Overflow: /questions), measured with a script reading the computed styles. ≈: the count moved by 1 or 2 between two visits.</p>
+  <aside class="notes"><p>Sites change: say "on the day this deck was built". Ask: "why might a real bar prefer flex-grow over space-between?" (The search box should take the space; with space-between the space would sit in empty gaps.) Classwork 2 starts from this slide.</p></aside>
+</section>
+
+<!-- ============================== 23 CLASSWORK 2 ============================== -->
+<section class="slide mint" data-phase="layouts" data-title="Classwork 2 · Rebuild a real top bar">
+  <p class="eyebrow"><b>CW/02</b> 14 minutes</p>
+  <h2 class="h1 mt-s">Read a real top bar, then rebuild it</h2>
+  <p class="lead mt-m">Pick a public site. Find its top bar in DevTools, write down how it shares the space, then build the Le Bistro version, with an AI for Pro.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Read the bar</h3>
+      <ul>
+        <li>Find the bar's flex container (the <code>flex</code> badge)</li>
+        <li>Write down <code>justify-content</code>, <code>align-items</code>, <code>gap</code></li>
+        <li>Which child grows, or has an auto margin?</li>
+        <li>Write the date you measured</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Rebuild it</h3>
+      <ul>
+        <li>Le Bistro bar with the same technique</li>
+        <li>Check it at 1440px and at 360px</li>
+        <li>Nothing sticks out at 360px</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>With an AI</h3>
+      <ul>
+        <li>Write a CRAFT prompt from your notes</li>
+        <li>Check every property in DevTools</li>
+        <li>List each thing the AI got wrong</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>14 minutes. The CRAFT prompt and the list of usual AI mistakes are in classwork.md. The deliverable for Base is the dated table, not a screenshot.</p></aside>
+</section>
+
+<!-- ============================== 24 SUMMARY ============================== -->
+<section class="slide mint" data-phase="summary" data-title="Summary">
+  <p class="eyebrow"><b>Sum/01</b> You explain it</p>
+  <h2 class="h1 mt-s">Cover the card.</h2>
+  <div class="flips">
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">01</p><h3 class="h3">Who gets <code>display: flex</code>, the parent or the children?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>The parent, the container. Its direct children become flex items. Grandchildren are not affected.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">02</p><h3 class="h3">With <code>flex-direction: column</code>, which property moves items up and down?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>justify-content</code>: the main axis is now vertical. <code>align-items</code> moves them sideways.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">03</p><h3 class="h3"><code>space-between</code> or <code>space-evenly</code>: which leaves space at the edges?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>space-evenly</code>: equal space everywhere, edges included. <code>space-between</code> puts the first and last item on the edges.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">04</p><h3 class="h3">600px row, two items with <code>flex: 1 1 100px</code>. How wide is each?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>300px. Bases 200, free space 400, shared 1 : 1, so +200 each.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">05</p><h3 class="h3">I wrote <code>width: 260px</code>, the card is 150px. Why, and two fixes?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>flex-shrink: 1</code> is the default, and nowrap squeezes the row. Fix with <code>flex-wrap: wrap</code>, or <code>flex-shrink: 0</code> on the card.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">06</p><h3 class="h3">What does <code>flex: 1</code> stand for?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%</code>. Equal shares of the row, whatever the content.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>6 minutes. Neighbours explain each card to each other first, then you flip. Card 04 is the one to watch: if someone says 250, they forgot that both start at 100.</p></aside>
+</section>
+
+<!-- ============================== 25 HOMEWORK ============================== -->
+<section class="slide mint" data-phase="summary" data-title="Homework">
+  <p class="eyebrow"><b>HW/08</b> Due next lecture</p>
+  <h2 class="h1 mt-s">Homework</h2>
+  <div class="hw">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Le Bistro menu page</h3>
+      <ul>
+        <li>The top bar from Classwork 1 (grow or auto margin)</li>
+        <li>A card row: <code>flex-wrap</code>, <code>gap</code>, <code>flex: 1 1 260px</code></li>
+        <li>Footer at the bottom of a short page</li>
+        <li>No floats, no fixed heights</li>
+        <li>No sideways scrollbar from 360px to 1440px</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Sidebar and tidy cards</h3>
+      <ul>
+        <li>A 220px category sidebar, <code>flex: none</code></li>
+        <li>Main column with <code>flex: 1</code></li>
+        <li>Each card a flex column, price at the bottom</li>
+        <li>A very long dish name that does not break the row</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>Compare three sites</h3>
+      <ul>
+        <li>Table: site, date, the bar's <code>justify-content</code>, <code>gap</code>, who grows</li>
+        <li>One screenshot of a flex badge overlay</li>
+        <li>One sentence: which technique you would copy, and why</li>
+      </ul>
+    </div>
+  </div>
+  <div class="submit"><i data-icon="upload"></i><span>Submit your HTML and CSS as a zip or a GitHub link. <b>Next lecture:</b> positions and the containing block.</span></div>
+  <aside class="notes"><p>2 minutes. Plant the next problem: "Put a small 'NEW' badge on the corner of a card. Flex can't: it places boxes next to each other, never on top of each other."</p></aside>
+</section>
+
+<!-- ============================== 26 THANKS ============================== -->
+<section class="slide s-thanks v-center" data-phase="outro" data-tone="dark" data-title="Thank you">
+  <p class="eyebrow"><b>H/08</b> End of lecture</p>
+  <h2 class="display mt-m">Flex<em>ed.</em></h2>
+  <p class="lead mt-l" style="max-width:1150px">Next lecture: <b style="color:#fff">CSS positions and the containing block.</b> Flexbox puts boxes next to each other. Next we put a badge on top of a card, make a header stick, and pin a button that never scrolls away.</p>
+  <aside class="notes"><p>Leave time for questions.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="_shared/vendor/icons.js"></script>
+<script src="_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="_shared/music/tracks.js"></script>
+<script src="_shared/terms.js"></script>
+<script src="_shared/deck.js"></script>
+<script>
+(function () {
+  /* the layout CSS shown on slide 21 is also the CSS its frames use: read it before the engine
+     turns the code blocks into <pre> elements */
+  var LT = {};
+  document.querySelectorAll('script[data-lt]').forEach(function (s) { LT[s.getAttribute('data-lt')] = s.textContent; });
+
+  Deck.init({
+    shared: '_shared/',
+    code: 'H/08',
+    lecture: 8,
+    title: 'Flexbox Refinement',
+    footer: 'HTML & CSS / Lecture 08 / Flexbox: axes, alignment, sizing',
+    breakMinutes: 10,
+    phases: [
+      { id: 'qa',      label: 'Q&A' },
+      { id: 'recap',   label: 'Recap' },
+      { id: 'problem', label: 'Problem' },
+      { id: 'axes',    label: 'Axes' },
+      { id: 'sizing',  label: 'Sizing' },
+      { id: 'layouts', label: 'Layouts' },
+      { id: 'summary', label: 'Summary' }
+    ]
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var arr = function (x) { return Array.prototype.slice.call(x); };
+  var FRAME_BASE = '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:22px 24px;font:18px/1.45 system-ui,"Segoe UI",sans-serif;color:#131a33;background:#fff}';
+  function draw(frame, css, body, after) {
+    if (after) frame.addEventListener('load', function once() { frame.removeEventListener('load', once); after(frame.contentDocument, frame.contentWindow); });
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + FRAME_BASE + css + '</style>' + body;
+  }
+  /* a row of switch buttons: one is on, fn(value) on click */
+  function sw(id, fn) {
+    var btns = arr($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        fn(b.dataset.v, b);
+      });
+    });
+  }
+  function cur(id) { return $(id).querySelector('.is-on').dataset.v; }
+  function setSw(id, v) { arr($(id).querySelectorAll('button')).forEach(function (b) { b.classList.toggle('is-on', b.dataset.v === v); }); }
+  /* layout width of an element, without the stage scale (sub-pixel exact) */
+  function lw(el) { var host = el.parentElement; var k = host.offsetWidth / (host.getBoundingClientRect().width || 1); return el.getBoundingClientRect().width * k; }
+  function n1(x) { return Math.round(x * 10) / 10; }
+  /* FLIP: let elements glide to their new place after a layout change */
+  function flip(els, mutate) {
+    var first = els.map(function (e) { return [e.offsetLeft, e.offsetTop]; });
+    mutate();
+    els.forEach(function (e, i) {
+      var dx = first[i][0] - e.offsetLeft, dy = first[i][1] - e.offsetTop;
+      if (!dx && !dy) return;
+      e.style.transition = 'none';
+      e.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      void e.offsetWidth;
+      e.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)';
+      e.style.transform = '';
+    });
+  }
+  /* hatched strips showing measured spaces inside a tray */
+  function marksFor(host, n) { host.innerHTML = ''; var out = []; for (var i = 0; i < n; i++) { var m = document.createElement('span'); m.className = 'mark'; m.innerHTML = '<span></span>'; host.appendChild(m); out.push(m); } return out; }
+  function setMark(m, left, w, bad) {
+    m.style.left = left + 'px'; m.style.width = Math.max(0, w) + 'px';
+    m.classList.toggle('is-zero', w < 1);
+    m.firstChild.textContent = w >= 1 ? Math.round(w) : '';
+    m.style.color = bad ? 'var(--bad)' : '';
+  }
+
+  /* ======================= 01 cover rig ======================= */
+  (function () {
+    var VALS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'];
+    var box = $('rig-box'), pills = arr(box.children), lbl = $('rig-val'), i = 0, t = null;
+    box.style.justifyContent = VALS[0];
+    function tick() { i = (i + 1) % VALS.length; flip(pills, function () { box.style.justifyContent = VALS[i]; }); lbl.textContent = VALS[i]; }
+    Deck.onSlide('s-cover', { enter: function () { clearInterval(t); t = setInterval(tick, 1900); }, leave: function () { clearInterval(t); } });
+  })();
+
+  /* ======================= 05 problem: three cards ======================= */
+  (function () {
+    var f = $('pr-frame');
+    var CSS = 'body{padding:24px}.menu{padding:10px;outline:3px dashed #ff6a45;outline-offset:-3px;background:#fffdf5}.card{width:280px;padding:14px 16px;border:3px solid #131a33;border-radius:12px;background:#fff7d6}.card h3{margin:0 0 4px;font:800 22px/1.15 system-ui}.card p{margin:0;font-size:16px}.card .p{font:700 16px monospace;color:#c93a17;margin-bottom:6px}';
+    var OPT = { a: '', b: '.card{display:inline-block}', c: '.card{display:inline-block;width:33.33%}', d: '.menu{display:flex}' };
+    var VERD = {
+      a: '<b>3 rows.</b> Each card is a block box, and a block box takes its own row (H/07).',
+      b: '<b>1 row, but uneven.</b> Inline-blocks sit on a line of text: each card is as tall as its own text, and they line up by their last line, not by their tops.',
+      c: '<b>2 rows.</b> 3 × 33.33% is already the full width, and the spaces between the tags in the HTML are real text. The third card no longer fits.',
+      d: '<b>1 row, equal heights.</b> One line on the parent, and the cards did not change at all. That line is today\'s topic.'
+    };
+    var BODY = '<div class="menu"><article class="card"><h3>Soup of the day</h3><p class="p">€7</p><p>Ask the waiter.</p></article> <article class="card"><h3>Coq au vin</h3><p class="p">€18</p><p>Chicken braised in red wine, with mushrooms, lardons and a slice of country bread.</p></article> <article class="card"><h3>Crème brûlée</h3><p class="p">€6</p><p>Vanilla custard under burnt sugar.</p></article></div>';
+    function render(v) {
+      draw(f, CSS + OPT[v], BODY, function (doc) {
+        var rs = arr(doc.querySelectorAll('.card')).map(function (c) { return c.getBoundingClientRect(); });
+        var rows = rs.reduce(function (n, r, i) { return n + (i && r.left <= rs[i - 1].left + 1 ? 1 : 0); }, 1);
+        var hs = rs.map(function (r) { return Math.round(r.height); });
+        var same = hs.every(function (h) { return h === hs[0]; });
+        $('pr-rows').textContent = rows; $('pr-rows').className = rows === 1 ? 'is-good' : 'is-bad';
+        $('pr-h').textContent = hs.join(' · ');
+        $('pr-same').textContent = same ? 'yes' : 'no'; $('pr-same').className = same ? 'is-good' : 'is-bad';
+        $('pr-verdict').className = 'verdict-box ' + (rows === 1 && same ? 'is-good' : 'is-bad');
+        $('pr-verdict').innerHTML = VERD[v];
+      });
+    }
+    sw('pr-sw', render); render('a');
+  })();
+
+  /* ======================= 06 container and items ======================= */
+  (function () {
+    var f = $('it-frame'), bar = '0', ul = '0';
+    var CSS = 'body{padding:30px 26px}.bar{background:#fff7d6;border:3px solid #131a33;border-radius:12px;padding:12px 16px}.bar a{color:#131a33;font-weight:700;text-decoration:none}.logo{font:900 26px system-ui}.links{list-style:none;margin:0;padding:0}.links a{font-size:18px}.book{background:#ff6a45;border:3px solid #131a33;border-radius:10px;padding:8px 14px}';
+    function render() {
+      var c = CSS;
+      if (bar === '1') c += '.bar{display:flex;outline:3px dashed #ff6a45;outline-offset:7px}.bar>*{outline:3px solid #2e44ff;outline-offset:2px}';
+      if (ul === '1') c += '.links{display:flex}.links>li{outline:2px solid #9b86ff;outline-offset:1px}';
+      draw(f, c, '<nav class="bar"><a class="logo" href="#">Le Bistro</a><ul class="links"><li><a href="#">Menu</a></li><li><a href="#">Reserve</a></li><li><a href="#">About</a></li></ul><a class="book" href="#">Book a table</a></nav>', function (doc, win) {
+        var b = doc.querySelector('.bar');
+        $('it-n').textContent = win.getComputedStyle(b).display === 'flex' ? b.children.length : '0';
+        var rows = new Set(arr(doc.querySelectorAll('.links li')).map(function (l) { return Math.round(l.getBoundingClientRect().top); })).size;
+        $('it-rows').textContent = rows; $('it-rows').className = rows === 1 ? 'is-good' : '';
+        $('it-disp').textContent = win.getComputedStyle(doc.querySelector('.logo')).display;
+      });
+    }
+    sw('it-bar', function (v) { bar = v; render(); });
+    sw('it-ul', function (v) { ul = v; render(); });
+    render();
+  })();
+
+  /* ======================= 07 two axes ======================= */
+  (function () {
+    var tray = $('ax-tray'), plates = arr(tray.children), dir = 'row', jc = 'flex-start';
+    var ROT = { 'row': [0, 90], 'row-reverse': [180, 90], 'column': [90, 0], 'column-reverse': [270, 0] };
+    function apply() {
+      flip(plates, function () { tray.style.flexDirection = dir; tray.style.justifyContent = jc; });
+      $('ax-main').style.transform = 'rotate(' + ROT[dir][0] + 'deg)';
+      $('ax-cross').style.transform = 'rotate(' + ROT[dir][1] + 'deg)';
+      var pos = plates.map(function (p) { return { n: p.textContent, x: p.offsetLeft, y: p.offsetTop }; });
+      var horiz = Math.abs(pos[0].y - pos[1].y) < 1;
+      var fwd = horiz ? pos[1].x > pos[0].x : pos[1].y > pos[0].y;
+      $('ax-m').textContent = horiz ? (fwd ? 'horizontal →' : 'horizontal ←') : (fwd ? 'vertical ↓' : 'vertical ↑');
+      $('ax-o').textContent = pos.slice().sort(function (a, b) { return horiz ? a.x - b.x : a.y - b.y; }).map(function (p) { return p.n; }).join(' ');
+      $('ax-v').innerHTML = horiz
+        ? '<b>justify-content</b> moves the plates left and right. <b>align-items</b> would move them up and down.'
+        : '<b>justify-content</b> now moves the plates up and down. The axes swapped jobs, the property names did not.';
+    }
+    sw('ax-dir', function (v) { dir = v; apply(); });
+    sw('ax-jc', function (v) { jc = v; apply(); });
+    apply();
+  })();
+
+  /* ======================= 08 justify-content ======================= */
+  (function () {
+    var tray = $('jc-tray'), plates = arr(tray.querySelectorAll('.plate')), ms = marksFor($('jc-marks'), 4);
+    var V = {
+      'flex-start': 'All the leftover space goes <b>after</b> the plates. This is where flex starts: the default <code>normal</code> acts like <code>flex-start</code>.',
+      'center': 'The leftover is split in two: <b>half before, half after</b>. The plates stay together.',
+      'flex-end': 'All the leftover space goes <b>before</b> the plates.',
+      'space-between': '<b>Nothing at the edges</b>, equal spaces between the plates.',
+      'space-around': 'Each plate gets equal space on <b>both its sides</b>, so an edge gets half of what sits between two plates.',
+      'space-evenly': '<b>Equal spaces everywhere</b>, edges included.'
+    };
+    function apply(v) {
+      flip(plates, function () { tray.style.justifyContent = v; });
+      var W = tray.clientWidth, x = plates.map(function (p) { return [p.offsetLeft, p.offsetLeft + p.offsetWidth]; });
+      var g = [[0, x[0][0]], [x[0][1], x[1][0]], [x[1][1], x[2][0]], [x[2][1], W]];
+      g.forEach(function (s, i) { setMark(ms[i], s[0], s[1] - s[0]); });
+      $('jc-a').textContent = Math.round(g[0][1] - g[0][0]) + 'px';
+      $('jc-b').textContent = Math.round(g[1][1] - g[1][0]) + 'px';
+      $('jc-c').textContent = Math.round(g[3][1] - g[3][0]) + 'px';
+      $('jc-v').innerHTML = V[v] + ' Leftover: <b>' + Math.round(W - plates.length * plates[0].offsetWidth) + 'px</b>.';
+    }
+    sw('jc-sw', apply); apply('flex-start');
+  })();
+
+  /* ======================= 09 align-items ======================= */
+  (function () {
+    var tray = $('ai-tray'), cards = arr(tray.querySelectorAll('.ai-card')), line = $('ai-line');
+    var V = {
+      'stretch': '<b>stretch</b> is the default: every card is as tall as the row, because none of them has a height. That is why the cards on slide 5 matched.',
+      'flex-start': 'The cards sit at the <b>top</b> and keep their own height.',
+      'center': 'The cards are centred <b>top to bottom</b>.',
+      'flex-end': 'The cards sit at the <b>bottom</b>.',
+      'baseline': 'The first lines of text share <b>one baseline</b> (the dashed line), whatever their font size.'
+    };
+    function apply(v) {
+      flip(cards, function () { tray.style.alignItems = v; });
+      var hs = cards.map(function (c) { return c.offsetHeight; }), ts = cards.map(function (c) { return c.offsetTop; });
+      var k = tray.offsetWidth / (tray.getBoundingClientRect().width || 1);
+      var bl = cards.map(function (c) { return Math.round(c.offsetTop + (c.querySelector('.bl').getBoundingClientRect().top - c.getBoundingClientRect().top) * k); });
+      var sameBl = bl.every(function (b) { return Math.abs(b - bl[0]) < 1; });
+      $('ai-h').textContent = hs.join(' · ');
+      $('ai-t').textContent = ts.join(' · ');
+      $('ai-b').textContent = bl.join(' · ') + (sameBl ? '  (one line)' : '');
+      $('ai-b').className = sameBl ? 'is-good' : '';
+      line.style.top = bl[0] + 'px'; line.classList.toggle('is-on', v === 'baseline');
+      $('ai-v').innerHTML = V[v];
+    }
+    sw('ai-sw', apply); apply('stretch');
+  })();
+
+  /* ======================= 10 gap ======================= */
+  (function () {
+    var tray = $('gp-tray'), chips = arr(tray.querySelectorAll('.chip-x')), ms = marksFor($('gp-marks'), 4);
+    var V = {
+      m: '<b>24px stuck at the edge.</b> The last chip keeps its margin, so the row no longer lines up with the edge.',
+      mf: '<b>Fixed, with a second rule.</b> Fine on one line. When items wrap onto several lines, the last chip of every other line still has its margin.',
+      g: '<b>One rule, clean edges.</b> <code>gap</code> only adds space between items, and between lines when they wrap.'
+    };
+    function apply(v) {
+      flip(chips, function () {
+        chips.forEach(function (c, i) { c.style.marginRight = (v === 'm' || (v === 'mf' && i < chips.length - 1)) ? '24px' : '0px'; });
+        tray.style.gap = v === 'g' ? '24px' : '0px';
+      });
+      var W = tray.clientWidth, last = chips[chips.length - 1];
+      for (var i = 0; i < 3; i++) { var a = chips[i].offsetLeft + chips[i].offsetWidth; setMark(ms[i], a, chips[i + 1].offsetLeft - a); }
+      var endL = last.offsetLeft + last.offsetWidth, after = W - endL;
+      setMark(ms[3], endL, after, true);
+      $('gp-a').textContent = (chips[1].offsetLeft - chips[0].offsetLeft - chips[0].offsetWidth) + 'px';
+      $('gp-b').textContent = after + 'px'; $('gp-b').className = after ? 'is-bad' : 'is-good';
+      $('gp-c').textContent = v === 'mf' ? '2' : '1';
+      $('gp-v').className = 'verdict-box ' + (v === 'g' ? 'is-good' : v === 'm' ? 'is-bad' : '');
+      $('gp-v').innerHTML = V[v];
+    }
+    sw('gp-sw', apply); apply('m');
+  })();
+
+  /* ======================= 12 plate it ======================= */
+  (function () {
+    var ROUNDS = [
+      { name: 'Centre stage', dir: 'row', jc: 'center', ai: 'center' },
+      { name: 'Lined up on the counter', dir: 'row', jc: 'space-between', ai: 'flex-end' },
+      { name: 'The trap', dir: 'column', jc: 'center', ai: 'flex-end' },
+      { name: 'A tall, even column', dir: 'column', jc: 'space-evenly', ai: 'center' }
+    ];
+    var r = 0, solved = {}, ghost = $('pg-ghost'), live = $('pg-live'), gp = arr(ghost.children), lp = arr(live.children);
+    function setGhost() {
+      var R = ROUNDS[r];
+      ghost.style.flexDirection = R.dir; ghost.style.justifyContent = R.jc; ghost.style.alignItems = R.ai;
+      $('pg-round').textContent = (r + 1) + ' / ' + ROUNDS.length; $('pg-name').textContent = R.name;
+    }
+    function apply() {
+      var s = { dir: cur('pg-dir'), jc: cur('pg-jc'), ai: cur('pg-ai') };
+      flip(lp, function () { live.style.flexDirection = s.dir; live.style.justifyContent = s.jc; live.style.alignItems = s.ai; });
+      $('pg-css').innerHTML = '<i>.tray</i> {\n  display: flex;\n  flex-direction: <b>' + s.dir + '</b>;\n  justify-content: <b>' + s.jc + '</b>;\n  align-items: <b>' + s.ai + '</b>;\n}';
+      var on = 0;
+      lp.forEach(function (p, i) {
+        var ok = Math.abs(p.offsetLeft - gp[i].offsetLeft) <= 1 && Math.abs(p.offsetTop - gp[i].offsetTop) <= 1;
+        p.classList.toggle('is-on', ok); if (ok) on++;
+      });
+      var done = on === lp.length;
+      $('pg-score').innerHTML = done ? '<b style="color:var(--good)">Plated! 3 / 3</b>' : on + ' / 3 on target';
+      if (done && !solved[r]) { solved[r] = true; Deck.chime(true); }
+    }
+    function reset() { setSw('pg-dir', 'row'); setSw('pg-jc', 'flex-start'); setSw('pg-ai', 'flex-start'); }
+    ['pg-dir', 'pg-jc', 'pg-ai'].forEach(function (id) { sw(id, apply); });
+    $('pg-next').addEventListener('click', function () { r = (r + 1) % ROUNDS.length; reset(); setGhost(); apply(); });
+    $('pg-show').addEventListener('click', function () { var R = ROUNDS[r]; setSw('pg-dir', R.dir); setSw('pg-jc', R.jc); setSw('pg-ai', R.ai); apply(); });
+    setGhost(); apply();
+  })();
+
+  /* ======================= 14 flex-wrap ======================= */
+  (function () {
+    var f = $('wr-frame'), wrap = 'nowrap';
+    var DISHES = ['Soup', 'Coq au vin', 'Salade', 'Steak', 'Fondue', 'Tarte'];
+    var BODY = '<div class="menu">' + DISHES.map(function (d, i) { return '<article class="card"><h3>' + d + '</h3><p>€' + (7 + i * 3) + '</p></article>'; }).join('') + '</div>';
+    function css() { return 'body{padding:18px 10px}.menu{display:flex;gap:16px;flex-wrap:' + wrap + ';outline:3px dashed #ff6a45;outline-offset:4px}.card{width:260px;padding:14px 16px;border:3px solid #131a33;border-radius:12px;background:#fff7d6}.card h3{margin:0 0 4px;font:800 26px/1.15 system-ui}.card p{margin:0;font:700 16px monospace;color:#c93a17}'; }
+    function measure() {
+      var doc = f.contentDocument; if (!doc || !doc.querySelector('.card')) return;
+      var cards = arr(doc.querySelectorAll('.card')), m = doc.querySelector('.menu');
+      var ws = cards.map(function (c) { return Math.round(c.getBoundingClientRect().width); });
+      var lines = new Set(cards.map(function (c) { return Math.round(c.getBoundingClientRect().top); })).size;
+      var over = Math.max(0, Math.round(m.scrollWidth - m.clientWidth));
+      var same = ws.every(function (w) { return w === ws[0]; });
+      $('wr-cw').textContent = same ? ws[0] + 'px' : Math.min.apply(null, ws) + '–' + Math.max.apply(null, ws) + 'px';
+      $('wr-cw').className = ws[0] === 260 ? 'is-good' : 'is-bad';
+      $('wr-lines').textContent = lines;
+      $('wr-over').textContent = over + 'px'; $('wr-over').className = over ? 'is-bad' : 'is-good';
+      var v = $('wr-v');
+      if (wrap === 'wrap') { v.className = 'verdict-box is-good'; v.innerHTML = '<b>Cards keep their 260px</b> and move to a new line when the line is full. The gap spaces the lines too.'; }
+      else if (over) { v.className = 'verdict-box is-bad'; v.innerHTML = '<b>Squeezed, then stuck out by ' + over + 'px.</b> Items shrink by default (<code>flex-shrink: 1</code>), but never below their longest word.'; }
+      else { v.className = 'verdict-box is-bad'; v.innerHTML = '<b>Squeezed to ' + ws[0] + 'px.</b> One line is all flex has by default, so the items shrink to fit it: <code>flex-shrink: 1</code>.'; }
+    }
+    function setW() { f.style.width = $('wr-w').value + 'px'; $('wr-w-o').textContent = $('wr-w').value + 'px'; }
+    $('wr-w').addEventListener('input', function () { setW(); measure(); });
+    sw('wr-sw', function (v) { wrap = v; draw(f, css(), BODY, measure); });
+    setW(); draw(f, css(), BODY, measure);
+  })();
+
+  /* ======================= 16 flex-grow ======================= */
+  (function () {
+    var row = $('gw-row'), items = [$('gw-ia'), $('gw-ib'), $('gw-ic')], N = ['A', 'B', 'C'];
+    function apply() {
+      var v = ['a', 'b', 'c'].map(function (k) { return { basis: +$('gw-' + k).value, grow: +cur('gw-g' + k) }; });
+      v.forEach(function (o, i) { $('gw-' + 'abc'[i] + '-o').textContent = o.basis + 'px'; items[i].style.flex = o.grow + ' 1 ' + o.basis + 'px'; });
+      var W = row.clientWidth, sum = v.reduce(function (s, o) { return s + o.basis; }, 0), free = W - sum, tg = v.reduce(function (s, o) { return s + o.grow; }, 0);
+      var ws = items.map(lw);
+      items.forEach(function (it, i) { it.innerHTML = '<b>' + N[i] + '</b>' + n1(ws[i]) + 'px'; });
+      var out = '<span>Bases ' + sum + 'px · free space ' + W + ' − ' + sum + ' = <b style="color:var(--ink)">' + free + 'px</b> · grow total ' + tg + '</span>';
+      if (!tg) out += '<span>Nobody grows, so the ' + free + 'px stay empty at the end.</span>';
+      else v.forEach(function (o, i) { out += '<span>' + N[i] + ': ' + o.basis + ' + ' + free + ' × ' + o.grow + '/' + tg + ' = ' + n1(o.basis + free * o.grow / tg) + ' → browser: <b>' + n1(ws[i]) + 'px</b></span>'; });
+      $('gw-calc').innerHTML = out;
+    }
+    ['a', 'b', 'c'].forEach(function (k) { $('gw-' + k).addEventListener('input', apply); sw('gw-g' + k, apply); });
+    apply();
+  })();
+
+  /* ======================= 17 flex-shrink ======================= */
+  (function () {
+    var row = $('sh-row'), A = $('sh-ia'), B = $('sh-ib');
+    function apply() {
+      var W = +$('sh-w').value, sa = cur('sh-sa');
+      $('sh-w-o').textContent = W + 'px'; row.style.width = W + 'px';
+      A.style.flex = '0 ' + sa + ' 500px'; B.style.flex = '0 1 300px';
+      var wa = lw(A), wb = lw(B);
+      A.innerHTML = '<b>A</b>' + n1(wa) + 'px'; B.innerHTML = '<b>B</b>' + n1(wb) + 'px';
+      wa = lw(A); wb = lw(B);
+      var miss = Math.max(0, 800 - W), over = row.scrollWidth - row.clientWidth;
+      $('sh-miss').textContent = miss + 'px';
+      $('sh-la').textContent = n1(500 - wa) + 'px'; $('sh-lb').textContent = n1(300 - wb) + 'px';
+      var v = $('sh-v');
+      if (!miss) { v.className = 'verdict-box is-good'; v.innerHTML = '<b>Nothing is missing.</b> The 800px of bases fit, so nobody shrinks (and nobody grows: <code>flex-grow</code> is 0).'; }
+      else if (sa === '1') { v.className = 'verdict-box'; v.innerHTML = '<b>Weighted by size.</b> A starts at 500 and B at 300, so A gives up 5/8 of the missing space and B 3/8.'; }
+      else { v.className = 'verdict-box is-bad'; v.innerHTML = '<b>A never shrinks</b>, so B pays alone' + (over > 0 ? ', and once B reaches its own content the row sticks out by ' + over + 'px.' : '.'); }
+    }
+    $('sh-w').addEventListener('input', apply); sw('sh-sa', apply); apply();
+    var lr = $('sh-long');
+    function measureLong() {
+      var out = lr.scrollWidth - lr.clientWidth;
+      $('sh-out').textContent = Math.max(0, out) + 'px'; $('sh-out').className = out > 0 ? 'is-bad' : 'is-good';
+      $('sh-tw').textContent = lr.querySelector('.t').offsetWidth + 'px';
+    }
+    sw('sh-fix', function (v) { lr.classList.toggle('is-fixed', v === '1'); measureLong(); });
+    measureLong();
+    /* fonts can arrive late and change text widths: measure again */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { apply(); measureLong(); });
+  })();
+
+  /* ======================= 18 flex shorthand ======================= */
+  (function () {
+    var row = $('fx-row'), items = arr(row.children);
+    var V = {
+      '1': '<b>Equal thirds</b>, although the names differ in length: the base is 0, so the whole row is shared.',
+      'auto': '<b>Content first</b>: each box starts at its text width, then the leftover is shared equally.',
+      'none': '<b>Content only.</b> Nothing grows, so the leftover stays empty at the end.',
+      'initial': '<b>The default.</b> Same as none while there is room; it would shrink if the row got narrow.'
+    };
+    function apply(v) {
+      items.forEach(function (it) { it.style.flex = v; });
+      items.forEach(function (it) { it.querySelector('span').textContent = n1(lw(it)) + 'px'; });
+      arr($('fx-table').querySelectorAll('[data-r]')).forEach(function (c) { c.classList.toggle('is-row-on', c.dataset.r === v); });
+      $('fx-v').innerHTML = V[v];
+    }
+    sw('fx-sw', apply); apply('1');
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { apply(cur('fx-sw')); });
+  })();
+
+  /* ======================= 19 align-self ======================= */
+  (function () {
+    var tray = $('as-tray'), its = arr(tray.children), CYCLE = ['auto', 'flex-start', 'center', 'flex-end', 'stretch'];
+    function label() { its.forEach(function (it) { it.querySelector('span').innerHTML = (it.dataset.as || 'auto') + '<br>top ' + it.offsetTop + ' · ' + it.offsetHeight + ' tall'; }); }
+    function turn(it) {
+      var next = CYCLE[(CYCLE.indexOf(it.dataset.as || 'auto') + 1) % CYCLE.length];
+      flip(its, function () { it.dataset.as = next; it.style.alignSelf = next; });
+      label();
+    }
+    its.forEach(function (it) {
+      it.addEventListener('click', function () { turn(it); });
+      it.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(it); } });
+    });
+    label();
+    var bk = $('as-bk');
+    function ml(v) { bk.style.marginLeft = v === '1' ? 'auto' : '0px'; $('as-mlv').textContent = 'computed margin-left: ' + getComputedStyle(bk).marginLeft; }
+    sw('as-ml', ml); ml('0');
+  })();
+
+  /* ======================= 20 predict the pixels ======================= */
+  (function () {
+    var Q = [
+      { css: '.row{display:flex;width:600px}.a{flex:1 1 100px}.b{flex:1 1 200px}', pick: 'b', why: 'Bases 300, free space 300, shared 1 : 1: +150 each. 200 + 150 = 350.' },
+      { css: '.row{display:flex;width:600px}.a{flex:0 1 500px}.b{flex:0 1 300px}', pick: 'a', why: '200px are missing, taken by base size 500 : 300. A gives up 125: 500 − 125 = 375.' },
+      { css: '.row{display:flex;width:600px;gap:30px}.a{flex:1}.b{flex:2}', pick: 'b', why: 'The gap comes off first: 570px, bases 0, shared 1 : 2. 570 × 2 / 3 = 380.' }
+    ];
+    var f = $('pd-frame'), truth = [];
+    var css = Q.map(function (q, i) { return q.css.replace(/(^|\})\.(row|a|b)\{/g, '$1.q' + i + ' .$2{'); }).join('') + '.a,.b{height:20px}';
+    var body = Q.map(function (q, i) { return '<div class="q' + i + '"><div class="row"><div class="a"></div><div class="b"></div></div></div>'; }).join('');
+    draw(f, css, body, function (doc) { Q.forEach(function (q, i) { truth[i] = Math.round(doc.querySelector('.q' + i + ' .' + q.pick).getBoundingClientRect().width * 100) / 100; }); });
+    var rows = arr(document.querySelectorAll('#s-pred .pred__row'));
+    function check(i, reveal) {
+      var row = rows[i], inp = row.querySelector('input'), out = row.querySelector('.pred__out'), t = truth[i];
+      if (t === undefined) { out.textContent = 'The checker is still loading.'; return; }
+      var val = parseFloat(inp.value);
+      if (reveal && isNaN(val)) { out.innerHTML = 'Browser: <b>' + t + 'px</b>. ' + Q[i].why; return; }
+      if (isNaN(val)) { out.textContent = 'Type a number first.'; return; }
+      var ok = Math.abs(val - t) <= 1;
+      out.innerHTML = (ok ? '<b class="ok">✓ Right.</b> ' : '<b class="no">✗ Not quite.</b> ') + 'Browser: <b>' + t + 'px</b>. ' + Q[i].why;
+    }
+    rows.forEach(function (row, i) {
+      row.querySelector('button').addEventListener('click', function () { check(i); });
+      row.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(i); });
+    });
+    $('pd-all').addEventListener('click', function () { rows.forEach(function (r, i) { check(i, true); }); });
+    $('pd-reset').addEventListener('click', function () { rows.forEach(function (r) { r.querySelector('input').value = ''; r.querySelector('.pred__out').textContent = ''; }); });
+  })();
+
+  /* ======================= 21 five layouts ======================= */
+  (function () {
+    var PAGES = {
+      nav: { css: 'body{background:#fffdf5}.bar{padding:12px 16px;background:#fff7d6;border:3px solid #131a33;border-radius:12px}.bar a{color:#131a33;text-decoration:none;font-weight:700}.logo{font:900 24px system-ui}.book{background:#ff6a45;border:3px solid #131a33;border-radius:10px;padding:8px 14px}p{color:#59637f}', body: '<header class="bar"><a class="logo" href="#">Le Bistro</a><nav class="links"><a href="#">Menu</a><a href="#">Reserve</a><a href="#">About</a></nav><a class="book" href="#">Book a table</a></header><p>Drag the window: the button stays at the end.</p>' },
+      center: { css: 'body{padding:0}.hero{background:#dcf1e3}.box{background:#fff;border:3px solid #131a33;border-radius:16px;padding:22px 30px;text-align:center}.box h1{margin:0;font:900 44px system-ui}.box p{margin:6px 0 0}', body: '<section class="hero"><div class="box"><h1>Bonjour.</h1><p>Tables from 18:00</p></div></section>' },
+      cards: { css: 'body{background:#fffdf5}.card{background:#fff7d6;border:3px solid #131a33;border-radius:12px;padding:12px 14px;font-weight:800;font-size:20px}.card small{display:block;font:700 14px monospace;color:#c93a17}', body: '<div class="cards">' + ['Soup', 'Coq au vin', 'Ratatouille', 'Tarte Tatin', 'Mint tea'].map(function (d, i) { return '<div class="card">' + d + '<small>€' + (6 + i * 3) + '</small></div>'; }).join('') + '</div>' },
+      side: { css: 'body{background:#fffdf5}aside,main{border:3px solid #131a33;border-radius:12px;padding:12px 14px}aside{background:#e9e4ff}main{background:#fff7d6}aside p,main p{margin:0 0 8px}', body: '<div class="page"><aside><b>Categories</b><p>Starters</p><p>Mains</p><p>Desserts</p></aside><main><b>Mains</b><p>Coq au vin, braised in red wine. Ratatouille from the garden. Steak frites with a pepper sauce.</p><p>Online: lebistrotbilisi.ge/menu/mains/today</p></main></div>' },
+      foot: { css: 'body{padding:0}header,footer{background:#131a33;color:#fff;padding:14px 18px;font-weight:700}main{padding:18px;background:#fffdf5}main p{margin:0}', body: '<header>Le Bistro</header><main><p>A short page with only one paragraph.</p></main><footer>© Le Bistro · Tbilisi</footer>' }
+    };
+    var frames = {};
+    arr(document.querySelectorAll('#s-layouts [data-frame]')).forEach(function (fr) { var k = fr.dataset.frame; frames[k] = fr; draw(fr, PAGES[k].css + LT[k], PAGES[k].body); });
+    var btns = arr($('lt-tabs').querySelectorAll('button')), panes = arr(document.querySelectorAll('#s-layouts .lt__pane'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        panes.forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === b.dataset.p); });
+      });
+    });
+    function setW() { var w = $('lt-w').value; $('lt-w-o').textContent = w + 'px'; Object.keys(frames).forEach(function (k) { frames[k].style.width = w + 'px'; }); }
+    $('lt-w').addEventListener('input', setW); setW();
+  })();
+})();
+</script>
+</body>
+</html>

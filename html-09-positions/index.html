@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Positions &amp; Containing Block · H/09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,300..800;1,300..800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="_shared/deck.css">
+<style>
+/* The Night Chart: positioning. A sea chart at night: navy water, contour lines, buoy-orange pins,
+   sea-cyan leader lines, framed cards with corner ticks. Every element is placed by coordinates. */
+:root {
+  --bg: #0f1d2e;
+  --surface: #16283f;
+  --surface-2: #1e3653;
+  --ink: #eef3f8;
+  --ink-2: rgba(238, 243, 248, .76);
+  --ink-3: rgba(238, 243, 248, .54);
+  --accent: #ff8a3d;
+  --accent-ink: #0f1d2e;
+  --accent-on-dark: #ff8a3d;
+  --sea: #5fd0e6;
+  --sand: #f2d38b;
+  --rose: #ff9db0;
+  --good: #5fe0a5;
+  --bad: #ff6b6b;
+  --warn: #ffc857;
+  --letterbox: #070f19;
+  --line: rgba(238, 243, 248, .16);
+
+  --f-display: "Instrument Serif", Georgia, serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "DM Mono", ui-monospace, Consolas, monospace;
+
+  --card-r: 3px;
+  --tag-r: 3px;
+  --code-r: 4px;
+  --btn-r: 3px;
+  --shadow-1: 0 0 0 1px rgba(238, 243, 248, .14), 0 22px 50px -26px rgba(0, 0, 0, .7);
+  --shadow-2: 0 0 0 1px rgba(238, 243, 248, .18), 0 34px 70px -30px rgba(0, 0, 0, .8);
+  --hairline: inset 0 0 0 1px rgba(238, 243, 248, .14);
+
+  --code-bg: #0a1522;
+  --code-fg: #e6eef7;
+  --code-dim: #6f86a0;
+  --tok-keyword: #ff8a3d;
+  --tok-string: #f2d38b;
+  --tok-fn: #5fd0e6;
+  --tok-tag: #5fd0e6;
+  --tok-attr: #ffb27a;
+  --tok-num: #f2d38b;
+  --tok-punct: #7e93ab;
+  --tok-class: #f2d38b;
+  --accent-code: #ff8a3d;
+  --tick: var(--accent);
+}
+
+/* ---------- type ---------- */
+.display, .h1, .h2, .h3 { font-family: var(--f-display); font-weight: 400; }
+.display { letter-spacing: -.02em; line-height: .86; }
+.h1 { font-size: 104px; line-height: .95; letter-spacing: -.02em; }
+.h2 { font-size: 74px; line-height: 1; letter-spacing: -.015em; }
+.h3 { font-size: 44px; letter-spacing: -.01em; }
+.display em, .h1 em, .h2 em { font-style: italic; color: var(--accent); }
+.h1 code, .h2 code { background: none; padding: 0; font-size: .7em; color: var(--sea); letter-spacing: -.02em; }
+.eyebrow { color: var(--ink-2); }
+.eyebrow b { color: var(--accent); }
+.eyebrow b::before { content: "◉ "; font-size: .8em; }
+code { background: rgba(95, 208, 230, .1); color: #d9f4fa; border-radius: 3px; }
+.pn { font: 500 15px/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; }
+.lead { color: var(--ink-2); }
+.muted { color: var(--ink-2); }
+
+.slide.chart {
+  background-color: var(--bg);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640' fill='none' stroke='%235fd0e6' stroke-opacity='.075' stroke-width='1.5'><path d='M320 80c100 0 185 66 200 165s-44 205-165 222-232-44-249-152 114-235 214-235z'/><path d='M320 140c70 0 130 48 142 116s-32 150-116 162-168-32-180-108 84-170 154-170z'/><path d='M320 200c42 0 80 30 88 70s-20 92-70 100-102-20-110-66 50-104 92-104z'/><path d='M322 250c20 0 37 14 40 32s-9 41-32 44-46-9-50-29 22-47 42-47z'/><path d='M-20 560c130-44 236 32 356 0s214-76 344-32'/><path d='M-20 604c130-44 236 32 356 0s214-76 344-32'/><path d='M-20 20c110 36 220-20 330 10s210 60 350 10'/></svg>"),
+    linear-gradient(rgba(238, 243, 248, .03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 243, 248, .03) 1px, transparent 1px);
+  background-size: 640px 640px, 160px 160px, 160px 160px;
+}
+.slide[data-tone="dark"] { --slide-bg: #070f19; --bg: #070f19; }
+
+/* framed surfaces with corner ticks (the signature) */
+.card, .tier, .qa-item, .method > div, .legend {
+  background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 18px 2px, linear-gradient(var(--tick), var(--tick)) 0 0 / 2px 18px,
+    linear-gradient(var(--tick), var(--tick)) 100% 0 / 18px 2px, linear-gradient(var(--tick), var(--tick)) 100% 0 / 2px 18px,
+    linear-gradient(var(--tick), var(--tick)) 0 100% / 18px 2px, linear-gradient(var(--tick), var(--tick)) 0 100% / 2px 18px,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 18px 2px, linear-gradient(var(--tick), var(--tick)) 100% 100% / 2px 18px,
+    var(--surface);
+  background-repeat: no-repeat;
+  box-shadow: var(--shadow-1);
+  border-radius: 0;
+}
+.card .h3, .card .h4 { font: 600 27px/1.25 var(--f-body); letter-spacing: -.01em; }
+.card__k { color: var(--accent); }
+.callout { background: rgba(95, 208, 230, .08); box-shadow: inset 0 0 0 1px rgba(95, 208, 230, .3); border-radius: 0; }
+.callout > svg { color: var(--sea); }
+.callout.is-warn { background: rgba(255, 200, 87, .08); box-shadow: inset 0 0 0 1px rgba(255, 200, 87, .35); }
+.callout.is-warn > svg { color: var(--warn); }
+.code { box-shadow: 0 0 0 1px rgba(95, 208, 230, .25), 0 26px 60px -30px rgba(0, 0, 0, .8); }
+
+/* ---------- cover: a chart with a real absolute pin ---------- */
+.s-cover { flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+.cover-copy { display: flex; flex-direction: column; gap: 32px; max-width: 980px; }
+.cover-copy .display { font-size: 190px; }
+.cover-meta { display: grid; grid-template-columns: repeat(2, max-content); gap: 22px 80px; margin: 6px 0 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 500 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cover-meta dd { margin: 0; font-size: 26px; font-weight: 500; }
+.map-wrap { flex: none; display: flex; flex-direction: column; gap: 14px; }
+.map-tag { font: 500 18px/1 var(--f-mono); color: var(--sea); letter-spacing: .04em; }
+.map-tag b { color: var(--ink); font-weight: 500; }
+.map { position: relative; width: 620px; height: 500px; border: 2px solid rgba(238, 243, 248, .55); background:
+  radial-gradient(circle at 30% 60%, rgba(95, 208, 230, .12), transparent 55%),
+  repeating-radial-gradient(circle at 30% 60%, transparent 0 26px, rgba(95, 208, 230, .12) 26px 27px); }
+.map::before { content: "containing block"; position: absolute; left: 12px; bottom: 10px; font: 500 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.pin { position: absolute; white-space: nowrap; padding: 14px 16px; background: var(--accent); color: var(--accent-ink); font: 500 18px/1.25 var(--f-mono); box-shadow: 0 0 0 4px rgba(255, 138, 61, .25), 0 18px 40px -12px rgba(0, 0, 0, .7); }
+.pin b { display: block; font: italic 400 30px/1 var(--f-display); margin-bottom: 4px; }
+.lead-line { position: absolute; border: 0 dashed var(--sea); pointer-events: none; transition: opacity .3s ease; }
+.lead-line.h { height: 0; border-top-width: 2px; }
+.lead-line.v { width: 0; border-left-width: 2px; }
+.lead-line span { position: absolute; font: 500 14px/1 var(--f-mono); color: var(--sea); background: var(--bg); padding: 4px 6px; white-space: nowrap; }
+.lead-line.h span { top: -12px; left: 50%; transform: translateX(-50%); }
+.lead-line.v span { left: 8px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- route ---------- */
+.route { position: relative; margin-top: 64px; }
+.route__track { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); position: relative; }
+.route__track::before { content: ""; position: absolute; left: 5%; right: 5%; top: 55px; border-top: 2px dashed rgba(238, 243, 248, .4); }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; padding: 0 6px; }
+.stop__t { font: 500 18px/1 var(--f-mono); color: var(--ink-3); }
+.stop__dot { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 3px rgba(238, 243, 248, .5); margin: 10px 0 2px; position: relative; z-index: 1; }
+.stop__l { font: 400 30px/1.05 var(--f-display); }
+.stop__d { font-size: 17px; line-height: 1.35; color: var(--ink-2); }
+.stop.is-key .stop__dot { background: var(--accent); box-shadow: 0 0 0 6px rgba(255, 138, 61, .22); }
+.stop.is-key .stop__l { color: var(--accent); font-style: italic; }
+.stop.is-break .stop__dot { background: var(--sand); box-shadow: none; }
+.method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.method > div { display: flex; flex-direction: column; gap: 12px; padding: 24px 28px; }
+.method p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
+.method b { color: var(--ink); }
+
+/* ---------- Q&A ---------- */
+.qa-grid { display: grid; grid-template-columns: 700px minmax(0, 1fr); gap: 96px; align-items: center; flex: 1; }
+.qa-big { font: 400 136px/.9 var(--f-display); letter-spacing: -.02em; margin: 0; }
+.qa-big em { color: var(--accent); }
+.qa-list { display: flex; flex-direction: column; gap: 20px; }
+.qa-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 18px; padding: 24px 30px; }
+.qa-item .pn { padding-top: 8px; color: var(--accent); }
+.qa-item h3 { font: 600 26px/1.3 var(--f-body); margin: 0; }
+.qa-item .reveal-box { grid-column: 2; min-height: 72px; }
+.qa-item .reveal-box p { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin: 0; padding: 4px 0; }
+.qa-item .reveal-box__cover { justify-content: start; padding-left: 0; background: var(--surface); place-items: center start; color: var(--sea); }
+
+/* ---------- labs ---------- */
+.lab { display: grid; gap: 56px; align-items: start; margin-top: 28px; }
+.lab-h { font: 500 14px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 0; margin-bottom: 14px; }
+.lab-h.mt-s { margin-top: 16px; } .lab-h.mt-m { margin-top: 32px; }
+iframe.live { display: block; width: 100%; border: 0; background: #fff; box-shadow: 0 0 0 2px rgba(238, 243, 248, .5), 0 30px 70px -30px rgba(0, 0, 0, .8); }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; }
+.readout.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.readout.cols-1 { grid-template-columns: minmax(0, 1fr); }
+.readout div { padding: 14px 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.readout dt { font: 500 12px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.readout dd { margin: 8px 0 0; font: 500 30px/1.3 var(--f-mono); color: var(--ink); white-space: nowrap; }
+.readout dd.is-bad { color: var(--bad); }
+.readout dd.is-good { color: var(--good); }
+.verdict-box { margin-top: 18px; padding: 18px 22px 18px 28px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), inset 6px 0 0 var(--sea); font-size: 23px; line-height: 1.42; color: var(--ink-2); min-height: 88px; }
+.verdict-box b { color: var(--ink); }
+.verdict-box.is-bad { box-shadow: inset 0 0 0 1px var(--line), inset 6px 0 0 var(--bad); }
+.verdict-box.is-good { box-shadow: inset 0 0 0 1px var(--line), inset 6px 0 0 var(--good); }
+.ctl { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.ctl + .ctl { margin-top: 14px; }
+.sw-label { font: 500 14px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); min-width: 170px; }
+.sw { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.sw button, .btn-s { border: 0; padding: 12px 16px; font: 500 18px/1 var(--f-mono); background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 248, .35); cursor: pointer; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.sw button:hover, .btn-s:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.sw button.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.sw.is-sea button.is-on { background: var(--sea); }
+.sw.is-col { flex-direction: column; align-items: stretch; }
+.sw.is-col button { text-align: left; }
+.btn-s { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.btn-s.is-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 248, .35); }
+.slider { display: grid; grid-template-columns: 170px minmax(0, 1fr) 90px; align-items: center; gap: 18px; padding: 6px 0; }
+.slider label { font: 500 18px/1.2 var(--f-mono); color: var(--ink-2); }
+.slider output { font: 500 22px/1 var(--f-mono); color: var(--accent); text-align: right; }
+.slider input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+.css-now { font: 500 20px/1.55 var(--f-mono); background: var(--code-bg); color: var(--code-fg); padding: 16px 22px; box-shadow: inset 0 0 0 1px rgba(95, 208, 230, .25); margin: 0; white-space: pre; }
+.css-now b { color: var(--sand); font-weight: 500; }
+.css-now i { color: var(--sea); font-style: normal; }
+
+/* ---------- five values legend ---------- */
+.legend { display: grid; grid-template-columns: 190px 280px 330px 300px minmax(0, 1fr); margin-top: 30px; padding: 6px 0; }
+.legend > div { padding: 15px 20px; font-size: 21px; line-height: 1.35; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.legend > .th { font: 500 13px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.legend > .v { font: 500 26px/1.1 var(--f-mono); color: var(--accent); }
+.legend b { color: var(--ink); font-weight: 600; }
+.legend .row-end { border-bottom: 0; }
+
+/* ---------- containing-block toggles ---------- */
+.tg { display: flex; flex-direction: column; gap: 10px; }
+.tg button { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; text-align: left; border: 0; padding: 12px 16px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 248, .3); font: 500 19px/1.2 var(--f-mono); cursor: pointer; }
+.tg button i { width: 26px; height: 26px; box-shadow: inset 0 0 0 2px rgba(238, 243, 248, .5); display: grid; place-items: center; font-style: normal; color: var(--accent-ink); }
+.tg button.is-on { box-shadow: inset 0 0 0 1px var(--accent); }
+.tg button.is-on i { background: var(--accent); box-shadow: none; }
+.tg button.is-on i::before { content: "✓"; font: 700 18px/1 var(--f-body); }
+
+/* ---------- containing-block quiz ---------- */
+.cbq { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 50px; margin-top: 24px; align-items: start; }
+.cbq-map { position: relative; padding: 46px 22px 22px; box-shadow: inset 0 0 0 2px rgba(238, 243, 248, .4); cursor: pointer; min-height: 470px; }
+.cbq-map::before, .cbq-box::before { content: attr(data-name); position: absolute; left: 12px; top: 10px; font: 500 17px/1 var(--f-mono); color: var(--ink-2); }
+.cbq-box { position: relative; padding: 46px 22px 22px; box-shadow: inset 0 0 0 2px rgba(95, 208, 230, .6); background: rgba(95, 208, 230, .05); cursor: pointer; transition: box-shadow .2s ease, background-color .2s ease; }
+.cbq-box .cbq-box { box-shadow: inset 0 0 0 2px rgba(242, 211, 139, .65); background: rgba(242, 211, 139, .06); min-height: 170px; }
+.cbq-map.is-hover, .cbq-box.is-hover { box-shadow: inset 0 0 0 3px var(--ink); }
+.cbq-map.is-pick, .cbq-box.is-pick { box-shadow: inset 0 0 0 4px var(--accent); }
+.cbq-map.is-truth, .cbq-box.is-truth { box-shadow: inset 0 0 0 4px var(--good); background: rgba(95, 224, 165, .1); }
+.cbq-tip { display: inline-block; padding: 8px 12px; background: var(--accent); color: var(--accent-ink); font: 500 16px/1 var(--f-mono); pointer-events: none; }
+.cbq .css-now { font-size: 18px; }
+.cbq-out { font-size: 22px; line-height: 1.45; color: var(--ink-2); min-height: 100px; }
+.cbq-out b.ok { color: var(--good); } .cbq-out b.no { color: var(--bad); }
+
+/* ---------- debug cases ---------- */
+.cases { display: flex; flex-direction: column; gap: 10px; }
+.case { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 14px; align-items: center; text-align: left; border: 0; padding: 14px 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 248, .3); cursor: pointer; font: 400 21px/1.3 var(--f-body); }
+.case .n { font: 400 30px/1 var(--f-display); color: var(--accent); }
+.case small { display: block; font: 500 15px/1.3 var(--f-mono); color: var(--ink-3); margin-top: 3px; }
+.case.is-on { box-shadow: inset 0 0 0 2px var(--accent); background: rgba(255, 138, 61, .08); }
+.case .m { font: 500 26px/1 var(--f-mono); text-align: center; }
+.case .m.ok { color: var(--good); } .case .m.no { color: var(--bad); }
+
+/* ---------- three scroll frames ---------- */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.trio figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.trio figcaption { font: 500 18px/1.2 var(--f-mono); color: var(--ink-2); display: flex; justify-content: space-between; }
+.trio figcaption b { color: var(--accent); font-weight: 500; }
+.hdrs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.hdr { padding: 14px 14px 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 6px; }
+.hdr .nm { font: 400 26px/1.05 var(--f-display); }
+.hdr .pos { font: 500 17px/1.2 var(--f-mono); }
+.hdr .pos.st { color: var(--sea); } .hdr .pos.fx { color: var(--accent); } .hdr .pos.no { color: var(--ink-3); }
+.hdr small { font: 500 14px/1.3 var(--f-mono); color: var(--ink-3); }
+
+/* ---------- z-index: exploded view ---------- */
+.zlab { display: grid; grid-template-columns: 560px 520px minmax(0, 1fr); gap: 40px; margin-top: 26px; align-items: start; }
+.xp { position: relative; height: 470px; perspective: 1400px; }
+.xp__stage { position: absolute; left: 50%; top: 50%; width: 300px; height: 220px; transform-style: preserve-3d; transform: translate(-50%, -50%) rotateX(0deg) rotateZ(0deg); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.xp.is-3d .xp__stage { transform: translate(-50%, -40%) rotateX(58deg) rotateZ(-38deg); }
+.xp__l { position: absolute; width: 220px; height: 140px; display: grid; place-items: center; font: 500 22px/1 var(--f-mono); color: #0f1d2e; box-shadow: 0 0 0 2px #0f1d2e; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.xp__l.a { left: 0; top: 0; background: var(--sea); }
+.xp__l.b { left: 40px; top: 40px; background: var(--sand); }
+.xp__l.c { left: 80px; top: 80px; background: var(--rose); }
+.xp__base { position: absolute; inset: -30px; border: 2px dashed rgba(238, 243, 248, .3); transform: translateZ(-1px); }
+
+/* ---------- stacking-context tree ---------- */
+.ctx { display: flex; flex-direction: column; gap: 10px; font: 500 20px/1.3 var(--f-mono); }
+.ctx__n { padding: 12px 16px; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); display: flex; justify-content: space-between; gap: 14px; transition: box-shadow .3s ease, background-color .3s ease; }
+.ctx__n.k1 { margin-left: 40px; }
+.ctx__n.k2 { margin-left: 80px; }
+.ctx__n b { color: var(--accent); font-weight: 500; }
+.ctx__n.is-top { box-shadow: inset 0 0 0 2px var(--good); }
+.ctx__n.is-ctx { background: rgba(95, 208, 230, .1); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font: 500 16px/1 var(--f-mono); padding: 9px 11px; box-shadow: inset 0 0 0 1px rgba(95, 208, 230, .45); color: #d9f4fa; }
+
+/* ---------- order quiz ---------- */
+.order__item { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: 0; }
+.order__bar .btn { background: var(--accent); color: var(--accent-ink); border-radius: 0; }
+.order__bar .btn.is-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(238, 243, 248, .35); }
+
+/* ---------- z-index arms race ---------- */
+.zbars { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+.zbar { display: grid; grid-template-columns: 210px minmax(0, 1fr) 330px; gap: 20px; align-items: center; }
+.zbar .nm { font: 400 30px/1 var(--f-display); }
+.zbar .tr { position: relative; height: 34px; background: rgba(238, 243, 248, .05); }
+.zbar .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+.zbar .tr span { position: absolute; top: 50%; transform: translateY(-50%); font: 500 18px/1 var(--f-mono); color: var(--ink); padding-left: 12px; white-space: nowrap; }
+.zbar small { font-size: 18px; line-height: 1.3; color: var(--ink-2); }
+.zbar.is-max .nm { color: var(--ink-3); font-style: italic; }
+.zbar.is-max .tr i { background: repeating-linear-gradient(135deg, rgba(238, 243, 248, .35) 0 6px, transparent 6px 12px); }
+.zscale { font: 500 14px/1 var(--f-mono); color: var(--ink-3); display: flex; justify-content: space-between; margin: 4px 350px 0 230px; }
+
+/* ---------- classwork, flips, homework ---------- */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.tier { display: flex; flex-direction: column; gap: 16px; padding: 32px 32px 34px; }
+.tier__k { display: flex; justify-content: space-between; align-items: center; font: 500 15px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.tier__k span:last-child { color: var(--ink-3); }
+.tier.base .tier__k span:first-child { color: var(--accent); }
+.tier h3 { font: 400 40px/1.02 var(--f-display); margin: 0; }
+.tier ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.tier ul code { color: #d9f4fa; }
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; --flip-h: 320px; }
+.flip__face { border-radius: 0; box-shadow: var(--shadow-1); }
+.flip__front { background:
+    linear-gradient(var(--tick), var(--tick)) 0 0 / 18px 2px no-repeat, linear-gradient(var(--tick), var(--tick)) 0 0 / 2px 18px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) 100% 100% / 18px 2px no-repeat, linear-gradient(var(--tick), var(--tick)) 100% 100% / 2px 18px no-repeat,
+    var(--surface); }
+.flip__back { --flip-back: var(--accent); --flip-back-ink: #0f1d2e; }
+.flip__back p { font-size: 24px; line-height: 1.42; margin: 0; }
+.flip__back code { background: rgba(15, 29, 46, .12); color: #0f1d2e; }
+.flip__front .q { margin-top: auto; font: 500 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sea); display: flex; align-items: center; gap: 8px; }
+.flip__front .q svg { width: 18px; height: 18px; }
+.flips .h3 { font: 600 26px/1.3 var(--f-body); letter-spacing: -.01em; }
+.flips .h3 code { font-size: .8em; white-space: normal; }
+.hw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 34px; }
+.hw .tier ul { font-size: 21px; }
+.submit { margin-top: 30px; display: flex; gap: 22px; align-items: center; font-size: 23px; color: var(--ink-2); }
+.submit b { color: var(--ink); }
+.submit svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.s-thanks .display { font-size: 230px; }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide s-cover chart" id="s-cover" data-phase="intro" data-title="Positions &amp; Containing Block">
+  <div class="cover-copy">
+    <p class="eyebrow"><b>H/09</b> HTML &amp; CSS module, lecture 9</p>
+    <h1 class="display">Put it<br><em>right there.</em></h1>
+    <p class="lead">static, relative, absolute, fixed, sticky, and the box every one of them measures from: the containing block. Then <code>z-index</code>, for whatever ends up on top.</p>
+    <dl class="cover-meta">
+      <div><dt>Theme</dt><dd>Positions and z-index</dd></div>
+      <div><dt>Problem</dt><dd>The badge that flew away</dd></div>
+      <div><dt>Tool</dt><dd>The containing block</dd></div>
+      <div><dt>Length</dt><dd>2 hours, one break</dd></div>
+    </dl>
+  </div>
+  <div class="map-wrap" aria-hidden="true">
+    <span class="map-tag"><b>.card</b> { position: relative }</span>
+    <div class="map" id="cv-map">
+      <i class="lead-line v" id="cv-l1"><span></span></i>
+      <i class="lead-line h" id="cv-l2"><span></span></i>
+      <div class="pin" id="cv-pin"><b>New</b><span id="cv-css"></span></div>
+    </div>
+    <span class="map-tag"><b>.badge</b> { position: absolute }</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "Flexbox puts boxes next to each other. Today we put boxes on top of each other, exactly where we want them." The orange badge on the right is a real absolute element inside a real relative frame: it cycles through three placements, and the dashed leader lines are measured from its position.</p></aside>
+</section>
+
+<!-- ============================== 02 ROUTE ============================== -->
+<section class="slide chart" data-phase="intro" data-title="Today's route">
+  <p class="eyebrow"><b>H/09</b> Today's route, 120 minutes</p>
+  <h2 class="h1 mt-s">Problem first. Then the <em>coordinates.</em></h2>
+  <p class="lead mt-m">A badge lands in the wrong corner. We learn the five position values and the containing block, then what scrolling does to them, then who wins on top.</p>
+  <div class="route" style="margin-top:80px">
+    <div class="route__track">
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Q&amp;A</span><span class="stop__d">Questions from H/08</span></div>
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Recap</span><span class="stop__d">Flex in 60 s</span></div>
+      <div class="stop"><span class="stop__t">6 min</span><span class="stop__dot"></span><span class="stop__l">Problem</span><span class="stop__d">The badge that flew away</span></div>
+      <div class="stop is-key"><span class="stop__t">28 min</span><span class="stop__dot"></span><span class="stop__l">Positions</span><span class="stop__d">Five values, one reference box</span></div>
+      <div class="stop"><span class="stop__t">12 min</span><span class="stop__dot"></span><span class="stop__l">CW 1</span><span class="stop__d">Badge, price tag, overlay</span></div>
+      <div class="stop is-key"><span class="stop__t">20 min</span><span class="stop__dot"></span><span class="stop__l">Scrolling</span><span class="stop__d">fixed and sticky</span></div>
+      <div class="stop is-key"><span class="stop__t">14 min</span><span class="stop__dot"></span><span class="stop__l">Layers</span><span class="stop__d">z-index, stacking</span></div>
+      <div class="stop"><span class="stop__t">14 min</span><span class="stop__dot"></span><span class="stop__l">CW 2</span><span class="stop__d">A menu that scrolls well</span></div>
+      <div class="stop"><span class="stop__t">6 min</span><span class="stop__dot"></span><span class="stop__l">Wrap-up</span><span class="stop__d">Summary, homework</span></div>
+      <div class="stop is-break"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Break</span><span class="stop__d">Coffee</span></div>
+    </div>
+  </div>
+  <div class="method mt-auto">
+    <div><span class="pn">Rule 01</span><p><b>Problem first.</b> The wrong corner before the fix.</p></div>
+    <div><span class="pn">Rule 02</span><p><b>Move it.</b> Sliders, switches, a scroll bar.</p></div>
+    <div><span class="pn">Rule 03</span><p><b>Measure it.</b> The browser reports every number.</p></div>
+    <div><span class="pn">Rule 04</span><p><b>Classwork.</b> You type it, I watch.</p></div>
+  </div>
+  <aside class="notes"><p>Same structure as every lecture. The break is on demand: press B, ideally right after Classwork 1.</p></aside>
+</section>
+
+<!-- ============================== 03 Q&A ============================== -->
+<section class="slide chart" data-phase="qa" data-title="Questions from last time">
+  <div class="qa-grid">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Q/01</b> Before we start</p>
+      <h2 class="qa-big">Questions from <em>H/08?</em></h2>
+      <p class="lead">Anything about flexbox still unclear. If the room is quiet, we answer these three.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item" data-step="1">
+        <span class="pn">01</span>
+        <h3>I wrote <code>width: 260px</code>, but the flex card is narrower. Why?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p><code>flex-shrink: 1</code> is the default, and a row that does not wrap squeezes its items. Add <code>flex-wrap: wrap</code>, or <code>flex-shrink: 0</code> on the card.</p></div>
+      </div>
+      <div class="qa-item" data-step="2">
+        <span class="pn">02</span>
+        <h3>With <code>flex-direction: column</code>, <code>justify-content</code> seems broken.</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>It works, along the vertical axis now. A column is only as tall as its content, so give the container a height (<code>min-height</code>) and you will see it move.</p></div>
+      </div>
+      <div class="qa-item" data-step="3">
+        <span class="pn">03</span>
+        <h3>Can flexbox put a badge on top of a card's photo?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>No. Flex places boxes next to each other on a line. To lay one box over another you need <code>position</code>: today's topic.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>5 minutes. Question 03 is the bridge into today's problem: keep it for last.</p></aside>
+</section>
+
+<!-- ============================== 04 RECAP ============================== -->
+<section class="slide chart" data-phase="recap" data-title="Recap: H/08 in 60 seconds">
+  <p class="eyebrow"><b>R/01</b> Recap</p>
+  <h2 class="h1 mt-s">H/08 in <em>60 seconds</em></h2>
+  <div class="grid cols-3 mt-l" style="--gap:28px">
+    <div class="card">
+      <p class="card__k">01 / Two axes</p>
+      <h3 class="h3">Main follows the direction</h3>
+      <p class="small muted">The cross axis goes across. <code>justify-content</code> works on the main axis, <code>align-items</code> on the cross axis.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">02 / Sharing space</p>
+      <h3 class="h3">Base size, then grow or shrink</h3>
+      <p class="small muted">Free space goes to <code>flex-grow</code>; missing space is taken by <code>flex-shrink</code>, weighted by size.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+.search { flex: 1; min-width: 0; }
+.logo   { flex: none; }
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">03 / The limit</p>
+      <h3 class="h3">Next to each other, never on top</h3>
+      <p class="small muted">Flex lines boxes up on one axis. Every item gets its own space; none may overlap another.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:16px">
+.card { display: flex; }
+/* a badge ON the photo? */
+/* flex cannot do it */
+      </script>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> "Which value of flex makes three equal columns?" (flex: 1.) Then point at card 03: that limit is today's problem.</p></aside>
+</section>
+
+<!-- ============================== 05 PROBLEM ============================== -->
+<section class="slide chart" id="s-problem" data-phase="problem" data-title="The badge that flew away">
+  <p class="eyebrow"><b>P/01</b> Problem first</p>
+  <h2 class="h1 mt-s">The badge that <em>flew away</em></h2>
+  <div class="lab" style="grid-template-columns: 620px minmax(0, 1fr)">
+    <div>
+      <p class="lab-h">Goal: a "New" badge on the top-right corner of each photo</p>
+      <div class="sw is-col" id="pb-sw">
+        <button type="button" data-v="a" class="is-on">flex (H/08): .badge { align-self: flex-end }</button>
+        <button type="button" data-v="b">.badge { position: absolute; top: 12px; right: 12px }</button>
+        <button type="button" data-v="c">… + .photo { position: relative }</button>
+      </div>
+      <div class="readout cols-2">
+        <div><dt>Badge 1 on its photo?</dt><dd id="pb-on">?</dd></div>
+        <div><dt>Badge 1 from photo corner</dt><dd id="pb-dist" style="font-size:24px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="pb-v"></div>
+    </div>
+    <div>
+      <p class="lab-h">A real page: two menu cards in a flex row</p>
+      <iframe class="live" id="pb-frame" title="Badge problem" style="height:560px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start with the flex attempt: the badge can only sit next to the photo, never on it. Then absolute with top and right: both badges fly to the top-right corner of the page and land on top of each other. Ask "12px from what?" before the last click. Then add <code>position: relative</code> to the photo: each badge lands on its own photo. All distances are measured in the frame.</p></aside>
+</section>
+
+<!-- ============================== 06 FIVE VALUES ============================== -->
+<section class="slide chart" data-phase="position" data-title="Five values, four questions">
+  <p class="eyebrow"><b>Pos/01</b> First look</p>
+  <h2 class="h2 mt-s">Five values of <code>position</code>, four questions each</h2>
+  <div class="legend">
+    <div class="th">Value</div><div class="th">Keeps its space?</div><div class="th">Measured from</div><div class="th">When you scroll</div><div class="th">Typical use</div>
+    <div class="v" data-step="1">static</div><div data-step="1"><b>Yes</b>, normal flow</div><div data-step="1">nothing: <code>top</code> and <code>left</code> are ignored</div><div data-step="1">moves with the page</div><div data-step="1">everything, by default</div>
+    <div class="v" data-step="2">relative</div><div data-step="2"><b>Yes</b>, the space stays</div><div data-step="2">its own normal spot</div><div data-step="2">moves with the page</div><div data-step="2">a small nudge; the anchor for absolute children</div>
+    <div class="v" data-step="3">absolute</div><div data-step="3"><b>No</b>, neighbours close the gap</div><div data-step="3">the <b>containing block</b></div><div data-step="3">moves with its container</div><div data-step="3">badges, overlays, tooltips, dropdowns</div>
+    <div class="v" data-step="4">fixed</div><div data-step="4"><b>No</b></div><div data-step="4">the viewport (the window)</div><div data-step="4"><b>stays put</b></div><div data-step="4">chat button, cookie bar, top bar</div>
+    <div class="v row-end" data-step="5">sticky</div><div class="row-end" data-step="5"><b>Yes</b></div><div class="row-end" data-step="5">its scrolling box, inside its parent</div><div class="row-end" data-step="5">moves, then <b>sticks</b> at its offset</div><div class="row-end" data-step="5">table headers, menu category titles</div>
+  </div>
+  <aside class="notes"><p>One row per press. Keep this table in mind: every following slide fills in one row with a live demo. The word to underline is "containing block" in the absolute row; it gets its own slide.</p></aside>
+</section>
+
+<!-- ============================== 07 RELATIVE ============================== -->
+<section class="slide chart" id="s-rel" data-phase="position" data-title="static and relative">
+  <p class="eyebrow"><b>Pos/02</b> static and relative</p>
+  <h2 class="h2 mt-s">relative: move the picture, <em>keep the seat</em></h2>
+  <div class="lab" style="grid-template-columns: 640px minmax(0, 1fr)" data-keys-local>
+    <div>
+      <div class="ctl"><span class="sw-label">card 2 position</span><span class="sw" id="rl-sw"><button type="button" data-v="static" class="is-on">static</button><button type="button" data-v="relative">relative</button></span></div>
+      <div class="slider mt-m"><label for="rl-top">top</label><input id="rl-top" type="range" min="-60" max="80" value="40"><output id="rl-top-o"></output></div>
+      <div class="slider"><label for="rl-left">left</label><input id="rl-left" type="range" min="-60" max="160" value="120"><output id="rl-left-o"></output></div>
+      <div class="readout">
+        <div><dt>Card 2 moved</dt><dd id="rl-m2" style="font-size:24px">?</dd></div>
+        <div><dt>Card 3 moved</dt><dd id="rl-m3" style="font-size:24px">?</dd></div>
+        <div><dt>Gap it left</dt><dd id="rl-gap" style="font-size:24px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="rl-v"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page. The dashed box is card 2's own spot</p>
+      <iframe class="live" id="rl-frame" title="Relative" style="height:560px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> with static, drag the sliders: nothing moves, because static ignores <code>top</code> and <code>left</code>. Switch to relative: card 2 slides away, its old spot stays empty (dashed), and card 3 does not move at all (measured 0, 0). <b>Say:</b> "You will rarely nudge things like this. The real reason to write <code>position: relative</code> is on the next slides: it turns an element into the reference box for its absolute children."</p></aside>
+</section>
+
+<!-- ============================== 08 ABSOLUTE ============================== -->
+<section class="slide chart" id="s-abs" data-phase="position" data-title="absolute">
+  <p class="eyebrow"><b>Pos/03</b> absolute</p>
+  <h2 class="h2 mt-s">absolute: <em>leave the seat</em>, sit anywhere in the room</h2>
+  <div class="lab" style="grid-template-columns: 640px minmax(0, 1fr)" data-keys-local>
+    <div>
+      <div class="ctl"><span class="sw-label">card 2 position</span><span class="sw" id="ab-sw"><button type="button" data-v="static" class="is-on">static</button><button type="button" data-v="absolute">absolute</button></span></div>
+      <div class="slider mt-m"><label for="ab-top">top</label><input id="ab-top" type="range" min="0" max="300" value="150"><output id="ab-top-o"></output></div>
+      <div class="slider"><label for="ab-right">right</label><input id="ab-right" type="range" min="0" max="300" value="30"><output id="ab-right-o"></output></div>
+      <div class="readout">
+        <div><dt>Card 3 moved up</dt><dd id="ab-up">?</dd></div>
+        <div><dt>Card 2 width</dt><dd id="ab-w">?</dd></div>
+        <div><dt>Measured from</dt><dd id="ab-from" style="font-size:22px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="ab-v"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page. <code>.menu</code> (dashed) has <code>position: relative</code></p>
+      <iframe class="live" id="ab-frame" title="Absolute" style="height:560px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> switch to absolute. Two things happen at once: card 3 slides up into the empty seat (measured), and card 2 shrinks to the width of its text (absolute boxes no longer stretch across the row). Then drag top and right: the distances are measured from the dashed <code>.menu</code>, because it is the nearest ancestor with a position. Next slide: what happens when there is no such ancestor.</p></aside>
+</section>
+
+<!-- ============================== 09 CONTAINING BLOCK ============================== -->
+<section class="slide chart" id="s-cb" data-phase="position" data-title="The containing block">
+  <p class="eyebrow"><b>Pos/04</b> The idea everything rests on</p>
+  <h2 class="h2 mt-s">The containing block: <em>who is my reference?</em></h2>
+  <div class="lab" style="grid-template-columns: 560px minmax(0, 1fr)">
+    <div class="stack" style="--gap:18px">
+      <p class="lab-h" style="margin:0">Give an ancestor a position (click to switch on and off)</p>
+      <div class="tg" id="cb-tg">
+        <button type="button" data-k="page"><i></i>.page { position: relative }</button>
+        <button type="button" data-k="section"><i></i>.section { position: relative }</button>
+        <button type="button" data-k="card"><i></i>.card { position: relative }</button>
+        <button type="button" data-k="tf"><i></i>bonus: .section { transform: scale(1) }</button>
+      </div>
+      <div class="readout cols-1" style="margin:0"><div><dt>The badge measures from</dt><dd id="cb-who" style="font-size:21px">?</dd></div></div>
+      <div class="verdict-box" id="cb-v" style="margin:0;font-size:21px"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page. The badge: <code>position: absolute; top: 0; right: 0</code></p>
+      <iframe class="live" id="cb-frame" title="Containing block" style="height:610px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start with nothing switched on: the badge lands in the corner of the window (the initial containing block). Switch on <code>.page</code>, then <code>.section</code>, then <code>.card</code>: each time the badge jumps to the nearest positioned ancestor. Switch <code>.card</code> off again: it goes back out one level. The name in the readout comes from geometry: the script checks whose inner corner the badge sits on. Bonus: a <code>transform</code> also makes an element the containing block.</p></aside>
+</section>
+
+<!-- ============================== 10 OFFSETS ============================== -->
+<section class="slide chart" id="s-off" data-phase="position" data-title="top, right, bottom, left">
+  <p class="eyebrow"><b>Pos/05</b> The four offsets</p>
+  <h2 class="h2 mt-s"><code>top</code> <code>right</code> <code>bottom</code> <code>left</code>: distances from the <em>inner edges</em></h2>
+  <div class="lab" style="grid-template-columns: 600px minmax(0, 1fr)">
+    <div>
+      <div class="sw is-col" id="of-sw">
+        <button type="button" data-v="0" class="is-on">top: 12px; right: 12px</button>
+        <button type="button" data-v="1">bottom: 12px; left: 12px</button>
+        <button type="button" data-v="2">left: 0; right: 0; bottom: 0</button>
+        <button type="button" data-v="3">inset: 0</button>
+        <button type="button" data-v="4">top: 50%; left: 50%</button>
+        <button type="button" data-v="5">… + transform: translate(-50%, -50%)</button>
+      </div>
+      <div class="readout">
+        <div><dt>Position (x, y)</dt><dd id="of-xy" style="font-size:22px">?</dd></div>
+        <div><dt>Size</dt><dd id="of-wh" style="font-size:22px">?</dd></div>
+        <div><dt>Off-centre by</dt><dd id="of-c" style="font-size:22px">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">Live page. The photo is 520 × 300 and has <code>position: relative</code></p>
+      <iframe class="live" id="of-frame" title="Offsets" style="height:390px"></iframe>
+      <div class="verdict-box" id="of-v"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> 1 and 2 are the badge and the price tag. 3: with both <code>left</code> and <code>right</code> set, the box stretches between them (measured 520px wide). 4: <code>inset: 0</code> is short for all four, the classic full overlay. 5 is the trap: 50% puts the badge's <b>corner</b> in the middle (off-centre by half its size). 6 is the fix: <code>translate(-50%, -50%)</code> moves it back by half of its own size. Percentages in <code>top</code> and <code>left</code> are of the containing block; in <code>translate</code> they are of the element itself.</p></aside>
+</section>
+
+<!-- ============================== 11 QUIZ: FIND THE CONTAINING BLOCK ============================== -->
+<section class="slide chart" id="s-cbq" data-phase="position" data-title="Quiz: find the containing block">
+  <p class="eyebrow"><b>Pos/06</b> Click the box</p>
+  <h2 class="h2 mt-s">Where does the <code>.tip</code> measure from?</h2>
+  <div class="cbq">
+    <div class="stack" style="--gap:16px">
+      <p class="lab-h" style="margin:0" id="cq-round">Round 1 / 4</p>
+      <pre class="css-now" id="cq-code"></pre>
+      <div class="cbq-out" id="cq-out"></div>
+      <div class="ctl"><button class="btn-s" type="button" id="cq-next">Next round →</button></div>
+    </div>
+    <div class="cbq-map" id="cq-map" data-k="page" data-name="the page (the window)">
+      <div class="cbq-box" data-k="menu" data-name="section.menu">
+        <div class="cbq-box" data-k="card" data-name="article.card"><span class="cbq-tip">.tip</span></div>
+      </div>
+    </div>
+  </div>
+  <iframe id="cq-frame" title="Answer checker" style="position:absolute;left:0;top:0;width:800px;height:500px;border:0;visibility:hidden" aria-hidden="true" tabindex="-1"></iframe>
+  <aside class="notes"><p>Show of hands, then let one student click. The green outline is not typed in: each round's code is rendered in a hidden frame and the box the tip really lands on is found by geometry. Round 3: nothing is positioned, so the tip measures from the page (the initial containing block). Round 4 is a bonus for fast students: a <code>transform</code> on an ancestor captures even <code>position: fixed</code>.</p></aside>
+</section>
+
+<!-- ============================== 12 RECIPE: FOUR OVERLAYS ============================== -->
+<section class="slide chart" id="s-recipe" data-phase="position" data-title="Recipe: four overlays on one photo">
+  <p class="eyebrow"><b>Pos/07</b> Recipe</p>
+  <h2 class="h2 mt-s">One anchor, <em>four overlays</em></h2>
+  <div class="lab" style="grid-template-columns: 560px minmax(0, 1fr); margin-top:24px">
+    <script type="text/plain" data-lang="css" data-file="card.css" class="is-sm" data-build="1:1;2:3-6;3:7-10;4:11-15;5:16-19">
+.photo { position: relative; }
+
+.badge {
+  position: absolute;
+  top: 12px; right: 12px;
+}
+.price {
+  position: absolute;
+  bottom: 12px; left: 12px;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .35);
+}
+.like {
+  position: absolute;
+  top: 12px; left: 12px;
+}
+    </script>
+    <div>
+      <iframe class="live" id="rc-frame" title="Recipe" style="height:500px"></iframe>
+      <div class="verdict-box" id="rc-v"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Press → five times. Step 1 changes nothing you can see (the dashed outline marks the anchor): that is the point, <code>relative</code> without offsets does not move anything. Steps 2 to 5 each add one overlay. The shade comes first in the HTML, so the badge, the price and the heart (later in the HTML) paint above it without any <code>z-index</code>.</p></aside>
+</section>
+
+<!-- ============================== 13 CLASSWORK 1 ============================== -->
+<section class="slide chart" data-phase="position" data-title="Classwork 1 · Badge, price tag, overlay">
+  <p class="eyebrow"><b>CW/01</b> 12 minutes</p>
+  <h2 class="h1 mt-s">Dress a menu card</h2>
+  <p class="lead mt-m">One anchor with <code>position: relative</code>, everything else <code>absolute</code> inside it. No negative margins, no flex tricks for the overlays.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Badge and price tag</h3>
+      <ul>
+        <li><code>.photo</code> is the anchor</li>
+        <li>A "New" badge 12px from the top-right corner</li>
+        <li>The price 12px from the bottom-left corner</li>
+        <li>Two cards side by side: each badge on its own photo</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>A hover overlay</h3>
+      <ul>
+        <li>A shade over the whole photo with <code>inset: 0</code></li>
+        <li>Hidden until <code>.photo:hover</code></li>
+        <li>The badge and price stay above it</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>A centred tooltip</h3>
+      <ul>
+        <li>"Vegetarian" tooltip above a small icon</li>
+        <li>Centred with <code>left: 50%</code> + <code>translate</code></li>
+        <li><code>bottom: 100%</code> puts it just above</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>12 minutes, then the break (press B). Starter HTML in classwork.md. The most common bug: <code>position: relative</code> written on the badge instead of the photo.</p></aside>
+</section>
+
+<!-- ============================== 14 FIXED ============================== -->
+<section class="slide chart" id="s-fixed" data-phase="scroll" data-title="fixed">
+  <p class="eyebrow"><b>Scroll/01</b> After the break</p>
+  <h2 class="h2 mt-s">fixed: measured from the <em>window</em>, not the page</h2>
+  <div class="lab" style="grid-template-columns: 600px minmax(0, 1fr)" data-keys-local>
+    <div>
+      <div class="ctl"><span class="sw-label">"Book" button</span><span class="sw" id="fx-sw"><button type="button" data-v="absolute" class="is-on">absolute</button><button type="button" data-v="fixed">fixed</button></span></div>
+      <p class="lab-h mt-m">Both versions: <code>bottom: 16px; right: 16px</code></p>
+      <div class="slider"><label for="fx-s">scroll the page</label><input id="fx-s" type="range" min="0" max="1000" value="0"><output id="fx-s-o"></output></div>
+      <div class="readout">
+        <div><dt>Page scrolled</dt><dd id="fx-y">?</dd></div>
+        <div><dt>Button top in window</dt><dd id="fx-t">?</dd></div>
+        <div><dt>Visible?</dt><dd id="fx-vis">?</dd></div>
+      </div>
+      <div class="verdict-box" id="fx-v"></div>
+    </div>
+    <div>
+      <p class="lab-h">A long Le Bistro page in a 430px-tall window</p>
+      <iframe class="live" id="fx-frame" title="Fixed" style="height:430px"></iframe>
+      <div class="callout mt-m"><i data-icon="triangle-alert"></i><div><p class="small">A fixed box covers whatever scrolls under it. Leave room for it, for example <code>body { padding-bottom: 80px }</code> under a bottom bar.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> with absolute, drag the scroll slider: the button sits at the bottom of the <b>first screen</b> (no positioned ancestor, so the initial containing block) and scrolls away with it. Switch to fixed and scroll again: the button's top in the window never changes (measured). Its containing block is the viewport. One exception you met in the quiz: a transformed ancestor captures it.</p></aside>
+</section>
+
+<!-- ============================== 15 STICKY ============================== -->
+<section class="slide chart" id="s-sticky" data-phase="scroll" data-title="sticky">
+  <p class="eyebrow"><b>Scroll/02</b> Half relative, half fixed</p>
+  <h2 class="h2 mt-s">sticky: scrolls along, then <em>sticks</em> at its offset</h2>
+  <div class="lab" style="grid-template-columns: 600px minmax(0, 1fr)" data-keys-local>
+    <div>
+      <div class="ctl"><span class="sw-label">h2 headings</span><span class="sw is-sea" id="st-sw"><button type="button" data-v="static" class="is-on">static</button><button type="button" data-v="sticky">sticky; top: 0</button></span></div>
+      <div class="slider mt-m"><label for="st-s">scroll the page</label><input id="st-s" type="range" min="0" max="1000" value="0"><output id="st-s-o"></output></div>
+      <div class="readout">
+        <div><dt>Page scrolled</dt><dd id="st-y">?</dd></div>
+        <div><dt>Heading at the top</dt><dd id="st-who">?</dd></div>
+        <div><dt>"Mains" top</dt><dd id="st-mt">?</dd></div>
+      </div>
+      <div class="verdict-box" id="st-v"></div>
+    </div>
+    <div>
+      <p class="lab-h">Le Bistro's menu: three sections, each with its heading</p>
+      <iframe class="live" id="st-frame" title="Sticky" style="height:600px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> switch to sticky and scroll slowly. "Starters" sticks at the top. When the Mains section arrives, its heading pushes "Starters" up and away: a sticky element only sticks <b>inside its parent</b> (its section). Readouts are measured: which heading's top is at 0. Real menus, contact lists and table headers do exactly this.</p></aside>
+</section>
+
+<!-- ============================== 16 WHY WON'T IT STICK ============================== -->
+<section class="slide chart" id="s-debug" data-phase="scroll" data-title="Why won't it stick?">
+  <p class="eyebrow"><b>Scroll/03</b> Debug lab</p>
+  <h2 class="h2 mt-s">"I wrote sticky and it <em>does not stick</em>"</h2>
+  <div class="lab" style="grid-template-columns: 640px minmax(0, 1fr)">
+    <div>
+      <p class="lab-h">Four real causes. Pick one, then fix it</p>
+      <div class="cases" id="db-cases">
+        <button type="button" class="case is-on" data-i="0"><span class="n">1</span><span>No offset<small>.bar { position: sticky }</small></span><span class="m"></span></button>
+        <button type="button" class="case" data-i="1"><span class="n">2</span><span>An ancestor hides its overflow<small>.wrap { overflow: hidden }</small></span><span class="m"></span></button>
+        <button type="button" class="case" data-i="2"><span class="n">3</span><span>Stretched in a flex row (H/08)<small>aside is as tall as the row</small></span><span class="m"></span></button>
+        <button type="button" class="case" data-i="3"><span class="n">4</span><span>The parent is only as tall as the bar<small>&lt;div class="slot"&gt;&lt;nav class="bar"&gt;</small></span><span class="m"></span></button>
+      </div>
+      <div class="ctl mt-m"><button class="btn-s" type="button" id="db-fix">Apply the fix</button><span class="lead" id="db-fixtxt" style="font-size:22px;font-family:var(--f-mono)"></span></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page, scrolled down 400px</p>
+      <iframe class="live" id="db-frame" title="Sticky debug" style="height:400px"></iframe>
+      <div class="verdict-box" id="db-v"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Each case is the same page scrolled 400px down; the ✓ or ✗ is measured (is the bar's top at 0?). 1: sticky needs an offset, <code>top: 0</code>. 2: <code>overflow: hidden</code> turns the wrapper into the box the bar sticks inside, and that box never scrolls; <code>overflow: clip</code> cuts the overflow without that side effect. 3: a flex item is stretched to the row's height, so there is no room to stick; <code>align-self: flex-start</code> (H/08). 4: sticky only works inside its parent; put sticky on the wrapper. DevTools tip: select the element and check its parents' <code>overflow</code> in Computed.</p></aside>
+</section>
+
+<!-- ============================== 17 THREE BEHAVIOURS + REAL SITES ============================== -->
+<section class="slide chart" id="s-trio" data-phase="scroll" data-title="Scrolls away, sticks or stays">
+  <p class="eyebrow"><b>Scroll/04</b> Real websites, measured 2026-10-30</p>
+  <h2 class="h2 mt-s">Scrolls away, sticks, or <em>stays</em>?</h2>
+  <div class="slider" style="max-width:1000px;margin-top:10px" data-keys-local><label for="tr-s">scroll</label><input id="tr-s" type="range" min="0" max="500" value="0"><output id="tr-s-o"></output></div>
+  <div class="trio mt-s">
+    <figure><figcaption><span>header: static</span><b id="tr-0">?</b></figcaption><iframe class="live" id="tr-f0" title="Static header" style="height:300px"></iframe></figure>
+    <figure><figcaption><span>header: sticky; top: 0</span><b id="tr-1">?</b></figcaption><iframe class="live" id="tr-f1" title="Sticky header" style="height:300px"></iframe></figure>
+    <figure><figcaption><span>header: fixed; top: 0</span><b id="tr-2">?</b></figcaption><iframe class="live" id="tr-f2" title="Fixed header" style="height:300px"></iframe></figure>
+  </div>
+  <div class="hdrs">
+    <div class="hdr"><span class="nm">GitHub</span><span class="pos no">scrolls away</span><small>position: relative</small></div>
+    <div class="hdr"><span class="nm">Wikipedia</span><span class="pos no">scrolls away</span><small>position: relative</small></div>
+    <div class="hdr"><span class="nm">MDN</span><span class="pos st">sticky</span><small>top: 0 · z-index: 100</small></div>
+    <div class="hdr"><span class="nm">CSS-Tricks</span><span class="pos st">sticky</span><small>top: 0 · z-index: 2</small></div>
+    <div class="hdr"><span class="nm">Stack Overflow</span><span class="pos fx">fixed</span><small>top: 0 · z-index: 5050</small></div>
+    <div class="hdr"><span class="nm">dev.to</span><span class="pos fx">fixed</span><small>top: 0 · z-index: 10000</small></div>
+    <div class="hdr"><span class="nm">web.dev</span><span class="pos fx">fixed</span><small>top: 0 · z-index: 1006</small></div>
+  </div>
+  <p class="tiny faint mt-s">Chrome, window 1440 × 900, home pages (Stack Overflow: /questions). A script read each header's computed <code>position</code>, then scrolled 1600px and checked where the header was.</p>
+  <aside class="notes"><p><b>Do:</b> drag slowly. The three headers sit under a small "jazz tonight" strip. Static scrolls away. Sticky first scrolls with the strip, then sticks at 0. Fixed is at 0 from the start and covers the strip: a fixed bar is out of the flow, so the page needs room for it. Then the real sites: MDN's header started 91px down and was at 0 after scrolling, the sticky behaviour you just saw.</p></aside>
+</section>
+
+<!-- ============================== 18 Z-INDEX ============================== -->
+<section class="slide chart" id="s-z" data-phase="layers" data-title="z-index">
+  <p class="eyebrow"><b>Layers/01</b> The third axis</p>
+  <h2 class="h2 mt-s"><code>z-index</code>: who is <em>closest to you</em></h2>
+  <div class="zlab">
+    <div class="stack" style="--gap:14px">
+      <div class="ctl"><span class="sw-label" style="min-width:120px">A z-index</span><span class="sw" id="z-a"><button type="button" data-v="auto" class="is-on">auto</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span></div>
+      <div class="ctl"><span class="sw-label" style="min-width:120px">B z-index</span><span class="sw" id="z-b"><button type="button" data-v="auto" class="is-on">auto</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span></div>
+      <div class="ctl"><span class="sw-label" style="min-width:120px">C z-index</span><span class="sw" id="z-c"><button type="button" data-v="auto" class="is-on">auto</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></span></div>
+      <div class="ctl"><span class="sw-label" style="min-width:120px">B position</span><span class="sw is-sea" id="z-bp"><button type="button" data-v="relative" class="is-on">relative</button><button type="button" data-v="static">static</button></span></div>
+      <div class="readout cols-2" style="margin-top:6px">
+        <div><dt>On top, shared corner</dt><dd id="z-top">?</dd></div>
+        <div><dt>Paint order there</dt><dd id="z-order" style="font-size:24px">?</dd></div>
+      </div>
+      <div class="verdict-box" id="z-v" style="margin:0;font-size:21px"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page: three overlapping cards</p>
+      <iframe class="live" id="z-frame" title="z-index" style="height:420px"></iframe>
+    </div>
+    <div>
+      <div class="ctl" style="justify-content:space-between"><p class="lab-h" style="margin:0">The same order, seen from the side</p><button class="btn-s is-ghost" type="button" id="z-3d">3D view</button></div>
+      <div class="xp" id="z-xp"><div class="xp__stage"><span class="xp__base"></span><span class="xp__l a">A</span><span class="xp__l b">B</span><span class="xp__l c">C</span></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> all auto: C is on top because it comes last in the HTML. Give A <code>z-index: 3</code>: A jumps to the top. Then set B's position to static and give it 3: nothing happens, because z-index only works on positioned elements (and on flex or grid items). The order is read with <code>elementsFromPoint</code> at the corner where all three overlap; the 3D view just redraws that order.</p></aside>
+</section>
+
+<!-- ============================== 19 STACKING CONTEXTS ============================== -->
+<section class="slide chart" id="s-ctx" data-phase="layers" data-title="Stacking contexts">
+  <p class="eyebrow"><b>Layers/02</b> The classic bug</p>
+  <h2 class="h2 mt-s"><code>z-index: 9999</code> and <em>still underneath</em></h2>
+  <div class="lab" style="grid-template-columns: 620px minmax(0, 1fr)">
+    <div class="stack" style="--gap:16px">
+      <div class="sw is-col" id="cx-sw">
+        <button type="button" data-v="0" class="is-on">broken: header z 1, menu z 9999, hero z 2</button>
+        <button type="button" data-v="1">try: menu z-index: 99999</button>
+        <button type="button" data-v="2">fix: header z-index: 3</button>
+        <button type="button" data-v="3">fix: hero without z-index</button>
+      </div>
+      <div class="ctx" id="cx-tree"></div>
+      <div class="readout cols-1" style="margin:0"><div><dt>On top where the menu opens</dt><dd id="cx-top">?</dd></div></div>
+    </div>
+    <div>
+      <p class="lab-h">Live page: the menu is open and hangs over the hero</p>
+      <iframe class="live" id="cx-frame" title="Stacking context" style="height:420px"></iframe>
+      <div class="verdict-box" id="cx-v"></div>
+      <div class="chips mt-s"><span>position + z-index</span><span>opacity &lt; 1</span><span>transform</span><span>filter</span><span>position: fixed / sticky</span><span>isolation: isolate</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "z-index numbers are only compared between siblings in the same stacking context." The header with <code>position</code> and <code>z-index: 1</code> starts its own little world. Everything inside it, the menu with 9999 included, is painted as part of the header, and the header (1) loses to the hero (2). Raising 9999 to 99999 changes nothing (measured). Raise the header, or remove the hero's z-index. The chips list what else starts a stacking context: an <code>opacity</code> of 0.99 on the header would do the same.</p></aside>
+</section>
+
+<!-- ============================== 20 QUIZ: WHO IS ON TOP ============================== -->
+<section class="slide chart" id="s-order" data-phase="layers" data-title="Quiz: who is on top?">
+  <p class="eyebrow"><b>Layers/03</b> Drag to order</p>
+  <h2 class="h2 mt-s">Who is on top? Order from <em>closest</em> to farthest</h2>
+  <div class="grid mt-m" style="grid-template-columns: 720px minmax(0, 1fr); --gap:56px; align-items:start">
+    <div class="stack" style="--gap:18px">
+      <script type="text/plain" data-lang="css" data-file="page.css" class="is-sm">
+.header { position: sticky; top: 0; z-index: 5; }
+.menu   { position: absolute; z-index: 999; }
+          /* .menu is inside .header */
+.hero   { position: relative; z-index: 6; }
+.modal  { position: fixed; z-index: 10; }
+.text   { } /* a plain paragraph */
+      </script>
+      <p class="small muted">All five overlap at one point of the page. Which one does a click there hit first?</p>
+      <div class="verdict-box" id="od-check" style="margin:0">Order the list, then press <b>Check order</b>. The browser answers below.</div>
+    </div>
+    <div class="order" data-order id="od-box">
+      <ol class="order__list">
+        <li data-pos="3"><code>.menu</code> · z-index 999, inside .header</li>
+        <li data-pos="5"><code>.text</code> · static, no z-index</li>
+        <li data-pos="1"><code>.modal</code> · fixed, z-index 10</li>
+        <li data-pos="4"><code>.header</code> · sticky, z-index 5</li>
+        <li data-pos="2"><code>.hero</code> · relative, z-index 6</li>
+      </ol>
+    </div>
+  </div>
+  <iframe id="od-frame" title="Answer checker" style="position:absolute;left:0;top:0;width:600px;height:400px;border:0;visibility:hidden" aria-hidden="true" tabindex="-1"></iframe>
+  <aside class="notes"><p>Pairs, two minutes. The trap is the menu: 999 is the biggest number, but it lives inside the header's stacking context (5), so the hero (6) is above it. The text is static and paints below every positioned box. When the order is right, the box shows the browser's own answer from <code>elementsFromPoint</code> on a hidden page with exactly this CSS.</p></aside>
+</section>
+
+<!-- ============================== 21 Z-INDEX ARMS RACE ============================== -->
+<section class="slide chart" data-phase="layers" data-title="Real websites: the z-index arms race">
+  <p class="eyebrow"><b>Layers/04</b> Real websites, measured 2026-10-30</p>
+  <h2 class="h2 mt-s">The biggest <code>z-index</code> on each page</h2>
+  <div class="zbars">
+    <div class="zbar is-max"><span class="nm">browser limit</span><span class="tr"><i style="width:100%"></i><span style="left:100%;transform:translate(-100%,-50%);padding-right:10px">2,147,483,647</span></span><small>The biggest value Chrome keeps. Larger numbers are cut down to it.</small></div>
+    <div class="zbar"><span class="nm">Stack Overflow</span><span class="tr"><i style="width:100%"></i><span style="left:100%;transform:translate(-100%,-50%);padding-right:10px;color:#0f1d2e">2,147,483,646</span></span><small>A cookie-consent overlay (<code>onetrust…</code>), fixed: one below the limit.</small></div>
+    <div class="zbar"><span class="nm">GitHub</span><span class="tr"><i style="width:64%"></i><span style="left:64%">999,999</span></span><small>The cookie-consent banner (<code>ghcc-consent</code>), fixed.</small></div>
+    <div class="zbar"><span class="nm">dev.to</span><span class="tr"><i style="width:43%"></i><span style="left:43%">10,000</span></span><small>Its own fixed header.</small></div>
+    <div class="zbar"><span class="nm">BBC</span><span class="tr"><i style="width:43%"></i><span style="left:43%">9,999</span></span><small>A sticky banner. All 412 of its z-index values were above 1,000.</small></div>
+    <div class="zbar"><span class="nm">MDN</span><span class="tr"><i style="width:32%"></i><span style="left:32%">1,000</span></span><small>The skip-links menu (<code>ul.a11y-menu</code>).</small></div>
+    <div class="zbar"><span class="nm">Wikipedia</span><span class="tr"><i style="width:31%"></i><span style="left:31%">800</span></span><small>An overlay layer (<code>div.rt-overlay</code>).</small></div>
+    <div class="zbar"><span class="nm">CSS-Tricks</span><span class="tr"><i style="width:13%"></i><span style="left:13%">15</span></span><small>The fixed "back to top" link.</small></div>
+  </div>
+  <div class="grid cols-2 mt-m" style="--gap:28px">
+    <div class="callout is-warn"><i data-icon="lightbulb"></i><div><p class="small"><b>A bigger number cannot climb out of its stacking context</b> (slide 19). Teams agree on a short scale instead, for example 10 dropdown · 100 sticky header · 1000 modal, and write it down once.</p></div></div>
+    <div class="callout"><i data-icon="search"></i><div><p class="small"><b>Try it:</b> DevTools, Elements, select an element, Computed tab, type <code>z-index</code> in the filter. Do it on a cookie banner.</p></div></div>
+  </div>
+  <p class="tiny faint mt-s">Bars on a log scale. Chrome, window 1440 × 900, home pages; a script read every element's computed <code>z-index</code>.</p>
+  <aside class="notes"><p>Point at the top two rows: a cookie banner at 2,147,483,646 shows how far teams go to be sure one box is on top. It still only wins against boxes in the same stacking context. The browser limit was checked in Chrome: <code>z-index: 99999999999</code> is computed as 2147483647.</p></aside>
+</section>
+
+<!-- ============================== 22 CLASSWORK 2 ============================== -->
+<section class="slide chart" data-phase="layers" data-title="Classwork 2 · A menu that scrolls well">
+  <p class="eyebrow"><b>CW/02</b> 14 minutes</p>
+  <h2 class="h1 mt-s">A menu page that <em>scrolls well</em></h2>
+  <p class="lead mt-m">Sticky headings, a fixed button that never covers the text, and a dropdown that opens above everything. With an AI for Pro.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Sticky categories</h3>
+      <ul>
+        <li>Three menu sections, each with an <code>h2</code></li>
+        <li>Each heading sticks at the top inside its section</li>
+        <li>A fixed "Book" button, bottom right</li>
+        <li>The last dish is never hidden under the button</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>A dropdown over the hero</h3>
+      <ul>
+        <li>A sticky header with a "Menu" dropdown</li>
+        <li>The dropdown opens over the hero</li>
+        <li>Use the smallest <code>z-index</code> values that work</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>With an AI</h3>
+      <ul>
+        <li>Write a CRAFT prompt for the whole page</li>
+        <li>Check every <code>position</code> and <code>z-index</code> in DevTools</li>
+        <li>List each thing the AI got wrong</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>14 minutes. Starter HTML, the CRAFT prompt and the usual AI mistakes are in classwork.md. Typical AI answers: <code>z-index: 9999</code> everywhere, <code>fixed</code> where <code>sticky</code> was asked, a missing <code>top</code>.</p></aside>
+</section>
+
+<!-- ============================== 23 SUMMARY ============================== -->
+<section class="slide chart" data-phase="summary" data-title="Summary">
+  <p class="eyebrow"><b>Sum/01</b> You explain it</p>
+  <h2 class="h1 mt-s">Cover the <em>card.</em></h2>
+  <div class="flips">
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">01</p><h3 class="h3"><code>relative</code> or <code>absolute</code>: which one keeps its space in the page?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>relative</code> keeps its space and only moves the picture. <code>absolute</code> leaves the flow and its neighbours close the gap.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">02</p><h3 class="h3">What is the containing block of an <code>absolute</code> box?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>The padding box of its nearest ancestor whose <code>position</code> is not static. None? The initial containing block: the first screen of the page.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">03</p><h3 class="h3"><code>fixed</code> or <code>sticky</code>: which one leaves the flow?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>fixed</code> leaves the flow and is measured from the window. <code>sticky</code> stays in the flow and sticks at its offset, only inside its parent.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">04</p><h3 class="h3">My sticky header does not stick. Name three causes.</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>No <code>top</code>. An ancestor with <code>overflow: hidden</code>. A parent only as tall as the header (or a stretched flex item).</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">05</p><h3 class="h3"><code>top: 50%; left: 50%</code>. Is the box centred?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>No: its top-left corner is. Add <code>transform: translate(-50%, -50%)</code> to move it back by half its own size.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">06</p><h3 class="h3"><code>z-index: 9999</code> is under a <code>z-index: 2</code>. Why?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>It sits inside a parent's stacking context with a lower z-index. Numbers only compete inside the same context.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>6 minutes. Neighbours explain each card to each other first, then you flip. Card 02 is the one to watch: the word "nearest" matters.</p></aside>
+</section>
+
+<!-- ============================== 24 HOMEWORK ============================== -->
+<section class="slide chart" data-phase="summary" data-title="Homework">
+  <p class="eyebrow"><b>HW/09</b> Due next lecture</p>
+  <h2 class="h1 mt-s">Homework</h2>
+  <div class="hw">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Le Bistro menu, positioned</h3>
+      <ul>
+        <li>The menu page from H/08</li>
+        <li>Every dish photo: a "New" or "Vegan" badge and a price tag</li>
+        <li>Sticky category headings</li>
+        <li>A fixed "Book" button that hides nothing</li>
+        <li>No sideways scrollbar from 360px to 1440px</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Header and dropdown</h3>
+      <ul>
+        <li>A sticky header with a dropdown over the hero</li>
+        <li>A z-index scale written in a comment at the top</li>
+        <li>No value above 1000</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>Measure three sites</h3>
+      <ul>
+        <li>Table: site, date, header <code>position</code>, <code>top</code>, <code>z-index</code></li>
+        <li>Scroll each page: does the header stay?</li>
+        <li>One sentence: sticky or fixed, which would you pick, and why?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="submit"><i data-icon="upload"></i><span>Submit your HTML and CSS as a zip or a GitHub link. <b>Next lecture:</b> CSS Grid.</span></div>
+  <aside class="notes"><p>2 minutes. Plant the next problem: "Flexbox lays out one line, and position places single boxes. How would you build a whole page of rows and columns that line up both ways?"</p></aside>
+</section>
+
+<!-- ============================== 25 THANKS ============================== -->
+<section class="slide s-thanks v-center chart" data-phase="outro" data-tone="dark" data-title="Thank you">
+  <p class="eyebrow"><b>H/09</b> End of lecture</p>
+  <h2 class="display mt-m">Pinned<em>.</em></h2>
+  <p class="lead mt-l" style="max-width:1150px">Next lecture: <b style="color:#fff">CSS Grid.</b> Flexbox lays out one line and <code>position</code> places single boxes. Next: a whole page of rows and columns that line up both ways.</p>
+  <aside class="notes"><p>Leave time for questions.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="_shared/vendor/icons.js"></script>
+<script src="_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="_shared/music/tracks.js"></script>
+<script src="_shared/terms.js"></script>
+<script src="_shared/deck.js"></script>
+<script>
+(function () {
+  /* the recipe code (slide 12) is also the CSS its frame runs: read it before the engine
+     turns the code block into a <pre> */
+  var RECIPE = (document.querySelector('#s-recipe script[data-build]') || {}).textContent || '';
+
+  Deck.init({
+    shared: '_shared/',
+    code: 'H/09',
+    lecture: 9,
+    title: 'Positions & Containing Block',
+    footer: 'HTML & CSS / Lecture 09 / Positions, the containing block, z-index',
+    breakMinutes: 10,
+    phases: [
+      { id: 'qa',       label: 'Q&A' },
+      { id: 'recap',    label: 'Recap' },
+      { id: 'problem',  label: 'Problem' },
+      { id: 'position', label: 'Positions' },
+      { id: 'scroll',   label: 'Fixed & sticky' },
+      { id: 'layers',   label: 'z-index' },
+      { id: 'summary',  label: 'Summary' }
+    ]
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var arr = function (x) { return Array.prototype.slice.call(x); };
+  var FRAME_BASE = '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:20px 22px;font:18px/1.45 system-ui,"Segoe UI",sans-serif;color:#13233a;background:#f6f8fa}';
+  function draw(frame, css, body, after) {
+    if (after) frame.addEventListener('load', function once() { frame.removeEventListener('load', once); after(frame.contentDocument, frame.contentWindow); });
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + FRAME_BASE + css + '</style><style id="dyn"></style>' + body;
+  }
+  function sw(id, fn) {
+    var btns = arr($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        fn(b.dataset.v, b);
+      });
+    });
+  }
+  function cur(id) { return $(id).querySelector('.is-on').dataset.v; }
+  /* the padding box of an element, in its document's coordinates */
+  function pbox(el) { var r = el.getBoundingClientRect(); var l = r.left + el.clientLeft, t = r.top + el.clientTop; return { left: l, top: t, right: l + el.clientWidth, bottom: t + el.clientHeight, width: el.clientWidth, height: el.clientHeight }; }
+  function r0(n) { return Math.round(n); }
+  var DISH = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='520' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f2d38b'/><stop offset='1' stop-color='#c8642c'/></linearGradient></defs><rect width='520' height='300' fill='url(#g)'/><circle cx='260' cy='160' r='105' fill='#fff' opacity='.92'/><circle cx='260' cy='160' r='72' fill='#8c3b1f'/><circle cx='232' cy='140' r='16' fill='#e9b44c'/><circle cx='286' cy='176' r='12' fill='#6c8f3d'/><circle cx='270' cy='132' r='9' fill='#6c8f3d'/></svg>");
+  var DISH2 = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='520' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#bfe6dc'/><stop offset='1' stop-color='#3a8f8a'/></linearGradient></defs><rect width='520' height='300' fill='url(#g)'/><circle cx='260' cy='160' r='105' fill='#fff' opacity='.92'/><circle cx='230' cy='150' r='26' fill='#d1495b'/><circle cx='290' cy='150' r='26' fill='#edae49'/><circle cx='260' cy='195' r='26' fill='#66a182'/></svg>");
+  function longText(n) { var d = ['Soup of the day', 'Coq au vin', 'Ratatouille', 'Steak frites', 'Bouillabaisse', 'Salade niçoise', 'Cassoulet', 'Tarte Tatin', 'Crème brûlée', 'Mousse au chocolat', 'Cheese board', 'Mint tea']; var s = ''; for (var i = 0; i < n; i++) s += '<p><b>' + d[i % d.length] + '</b> · €' + (6 + (i * 5) % 17) + '. Cooked to order, served with bread from the bakery next door.</p>'; return s; }
+
+  /* ======================= 01 cover: a real absolute badge ======================= */
+  (function () {
+    var map = $('cv-map'), pin = $('cv-pin'), l1 = $('cv-l1'), l2 = $('cv-l2'), css = $('cv-css');
+    var P = [
+      { s: { top: '64px', right: '120px' }, t: 'top: 64px<br>right: 120px', v: ['top', 'top: 64px'], h: ['right', 'right: 120px'] },
+      { s: { bottom: '64px', left: '120px' }, t: 'bottom: 64px<br>left: 120px', v: ['bottom', 'bottom: 64px'], h: ['left', 'left: 120px'] },
+      { s: { top: '50%', left: '50%' }, tf: 'translate(-50%, -50%)', t: 'top: 50%; left: 50%<br>translate(-50%, -50%)', v: ['top', 'top: 50%'], h: ['left', 'left: 50%'], c: true }
+    ];
+    var i = 0, timer = null;
+    function rel() { var k = map.offsetWidth / (map.getBoundingClientRect().width || 1), m = map.getBoundingClientRect(), r = pin.getBoundingClientRect(); return { x: (r.left - m.left) * k - map.clientLeft, y: (r.top - m.top) * k - map.clientTop, w: r.width * k, h: r.height * k }; }
+    function lines(p, b) {
+      var W = map.clientWidth, H = map.clientHeight, cx = p.c ? b.x + b.w / 2 : b.x + b.w / 2, cy = b.y + b.h / 2;
+      if (p.v[0] === 'top') { l1.style.left = cx + 'px'; l1.style.top = '0px'; l1.style.height = (p.c ? cy : b.y) + 'px'; }
+      else { l1.style.left = cx + 'px'; l1.style.top = (b.y + b.h) + 'px'; l1.style.height = (H - b.y - b.h) + 'px'; }
+      if (p.h[0] === 'right') { l2.style.top = cy + 'px'; l2.style.left = (b.x + b.w) + 'px'; l2.style.width = (W - b.x - b.w) + 'px'; }
+      else { l2.style.top = cy + 'px'; l2.style.left = '0px'; l2.style.width = (p.c ? cx : b.x) + 'px'; }
+      l1.firstChild.textContent = p.v[1]; l2.firstChild.textContent = p.h[1];
+    }
+    function set(k, animate) {
+      var p = P[k], first = rel();
+      ['top', 'right', 'bottom', 'left'].forEach(function (s) { pin.style[s] = p.s[s] || ''; });
+      css.innerHTML = p.t;
+      pin.style.transition = 'none'; pin.style.transform = p.tf || 'translate(0px, 0px)';
+      var last = rel();
+      lines(p, last);
+      if (!animate) return;
+      l1.style.opacity = l2.style.opacity = '0';
+      pin.style.transform = 'translate(' + (first.x - last.x) + 'px,' + (first.y - last.y) + 'px) ' + (p.tf || 'translate(0px, 0px)');
+      void pin.offsetWidth;
+      pin.style.transition = 'transform .8s cubic-bezier(.2,.7,.2,1)';
+      pin.style.transform = 'translate(0px, 0px) ' + (p.tf || 'translate(0px, 0px)');
+      setTimeout(function () { l1.style.opacity = l2.style.opacity = '1'; }, 800);
+    }
+    set(0, false);
+    Deck.onSlide('s-cover', { enter: function () { clearInterval(timer); timer = setInterval(function () { i = (i + 1) % P.length; set(i, true); }, 2600); }, leave: function () { clearInterval(timer); } });
+  })();
+
+  /* ======================= 05 problem: the badge ======================= */
+  (function () {
+    var f = $('pb-frame');
+    var CSS = 'body{padding:24px}.row{display:flex;gap:20px}.card{flex:1;background:#fff;border:2px solid #13233a}.photo img{display:block;width:100%;height:200px;object-fit:cover}.card h3{margin:12px 16px 2px;font:700 22px system-ui}.card p{margin:0 16px 16px;color:#4b5a6b}.badge{background:#ff8a3d;color:#13233a;font:700 15px monospace;padding:6px 10px;text-transform:uppercase}';
+    var OPT = {
+      a: '.photo{display:flex;flex-direction:column}.badge{align-self:flex-end}',
+      b: '.badge{position:absolute;top:12px;right:12px}',
+      c: '.badge{position:absolute;top:12px;right:12px}.photo{position:relative}'
+    };
+    var BODY = '<div class="row"><article class="card"><div class="photo"><img src="' + DISH + '" alt="Coq au vin"><span class="badge">New</span></div><h3>Coq au vin</h3><p>€18</p></article><article class="card"><div class="photo"><img src="' + DISH2 + '" alt="Ratatouille"><span class="badge">New</span></div><h3>Ratatouille</h3><p>€14</p></article></div>';
+    var V = {
+      a: '<b>Next to the photo, never on it.</b> Flex can push the badge to the right edge, but every flex item gets its own space: it lands under the image.',
+      b: '<b>Both badges flew to the window\'s corner</b> and landed on top of each other. 12px from what? From the nearest ancestor with a position, and there is none.',
+      c: '<b>Each badge sits on its own photo.</b> The photo has a position now, so it is the box the badge measures from.'
+    };
+    function render(v) {
+      draw(f, CSS + OPT[v], BODY, function (doc, win) {
+        var imgs = doc.querySelectorAll('img'), bs = doc.querySelectorAll('.badge');
+        var i = imgs[0].getBoundingClientRect(), b = bs[0].getBoundingClientRect(), b2 = bs[1].getBoundingClientRect();
+        var on = b.left >= i.left - .5 && b.right <= i.right + .5 && b.top >= i.top - .5 && b.bottom <= i.bottom + .5;
+        $('pb-on').textContent = on ? 'yes' : 'no'; $('pb-on').className = on ? 'is-good' : 'is-bad';
+        $('pb-dist').textContent = 'right ' + r0(i.right - b.right) + ' · top ' + r0(b.top - i.top);
+        $('pb-dist').className = on ? 'is-good' : 'is-bad';
+        var same = Math.abs(b.left - b2.left) < 1 && Math.abs(b.top - b2.top) < 1;
+        var winGap = r0(doc.documentElement.clientWidth - b.right) + ', ' + r0(b.top);
+        $('pb-v').className = 'verdict-box ' + (on ? 'is-good' : 'is-bad');
+        $('pb-v').innerHTML = V[v] + (v === 'b' ? ' Measured: ' + winGap + 'px from the window\'s top-right corner' + (same ? ', both at the same spot.' : '.') : '');
+      });
+    }
+    sw('pb-sw', render); render('a');
+  })();
+
+  /* ======================= 07 relative ======================= */
+  (function () {
+    var f = $('rl-frame'), pos = 'static', home = null, doc = null;
+    var CSS = 'body{padding:24px 28px}.c{height:110px;margin:0 0 16px;border:2px solid #13233a;background:#fff;display:flex;align-items:center;padding:0 20px;font:700 22px system-ui}.c2{background:#ffd9bf}.ghost{position:absolute;border:2px dashed #e07b39;pointer-events:none}';
+    var BODY = '<div class="c c1">1 · Soup</div><div class="c c2" id="c2">2 · Coq au vin</div><div class="c c3" id="c3">3 · Tarte Tatin</div><div class="ghost" id="g"></div>';
+    function update() {
+      var t = +$('rl-top').value, l = +$('rl-left').value;
+      $('rl-top-o').textContent = t + 'px'; $('rl-left-o').textContent = l + 'px';
+      if (!doc) return;
+      var c2 = doc.getElementById('c2'); c2.style.position = pos; c2.style.top = t + 'px'; c2.style.left = l + 'px';
+      var r = c2.getBoundingClientRect(), c1 = doc.querySelector('.c1').getBoundingClientRect(), c3 = doc.getElementById('c3').getBoundingClientRect();
+      var hx = c1.left, hy = c1.bottom + 16;
+      var g = doc.getElementById('g'); g.style.left = hx + 'px'; g.style.top = hy + 'px'; g.style.width = c1.width + 'px'; g.style.height = '110px';
+      g.style.display = pos === 'relative' ? 'block' : 'none';
+      $('rl-m2').textContent = 'x ' + r0(r.left - hx) + ' · y ' + r0(r.top - hy);
+      $('rl-m3').textContent = 'x ' + r0(c3.left - hx) + ' · y ' + r0(c3.top - (hy + 110 + 16));
+      var kept = Math.abs(c3.top - (c1.bottom + 16 + 110 + 16)) < 1;
+      $('rl-gap').textContent = kept ? 'kept' : 'closed'; $('rl-gap').className = kept ? 'is-good' : 'is-bad';
+      var v = $('rl-v');
+      v.innerHTML = pos === 'static' ? '<b>static ignores top and left.</b> You can write them; nothing moves.' : '<b>Card 2 moved, its seat did not.</b> The dashed box is still reserved, so card 3 stays where it was.';
+    }
+    draw(f, CSS, BODY, function (d) { doc = d; update(); });
+    $('rl-top').addEventListener('input', update); $('rl-left').addEventListener('input', update);
+    sw('rl-sw', function (v) { pos = v; update(); });
+  })();
+
+  /* ======================= 08 absolute ======================= */
+  (function () {
+    var f = $('ab-frame'), pos = 'static', doc = null;
+    var CSS = 'body{padding:24px 28px}.menu{position:relative;outline:3px dashed #3a8f8a;outline-offset:6px}.c{height:100px;margin:0 0 16px;border:2px solid #13233a;background:#fff;display:flex;align-items:center;padding:0 20px;font:700 22px system-ui}.c2{background:#ffd9bf}';
+    var BODY = '<div class="menu" id="menu"><div class="c c1">1 · Soup</div><div class="c c2" id="c2">2 · Coq au vin</div><div class="c c3" id="c3">3 · Tarte Tatin</div></div>';
+    function update() {
+      var t = +$('ab-top').value, rt = +$('ab-right').value;
+      $('ab-top-o').textContent = t + 'px'; $('ab-right-o').textContent = rt + 'px';
+      if (!doc) return;
+      var c2 = doc.getElementById('c2'); c2.style.position = pos; c2.style.top = t + 'px'; c2.style.right = rt + 'px';
+      var c1 = doc.querySelector('.c1').getBoundingClientRect(), r = c2.getBoundingClientRect(), c3 = doc.getElementById('c3').getBoundingClientRect(), m = pbox(doc.getElementById('menu'));
+      var up = r0((c1.bottom + 16 + 100 + 16) - c3.top);
+      $('ab-up').textContent = up + 'px'; $('ab-up').className = up ? 'is-bad' : '';
+      $('ab-w').textContent = r0(r.width) + 'px';
+      var fromMenu = Math.abs(r.top - m.top - t) < 1 && Math.abs(m.right - r.right - rt) < 1;
+      $('ab-from').textContent = pos === 'static' ? '(nothing)' : fromMenu ? '.menu (dashed)' : '?';
+      $('ab-v').innerHTML = pos === 'static'
+        ? '<b>static:</b> card 2 is in the flow, full width, and its offsets are ignored.'
+        : '<b>Card 2 left its seat:</b> card 3 moved up ' + up + 'px into the gap, and card 2 shrank to its text (' + r0(r.width) + 'px). It is placed ' + t + 'px from the top and ' + rt + 'px from the right of <code>.menu</code>.';
+    }
+    draw(f, CSS, BODY, function (d) { doc = d; update(); });
+    $('ab-top').addEventListener('input', update); $('ab-right').addEventListener('input', update);
+    sw('ab-sw', function (v) { pos = v; update(); });
+  })();
+
+  /* ======================= 09 containing block ======================= */
+  (function () {
+    var f = $('cb-frame'), on = {};
+    var CSS = 'body{padding:18px}.page,.section,.card{border:2px solid}.page{padding:20px 22px;border-color:#13233a;background:#eef2f6}.section{padding:30px 28px;border-color:#3a8f8a;background:#dff1ee;margin-top:8px}.card{padding:40px 32px;border-color:#e07b39;background:#fff3e8;margin-top:8px;height:210px}.lbl{font:700 15px monospace;color:#4b5a6b}.badge{position:absolute;top:0;right:0;background:#ff8a3d;color:#13233a;font:700 15px monospace;padding:6px 10px}.is-cb{outline:5px solid #ff8a3d;outline-offset:-5px}html.is-cb{outline-offset:-5px}';
+    var BODY = '<div class="page" id="page"><span class="lbl">.page</span><div class="section" id="section"><span class="lbl">.section</span><div class="card" id="card"><span class="lbl">.card</span><span class="badge" id="badge">badge</span></div></div></div>';
+    var NAMES = { card: '.card', section: '.section', page: '.page', icb: 'the window (initial containing block)' };
+    function render() {
+      var c = CSS;
+      if (on.page) c += '.page{position:relative}';
+      if (on.section) c += '.section{position:relative}';
+      if (on.card) c += '.card{position:relative}';
+      if (on.tf) c += '.section{transform:scale(1)}';
+      draw(f, c, BODY, function (doc) {
+        var b = doc.getElementById('badge').getBoundingClientRect(), who = null;
+        ['card', 'section', 'page'].some(function (k) { var p = pbox(doc.getElementById(k)); if (Math.abs(b.top - p.top) < .6 && Math.abs(b.right - p.right) < .6) { who = k; return true; } return false; });
+        if (!who && Math.abs(b.top) < .6 && Math.abs(b.right - doc.documentElement.clientWidth) < .6) who = 'icb';
+        if (who && who !== 'icb') doc.getElementById(who).classList.add('is-cb'); else if (who) doc.documentElement.classList.add('is-cb');
+        $('cb-who').textContent = who ? NAMES[who] : '?';
+        var v = $('cb-v');
+        if (who === 'icb') v.innerHTML = 'No ancestor has a position, so the badge measures from the <b>initial containing block</b>: a window-sized box at the very top of the page.';
+        else if (who === 'section' && on.tf && !on.section) v.innerHTML = '<b>.section has a transform.</b> A transform also makes an element the containing block, even without a position.';
+        else if (who) v.innerHTML = '<b>' + NAMES[who] + '</b> is the nearest ancestor whose <code>position</code> is not static. The badge sits on its inner (padding) corner.';
+      });
+    }
+    arr($('cb-tg').querySelectorAll('button')).forEach(function (bt) {
+      bt.addEventListener('click', function () { on[bt.dataset.k] = !on[bt.dataset.k]; bt.classList.toggle('is-on', !!on[bt.dataset.k]); render(); });
+    });
+    render();
+  })();
+
+  /* ======================= 10 offsets ======================= */
+  (function () {
+    var f = $('of-frame'), doc = null;
+    var P = [
+      { css: 'top:12px;right:12px', txt: 'New', v: '<b>A corner badge.</b> 12px from the top edge and 12px from the right edge of the photo.' },
+      { css: 'bottom:12px;left:12px', txt: '€18', v: '<b>A price tag.</b> <code>bottom</code> and <code>left</code> measure from the other two edges.' },
+      { css: 'left:0;right:0;bottom:0', txt: 'Coq au vin · braised in red wine', v: '<b>Both left and right:</b> the box stretches between them, as wide as the photo.' },
+      { css: 'inset:0;background:rgba(255,138,61,.55)', txt: 'overlay', v: '<b>inset: 0</b> is short for top, right, bottom and left: 0. The classic full overlay.' },
+      { css: 'top:50%;left:50%', txt: 'centre?', v: '<b>Not centred.</b> 50% places the badge\'s top-left corner in the middle, so it is off by half its own size.' },
+      { css: 'top:50%;left:50%;transform:translate(-50%,-50%)', txt: 'centre!', v: '<b>Centred.</b> <code>translate(-50%, -50%)</code> moves it back by half of its own width and height.' }
+    ];
+    var CSS = 'body{padding:30px 40px}.photo{position:relative;width:520px;height:300px;background:url("' + DISH + '") center/cover;outline:2px solid #13233a}.tag{position:absolute;background:#ff8a3d;color:#13233a;font:700 16px monospace;padding:8px 12px}.mid{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #13233a}';
+    function apply(k) {
+      var p = P[k]; if (!doc) return;
+      var t = doc.getElementById('tag'); t.setAttribute('style', p.css); t.textContent = p.txt;
+      var ph = pbox(doc.getElementById('ph')), r = t.getBoundingClientRect();
+      $('of-xy').textContent = 'x ' + r0(r.left - ph.left) + ' · y ' + r0(r.top - ph.top);
+      $('of-wh').textContent = r0(r.width) + ' × ' + r0(r.height);
+      var dx = r0(r.left + r.width / 2 - (ph.left + ph.width / 2)), dy = r0(r.top + r.height / 2 - (ph.top + ph.height / 2));
+      $('of-c').textContent = dx + ' · ' + dy; $('of-c').className = k >= 4 ? (dx || dy ? 'is-bad' : 'is-good') : '';
+      $('of-v').innerHTML = p.v;
+    }
+    draw(f, CSS, '<div class="photo" id="ph"><span class="mid"></span><span class="tag" id="tag"></span></div>', function (d) { doc = d; apply(+cur('of-sw')); });
+    sw('of-sw', function (v) { apply(+v); });
+  })();
+
+  /* ======================= 11 quiz: find the containing block ======================= */
+  (function () {
+    var ROUNDS = [
+      { css: '.card { position: relative; }\n.tip  { position: absolute; top: 0; left: 0; }', real: '.card{position:relative}.tip{position:absolute;top:0;left:0}', why: 'The card has a position, and it is the nearest one: the tip measures from the card.' },
+      { css: '.menu { position: relative; }\n.tip  { position: absolute; top: 0; left: 0; }', real: '.menu{position:relative}.tip{position:absolute;top:0;left:0}', why: 'The card is static, so the search goes one level up: .menu has a position.' },
+      { css: '.menu { margin: 40px; }\n.card { padding: 20px; }\n.tip  { position: absolute; top: 0; left: 0; }', real: '.menu{margin:40px}.card{padding:20px}.tip{position:absolute;top:0;left:0}', why: 'Nothing has a position, so the tip measures from the page itself: the initial containing block. Margins and padding do not change that.' },
+      { css: '/* bonus */\n.menu { transform: rotate(0deg); }\n.tip  { position: fixed; top: 0; left: 0; }', real: '.menu{transform:rotate(0deg)}.tip{position:fixed;top:0;left:0}', why: 'A transform on an ancestor captures even position: fixed. Without it, the tip would measure from the window.' }
+    ];
+    var HTML = '&lt;section class="menu"&gt;\n  &lt;article class="card"&gt;\n    &lt;span class="tip"&gt;New&lt;/span&gt;\n  &lt;/article&gt;\n&lt;/section&gt;\n\n';
+    var NAMES = { page: 'the page (initial containing block)', menu: '.menu', card: '.card' };
+    var r = 0, truth = null, answered = false, map = $('cq-map'), f = $('cq-frame');
+    function regions() { return [map].concat(arr(map.querySelectorAll('[data-k]'))); }
+    function clear(cls) { regions().forEach(function (e) { e.classList.remove(cls); }); }
+    function load() {
+      answered = false; truth = null; clear('is-pick'); clear('is-truth');
+      $('cq-round').textContent = 'Round ' + (r + 1) + ' / ' + ROUNDS.length;
+      $('cq-code').innerHTML = HTML + ROUNDS[r].css.replace(/</g, '&lt;');
+      $('cq-out').innerHTML = 'Click the box you think is the containing block.';
+      draw(f, 'body{margin:0;padding:30px}.menu{display:block;padding:24px;border:2px solid}.card{display:block;padding:28px;border:2px solid}.tip{background:orange}' + ROUNDS[r].real, '<section class="menu" id="menu"><article class="card" id="card"><p>Coq au vin</p><span class="tip" id="tip">New</span></article></section>', function (doc) {
+        var t = doc.getElementById('tip').getBoundingClientRect();
+        truth = 'page';
+        ['card', 'menu'].some(function (k) { var p = pbox(doc.getElementById(k)); if (Math.abs(t.top - p.top) < .6 && Math.abs(t.left - p.left) < .6) { truth = k; return true; } return false; });
+        if (truth === 'page' && !(Math.abs(t.top) < .6 && Math.abs(t.left) < .6)) truth = '?';
+      });
+    }
+    map.addEventListener('mouseover', function (e) { clear('is-hover'); var el = e.target.closest('[data-k]'); if (el) el.classList.add('is-hover'); });
+    map.addEventListener('mouseleave', function () { clear('is-hover'); });
+    map.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-k]'); if (!el || !truth) return;
+      clear('is-pick'); clear('is-truth');
+      el.classList.add('is-pick');
+      var k = el.dataset.k, ok = k === truth;
+      (truth === 'page' ? map : map.querySelector('[data-k="' + truth + '"]')).classList.add('is-truth');
+      $('cq-out').innerHTML = (ok ? '<b class="ok">✓ Right.</b> ' : '<b class="no">✗ Not this one.</b> ') + 'The browser says: <b>' + NAMES[truth] + '</b> (green). ' + ROUNDS[r].why;
+      if (ok && !answered) Deck.chime(true);
+      answered = true;
+    });
+    $('cq-next').addEventListener('click', function () { r = (r + 1) % ROUNDS.length; load(); });
+    load();
+  })();
+
+  /* ======================= 12 recipe ======================= */
+  (function () {
+    var f = $('rc-frame'), doc = null, want = 0;
+    var lines = RECIPE.replace(/^\n+|\s+$/g, '').split('\n');
+    var BUILD = { 1: [1], 2: [3, 6], 3: [7, 10], 4: [11, 15], 5: [16, 19] };
+    function cssFor(n) {
+      var out = [];
+      for (var s = 1; s <= n; s++) { var a = BUILD[s][0], b = BUILD[s][1] || a; out = out.concat(lines.slice(a - 1, b)); }
+      return out.join('\n') + (n >= 1 ? '.photo{outline:3px dashed #3a8f8a;outline-offset:-3px}' : '');
+    }
+    var CAP = [
+      '<b>Before:</b> the badge, the price and the heart sit in the normal flow, at the top-left of the photo.',
+      '<b>The anchor.</b> Nothing moves: <code>relative</code> without offsets only marks the reference box (dashed).',
+      '<b>Badge:</b> 12px from the top-right corner of the photo.',
+      '<b>Price:</b> 12px from the bottom-left corner.',
+      '<b>Shade:</b> <code>inset: 0</code> covers the whole photo. It comes first in the HTML, so the others paint above it.',
+      '<b>Heart:</b> top-left. Four overlays, one anchor, no <code>z-index</code>.'
+    ];
+    var CSS = 'body{padding:22px}.dish{width:460px;background:#fff;border:2px solid #13233a}.photo{height:290px;background:url("' + DISH + '") center/cover}.dish h3{margin:12px 16px 2px;font:700 22px system-ui}.dish p{margin:0 16px 14px;color:#4b5a6b}.badge,.price{font:700 15px monospace;padding:6px 10px}.badge{background:#ff8a3d;color:#13233a}.price{background:#13233a;color:#fff}.like{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#c2185b;font:700 20px system-ui}';
+    function show(n) { want = n; if (!doc) return; doc.getElementById('dyn').textContent = cssFor(n); $('rc-v').innerHTML = CAP[n] || CAP[0]; }
+    draw(f, CSS, '<article class="dish"><div class="photo"><span class="shade"></span><span class="badge">New</span><span class="price">€18</span><span class="like">♥</span></div><h3>Coq au vin</h3><p>Braised in red wine, with mushrooms.</p></article>', function (d) { doc = d; show(want); });
+    Deck.onSlide('s-recipe', { step: function (slide, n) { show(n); } });
+  })();
+
+  /* ======================= 14 fixed ======================= */
+  (function () {
+    var f = $('fx-frame'), pos = 'absolute', doc = null, win = null;
+    var CSS = 'body{padding:20px 24px 90px}h1{font:800 30px system-ui;margin:0 0 12px}p{margin:0 0 14px;color:#33475b}.book{right:16px;bottom:16px;background:#ff8a3d;color:#13233a;font:700 18px monospace;padding:12px 16px;border:2px solid #13233a;text-decoration:none}';
+    var BODY = '<h1>Le Bistro · Menu</h1>' + longText(30) + '<a class="book" id="book" href="#">Book a table</a>';
+    function measure() {
+      if (!doc) return;
+      var v = +$('fx-s').value; win.scrollTo(0, v);
+      var y = r0(win.scrollY), r = doc.getElementById('book').getBoundingClientRect(), H = doc.documentElement.clientHeight;
+      var vis = r.bottom > 0 && r.top < H;
+      $('fx-s-o').textContent = v + 'px'; $('fx-y').textContent = y + 'px'; $('fx-t').textContent = r0(r.top) + 'px';
+      $('fx-vis').textContent = vis ? 'yes' : 'no'; $('fx-vis').className = vis ? 'is-good' : 'is-bad';
+      $('fx-v').className = 'verdict-box ' + (pos === 'fixed' ? 'is-good' : (vis ? '' : 'is-bad'));
+      $('fx-v').innerHTML = pos === 'fixed'
+        ? '<b>fixed:</b> the containing block is the window. Scroll as you like, the button stays ' + r0(H - r.bottom) + 'px from its bottom.'
+        : '<b>absolute:</b> no positioned ancestor, so the button sits at the bottom of the <b>first screen</b> (the initial containing block) and scrolls away with it.';
+    }
+    function render() {
+      draw(f, CSS + '.book{position:' + pos + '}', BODY, function (d, w) {
+        doc = d; win = w;
+        var max = Math.max(0, d.documentElement.scrollHeight - d.documentElement.clientHeight);
+        $('fx-s').max = max; if (+$('fx-s').value > max) $('fx-s').value = max;
+        measure();
+      });
+    }
+    $('fx-s').addEventListener('input', measure);
+    sw('fx-sw', function (v) { pos = v; render(); });
+    render();
+  })();
+
+  /* ======================= 15 sticky ======================= */
+  (function () {
+    var f = $('st-frame'), mode = 'static', doc = null, win = null;
+    var CSS = 'body{padding:0 22px 22px}.intro{padding:16px 0}.intro h1{margin:0;font:800 28px system-ui}.intro p{margin:4px 0 0;color:#4b5a6b}section{margin:0 0 6px}h2{margin:0;padding:10px 14px;font:800 22px system-ui;color:#fff;background:#13233a;top:0}.d{padding:10px 14px;border-bottom:1px solid #d5dde6;background:#fff;display:flex;justify-content:space-between}';
+    var DATA = [['Starters', ['Soup of the day', 'Escargots', 'Salade niçoise', 'Oysters', 'Pâté', 'Onion tart']], ['Mains', ['Coq au vin', 'Ratatouille', 'Steak frites', 'Bouillabaisse', 'Cassoulet', 'Duck confit']], ['Desserts', ['Crème brûlée', 'Tarte Tatin', 'Mousse au chocolat', 'Profiteroles', 'Cheese board', 'Sorbet']]];
+    var BODY = '<div class="intro"><h1>Le Bistro</h1><p>Our menu, from soup to sorbet.</p></div>' + DATA.map(function (s) { return '<section><h2>' + s[0] + '</h2>' + s[1].map(function (d, i) { return '<div class="d"><span>' + d + '</span><b>€' + (7 + i * 2) + '</b></div>'; }).join('') + '</section>'; }).join('');
+    function measure() {
+      if (!doc) return;
+      var v = +$('st-s').value; win.scrollTo(0, v);
+      var hs = arr(doc.querySelectorAll('h2')), stuck = hs.filter(function (h) { return Math.abs(h.getBoundingClientRect().top) < .6; });
+      $('st-s-o').textContent = v + 'px'; $('st-y').textContent = r0(win.scrollY) + 'px';
+      $('st-who').textContent = stuck.length ? stuck[0].textContent : 'none';
+      $('st-mt').textContent = r0(hs[1].getBoundingClientRect().top) + 'px';
+      var v2 = $('st-v');
+      if (mode === 'static') { v2.className = 'verdict-box'; v2.innerHTML = '<b>static:</b> the headings scroll away with their dishes.'; }
+      else if (stuck.length) { v2.className = 'verdict-box is-good'; v2.innerHTML = '<b>"' + stuck[0].textContent + '" is stuck at the top.</b> It stays there until the end of its own section pushes it away.'; }
+      else { v2.className = 'verdict-box'; v2.innerHTML = '<b>Not stuck yet:</b> a sticky element behaves like a normal one until its top reaches the offset (0).'; }
+    }
+    function render() {
+      draw(f, CSS + (mode === 'sticky' ? 'h2{position:sticky}' : ''), BODY, function (d, w) {
+        doc = d; win = w;
+        $('st-s').max = Math.max(0, d.documentElement.scrollHeight - d.documentElement.clientHeight);
+        measure();
+      });
+    }
+    $('st-s').addEventListener('input', measure);
+    sw('st-sw', function (v) { mode = v; render(); });
+    render();
+  })();
+
+  /* ======================= 16 why won't it stick ======================= */
+  (function () {
+    var f = $('db-frame'), i = 0, fixed = false, marks = {};
+    var BASE = 'body{padding:0 18px}.bar{background:#13233a;color:#fff;padding:12px 16px;font:700 18px system-ui}.side{width:190px;background:#3a8f8a}.long{height:1400px;padding:12px;background:repeating-linear-gradient(#fff 0 40px,#eef2f6 40px 80px)}.row .long{flex:1}';
+    var LONG = '<main class="long">Coq au vin · Ratatouille · Steak frites · Bouillabaisse · Cassoulet · Crème brûlée …</main>';
+    var C = [
+      { css: '.bar{position:sticky}', fix: '.bar{position:sticky;top:0}', fx: '.bar { top: 0 }', body: '<div class="wrap"><nav class="bar">Le Bistro · Menu · Reserve</nav>' + LONG + '</div>', sel: '.bar', why: 'Sticky needs an offset: without <code>top</code> there is no line to stick to.' },
+      { css: '.wrap{overflow:hidden}.bar{position:sticky;top:0}', fix: '.wrap{overflow:clip}.bar{position:sticky;top:0}', fx: '.wrap { overflow: clip }', body: '<div class="wrap"><nav class="bar">Le Bistro · Menu · Reserve</nav>' + LONG + '</div>', sel: '.bar', why: '<code>overflow: hidden</code> makes .wrap the box the bar sticks inside, and .wrap never scrolls. <code>overflow: clip</code> cuts the overflow without that side effect.' },
+      { css: '.row{display:flex;gap:16px}.side{position:sticky;top:0}', fix: '.row{display:flex;gap:16px}.side{position:sticky;top:0;align-self:flex-start}', fx: 'aside { align-self: flex-start }', body: '<div class="row"><aside class="bar side">Categories</aside>' + LONG + '</div>', sel: '.side', why: 'In a flex row the aside is stretched to the height of the row (H/08), so there is no room left to stick. <code>align-self: flex-start</code> keeps it short.' },
+      { css: '.bar{position:sticky;top:0}', fix: '.slot{position:sticky;top:0}', fx: '.slot { position: sticky; top: 0 }', body: '<div class="slot"><nav class="bar">Le Bistro · Menu · Reserve</nav></div>' + LONG, sel: '.bar', why: 'Sticky only works inside its parent, and .slot is exactly as tall as the bar. Make the wrapper sticky instead.' }
+    ];
+    function paintMarks() { arr($('db-cases').querySelectorAll('.case')).forEach(function (b, k) { var m = b.querySelector('.m'); if (marks[k] === undefined) { m.textContent = ''; m.className = 'm'; } else { m.textContent = marks[k] ? '✓' : '✗'; m.className = 'm ' + (marks[k] ? 'ok' : 'no'); } }); }
+    function render() {
+      var c = C[i];
+      draw(f, BASE + (fixed ? c.fix : c.css), c.body, function (doc, win) {
+        win.scrollTo(0, 400);
+        var t = doc.querySelector(c.sel).getBoundingClientRect().top, ok = Math.abs(t) < 1;
+        marks[i] = ok; paintMarks();
+        var v = $('db-v'); v.className = 'verdict-box ' + (ok ? 'is-good' : 'is-bad');
+        v.innerHTML = (ok ? '<b>Sticks:</b> top at 0px after scrolling 400px. ' : '<b>Does not stick:</b> after scrolling 400px its top is at ' + r0(t) + 'px. ') + (fixed ? '' : c.why);
+        $('db-fixtxt').textContent = fixed ? c.fx : '';
+        $('db-fix').textContent = fixed ? 'Undo the fix' : 'Apply the fix';
+      });
+    }
+    arr($('db-cases').querySelectorAll('.case')).forEach(function (b) {
+      b.addEventListener('click', function () { arr($('db-cases').querySelectorAll('.case')).forEach(function (x) { x.classList.toggle('is-on', x === b); }); i = +b.dataset.i; fixed = false; render(); });
+    });
+    $('db-fix').addEventListener('click', function () { fixed = !fixed; render(); });
+    render();
+  })();
+
+  /* ======================= 17 three headers ======================= */
+  (function () {
+    var MODES = ['', '.hd{position:sticky}', '.hd{position:fixed}'], docs = [], wins = [];
+    var CSS = 'body{margin:0;padding:0;font:16px/1.45 system-ui}.strip{background:#f2d38b;padding:8px 12px;font:700 14px monospace}.hd{background:#13233a;color:#fff;padding:12px;font:800 18px system-ui;top:0;left:0;width:100%}.long{padding:12px 12px 700px}p{margin:0 0 10px;color:#33475b}';
+    var BODY = '<div class="strip">Jazz tonight at 20:00</div><header class="hd" id="hd">Le Bistro</header><main class="long">' + longText(6) + '</main>';
+    function measure() {
+      var v = +$('tr-s').value; $('tr-s-o').textContent = v + 'px';
+      for (var k = 0; k < 3; k++) { if (!docs[k]) continue; wins[k].scrollTo(0, v); $('tr-' + k).textContent = 'top: ' + r0(docs[k].getElementById('hd').getBoundingClientRect().top) + 'px'; }
+    }
+    MODES.forEach(function (m, k) { draw($('tr-f' + k), CSS + m, BODY, function (d, w) { docs[k] = d; wins[k] = w; measure(); }); });
+    $('tr-s').addEventListener('input', measure);
+  })();
+
+  /* ======================= 18 z-index ======================= */
+  (function () {
+    var f = $('z-frame'), doc = null, xp = $('z-xp');
+    var CSS = 'body{padding:30px}.c{width:300px;height:190px;border:2px solid #13233a;font:700 26px monospace;color:#13233a;padding:12px 14px;position:relative}.a{background:#5fd0e6}.b{background:#f2d38b;margin:-130px 0 0 110px}.cc{background:#ff9db0;margin:-130px 0 0 220px}.pt{position:absolute;left:285px;top:180px;width:12px;height:12px;border-radius:50%;background:#13233a;box-shadow:0 0 0 3px #fff;pointer-events:none}';
+    function apply() {
+      if (!doc) return;
+      var za = cur('z-a'), zb = cur('z-b'), zc = cur('z-c'), bp = cur('z-bp');
+      doc.getElementById('dyn').textContent = '.a{z-index:' + za + '}.b{z-index:' + zb + ';position:' + bp + '}.cc{z-index:' + zc + '}';
+      var order = arr(doc.elementsFromPoint(291, 186)).map(function (e) { return e.id; }).filter(function (id) { return /^[ABC]$/.test(id); });
+      $('z-top').textContent = order[0] || '?';
+      $('z-order').textContent = order.join(' › ');
+      order.forEach(function (id, k) {
+        var el = xp.querySelector('.xp__l.' + id.toLowerCase());
+        el.style.zIndex = String(3 - k);
+        el.style.transform = xp.classList.contains('is-3d') ? 'translateZ(' + (2 - k) * 70 + 'px)' : 'none';
+      });
+      var v = $('z-v');
+      if (bp === 'static' && zb !== 'auto') v.innerHTML = '<b>B is static:</b> its <code>z-index</code> is ignored, and static boxes are painted below positioned ones.';
+      else if (bp === 'static') v.innerHTML = '<b>B is static:</b> it is painted below every positioned box, whatever the HTML order.';
+      else if (za === 'auto' && zb === 'auto' && zc === 'auto') v.innerHTML = '<b>All auto:</b> positioned boxes paint in HTML order, so the last one, <b>C</b>, is on top.';
+      else v.innerHTML = '<b>' + order[0] + ' is on top.</b> The highest <code>z-index</code> wins; with equal values, the one later in the HTML wins.';
+    }
+    draw(f, CSS, '<div class="c a" id="A">A</div><div class="c b" id="B">B</div><div class="c cc" id="C">C</div><span class="pt"></span>', function (d) { doc = d; apply(); });
+    ['z-a', 'z-b', 'z-c', 'z-bp'].forEach(function (id) { sw(id, apply); });
+    $('z-3d').addEventListener('click', function () { xp.classList.toggle('is-3d'); this.textContent = xp.classList.contains('is-3d') ? 'Flat view' : '3D view'; apply(); });
+  })();
+
+  /* ======================= 19 stacking contexts ======================= */
+  (function () {
+    var f = $('cx-frame'), doc = null;
+    var V = [
+      { css: 'header{z-index:1}.menu{z-index:9999}.hero{z-index:2}', h: 1, m: 9999, hero: '2', v: 'The menu is painted as part of the header. The header (1) loses to the hero (2) and takes its menu down with it.' },
+      { css: 'header{z-index:1}.menu{z-index:99999}.hero{z-index:2}', h: 1, m: 99999, hero: '2', v: 'Still underneath: 99999 only competes with boxes inside the header.' },
+      { css: 'header{z-index:3}.menu{z-index:9999}.hero{z-index:2}', h: 3, m: 9999, hero: '2', v: 'Fixed: the header (3) now beats the hero (2), and its menu comes along.' },
+      { css: 'header{z-index:1}.menu{z-index:9999}', h: 1, m: 9999, hero: 'auto', v: 'Fixed: the hero no longer starts its own stacking context, so the header (1) is the highest box in that spot.' }
+    ];
+    var CSS = 'body{margin:0;padding:0;font:16px system-ui}header{position:relative;background:#13233a;color:#fff;padding:14px 18px;font:800 20px system-ui;height:58px}header small{font:500 15px monospace;margin-left:22px;color:#f2d38b}.menu{position:absolute;top:100%;left:150px;width:230px;background:#fff;border:2px solid #13233a;padding:6px 0}.menu a{display:block;padding:9px 14px;color:#13233a;text-decoration:none;font:600 17px system-ui}.hero{position:relative;height:362px;background:linear-gradient(135deg,#3a8f8a,#13233a);color:#fff;padding:40px 30px;font:italic 400 54px Georgia,serif}';
+    function apply(k) {
+      var o = V[k]; if (!doc) return;
+      doc.getElementById('dyn').textContent = o.css;
+      var m = doc.getElementById('menu').getBoundingClientRect(), x = m.left + 60, y = m.bottom - 24;
+      var hit = doc.elementFromPoint(x, y), top = hit && hit.closest('#menu') ? 'menu' : hit && hit.closest('#hero') ? 'hero' : '?';
+      $('cx-top').textContent = top === 'menu' ? 'the menu' : top === 'hero' ? 'the hero' : '?';
+      $('cx-top').className = top === 'menu' ? 'is-good' : 'is-bad';
+      var heroCtx = o.hero !== 'auto';
+      $('cx-tree').innerHTML =
+        '<div class="ctx__n"><span>page</span><span>root context</span></div>' +
+        '<div class="ctx__n k1 is-ctx' + (top === 'menu' ? ' is-top' : '') + '"><span>header</span><b>z-index ' + o.h + '</b></div>' +
+        '<div class="ctx__n k2' + (top === 'menu' ? ' is-top' : '') + '"><span>menu (inside header)</span><b>z-index ' + o.m + '</b></div>' +
+        '<div class="ctx__n k1' + (heroCtx ? ' is-ctx' : '') + (top === 'hero' ? ' is-top' : '') + '"><span>hero</span><b>z-index ' + o.hero + '</b></div>';
+      $('cx-v').className = 'verdict-box ' + (top === 'menu' ? 'is-good' : 'is-bad');
+      $('cx-v').innerHTML = o.v;
+    }
+    draw(f, CSS, '<header>Le Bistro <small>Menu ▾</small><nav class="menu" id="menu"><a href="#">Starters</a><a href="#">Mains</a><a href="#">Desserts</a><a href="#">Wine list</a></nav></header><section class="hero" id="hero">Bonjour.</section>', function (d) { doc = d; apply(+cur('cx-sw')); });
+    sw('cx-sw', function (v) { apply(+v); });
+  })();
+
+  /* ======================= 20 order quiz: the browser's answer ======================= */
+  (function () {
+    var f = $('od-frame'), answer = '';
+    var CSS = 'body{margin:0;padding:0}div{width:300px;height:200px}#text{background:#ccc}#header{position:sticky;top:0;z-index:5;background:#eee;margin-top:-200px;height:120px}#menu{position:absolute;top:20px;left:20px;z-index:999;width:200px;height:200px;background:orange}#hero{position:relative;z-index:6;margin-top:-60px;width:150px;height:150px;background:blue}#modal{position:fixed;z-index:10;top:40px;left:40px;width:120px;height:120px;background:green}';
+    draw(f, CSS, '<div id="text">text</div><div id="header"><div id="menu">menu</div></div><div id="hero">hero</div><div id="modal">modal</div>', function (doc) {
+      answer = arr(doc.elementsFromPoint(60, 70)).map(function (e) { return e.id; }).filter(Boolean).join(' › ');
+    });
+    $('od-box').addEventListener('order:solved', function () {
+      var v = $('od-check'); v.className = 'verdict-box is-good';
+      v.innerHTML = '<b>Right.</b> The browser agrees: <code>' + answer + '</code>, read with <code>elementsFromPoint</code> on a page with exactly this CSS. The menu\'s 999 only counts inside the header (5), so the hero (6) is above it.';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Design Student Guide</title>
+<meta name="description" content="A student guide to responsive web design: the viewport tag, mobile first, min-width and max-width queries, relative units, clamp() and responsive images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500;600&display=swap">
+<style>
+/* Plan: the H/10 lecture palette (warm cream paper, aubergine ink, tomato for the main idea,
+   teal for "Check it", mustard for highlights). Syne headings, Manrope text, Azeret Mono for code
+   and numbers. One light theme. One column on a phone, a contents rail from 1024 px.
+   Every number on a visual is a width from the guide, a formula from the guide, or a measured file size. */
+:root {
+  --bg: #f6f0e4;
+  --surface: #fffdf8;
+  --surface-2: #ece3d2;
+  --ink: #2b1c33;
+  --ink-2: #4b3d55;
+  --ink-3: #6f6179;
+  --accent: #ff5a36;
+  --accent-text: #b02e15;
+  --accent-soft: #ffe1d9;
+  --teal: #0f7b78;
+  --teal-soft: #d4eee9;
+  --teal-f: #a6ded6;
+  --mustard: #ffc83d;
+  --bad: #b5242f;
+  --bad-soft: #fde2e4;
+  --line: rgba(43, 28, 51, .16);
+  --code-bg: #2b1c33;
+  --code-fg: #f7f1ff;
+  --code-dim: #9c8fb0;
+  --f-display: "Syne", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Azeret Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--f-body);
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 66ch; }
+ol, ul { margin: 0 0 1em; padding-left: 1.3em; max-width: 66ch; }
+li { margin: 0 0 .45em; }
+a { color: var(--teal); text-underline-offset: 3px; }
+code {
+  font-family: var(--f-mono);
+  font-size: .86em;
+  background: var(--surface-2);
+  padding: .1em .36em;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246, 240, 228, .95);
+  border-bottom: 2px solid var(--ink);
+  backdrop-filter: blur(6px);
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+.brand { min-width: 0; font: 800 1rem/1.15 var(--f-display); color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent-text); }
+.contents-link {
+  flex: none;
+  font: 600 .82rem/1 var(--f-mono);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 9px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 4px;
+  width: 0;
+  background: var(--accent);
+}
+
+/* ---------- cover ---------- */
+.cover { padding: clamp(40px, 8vw, 84px) 0 56px; }
+.eyebrow {
+  font: 600 .8rem/1.4 var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 18px;
+}
+.cover h1 {
+  /* "Responsive" is one long word (about 9em): it must fit a 320 px screen */
+  font-size: clamp(1.9rem, .9rem + 4.6vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  max-width: 12ch;
+}
+.lede {
+  font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem);
+  color: var(--ink-2);
+  margin-top: 20px;
+  max-width: 34ch;
+}
+.howto {
+  counter-reset: step;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 0;
+  max-width: none;
+}
+.howto li {
+  counter-increment: step;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 0 2px var(--ink);
+  margin: 0;
+}
+.howto li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 800 1rem/1 var(--f-display);
+  margin-bottom: 14px;
+}
+
+/* the cover devices: one page at three widths */
+.devices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 20px;
+  margin: 44px 0 0;
+}
+.dev {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.dev-bar { height: 8px; border-radius: 99px; background: var(--surface-2); flex: none; }
+.dev-laptop { width: min(100%, 380px); aspect-ratio: 16 / 10; }
+.dev-tablet { width: min(100%, 230px); aspect-ratio: 3 / 4; }
+.dev-phone { width: min(100%, 124px); aspect-ratio: 9 / 16; }
+.dev-grid { flex: 1; display: grid; gap: 8px; min-height: 0; }
+.dev-grid i { display: block; border-radius: 10px; min-height: 0; }
+.dev-grid i:nth-child(3n+1) { background: var(--accent); }
+.dev-grid i:nth-child(3n+2) { background: var(--teal-f); }
+.dev-grid i:nth-child(3n) { background: var(--mustard); }
+.g1 { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+.g2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+
+.caption { font-size: .92rem; color: var(--ink-3); text-align: center; margin: 14px auto 0; max-width: 46ch; }
+
+/* a ruler with marks at real widths */
+.ruler {
+  position: relative;
+  height: 70px;
+  border-bottom: 2px solid var(--ink);
+  margin-top: 44px;
+}
+.ruler .mark {
+  position: absolute;
+  bottom: -2px;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  background: var(--ink);
+}
+.ruler .mark.bad { background: var(--bad); }
+.ruler .mark.ok { background: var(--teal); height: 30px; }
+.ruler span {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  font: 600 .8rem/1 var(--f-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.ruler span.end { transform: translateX(-100%); }
+.ruler span.bad { color: var(--bad); text-decoration: line-through; }
+.ruler span.ok { color: var(--teal); font-weight: 800; }
+
+.contents-h { font: 600 .8rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 48px 0 0; }
+.route {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  max-width: none;
+}
+.route a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-radius: 16px;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.route a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ink); }
+.route .n { font: 700 .8rem/1 var(--f-mono); color: var(--accent-text); flex: none; }
+
+/* ---------- layout: contents rail + slides ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 24px; }
+.layout > main { min-width: 0; }
+.toc { display: none; }
+@media (min-width: 64em) {
+  .layout { grid-template-columns: 230px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .toc { display: block; position: sticky; top: 84px; }
+}
+.toc h2 { font: 600 .8rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+.toc ol { list-style: none; padding: 0; margin: 0; max-width: none; }
+.toc li { margin: 0 0 2px; }
+.toc a {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: .92rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.toc a b { font: 600 .75rem/1.9 var(--f-mono); color: var(--ink-3); flex: none; }
+.toc a:hover { background: var(--surface-2); }
+.toc a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+.toc a[aria-current="true"] b { color: var(--mustard); }
+
+.slide { padding: clamp(36px, 6vw, 60px) 0; border-top: 2px solid var(--ink); }
+.slide:first-child { padding-top: 0; border-top: 0; }
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 .8rem/1.2 var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 14px;
+}
+.kicker .n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 800 1.15rem/1 var(--f-display);
+  letter-spacing: 0;
+}
+.slide h2 { font-size: clamp(1.9rem, 1.25rem + 2.6vw, 3rem); font-weight: 800; letter-spacing: -.015em; margin: 0 0 18px; }
+.lead { font-size: 1.1rem; color: var(--ink-2); }
+.block { margin-top: 28px; }
+.sub { font-size: 1.35rem; margin: 36px 0 0; }
+.panel { background: var(--surface); border-radius: 20px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 0 0 2px var(--ink); }
+.fig-title { font: 700 .78rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 16px; }
+
+/* tiles */
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 28px; }
+.tile { background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: 0 0 0 2px var(--ink); }
+.tile-n {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font: 800 1rem/1 var(--f-display);
+  margin-bottom: 14px;
+}
+.tile h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.tile p { margin: 0; }
+
+/* notes: Don't / Check it */
+.note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-top: 28px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.note p:last-child { margin-bottom: 0; }
+.note .tag {
+  font: 700 .72rem/1 var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 11px;
+  border-radius: 999px;
+  color: #fff;
+  white-space: nowrap;
+  margin-top: 2px;
+  background: var(--ink);
+}
+.note.dont { background: var(--bad-soft); }
+.note.dont .tag { background: var(--bad); }
+.note.check { background: var(--teal-soft); }
+.note.check .tag { background: var(--teal); }
+
+/* bars: lengths are real numbers from the slide */
+.bars { display: grid; gap: 16px; }
+.bar-lbl { display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; font: 600 .85rem/1.3 var(--f-mono); margin: 0 0 6px; }
+.track { position: relative; height: 40px; border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 12px; }
+.f-acc { background: var(--accent); }
+.f-teal { background: var(--teal); }
+.f-mustard { background: var(--mustard); }
+.f-ink { background: var(--ink); }
+.screen-box { position: relative; height: 66px; border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.screen-box .fill { display: flex; align-items: center; padding: 0 12px; font: 600 .82rem/1 var(--f-mono); color: var(--ink); white-space: nowrap; border-radius: 0; }
+.screen-box .fill.bad { background: var(--bad-soft); color: var(--bad); }
+.screen-box .fill.good { background: var(--teal-soft); color: var(--teal); }
+.fit-note { font: 600 .8rem/1.3 var(--f-mono); color: var(--ink-3); margin: 0 0 8px; max-width: none; }
+.screen-gap { margin-bottom: 18px; }
+
+/* the same range on a scale from 0 to 1280 px: where a query applies */
+.span-row + .span-row { margin-top: 16px; }
+.span-track { position: relative; height: 30px; border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.span-bar { position: absolute; top: 0; bottom: 0; border-radius: 12px; }
+.span-scale { position: relative; height: 30px; margin-top: 8px; border-top: 2px solid var(--ink); }
+.span-scale span {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  font: 600 .78rem/1 var(--f-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.span-scale span.end { transform: translateX(-100%); }
+
+/* devices in a row: the same page at three widths */
+.layouts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 28px; }
+.lay { margin: 0; }
+.lay-box {
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.lay-box .dev-grid { height: 100%; }
+.lay figcaption { margin-top: 12px; font-size: .95rem; color: var(--ink-2); }
+.lay figcaption b { display: block; font: 700 1rem/1.3 var(--f-display); color: var(--ink); }
+
+/* two phone screens: no viewport line vs with it */
+.compare { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin-top: 28px; }
+.cmp { margin: 0; text-align: center; }
+.phone {
+  width: 200px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 32px;
+  background: var(--ink);
+}
+.screen { position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: var(--bg); }
+.mock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 9 / 16;
+  background: var(--surface);
+  color: var(--ink);
+  font: 16px/1.5 var(--f-body);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transform-origin: 0 0;
+}
+.mock-980 { width: 980px; transform: scale(.18776); }
+.mock-375 { width: 375px; transform: scale(.4907); }
+.m-bar { display: flex; align-items: center; gap: 16px; }
+.m-bar i { display: block; height: 16px; width: 70px; border-radius: 999px; background: var(--surface-2); }
+.m-bar i:first-child { width: 150px; background: var(--accent); }
+.m-hero h4 { font: 800 56px/1 var(--f-display); margin: 0 0 16px; }
+.m-hero p { margin: 0 0 16px; }
+.m-photo { height: 240px; border-radius: 24px; background: linear-gradient(135deg, var(--accent), var(--mustard) 60%, var(--teal)); }
+.m-cards { display: grid; gap: 20px; }
+.mock-980 .m-cards { grid-template-columns: repeat(3, 1fr); }
+.mock-375 .m-cards { grid-template-columns: 1fr; }
+.m-cards i { display: block; height: 180px; border-radius: 20px; background: var(--surface-2); }
+.cmp figcaption { margin-top: 16px; font-size: .95rem; color: var(--ink-2); }
+.cmp figcaption b { display: block; font: 700 1.02rem/1.3 var(--f-display); color: var(--ink); margin-bottom: 4px; }
+
+/* code blocks */
+.code { margin-top: 22px; border-radius: 18px; background: var(--code-bg); color: var(--code-fg); overflow: hidden; box-shadow: 0 0 0 2px var(--ink); }
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border-bottom: 1px solid rgba(247, 241, 255, .14);
+}
+.code-head span { font: 600 .72rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--code-dim); }
+.copy {
+  font: 600 .75rem/1 var(--f-mono);
+  color: var(--code-fg);
+  background: transparent;
+  border: 1px solid rgba(247, 241, 255, .45);
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.copy:hover { background: rgba(247, 241, 255, .12); }
+.code pre { margin: 0; padding: 16px 18px 18px; overflow-x: auto; font: 400 .9rem/1.65 var(--f-mono); tab-size: 2; }
+.code pre code { background: none; padding: 0; font: inherit; color: inherit; overflow-wrap: normal; }
+.t-c { color: #9c8fb0; font-style: italic; }
+.t-s { color: #ffd86b; }
+.t-k { color: #ffb49e; }
+.t-p { color: #a6ded6; }
+.t-n { color: #c4eed3; }
+.t-f { color: #ffd86b; }
+
+/* lists inside slides */
+.points { list-style: none; padding: 0; margin: 22px 0 0; max-width: none; display: grid; gap: 12px; }
+.points li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 0;
+  box-shadow: 0 0 0 1.5px var(--line);
+}
+.points li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.points li p { margin: 0; }
+
+.steps-num { counter-reset: st; list-style: none; padding: 0; margin: 22px 0 0; max-width: none; display: grid; gap: 14px; }
+.steps-num li {
+  counter-increment: st;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin: 0;
+}
+.steps-num li::before {
+  content: counter(st);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font: 800 1.05rem/1 var(--f-display);
+}
+.steps-num li p { margin: 8px 0 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border-radius: 18px; box-shadow: 0 0 0 2px var(--ink); background: var(--surface); margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 13px 14px; border-bottom: 1px solid var(--line); }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+thead th {
+  font: 700 .76rem/1.2 var(--f-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--bg);
+  border-bottom: 0;
+}
+thead th.h-use { background: var(--teal); }
+thead th.h-avoid { background: var(--bad); }
+tbody th { font-weight: 700; min-width: 7.5em; }
+td code { white-space: normal; }
+
+/* photo boxes */
+.photo-box { position: relative; overflow: hidden; border-radius: 16px; border: 2px solid var(--ink); background: var(--surface); }
+.photo-box img { display: block; height: auto; max-width: 100%; }
+.photo-box img.wide { width: 1600px; max-width: none; }
+
+/* the clamp demo */
+.clamp-demo label.range-lbl { display: block; font: 600 .85rem/1.3 var(--f-mono); margin-bottom: 8px; }
+.clamp-demo input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; height: 28px; }
+.scale { height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 6px 0 0; }
+.scale-fill { display: block; height: 100%; width: 25%; background: var(--ink); border-radius: 999px; }
+.readout { font: 500 1rem/1.4 var(--f-body); margin: 16px 0 14px; max-width: none; }
+.readout b { font-family: var(--f-mono); font-weight: 600; color: var(--accent-text); }
+.sample-box {
+  display: flex;
+  align-items: center;
+  min-height: 112px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+  overflow: hidden;
+}
+.sample { font: 800 64px/1 var(--f-display); color: var(--ink); white-space: nowrap; }
+.chart { display: block; width: 100%; height: auto; margin-top: 18px; }
+.chart .axis { stroke: var(--ink); stroke-width: 2; }
+.chart .guide { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.chart .lbl { font: 500 13px var(--f-mono); fill: var(--ink-2); }
+.chart .curve { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--teal); stroke: var(--ink); stroke-width: 2.5; }
+.clamp-parts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 22px; }
+.clamp-parts div { background: var(--surface); border-radius: 16px; padding: 14px 16px; box-shadow: 0 0 0 1.5px var(--line); }
+.clamp-parts span { display: block; font: 600 .74rem/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.clamp-parts b { display: block; font: 800 1.1rem/1.3 var(--f-display); margin-top: 4px; }
+.clamp-parts small { color: var(--ink-2); font-size: .9rem; }
+
+/* flow for the media query */
+.flow { display: grid; gap: 14px; }
+.flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  font: 700 .92rem/1.2 var(--f-body);
+}
+.chip.ask { background: var(--mustard-soft, #fff0c2); }
+.chip.yes { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+.chip.no { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.arrow { font: 600 .9rem/1 var(--f-mono); color: var(--ink-3); }
+
+/* steps list for the "Try it" slide */
+.trail { list-style: none; padding: 0; margin: 22px 0 0; max-width: none; display: grid; gap: 14px; }
+.trail li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin: 0; }
+.trail li::before {
+  content: attr(data-step);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font: 800 1.05rem/1 var(--f-display);
+}
+.trail li .card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 0 0 1.5px var(--line);
+}
+.trail li .card p { margin: 0; }
+.trail li.final .card { background: var(--teal-soft); box-shadow: 0 0 0 2px var(--teal); }
+
+/* checklist */
+.checks { list-style: none; padding: 0; margin: 22px 0 0; max-width: none; display: grid; gap: 10px; }
+.checks li { margin: 0; }
+.checks label {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--line);
+  cursor: pointer;
+}
+.checks input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.checks input[type="checkbox"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--teal);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  transform: scale(0);
+}
+.checks input[type="checkbox"]:checked { background: var(--teal-soft); }
+.checks input[type="checkbox"]:checked::before { transform: scale(1); }
+.checks input[type="checkbox"]:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.checks label:has(input:checked) span { color: var(--ink-3); }
+.check-count { font: 600 .85rem/1.3 var(--f-mono); color: var(--ink-2); margin: 14px 0 0; }
+
+/* the testing loop */
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.loop .chip:last-child { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+
+/* footer */
+.foot { border-top: 2px solid var(--ink); padding: 28px 0 40px; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.foot p { margin: 0; color: var(--ink-3); font-size: .92rem; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Responsive <span>design</span></a>
+    <a class="contents-link" href="#contents">Contents</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<section class="cover" id="top">
+  <div class="wrap">
+    <p class="eyebrow">H/10 · Student guide</p>
+    <h1>Responsive web design</h1>
+    <p class="lede">Thirteen short slides, one idea each. Test every example as you read.</p>
+
+    <ol class="howto">
+      <li>Read one slide at a time.</li>
+      <li>Each slide has one idea, a short example, a Don't and a Check it.</li>
+      <li>Open your page in Chrome, press <code>Ctrl+Shift+M</code> (the device toolbar) and drag the width to test every example.</li>
+    </ol>
+
+    <div class="devices" aria-hidden="true">
+      <div class="dev dev-laptop">
+        <div class="dev-bar"></div>
+        <div class="dev-grid g3"><i></i><i></i><i></i></div>
+      </div>
+      <div class="dev dev-tablet">
+        <div class="dev-bar"></div>
+        <div class="dev-grid g2"><i></i><i></i><i></i></div>
+      </div>
+      <div class="dev dev-phone">
+        <div class="dev-bar"></div>
+        <div class="dev-grid g1"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="caption">The same page on a laptop (1280 px), a tablet (768 px) and a phone (375 px).</p>
+
+    <div class="ruler" role="img" aria-label="A ruler from 0 to 1280 px with marks at 375, 640, 1024 and 1280 px">
+      <i class="mark" style="left:29.3%"></i><span style="left:29.3%">375</span>
+      <i class="mark ok" style="left:50%"></i><span class="ok" style="left:50%">640</span>
+      <i class="mark ok" style="left:80%"></i><span class="ok" style="left:80%">1024</span>
+      <i class="mark" style="left:100%"></i><span class="end" style="left:100%">1280</span>
+    </div>
+    <p class="caption">The two breakpoints in this guide: 640 px (40em) and 1024 px (64em).</p>
+
+    <h2 class="contents-h" id="contents">Contents</h2>
+    <ol class="route">
+      <li><a href="#s1"><span class="n">01</span>What &ldquo;responsive&rdquo; means</a></li>
+      <li><a href="#s2"><span class="n">02</span>Tell the phone the real width</a></li>
+      <li><a href="#s3"><span class="n">03</span>Start with the phone (mobile first)</a></li>
+      <li><a href="#s4"><span class="n">04</span>Why mobile first?</a></li>
+      <li><a href="#s5"><span class="n">05</span>Use relative sizes, not fixed px</a></li>
+      <li><a href="#s6"><span class="n">06</span>Media queries: an &ldquo;if&rdquo; for the screen</a></li>
+      <li><a href="#s7"><span class="n">07</span>max-width: the other way round</a></li>
+      <li><a href="#s8"><span class="n">08</span>Pick breakpoints from your content</a></li>
+      <li><a href="#s9"><span class="n">09</span>Text that grows and shrinks: clamp()</a></li>
+      <li><a href="#s10"><span class="n">10</span>Pictures that fit</a></li>
+      <li><a href="#s11"><span class="n">11</span>The testing loop</a></li>
+      <li><a href="#s12"><span class="n">12</span>Checklist and common mistakes</a></li>
+      <li><a href="#s13"><span class="n">13</span>Try it</a></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap layout">
+
+  <nav class="toc" aria-label="Slides">
+    <h2>Slides</h2>
+    <ol>
+      <li><a href="#s1"><b>01</b>What responsive means</a></li>
+      <li><a href="#s2"><b>02</b>The real width</a></li>
+      <li><a href="#s3"><b>03</b>Mobile first</a></li>
+      <li><a href="#s4"><b>04</b>Why mobile first</a></li>
+      <li><a href="#s5"><b>05</b>Relative sizes</a></li>
+      <li><a href="#s6"><b>06</b>Media queries</a></li>
+      <li><a href="#s7"><b>07</b>max-width</a></li>
+      <li><a href="#s8"><b>08</b>Breakpoints</a></li>
+      <li><a href="#s9"><b>09</b>clamp()</a></li>
+      <li><a href="#s10"><b>10</b>Pictures</a></li>
+      <li><a href="#s11"><b>11</b>Testing loop</a></li>
+      <li><a href="#s12"><b>12</b>Checklist</a></li>
+      <li><a href="#s13"><b>13</b>Try it</a></li>
+    </ol>
+  </nav>
+
+  <main id="slides">
+
+    <!-- 1 -->
+    <section class="slide" id="s1" aria-labelledby="s1-h">
+      <p class="kicker"><span class="n">01</span>Slide 1 of 13</p>
+      <h2 id="s1-h">What &ldquo;responsive&rdquo; means</h2>
+      <p class="lead">One page, many screens. A phone is about 375 px wide, a laptop about 1280 px. A responsive page works on both. It uses three tools together:</p>
+
+      <div class="tiles">
+        <article class="tile"><span class="tile-n">1</span><h3>Flexible layout</h3><p>Widths in <code>%</code>, <code>fr</code> and <code>max-width</code>, not fixed <code>px</code>.</p></article>
+        <article class="tile"><span class="tile-n">2</span><h3>Flexible pictures</h3><p>Photos shrink with their box.</p></article>
+        <article class="tile"><span class="tile-n">3</span><h3>Media queries</h3><p>CSS rules that switch on at a chosen screen width.</p></article>
+      </div>
+
+      <div class="panel block">
+        <p class="fig-title">The same page has to fit both widths</p>
+        <div class="bars">
+          <div>
+            <div class="bar-lbl"><span>375 px · phone</span></div>
+            <div class="track"><div class="fill f-acc" style="width:29.3%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>1280 px · laptop</span></div>
+            <div class="track"><div class="fill f-teal" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note check"><span class="tag">Check it</span><div><p>Open your page at a phone width. Is anything cut off, or does the page scroll sideways?</p></div></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" id="s2" aria-labelledby="s2-h">
+      <p class="kicker"><span class="n">02</span>Slide 2 of 13</p>
+      <h2 id="s2-h">Tell the phone the real width</h2>
+      <p class="lead">A phone browser draws a page about 980 px wide unless you say otherwise. Put this line in the <code>&lt;head&gt;</code>:</p>
+
+      <div class="code">
+        <div class="code-head"><span>HTML</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="html">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+      </div>
+
+      <div class="compare" role="group" aria-label="The same page with and without the viewport line">
+        <figure class="cmp">
+          <div class="phone">
+            <div class="screen">
+              <div class="mock mock-980" aria-hidden="true">
+                <div class="m-bar"><i></i><i></i><i></i><i></i></div>
+                <div class="m-hero"><h4>Bonjour, Tbilisi.</h4><p>Steak frites, onion soup and crème brûlée, cooked to order.</p><div class="m-photo"></div></div>
+                <div class="m-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Without the line</b>The phone draws the page 980 px wide, then shrinks it. The text is tiny.</figcaption>
+        </figure>
+        <figure class="cmp">
+          <div class="phone">
+            <div class="screen">
+              <div class="mock mock-375" aria-hidden="true">
+                <div class="m-bar"><i></i><i></i><i></i><i></i></div>
+                <div class="m-hero"><h4>Bonjour, Tbilisi.</h4><p>Steak frites, onion soup and crème brûlée, cooked to order.</p><div class="m-photo"></div></div>
+                <div class="m-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>With the line</b>The page is laid out for the phone&rsquo;s own 375 px. The text is the normal size.</figcaption>
+        </figure>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Add <code>maximum-scale=1</code> or <code>user-scalable=no</code>. They stop people from zooming, and people who need bigger text cannot read the page.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>Without the line, the text looks tiny on a phone. With it, the text is the normal size.</p></div></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" id="s3" aria-labelledby="s3-h">
+      <p class="kicker"><span class="n">03</span>Slide 3 of 13</p>
+      <h2 id="s3-h">Start with the phone (mobile first)</h2>
+      <p class="lead">Write the simple layout first, for small screens. Then add rules for bigger screens with <code>min-width</code>.</p>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">.cards {
+  display: grid;
+  grid-template-columns: 1fr;     /* phone: one column */
+  gap: 1rem;
+}
+
+@media (min-width: 40em) {        /* 640 px and wider: two columns */
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64em) {        /* 1024 px and wider: three columns */
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}</code></pre>
+      </div>
+
+      <div class="layouts">
+        <figure class="lay">
+          <div class="lay-box"><div class="dev-grid g1"><i></i><i></i><i></i></div></div>
+          <figcaption><b>Phone</b>One column</figcaption>
+        </figure>
+        <figure class="lay">
+          <div class="lay-box"><div class="dev-grid g2"><i></i><i></i><i></i></div></div>
+          <figcaption><b>From 40em (640 px)</b>Two columns</figcaption>
+        </figure>
+        <figure class="lay">
+          <div class="lay-box"><div class="dev-grid g3"><i></i><i></i><i></i></div></div>
+          <figcaption><b>From 64em (1024 px)</b>Three columns</figcaption>
+        </figure>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't write the big layout first and then undo it for phones with <code>max-width</code>. That is more code and more bugs. Slide 7 shows how <code>max-width</code> works, and when it is the right tool.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>Drag the width. You see 1 column, then 2, then 3.</p></div></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" id="s4" aria-labelledby="s4-h">
+      <p class="kicker"><span class="n">04</span>Slide 4 of 13</p>
+      <h2 id="s4-h">Why mobile first?</h2>
+      <p class="lead">Mobile first is a habit, not a browser rule. Write the simple layout, then add rules as there is more room. Four reasons it works well:</p>
+
+      <ul class="points">
+        <li><p><strong>The base is the simple layout.</strong> One column needs no rule at all, so the phone gets the easiest code to read and test.</p></li>
+        <li><p><strong>Each rule adds one change.</strong> A <code>min-width</code> rule says &ldquo;there is room now, so do this&rdquo;. Nothing has to be undone.</p></li>
+        <li><p><strong>Fewer overrides.</strong> Desktop first means every big layout needs an &ldquo;undo&rdquo; for each smaller screen. Undo rules are where the bugs hide.</p></li>
+        <li><p><strong>The reading order matches the phone.</strong> On a phone the content comes one block after another. A mobile-first page keeps that order in the HTML, so a screen reader or keyboard user reads it in the same order.</p></li>
+      </ul>
+
+      <h3 class="sub">How it happens</h3>
+      <p class="block">Every rule in the file is downloaded. The browser applies only the rules whose condition is true at the current width. This is the cards example from slide 3:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Window width</th><th scope="col">Base rule</th><th scope="col">min-width: 40em</th><th scope="col">min-width: 64em</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">320 px</th><td>applies</td><td>no</td><td>no</td><td>1 column</td></tr>
+            <tr><th scope="row">768 px</th><td>applies</td><td>yes</td><td>no</td><td>2 columns</td></tr>
+            <tr><th scope="row">1280 px</th><td>applies</td><td>yes</td><td>yes</td><td>3 columns</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't write one rule per device: an &ldquo;iPhone&rdquo; rule, an &ldquo;iPad&rdquo; rule, a &ldquo;laptop&rdquo; rule. Write a rule where the content breaks (slide 8).</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>Drag the window from 320 px to 1280 px. The number of columns changes twice: at 640 px and at 1024 px.</p></div></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" id="s5" aria-labelledby="s5-h">
+      <p class="kicker"><span class="n">05</span>Slide 5 of 13</p>
+      <h2 id="s5-h">Use relative sizes, not fixed px</h2>
+      <p class="lead">Pick the unit that still makes sense on another screen.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Thing</th><th scope="col" class="h-use">Use</th><th scope="col" class="h-avoid">Avoid</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Width of a box</th><td><code>width: 100%</code> or <code>max-width: 60rem</code></td><td><code>width: 1000px</code></td></tr>
+            <tr><th scope="row">Space between items</th><td><code>gap: 1rem</code> (about <code>0.5rem</code> to <code>2rem</code>)</td><td><code>gap: 1000px</code></td></tr>
+            <tr><th scope="row">Text size</th><td><code>rem</code>, or <code>clamp()</code> (slide 9)</td><td><code>font-size: 64px</code> on a heading</td></tr>
+            <tr><th scope="row">Height of a box with text</th><td>Let the content decide (<code>height: auto</code>), or <code>min-height</code></td><td><code>height: 300px</code> (the text is cut off)</td></tr>
+            <tr><th scope="row">Borders, shadows, thin lines</th><td><code>px</code> is fine</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel block">
+        <p class="fig-title">A 320 px phone screen. The bar is the box.</p>
+        <p class="fit-note">width: 1000px</p>
+        <div class="screen-box screen-gap"><div class="fill bad" style="width:312.5%">1000px: runs off the screen</div></div>
+        <p class="fit-note">max-width: 60rem</p>
+        <div class="screen-box"><div class="fill good" style="width:100%">60rem: shrinks to fit</div></div>
+      </div>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">.page {
+  box-sizing: border-box; /* the padding counts inside the width */
+  max-width: 60rem;       /* at most 960 px wide, but it shrinks on a phone */
+  margin-inline: auto;    /* centred on a laptop */
+  padding-inline: 1rem;   /* a little space at the edges */
+}</code></pre>
+      </div>
+
+      <div class="note"><span class="tag">Rule</span><div><p><strong>Rule of thumb:</strong> if the number of pixels would be wrong on another screen, use <code>rem</code> or <code>%</code>.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>On a laptop the page is 960 px wide and sits in the middle. On a phone it fills the screen, and the text stays 1rem away from each edge.</p></div></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" id="s6" aria-labelledby="s6-h">
+      <p class="kicker"><span class="n">06</span>Slide 6 of 13</p>
+      <h2 id="s6-h">Media queries: an &ldquo;if&rdquo; for the screen</h2>
+      <p class="lead">A media query says: &ldquo;If the window is at least this wide, use these rules.&rdquo;</p>
+
+      <div class="panel block">
+        <p class="fig-title">How the browser decides</p>
+        <div class="flow">
+          <div class="flow-row">
+            <span class="chip">Window 500 px</span><span class="arrow">&rarr;</span>
+            <span class="chip ask">At least 640 px?</span><span class="arrow">no &rarr;</span>
+            <span class="chip no">1 column</span>
+          </div>
+          <div class="flow-row">
+            <span class="chip">Window 800 px</span><span class="arrow">&rarr;</span>
+            <span class="chip ask">At least 640 px?</span><span class="arrow">yes &rarr;</span>
+            <span class="chip yes">2 columns</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">@media (min-width: 40em) {      /* 40em = 640 px with normal text */
+  .cards { grid-template-columns: 1fr 1fr; }
+}</code></pre>
+      </div>
+
+      <ul class="points">
+        <li><p>Write the width in <code>em</code>. With normal text, <code>40em</code> is 640 px. It also grows when the user makes the text bigger.</p></li>
+        <li><p>Add a comment with the <code>px</code> value, so the next person knows the number.</p></li>
+        <li><p>Two or three queries are usually enough. More than five usually means the layout needs a rethink.</p></li>
+      </ul>
+
+      <div class="note check"><span class="tag">Check it</span><div><p>DevTools &rarr; the Styles panel. The active <code>@media</code> rule is shown there.</p></div></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" id="s7" aria-labelledby="s7-h">
+      <p class="kicker"><span class="n">07</span>Slide 7 of 13</p>
+      <h2 id="s7-h">max-width: the same idea, the other way round</h2>
+      <p class="lead">A max-width query says: &ldquo;If the window is at most this wide, use these rules.&rdquo; It starts from the big screen and undoes things for smaller ones. It works, and you will meet it in older code.</p>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">.cards { grid-template-columns: repeat(3, 1fr); }   /* laptop: three columns */
+
+@media (max-width: 63.99em) {    /* up to 1023.84 px: two columns */
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 39.99em) {    /* up to 639.84 px: one column */
+  .cards { grid-template-columns: 1fr; }
+}</code></pre>
+      </div>
+
+      <p class="block"><strong>Why 63.99em and not 64em?</strong> <code>max-width: 64em</code> and <code>min-width: 64em</code> would both be true at exactly 1024 px. Using 63.99em (1023.84 px) leaves no width in two rules.</p>
+
+      <div class="panel block">
+        <p class="fig-title">Where each query applies, from 0 px to 1280 px</p>
+        <div class="span-row">
+          <p class="bar-lbl"><span>max-width: 63.99em (1023.84 px)</span></p>
+          <div class="span-track"><div class="span-bar f-acc" style="left:0;width:80%"></div></div>
+        </div>
+        <div class="span-row">
+          <p class="bar-lbl"><span>max-width: 39.99em (639.84 px)</span></p>
+          <div class="span-track"><div class="span-bar f-teal" style="left:0;width:50%"></div></div>
+        </div>
+        <div class="span-row">
+          <p class="bar-lbl"><span>For contrast: min-width: 40em (640 px)</span></p>
+          <div class="span-track"><div class="span-bar f-ink" style="left:50%;width:50%"></div></div>
+        </div>
+        <div class="span-scale" aria-hidden="true">
+          <span style="left:0%">0</span><span style="left:50%">640</span><span style="left:80%">1024</span><span class="end" style="left:100%">1280</span>
+        </div>
+        <p class="caption" style="text-align:left;margin-top:14px">A max-width query covers the left side of the scale. A min-width query covers the right side.</p>
+      </div>
+
+      <h3 class="sub">How the browser reads it</h3>
+      <ol class="steps-num">
+        <li><div><p>It knows the window width, for example 800 px.</p></div></li>
+        <li><div><p>It checks the first query: is 800 px at most 1023.84 px? Yes, so its rules apply.</p></div></li>
+        <li><div><p>It checks the second query: is 800 px at most 639.84 px? No, so its rules do not apply.</p></div></li>
+        <li><div><p>The rules that apply are added to the page. If two of them set the same property, the one written later wins.</p></div></li>
+        <li><div><p>Each time the width changes, the browser checks all the queries again.</p></div></li>
+      </ol>
+
+      <h3 class="sub">Which rules win at three widths</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Window width</th><th scope="col">Base rule</th><th scope="col">max-width: 63.99em</th><th scope="col">max-width: 39.99em</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">320 px</th><td>applies, then overridden</td><td>yes</td><td>yes</td><td>1 column</td></tr>
+            <tr><th scope="row">768 px</th><td>applies, then overridden</td><td>yes</td><td>no</td><td>2 columns</td></tr>
+            <tr><th scope="row">1280 px</th><td>applies</td><td>no</td><td>no</td><td>3 columns</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't write the phone rule first. At 320 px both queries are true, and the rule written later wins. Write the largest <code>max-width</code> first and the smallest last, as in the code above.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>Drag the window across 1024 px, then across 640 px. The columns change at the same two places as the min-width version on slide 4.</p></div></div>
+
+      <h3 class="sub">When to use which</h3>
+      <ul class="points">
+        <li><p><strong>A new page:</strong> start with <code>min-width</code>, as on slides 3 and 4.</p></li>
+        <li><p><strong>An old desktop page that needs one fix for phones:</strong> add one <code>max-width</code> rule at the end of the file. It changes the phone and leaves the rest alone.</p></li>
+        <li><p><strong>One band of widths:</strong> combine both, for example <code>@media (min-width: 40em) and (max-width: 63.99em)</code>. Use it only when a middle size needs its own rules.</p></li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" id="s8" aria-labelledby="s8-h">
+      <p class="kicker"><span class="n">08</span>Slide 8 of 13</p>
+      <h2 id="s8-h">Pick breakpoints from your content, not from devices</h2>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't write rules for a device: <code>@media (width: 375px)</code>, &ldquo;iPhone rules&rdquo;, &ldquo;iPad rules&rdquo;. Devices change every year, and your content does not.</p></div></div>
+
+      <div class="panel block">
+        <p class="fig-title">Drag the window from 320 px. Stop where the layout breaks.</p>
+        <div class="ruler" role="img" aria-label="A ruler from 320 to 1280 px. Marks at 375 and 768 px are struck through as device sizes. The mark at 600 px is the example break point.">
+          <i class="mark" style="left:0%"></i><span style="left:0%">320</span>
+          <i class="mark bad" style="left:5.7%"></i><span class="bad" style="left:5.7%">375</span>
+          <i class="mark ok" style="left:29.2%"></i><span class="ok" style="left:29.2%">600</span>
+          <i class="mark bad" style="left:46.7%"></i><span class="bad" style="left:46.7%">768</span>
+          <i class="mark" style="left:100%"></i><span class="end" style="left:100%">1280</span>
+        </div>
+        <p class="caption" style="text-align:left;margin-top:12px">Struck through: device sizes, which you do not write rules for. Teal: an example of a layout that breaks at 600 px. That is 37.5em, so the rule is <code>@media (min-width: 37.5em)</code>.</p>
+      </div>
+
+      <h3 class="sub">Method</h3>
+      <ol class="steps-num">
+        <li><div><p>Open the page. Drag the window slowly from 320 px wide.</p></div></li>
+        <li><div><p>Stop where the layout looks bad: a menu wraps badly, a card gets too narrow, a line of text runs too long.</p></div></li>
+        <li><div><p>Write the breakpoint at that width, in <code>em</code>.</p></div></li>
+      </ol>
+
+      <div class="note check"><span class="tag">Check it</span><div><p>Resize the window again. If the layout still breaks between two breakpoints, add one more.</p></div></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" id="s9" aria-labelledby="s9-h">
+      <p class="kicker"><span class="n">09</span>Slide 9 of 13</p>
+      <h2 id="s9-h">Text that grows and shrinks: clamp()</h2>
+      <p class="lead"><code>clamp(minimum, preferred, maximum)</code> gives a size that grows with the screen, but never goes below the minimum or above the maximum.</p>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">h1 {
+  font-size: clamp(2rem, 1rem + 5vw, 4rem);
+}</code></pre>
+      </div>
+
+      <div class="clamp-parts">
+        <div><span>Minimum</span><b>2rem</b><small>at least 32 px</small></div>
+        <div><span>Preferred</span><b>1rem + 5vw</b><small>1rem plus 5% of the screen width</small></div>
+        <div><span>Maximum</span><b>4rem</b><small>at most 64 px</small></div>
+      </div>
+
+      <div class="panel block clamp-demo">
+        <p class="fig-title">Try it: drag the screen width</p>
+        <label class="range-lbl" for="clampRange">Screen width</label>
+        <input id="clampRange" type="range" min="320" max="1280" step="10" value="340">
+        <div class="scale" aria-hidden="true"><span class="scale-fill" id="clampBar"></span></div>
+        <p class="readout" aria-live="polite">At <b id="rdW">340 px</b> the heading is <b id="rdS">33 px</b>.</p>
+        <div class="sample-box"><span class="sample" id="clampSample">Menu</span></div>
+
+        <svg class="chart" viewBox="0 0 420 280" role="img" aria-labelledby="chartTitle chartDesc">
+          <title id="chartTitle">Heading size by screen width</title>
+          <desc id="chartDesc">The heading grows from 32 px at 320 px wide to 64 px at 960 px wide, then stays at 64 px.</desc>
+          <line class="guide" x1="56" y1="42" x2="400" y2="42"></line>
+          <line class="guide" x1="56" y1="131" x2="400" y2="131"></line>
+          <line class="guide" x1="285" y1="20" x2="285" y2="220"></line>
+          <line class="axis" x1="56" y1="220" x2="400" y2="220"></line>
+          <text class="lbl" x="6" y="47">64 px</text>
+          <text class="lbl" x="6" y="136">32 px</text>
+          <text class="lbl" x="291" y="34">stops growing</text>
+          <text class="lbl" x="56" y="240" text-anchor="middle">320</text>
+          <text class="lbl" x="171" y="240" text-anchor="middle">640</text>
+          <text class="lbl" x="285" y="240" text-anchor="middle">960</text>
+          <text class="lbl" x="400" y="240" text-anchor="middle">1280</text>
+          <text class="lbl" x="228" y="268" text-anchor="middle">screen width (px)</text>
+          <polyline class="curve" id="curve" points=""></polyline>
+          <circle class="dot" id="clampDot" r="7" cx="56" cy="131"></circle>
+        </svg>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't use <code>font-size: 5vw</code> on its own. On a small phone the text becomes tiny, and the user cannot make it bigger.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>At 340 px the heading is 33 px. From about 960 px it stops growing at 64 px.</p></div></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" id="s10" aria-labelledby="s10-h">
+      <p class="kicker"><span class="n">10</span>Slide 10 of 13</p>
+      <h2 id="s10-h">Pictures that fit</h2>
+
+      <div class="code">
+        <div class="code-head"><span>CSS</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="css">img {
+  max-width: 100%;     /* never wider than its box */
+  height: auto;        /* keep the shape when the width changes */
+}</code></pre>
+      </div>
+
+      <div class="code">
+        <div class="code-head"><span>HTML</span><button class="copy" type="button">Copy</button></div>
+        <pre><code data-lang="html">&lt;img src="img/espresso-960.jpg" alt="A cup of espresso"
+     width="960" height="643"&gt;</code></pre>
+      </div>
+
+      <div class="panel block">
+        <p class="fig-title">Two boxes, the same photo</p>
+        <p class="fit-note">max-width: 100%</p>
+        <div class="photo-box screen-gap"><img src="img/espresso-960.jpg" alt="A cup of espresso" width="960" height="643"></div>
+        <p class="fit-note">width: 1600px</p>
+        <div class="photo-box"><img class="wide" src="img/espresso-960.jpg" alt="A cup of espresso, drawn too wide for its box" width="960" height="643"></div>
+      </div>
+
+      <ul class="points">
+        <li><p><code>width</code> and <code>height</code> in the HTML tell the browser the shape before the file loads, so the text below does not jump.</p></li>
+        <li><p><code>srcset</code> offers the same picture in several sizes. The browser picks one: a phone gets a small file.</p></li>
+        <li><p><code>picture</code> shows a different crop on a different screen.</p></li>
+      </ul>
+
+      <div class="panel block">
+        <p class="fig-title">The same photo in four files (measured sizes)</p>
+        <div class="bars">
+          <div>
+            <div class="bar-lbl"><span>espresso-480.jpg</span><span>14.8 KB</span></div>
+            <div class="track"><div class="fill f-teal" style="width:11.4%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>espresso-portrait-600.jpg (3:4 crop)</span><span>49.4 KB</span></div>
+            <div class="track"><div class="fill f-teal" style="width:38.1%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>espresso-960.jpg</span><span>52.0 KB</span></div>
+            <div class="track"><div class="fill f-teal" style="width:40.2%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>espresso-1600.jpg</span><span>129.5 KB</span></div>
+            <div class="track"><div class="fill f-acc" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note dont"><span class="tag">Don't</span><div><p>Don't write <code>img { width: 1600px; }</code>. On a phone the photo runs off the screen.</p></div></div>
+      <div class="note check"><span class="tag">Check it</span><div><p>No photo goes past the edge of the screen at 320 px.</p></div></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" id="s11" aria-labelledby="s11-h">
+      <p class="kicker"><span class="n">11</span>Slide 11 of 13</p>
+      <h2 id="s11-h">The testing loop (three minutes, every time)</h2>
+
+      <ol class="steps-num">
+        <li><div><p>Open DevTools (<code>F12</code>), then the device toolbar (<code>Ctrl+Shift+M</code>).</p></div></li>
+        <li><div><p>Set the width to <strong>320 px</strong>, then <strong>768 px</strong>, then <strong>1280 px</strong>.</p></div></li>
+        <li><div><p>At each width look for: a sideways scroll, text that is too big or too small, a photo that is too big, cards that are too narrow.</p></div></li>
+        <li><div><p>Fix one problem. Test again.</p></div></li>
+      </ol>
+
+      <div class="panel block">
+        <p class="fig-title">The three widths, drawn to scale against 1280 px</p>
+        <div class="bars">
+          <div>
+            <div class="bar-lbl"><span>320 px · phone</span></div>
+            <div class="track"><div class="fill f-acc" style="width:25%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>768 px · tablet</span></div>
+            <div class="track"><div class="fill f-teal" style="width:60%"></div></div>
+          </div>
+          <div>
+            <div class="bar-lbl"><span>1280 px · laptop</span></div>
+            <div class="track"><div class="fill f-mustard" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="loop" aria-hidden="true">
+          <span class="chip">Fix one problem</span><span class="arrow">&rarr;</span>
+          <span class="chip">Test again</span><span class="arrow">&rarr;</span>
+          <span class="chip">Back to step 2</span>
+        </div>
+      </div>
+
+      <div class="note check"><span class="tag">Check it</span><div><p>There is no sideways scroll at 320 px. This is the most common bug, and the quickest test.</p></div></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" id="s12" aria-labelledby="s12-h">
+      <p class="kicker"><span class="n">12</span>Slide 12 of 13</p>
+      <h2 id="s12-h">Checklist and common mistakes</h2>
+      <p class="lead">Before you submit, check:</p>
+
+      <ul class="checks" id="checks">
+        <li><label><input type="checkbox"><span>The viewport <code>&lt;meta&gt;</code> line is in the <code>&lt;head&gt;</code>.</span></label></li>
+        <li><label><input type="checkbox"><span>No sideways scroll at 320, 768 and 1280 px.</span></label></li>
+        <li><label><input type="checkbox"><span>No fixed <code>px</code> width on the page or its wrapper. No <code>gap</code> bigger than <code>3rem</code>.</span></label></li>
+        <li><label><input type="checkbox"><span>Every <code>img</code> has <code>max-width: 100%</code> and <code>height: auto</code>.</span></label></li>
+        <li><label><input type="checkbox"><span>Headings use <code>rem</code> or <code>clamp()</code>.</span></label></li>
+        <li><label><input type="checkbox"><span>Every media query uses <code>em</code>, has a comment, and does not name a device.</span></label></li>
+        <li><label><input type="checkbox"><span>The phone rules come first, then the <code>min-width</code> queries (or, with <code>max-width</code>, the smallest width comes last).</span></label></li>
+      </ul>
+      <p class="check-count" id="checkCount" aria-live="polite">0 of 7 checked</p>
+
+      <h3 class="sub">Common mistakes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Mistake</th><th scope="col">Better</th></tr></thead>
+          <tbody>
+            <tr><td><code>width: 1000px</code> on a box</td><td><code>max-width: 60rem</code></td></tr>
+            <tr><td><code>gap: 1000px</code></td><td><code>gap: 1rem</code></td></tr>
+            <tr><td><code>height: 200px</code> on a card with text</td><td><code>min-height</code>, or no height</td></tr>
+            <tr><td><code>@media (width: 375px)</code></td><td>a breakpoint where your content breaks</td></tr>
+            <tr><td><code>maximum-scale=1</code> in the viewport line</td><td>remove it</td></tr>
+            <tr><td><code>width: 100vw</code> for a full-width box</td><td><code>width: 100%</code> (on some systems <code>100vw</code> counts the scrollbar and adds a sideways scroll)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" id="s13" aria-labelledby="s13-h">
+      <p class="kicker"><span class="n">13</span>Slide 13 of 13</p>
+      <h2 id="s13-h">Try it</h2>
+      <p class="lead">Build a page with three cards:</p>
+
+      <ol class="trail">
+        <li data-step="1"><div class="card"><p>Use the viewport <code>&lt;meta&gt;</code> line.</p></div></li>
+        <li data-step="2"><div class="card"><p>Cards: one column on a phone, two from <code>40em</code>, three from <code>64em</code>.</p></div></li>
+        <li data-step="3"><div class="card"><p>Put the page in a <code>.page</code> with <code>max-width: 60rem</code>, and use <code>rem</code> for the space between cards.</p></div></li>
+        <li data-step="4"><div class="card"><p>Give the heading <code>clamp(2rem, 1rem + 5vw, 4rem)</code>.</p></div></li>
+        <li data-step="5" class="final"><div class="card"><p>Test at 320, 768 and 1280 px. Write one comment about each breakpoint: why is it there?</p></div></li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Responsive web design · Student guide · H/10</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- reading progress ---------- */
+  var bar = document.getElementById('progress');
+  function paintProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    bar.style.width = pct.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', paintProgress, { passive: true });
+  window.addEventListener('resize', paintProgress);
+  paintProgress();
+
+  /* ---------- contents: mark the slide in view (nothing is hidden) ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        document.querySelectorAll('.toc a').forEach(function (a) { a.removeAttribute('aria-current'); });
+        var hit = document.querySelector('.toc a[href="#' + e.target.id + '"]');
+        if (hit) hit.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.slide').forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- code: light syntax colour, copy button ---------- */
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function highlight(src, rules) {
+    var out = '', i = 0;
+    outer: while (i < src.length) {
+      for (var r = 0; r < rules.length; r++) {
+        var re = rules[r][1];
+        re.lastIndex = i;
+        var m = re.exec(src);
+        if (m && m[0].length) {
+          out += '<span class="t-' + rules[r][0] + '">' + esc(m[0]) + '</span>';
+          i += m[0].length;
+          continue outer;
+        }
+      }
+      out += esc(src.charAt(i));
+      i += 1;
+    }
+    return out;
+  }
+  var RULES = {
+    css: [
+      ['c', /\/\*[\s\S]*?\*\//y],
+      ['s', /"[^"\n]*"/y],
+      ['k', /@[a-z-]+/y],
+      ['f', /\b(?:clamp|min|max|calc|repeat|minmax)(?=\()/y],
+      ['p', /[a-z-]+(?=\s*:)/y],
+      ['n', /(?<![\w.-])-?\d*\.?\d+(?:px|em|rem|vw|fr|%)?/y]
+    ],
+    html: [
+      ['c', /<!--[\s\S]*?-->/y],
+      ['k', /<\/?[a-zA-Z][\w-]*/y],
+      ['p', /[a-zA-Z-]+(?==)/y],
+      ['s', /"[^"\n]*"/y]
+    ]
+  };
+  document.querySelectorAll('pre code[data-lang]').forEach(function (code) {
+    var lang = code.getAttribute('data-lang');
+    if (RULES[lang]) code.innerHTML = highlight(code.textContent, RULES[lang]);
+  });
+
+  function selectText(el) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) { /* selection is a convenience only */ }
+  }
+  document.querySelectorAll('.code').forEach(function (box) {
+    var btn = box.querySelector('.copy');
+    var code = box.querySelector('code');
+    function flash(label) {
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    }
+    btn.addEventListener('click', function () {
+      var fallback = function () { selectText(code); flash('Press Ctrl+C'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(function () { flash('Copied'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
+  /* ---------- clamp() demo: the same formula the browser uses ---------- */
+  var range = document.getElementById('clampRange');
+  if (range) {
+    var X = function (w) { return 56 + (w - 320) / 960 * 344; };
+    var Y = function (px) { return 220 - px / 72 * 200; };
+    var size = function (w) { return Math.min(64, Math.max(32, 16 + 0.05 * w)); };
+    var pts = [];
+    for (var w = 320; w <= 1280; w += 10) pts.push(X(w).toFixed(1) + ',' + Y(size(w)).toFixed(1));
+    document.getElementById('curve').setAttribute('points', pts.join(' '));
+
+    var draw = function () {
+      var v = Number(range.value);
+      var s = size(v);
+      document.getElementById('rdW').textContent = v + ' px';
+      document.getElementById('rdS').textContent = Math.round(s) + ' px';
+      document.getElementById('clampBar').style.width = (v / 1280 * 100) + '%';
+      document.getElementById('clampSample').style.fontSize = s + 'px';
+      var dot = document.getElementById('clampDot');
+      dot.setAttribute('cx', X(v).toFixed(1));
+      dot.setAttribute('cy', Y(s).toFixed(1));
+    };
+    range.addEventListener('input', draw);
+    draw();
+  }
+
+  /* ---------- checklist: remembered in this browser only ---------- */
+  var KEY = 'responsive-guide-checks';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checks input'));
+  var saved = [];
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(raw)) saved = raw;
+  } catch (e) { saved = []; }
+  var count = document.getElementById('checkCount');
+  function paintCount() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + ' of ' + boxes.length + ' checked';
+  }
+  boxes.forEach(function (b, i) {
+    b.checked = saved[i] === true;
+    b.addEventListener('change', function () {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(boxes.map(function (x) { return x.checked; })));
+      } catch (e) { /* storage may be blocked: the ticks still work for this visit */ }
+      paintCount();
+    });
+  });
+  paintCount();
+})();
+</script>
+</body>
+</html>

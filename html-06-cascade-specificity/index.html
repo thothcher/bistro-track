@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Wins? · H/06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_shared/deck.css">
+<style>
+/* The Ruling: cascade, specificity, inheritance. Warm ledger paper, vermilion + gold, serif display, scoreboard motif. */
+:root {
+  --bg: #f4ecdd;
+  --surface: #fffaf0;
+  --surface-2: #eadfc9;
+  --ink: #1d1611;
+  --ink-2: #5b4d40;
+  --ink-3: #9a8a77;
+  --accent: #c8381a;
+  --accent-ink: #fffaf0;
+  --accent-on-dark: #ff8a63;
+  --gold: #d99a00;
+  --good: #2e7d4f;
+  --bad: #b3261e;
+  --warn: #a86300;
+  --letterbox: #1d1611;
+
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --card-r: 14px;
+  --tag-r: 8px;
+
+  --code-bg: #1f1812;
+  --code-fg: #f3e9d8;
+  --code-dim: #8d7d68;
+  --tok-keyword: #ff9d7a;
+  --tok-string: #b5d98a;
+  --tok-fn: #f0c36a;
+  --tok-tag: #ff8a63;
+  --tok-attr: #f0c36a;
+  --tok-num: #e9b872;
+  --tok-punct: #a8967e;
+  --tok-class: #f0c36a;
+  --accent-code: #ff8a63;
+}
+
+.display, .h1, .h2, .h3 { font-optical-sizing: auto; }
+.display { font-weight: 800; letter-spacing: -.035em; font-variation-settings: "SOFT" 40, "WONK" 1; }
+.h1 { font-weight: 700; letter-spacing: -.028em; }
+.h2 { font-weight: 650; letter-spacing: -.022em; }
+.h3, .h4 { font-weight: 650; }
+
+.slide.ledger {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 55px, rgba(29, 22, 17, .06) 55px 56px),
+    linear-gradient(90deg, rgba(200, 56, 26, .22) 0 2px, transparent 2px);
+  background-size: 100% 56px, 100% 100%;
+  background-position: 0 14px, 96px 0;
+}
+.slide[data-tone="dark"] {
+  --slide-bg: #17100b;
+  --ink: #fbf1de;
+  --ink-2: rgba(251, 241, 222, .74);
+  --ink-3: rgba(251, 241, 222, .5);
+  --surface: #241a12;
+  --surface-2: #31241a;
+}
+.pn { font: 600 15px/1 var(--f-mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
+
+/* ---------- scoreboard (the signature motif) ---------- */
+.score { display: inline-grid; grid-auto-flow: column; gap: 6px; vertical-align: middle; }
+.score__c { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 10px 12px 8px; background: var(--ink); color: var(--bg); border-radius: 8px; }
+.score__c b { font: 700 46px/1 var(--f-mono); }
+.score__c i { font: 600 11px/1 var(--f-mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase; margin-top: 6px; opacity: .6; }
+.score--sm .score__c { min-width: 52px; padding: 7px 8px 6px; border-radius: 6px; }
+.score--sm .score__c b { font-size: 30px; }
+.score--sm .score__c i { font-size: 9px; margin-top: 4px; }
+.score--lg .score__c { min-width: 150px; padding: 26px 20px 20px; border-radius: 14px; }
+.score--lg .score__c b { font-size: 128px; }
+.score--lg .score__c i { font-size: 15px; margin-top: 12px; }
+.score__c.is-hot { background: var(--accent); color: var(--accent-ink); }
+.score__c.is-zero { background: color-mix(in srgb, var(--ink) 16%, var(--surface)); color: var(--ink-3); }
+.score.is-win .score__c { background: var(--good); color: #fff; }
+
+/* ---------- cover ---------- */
+.s-cover { flex-direction: row; align-items: center; justify-content: space-between; gap: 80px; }
+.cover-copy { display: flex; flex-direction: column; gap: 34px; max-width: 1020px; }
+.cover-copy .display { font-size: clamp(120px, 10.2vw, 180px); line-height: .88; }
+.cover-copy .display em { color: var(--accent); font-style: italic; font-weight: 600; }
+.cover-meta { display: grid; grid-template-columns: repeat(2, max-content); gap: 22px 80px; margin: 6px 0 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.cover-meta dd { margin: 0; font-size: 26px; font-weight: 600; }
+.cover-board { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding: 44px 48px 40px; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-2); transform: rotate(2.2deg); }
+.cover-board .sel { font: 600 36px/1 var(--f-mono); color: var(--accent); }
+.cover-board .vs { font: 600 20px/1 var(--f-mono); letter-spacing: .2em; color: var(--ink-3); text-transform: uppercase; }
+.cover-board .score__c b { animation: tick 3.2s steps(1) infinite; }
+.cover-board .score__c:nth-child(2) b { animation-delay: .5s; }
+.cover-board .score__c:nth-child(3) b { animation-delay: 1s; }
+@keyframes tick { 0% { opacity: 1; } 92% { opacity: 1; } 96% { opacity: .35; } 100% { opacity: 1; } }
+
+/* ---------- route ---------- */
+.route { position: relative; margin-top: 64px; }
+.route__track { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); position: relative; }
+.route__track::before { content: ""; position: absolute; left: 5%; right: 5%; top: 56px; height: 0; border-top: 3px dotted color-mix(in srgb, var(--ink) 30%, transparent); }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; padding: 0 6px; }
+.stop__t { font: 600 18px/1 var(--f-mono); color: var(--ink-3); letter-spacing: .04em; }
+.stop__dot { width: 22px; height: 22px; border-radius: 4px; transform: rotate(45deg); background: var(--bg); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ink) 34%, transparent); margin: 12px 0 4px; }
+.stop__l { font-size: 22px; font-weight: 700; line-height: 1.15; }
+.stop__d { font-size: 17px; line-height: 1.35; color: var(--ink-2); }
+.stop.is-key .stop__dot { background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 20%, transparent); }
+.stop.is-key .stop__l { color: var(--accent); }
+.method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.method div { display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; background: var(--surface); box-shadow: var(--shadow-1); border-radius: var(--card-r); }
+.method p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
+.method b { color: var(--ink); }
+
+/* ---------- Q&A ---------- */
+.qa-grid { display: grid; grid-template-columns: 740px minmax(0, 1fr); gap: 96px; align-items: center; flex: 1; }
+.qa-big { font-family: var(--f-display); font-size: 130px; line-height: .9; letter-spacing: -.035em; font-weight: 800; margin: 0; }
+.qa-list { display: flex; flex-direction: column; gap: 18px; }
+.qa-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 18px; background: var(--surface); box-shadow: var(--shadow-1); padding: 26px 30px; border-radius: var(--card-r); }
+.qa-item .pn { padding-top: 8px; }
+.qa-item h3 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 650; }
+.qa-item .reveal-box { grid-column: 2; min-height: 72px; }
+.qa-item .reveal-box p { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin: 0; padding: 4px 0; }
+.qa-item .reveal-box__cover { justify-content: start; padding-left: 0; background: var(--surface); place-items: center start; color: var(--accent); }
+
+/* ---------- live frames ---------- */
+.frame { display: block; width: 100%; border: 0; background: #fff; border-radius: 12px; box-shadow: var(--shadow-1), inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.lab { display: grid; gap: 56px; align-items: start; margin-top: 30px; }
+.lab--battle { grid-template-columns: minmax(0, 1fr) 640px; }
+.lab--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.s-quiz2 .quiz__reset { display: none; }
+.s-quiz2 .quiz__opts { gap: 8px; }
+.s-quiz2 .quiz__opt { padding-top: 8px; padding-bottom: 8px; min-height: 0; font-size: 24px; }
+.s-quiz2 .quiz__explain { font-size: 20px; line-height: 1.38; }
+.s-quiz2 .lead { font-size: 26px; }
+.s-quiz2 .grid { margin-top: 18px; }
+.lab-h { font: 700 14px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+
+.rules { display: flex; flex-direction: column; gap: 12px; }
+.rule { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 20px; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-1); cursor: pointer; border: 0; text-align: left; width: 100%; font: 500 22px/1.35 var(--f-mono); color: var(--ink); }
+.rule__box { width: 28px; height: 28px; border-radius: 7px; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ink) 35%, transparent); display: grid; place-items: center; color: transparent; }
+.rule__box svg { width: 20px; height: 20px; }
+.rule.is-on .rule__box { background: var(--accent); box-shadow: none; color: #fff; }
+.rule code { background: none; padding: 0; font-size: 1em; color: inherit; }
+.rule .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: -3px; margin: 0 4px 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); }
+.rule:not(.is-on) { opacity: .55; }
+.rule.is-win { box-shadow: inset 5px 0 0 var(--good), var(--shadow-1); opacity: 1; }
+.rule.is-lose.is-on code { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-3); }
+
+.verdict-box { margin-top: 18px; padding: 18px 22px; border-radius: 12px; background: color-mix(in srgb, var(--good) 11%, var(--surface)); font-size: 23px; line-height: 1.4; color: var(--ink-2); min-height: 92px; }
+.verdict-box b { color: var(--ink); }
+.verdict-box.is-none { background: var(--surface); }
+
+.ctl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn-s { border: 0; padding: 12px 20px; font: 700 18px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; border-radius: 10px; background: var(--ink); color: var(--bg); cursor: pointer; }
+.btn-s.is-ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 30%, transparent); }
+.btn-s:hover { background: var(--accent); color: #fff; }
+.chipset { display: flex; flex-wrap: wrap; gap: 10px; }
+.chipbtn { border: 0; padding: 10px 16px; border-radius: 999px; font: 600 18px/1 var(--f-mono); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 22%, transparent); cursor: pointer; }
+.chipbtn.is-on { background: var(--accent); color: #fff; box-shadow: none; }
+
+/* ---------- three questions ---------- */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.three .q { position: relative; padding: 34px 34px 36px; background: var(--surface); border-radius: 18px; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 14px; }
+.three .q .n { font: 800 110px/0.8 var(--f-display); color: color-mix(in srgb, var(--accent) 22%, transparent); position: absolute; right: 26px; top: 22px; }
+.three .q h3 { font: 700 38px/1.1 var(--f-display); margin: 0; max-width: 78%; }
+.three .q p { margin: 0; font-size: 24px; line-height: 1.42; color: var(--ink-2); }
+
+/* ---------- specificity ladder ---------- */
+.ladder { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+.lrow { display: grid; grid-template-columns: 420px 400px minmax(0, 1fr); gap: 34px; align-items: center; padding: 14px 26px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-1); }
+.lrow code { font-size: 30px; background: none; padding: 0; font-weight: 600; color: var(--accent); }
+.lrow p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--ink-2); }
+.legend3 { display: flex; gap: 14px; margin-top: 22px; }
+.legend3 span { padding: 12px 20px; border-radius: 10px; font: 600 20px/1 var(--f-mono); background: var(--surface); box-shadow: var(--shadow-1); }
+.legend3 b { color: var(--accent); }
+
+.duel { display: grid; grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 30px; }
+.duel__side { display: flex; flex-direction: column; gap: 18px; padding: 28px 30px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1); }
+.duel__side.is-win { box-shadow: inset 0 0 0 4px var(--good), var(--shadow-1); }
+.duel__in { font: 600 32px/1.2 var(--f-mono); padding: 14px 18px; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 25%, transparent); }
+.duel__in:focus { outline: 0; box-shadow: inset 0 0 0 3px var(--accent); }
+.duel__break { font: 500 20px/1.5 var(--f-mono); color: var(--ink-2); min-height: 62px; }
+.duel__break b { color: var(--accent); }
+.duel__vs { align-self: center; font: 800 52px/1 var(--f-display); text-align: center; color: var(--ink-3); font-style: italic; }
+.duel__res { margin-top: 28px; font: 600 30px/1.3 var(--f-display); text-align: center; }
+.duel__res b { color: var(--good); }
+
+/* ---------- pyramid of power ---------- */
+.stairs { display: flex; flex-direction: column-reverse; gap: 12px; margin-top: 34px; }
+.stair { display: grid; grid-template-columns: 70px 390px minmax(0, 1fr); gap: 28px; align-items: center; padding: 18px 28px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-1); }
+.stair__n { font: 800 44px/1 var(--f-display); color: var(--accent); }
+.stair h3 { margin: 0; font: 700 29px/1.15 var(--f-display); }
+.stair p { margin: 0; font-size: 21px; line-height: 1.38; color: var(--ink-2); }
+.stair:nth-child(1) { margin-right: 220px; }
+.stair:nth-child(2) { margin-right: 165px; }
+.stair:nth-child(3) { margin-right: 110px; }
+.stair:nth-child(4) { margin-right: 55px; }
+.stair:nth-child(5) { margin-right: 0; background: var(--ink); color: var(--bg); }
+.stair:nth-child(5) p { color: color-mix(in srgb, var(--bg) 75%, transparent); }
+.stair:nth-child(5) .stair__n { color: var(--accent-on-dark); }
+
+/* ---------- devtools mock ---------- */
+.dtools { background: #fbfaf7; color: #222; border-radius: 12px; box-shadow: var(--shadow-2); overflow: hidden; font: 500 21px/1.55 var(--f-mono); }
+.dtools__bar { display: flex; gap: 22px; padding: 12px 20px; background: #e9e5de; font: 600 16px/1 var(--f-body); color: #555; border-bottom: 1px solid #cfc9bd; }
+.dtools__bar .on { color: #1a5fd0; box-shadow: inset 0 -3px 0 #1a5fd0; padding-bottom: 8px; margin-bottom: -12px; }
+.dtools__sec { padding: 14px 22px 8px; border-bottom: 1px solid #e3ded4; }
+.dtools__sel { color: #222; font-weight: 600; }
+.dtools__src { float: right; color: #8a8478; font-size: 16px; }
+.dtools__line { display: flex; gap: 10px; padding-left: 26px; }
+.dtools__line.is-struck .p, .dtools__line.is-struck .v { text-decoration: line-through; color: #8a8478; }
+.dtools .p { color: #b0274a; }
+.dtools .v { color: #1a1aa6; }
+.dtools .ck { width: 17px; height: 17px; border: 2px solid #888; border-radius: 3px; margin: 7px 2px 0 -22px; flex: none; }
+.dtools .ck.is-on { background: #1a5fd0; border-color: #1a5fd0; }
+
+/* ---------- fix lab ---------- */
+.fixopts { display: flex; flex-direction: column; gap: 12px; }
+.fixopt { text-align: left; border: 0; padding: 16px 20px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-1); display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; font: 500 21px/1.35 var(--f-body); color: var(--ink); cursor: pointer; }
+.fixopt .k { grid-row: span 2; font: 800 34px/1 var(--f-display); color: var(--accent); }
+.fixopt code { font-size: 20px; }
+.fixopt .why { color: var(--ink-3); font-size: 19px; }
+.fixopt.is-ok { box-shadow: inset 0 0 0 3px var(--good), var(--shadow-1); }
+.fixopt.is-ok .why { color: var(--good); }
+.fixopt.is-no { box-shadow: inset 0 0 0 3px var(--bad), var(--shadow-1); }
+.fixopt.is-no .why { color: var(--bad); }
+.fixopt.is-meh { box-shadow: inset 0 0 0 3px var(--warn), var(--shadow-1); }
+.fixopt.is-meh .why { color: var(--warn); }
+
+/* ---------- inheritance ---------- */
+.inh-wrap { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 54px; margin-top: 30px; align-items: start; }
+.inh-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.inh-btn { border: 0; padding: 14px 18px; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-1); font: 600 20px/1.2 var(--f-mono); text-align: left; cursor: pointer; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.inh-btn small { font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.inh-btn.is-yes { box-shadow: inset 0 0 0 3px var(--good), var(--shadow-1); }
+.inh-btn.is-yes small { color: var(--good); }
+.inh-btn.is-no { box-shadow: inset 0 0 0 3px var(--bad), var(--shadow-1); }
+.inh-btn.is-no small { color: var(--bad); }
+.inh-btn.is-pick { background: var(--ink); color: var(--bg); }
+.inh-out { margin-top: 16px; padding: 16px 22px; border-radius: 12px; background: var(--surface); font-size: 22px; line-height: 1.4; color: var(--ink-2); min-height: 84px; }
+.inh-out b { color: var(--ink); }
+
+.sortgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.sortchip { border: 0; padding: 20px 22px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-1); font: 600 24px/1.2 var(--f-mono); text-align: left; cursor: pointer; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.sortchip small { font: 700 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.sortchip[data-g="y"] { background: color-mix(in srgb, var(--good) 14%, var(--surface)); box-shadow: inset 0 0 0 3px var(--good); }
+.sortchip[data-g="n"] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 3px var(--accent); }
+.sortchip[data-g="y"] small { color: var(--good); }
+.sortchip[data-g="n"] small { color: var(--accent); }
+.sortchip.is-right::after { content: "✓"; color: var(--good); font-size: 28px; }
+.sortchip.is-wrong::after { content: "✗"; color: var(--bad); font-size: 28px; }
+
+/* ---------- habits ---------- */
+.habits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+.habit { padding: 30px 32px 32px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: 12px; border-top: 5px solid var(--accent); }
+.habit.is-no { border-top-color: var(--bad); }
+.habit .pn { color: var(--accent); }
+.habit.is-no .pn { color: var(--bad); }
+.habit h3 { font: 700 30px/1.12 var(--f-display); margin: 0; }
+.habit p { margin: 0; font-size: 21px; line-height: 1.42; color: var(--ink-2); }
+
+/* ---------- classwork, flips, homework ---------- */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.tier { display: flex; flex-direction: column; gap: 16px; padding: 34px 34px 36px; background: var(--surface); box-shadow: var(--shadow-1); border-radius: 16px; }
+.tier__k { display: flex; justify-content: space-between; align-items: center; font: 700 15px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.tier__k span:last-child { color: var(--ink-3); font-weight: 600; }
+.tier.base .tier__k span:first-child { color: var(--accent); }
+.tier h3 { font: 700 34px/1.08 var(--f-display); margin: 0; }
+.tier ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.42; color: var(--ink-2); }
+.tier ul code { color: var(--ink); }
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; --flip-h: 300px; }
+.flip__back p { font-size: 24px; line-height: 1.42; margin: 0; }
+.flip__back { --flip-back: var(--ink); }
+.flip__front .q { margin-top: auto; font: 600 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.flip__front .q svg { width: 18px; height: 18px; }
+.hw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 34px; }
+.hw .tier ul { font-size: 21px; }
+.submit { margin-top: 28px; display: flex; gap: 40px; align-items: center; font-size: 23px; color: var(--ink-2); }
+.submit b { color: var(--ink); }
+.submit svg { width: 26px; height: 26px; color: var(--accent); }
+.s-thanks .display { font-size: 200px; }
+.s-thanks .display em { color: var(--accent-on-dark); }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide s-cover ledger" data-phase="intro" data-title="Who Wins?">
+  <div class="cover-copy">
+    <p class="eyebrow"><b>H/06</b> HTML &amp; CSS module, lecture 6</p>
+    <h1 class="display">Who<br>wins<em>?</em></h1>
+    <p class="lead">Two rules, one element, one colour. The cascade picks the winner, specificity keeps score, inheritance hands the rest down the family tree.</p>
+    <dl class="cover-meta">
+      <div><dt>Theme</dt><dd>Cascade, specificity, inheritance</dd></div>
+      <div><dt>Problem</dt><dd>"My CSS does nothing"</dd></div>
+      <div><dt>Tool</dt><dd>The score (1 · 2 · 3)</dd></div>
+      <div><dt>Length</dt><dd>2 hours, one break</dd></div>
+    </dl>
+  </div>
+  <div class="cover-board" aria-hidden="true">
+    <span class="vs">Specificity of</span>
+    <span class="sel">#order .btn:hover</span>
+    <span class="score score--lg"><span class="score__c is-hot"><b>1</b><i>ids</i></span><span class="score__c"><b>2</b><i>classes</i></span><span class="score__c"><b>0</b><i>types</i></span></span>
+  </div>
+  <aside class="notes"><p>Open with a story every student has lived: "I wrote the CSS. I saved. Nothing happened." Today we learn the three rules the browser uses to decide, so that confusion becomes a calculation.</p></aside>
+</section>
+
+<!-- ============================== 02 ROUTE ============================== -->
+<section class="slide ledger" data-phase="intro" data-title="Today's route">
+  <p class="eyebrow"><b>H/06</b> Today's route, 120 minutes</p>
+  <h2 class="h1 mt-s">Problem first. Then the scoring rules.</h2>
+  <p class="lead mt-m">We start with a button that refuses to change colour, learn how the browser chooses, and finish with the way styles travel down the tree.</p>
+  <div class="route" style="margin-top:80px">
+    <div class="route__track">
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Q&amp;A</span><span class="stop__d">Questions from H/05</span></div>
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Recap</span><span class="stop__d">Selectors in 60 s</span></div>
+      <div class="stop"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Problem</span><span class="stop__d">The stubborn button</span></div>
+      <div class="stop is-key"><span class="stop__t">22 min</span><span class="stop__dot"></span><span class="stop__l">Cascade</span><span class="stop__d">Order, then weight</span></div>
+      <div class="stop is-key"><span class="stop__t">22 min</span><span class="stop__dot"></span><span class="stop__l">Specificity</span><span class="stop__d">The 3-number score</span></div>
+      <div class="stop"><span class="stop__t">12 min</span><span class="stop__dot"></span><span class="stop__l">CW 1</span><span class="stop__d">Fix the page</span></div>
+      <div class="stop is-key"><span class="stop__t">18 min</span><span class="stop__dot"></span><span class="stop__l">Inheritance</span><span class="stop__d">What passes down</span></div>
+      <div class="stop"><span class="stop__t">14 min</span><span class="stop__dot"></span><span class="stop__l">CW 2</span><span class="stop__d">Debug a real site</span></div>
+      <div class="stop"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Wrap-up</span><span class="stop__d">Summary, homework</span></div>
+      <div class="stop"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Break</span><span class="stop__d">Coffee</span></div>
+    </div>
+  </div>
+  <div class="method mt-auto">
+    <div><span class="pn">Rule 01</span><p><b>Problem first.</b> The bug before the rule.</p></div>
+    <div><span class="pn">Rule 02</span><p><b>Click it.</b> Every idea has a live demo.</p></div>
+    <div><span class="pn">Rule 03</span><p><b>Count it.</b> No guessing, only scores.</p></div>
+    <div><span class="pn">Rule 04</span><p><b>Classwork.</b> You type it, I watch.</p></div>
+  </div>
+  <aside class="notes"><p>Same structure as every lecture. The break is not on a fixed slide: press B when the room needs it, ideally after Classwork 1.</p></aside>
+</section>
+
+<!-- ============================== 03 Q&A ============================== -->
+<section class="slide ledger" data-phase="qa" data-title="Questions from last time">
+  <div class="qa-grid">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Q/01</b> Before we start</p>
+      <h2 class="qa-big">Questions from H/05?</h2>
+      <p class="lead">Anything from semantics or the first CSS rule still unclear. If quiet, we answer these three.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item" data-step="1">
+        <span class="pn">01</span>
+        <h3>Do I need <code>&lt;section&gt;</code> around everything?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>No. A section needs a heading and a theme. If you only need a box to style, a <code>&lt;div&gt;</code> is honest and fine.</p></div>
+      </div>
+      <div class="qa-item" data-step="2">
+        <span class="pn">02</span>
+        <h3>Why did my <code>.special</code> class not work on the link?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>Very often a more specific rule is winning, for example <code>nav a</code>. That is exactly today's lecture: we will learn to count it.</p></div>
+      </div>
+      <div class="qa-item" data-step="3">
+        <span class="pn">03</span>
+        <h3>Can one element have two classes?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>Yes, as many as you like: <code>class="btn big"</code>. Both rules apply. When they disagree, the cascade decides, and now you will see how.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>5 minutes. Question 02 is the bridge into today's problem. Do not explain the answer yet; say "give me 20 minutes".</p></aside>
+</section>
+
+<!-- ============================== 04 RECAP ============================== -->
+<section class="slide ledger" data-phase="recap" data-title="Recap: H/05 in 60 seconds">
+  <p class="eyebrow"><b>R/01</b> Recap</p>
+  <h2 class="h1 mt-s">H/05 in 60 seconds</h2>
+  <div class="grid cols-3 mt-l" style="--gap:24px">
+    <div class="card">
+      <p class="card__k">01 / A rule</p>
+      <h3 class="h3">selector { property: value; }</h3>
+      <p class="small muted">The selector picks elements, the declaration says what to change.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:14px">
+h1 {
+  color: #c8381a;
+  font-size: 48px;
+}
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">02 / Three selectors</p>
+      <h3 class="h3">Type, class, id</h3>
+      <p class="small muted">Tag name, <code>.dot</code> and <code>#hash</code>. Classes are the everyday tool.</p>
+      <script type="text/plain" data-lang="css" class="is-xs" style="margin-top:14px">
+p { color: navy; }
+.special { color: red; }
+#reserve { padding: 48px; }
+      </script>
+    </div>
+    <div class="card">
+      <p class="card__k">03 / Where it lives</p>
+      <h3 class="h3">One external file</h3>
+      <p class="small muted">Inline and internal exist, but a linked <code>style.css</code> is the default.</p>
+      <script type="text/plain" data-lang="html" class="is-xs" style="margin-top:14px">
+<link rel="stylesheet"
+      href="style.css">
+      </script>
+    </div>
+  </div>
+  <aside class="notes"><p>Fast. Ask: "what happens if two rules target the same element?" Most will say "the last one wins". Half right. Leave it there.</p></aside>
+</section>
+
+<!-- ============================== 05 PROBLEM: THE STUBBORN BUTTON ============================== -->
+<section class="slide ledger" data-phase="problem" data-title="The stubborn button">
+  <p class="eyebrow"><b>P/01</b> Problem first</p>
+  <h2 class="h1 mt-s">Five rules want this button. Who wins?</h2>
+  <div class="lab lab--battle">
+    <div>
+      <p class="lab-h">Tick the rules to switch them on. Predict first.</p>
+      <div class="rules" id="battle-rules"></div>
+      <div class="verdict-box is-none" id="battle-verdict">Switch some rules on and see what the browser decides.</div>
+    </div>
+    <div>
+      <p class="lab-h">Live result (a real browser page)</p>
+      <iframe class="frame" id="battle-frame" title="Live button preview" style="height:200px"></iframe>
+      <div class="ctl mt-m"><button class="btn-s is-ghost" id="battle-reset" type="button">Reset</button><button class="btn-s" id="battle-all" type="button">All on</button></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> Start with rules 1 and 2 on, ask the room which colour. Add rule 3, ask again. Then add the inline style, and finally the <code>!important</code> rule. Make them vote before every click. <b>Expect:</b> they guess by "later wins" until the id rule beats a later class.</p></aside>
+</section>
+
+<!-- ============================== 06 THREE QUESTIONS ============================== -->
+<section class="slide ledger" data-phase="cascade" data-title="The cascade asks three questions">
+  <p class="eyebrow"><b>Cas/01</b> First look</p>
+  <h2 class="h1 mt-s">The cascade asks three questions, in this order</h2>
+  <p class="lead mt-m">When two declarations fight over the same property on the same element, the browser walks down this list and stops at the first question that has a winner.</p>
+  <div class="three">
+    <div class="q" data-step="1"><span class="n">1</span><h3>How important is it?</h3><p>Browser defaults lose to your CSS. Your CSS loses to anything marked <code>!important</code>.</p></div>
+    <div class="q" data-step="2"><span class="n">2</span><h3>How specific is it?</h3><p>A rule aimed precisely (an id, a class) beats a broad one (a tag name). We count this with a 3-number score.</p></div>
+    <div class="q" data-step="3"><span class="n">3</span><h3>Which came last?</h3><p>Only when everything above is equal does the order in the file decide. Later wins.</p></div>
+  </div>
+  <div class="callout mt-l">
+    <i data-icon="lightbulb"></i>
+    <div><p class="small">That is the whole word "cascade": styles from many sources fall through a sorting funnel until one value is left for each property.</p></div>
+  </div>
+  <aside class="notes"><p>Say it slowly. The most common wrong belief is "last rule wins, always". It is only question three. Go back to the previous slide and ask which rule won because of which question.</p></aside>
+</section>
+
+<!-- ============================== 07 ORDER ============================== -->
+<section class="slide ledger" data-phase="cascade" data-title="Equal weight: the last rule wins">
+  <p class="eyebrow"><b>Cas/02</b> Question three</p>
+  <h2 class="h2 mt-s">Same weight? Position decides.</h2>
+  <div class="lab lab--two">
+    <div>
+      <p class="lab-h">Two rules, same specificity</p>
+      <div class="rules" id="order-rules"></div>
+      <div class="ctl mt-m"><button class="btn-s" id="order-swap" type="button">Swap the two rules</button></div>
+      <div class="verdict-box is-none" id="order-verdict" style="margin-top:18px"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live result</p>
+      <iframe class="frame" id="order-frame" title="Order preview" style="height:260px"></iframe>
+      <div class="callout is-warn mt-m"><i data-icon="triangle-alert"></i><div><p class="small">This is also why the order of your <code>&lt;link&gt;</code> tags matters: a framework's CSS must come <b>before</b> yours.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> Click swap, watch the colour flip. Then ask "so the later rule always wins?" and go to the next slide to break that belief.</p></aside>
+</section>
+
+<!-- ============================== 08 SPECIFICITY SCOREBOARD ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="The specificity score">
+  <p class="eyebrow"><b>Spec/01</b> Question two</p>
+  <h2 class="h2 mt-s">Specificity is a score with three digits</h2>
+  <div class="legend3"><span><b>1st</b> ids <code>#</code></span><span><b>2nd</b> classes <code>.</code> attributes <code>[ ]</code> pseudo-classes <code>:</code></span><span><b>3rd</b> types <code>p</code> and pseudo-elements <code>::</code></span></div>
+  <div class="ladder" id="ladder">
+    <div class="lrow" data-step="1"><code>p</code><span class="score score--sm"></span><p>One type. It points at every paragraph, so it is weak.</p></div>
+    <div class="lrow" data-step="2"><code>.special</code><span class="score score--sm"></span><p>One class beats any number of types.</p></div>
+    <div class="lrow" data-step="3"><code>p.special</code><span class="score score--sm"></span><p>Scores add up per column: one class, one type.</p></div>
+    <div class="lrow" data-step="4"><code>nav a:hover</code><span class="score score--sm"></span><p>Two types and a pseudo-class. The surprise from H/05.</p></div>
+    <div class="lrow" data-step="5"><code>#reserve .btn</code><span class="score score--sm"></span><p>One id outranks any number of classes.</p></div>
+  </div>
+  <aside class="notes"><p>Reveal row by row. Read the score aloud: "zero, one, one". Compare each to the previous. Key rule: compare from the left, column by column. 0-1-0 beats 0-0-9 because the middle column is checked before the right one. Never carry over, eleven classes do not become an id.</p></aside>
+</section>
+
+<!-- ============================== 09 DUEL ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="Specificity duel">
+  <p class="eyebrow"><b>Spec/02</b> Your turn</p>
+  <h2 class="h2 mt-s">The duel: type two selectors, the board decides</h2>
+  <div class="duel">
+    <div class="duel__side" id="duel-a">
+      <span class="pn">Selector A</span>
+      <input class="duel__in" id="duel-in-a" value="nav a" spellcheck="false" autocomplete="off" data-keys-local>
+      <span class="score" id="duel-sa"></span>
+      <div class="duel__break" id="duel-ba"></div>
+    </div>
+    <div class="duel__vs">vs</div>
+    <div class="duel__side" id="duel-b">
+      <span class="pn">Selector B</span>
+      <input class="duel__in" id="duel-in-b" value=".btn" spellcheck="false" autocomplete="off" data-keys-local>
+      <span class="score" id="duel-sb"></span>
+      <div class="duel__break" id="duel-bb"></div>
+    </div>
+  </div>
+  <div class="duel__res" id="duel-res"></div>
+  <div class="chipset mt-m" id="duel-presets"></div>
+  <aside class="notes"><p><b>Do:</b> Click the presets one by one, and ask for a prediction before the result shows. Then let two students type their own pair. Point out <code>:not(.x)</code> counts as its inside (.x), <code>:where()</code> counts as zero, and <code>*</code> counts as zero.</p></aside>
+</section>
+
+<!-- ============================== 10 QUIZ ============================== -->
+<section class="slide ledger s-quiz2" data-phase="specificity" data-title="Quiz: who wins?">
+  <p class="eyebrow"><b>Spec/03</b> Predict, then click</p>
+  <h2 class="h2 mt-s">Two quick battles</h2>
+  <div class="grid cols-2 mt-l" style="--gap:40px">
+    <div class="stack" style="--gap:20px">
+      <script type="text/plain" data-lang="css" data-file="style.css" class="is-xs">
+.menu li a   { color: green; }
+#menu a      { color: red; }
+      </script>
+      <p class="lead">Which colour is the link?</p>
+      <div class="quiz" data-quiz>
+        <div class="quiz__opts">
+          <button class="quiz__opt">Green</button>
+          <button class="quiz__opt" data-correct>Red</button>
+          <button class="quiz__opt">Both: a gradient</button>
+        </div>
+        <p class="quiz__explain">0-1-2 (one class, two types) against 1-0-1 (an id and a type). The first column is checked first: one id beats everything without an id.</p>
+      </div>
+    </div>
+    <div class="stack" style="--gap:20px">
+      <script type="text/plain" data-lang="css" data-file="style.css" class="is-xs">
+button.btn.big { background: gold; }
+.btn.big.dark  { background: black; }
+      </script>
+      <p class="lead">Both match a <code>.btn.big.dark</code> button. Which background?</p>
+      <div class="quiz" data-quiz>
+        <div class="quiz__opts">
+          <button class="quiz__opt">Gold, it has a tag name too</button>
+          <button class="quiz__opt" data-correct>Black</button>
+          <button class="quiz__opt">Gold, it is written first</button>
+        </div>
+        <p class="quiz__explain">0-2-1 against 0-3-0. The class column is compared before the type column, so three classes beat two classes plus a tag, and the order never matters.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Use the keys 1-3 or click. Ask for a show of hands before revealing. Students who answered "gold" in the second one are comparing totals (3 vs 3). Remind them: columns, left to right.</p></aside>
+</section>
+
+<!-- ============================== 11 PYRAMID ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="The ladder of power">
+  <p class="eyebrow"><b>Spec/04</b> Question one</p>
+  <h2 class="h2 mt-s">The ladder of power, from weakest to strongest</h2>
+  <div class="stairs">
+    <div class="stair" data-step="1"><span class="stair__n">1</span><h3>Browser defaults</h3><p>Blue underlined links, 16px text. Every page starts here.</p></div>
+    <div class="stair" data-step="2"><span class="stair__n">2</span><h3>Your selectors</h3><p>Sorted by the 3-number score, then by order.</p></div>
+    <div class="stair" data-step="3"><span class="stair__n">3</span><h3>Inline <code>style=""</code></h3><p>Beats every selector, even an id. A reason not to use it for general styling.</p></div>
+    <div class="stair" data-step="4"><span class="stair__n">4</span><h3><code>!important</code></h3><p>Beats inline style. Only another <code>!important</code> with a higher score can answer it.</p></div>
+    <div class="stair" data-step="5"><span class="stair__n">!</span><h3>An <code>!important</code> war</h3><p>Nobody wins, the file becomes unreadable. If you add one, you have probably lost an earlier argument.</p></div>
+  </div>
+  <aside class="notes"><p>Build it from the bottom. The honest use of <code>!important</code>: overriding third-party CSS or an inline style you cannot edit, and utility classes by design. In your own code it is a smell.</p></aside>
+</section>
+
+<!-- ============================== 12 FIX LAB ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="Lab: make the price green">
+  <p class="eyebrow"><b>Spec/05</b> Debug lab</p>
+  <h2 class="h2 mt-s">The price must be green. Try each fix.</h2>
+  <div class="lab lab--two" style="grid-template-columns: 1fr 640px">
+    <div>
+      <p class="lab-h">Current CSS (this is the bug)</p>
+      <div class="dtools">
+        <div class="dtools__bar"><span class="on">Styles</span><span>Computed</span><span>Layout</span></div>
+        <div class="dtools__sec" id="fix-css"></div>
+      </div>
+      <div class="fixopts mt-m" id="fix-opts"></div>
+    </div>
+    <div>
+      <p class="lab-h">Live result</p>
+      <iframe class="frame" id="fix-frame" title="Fix preview" style="height:240px"></iframe>
+      <div class="verdict-box is-none" id="fix-verdict" style="margin-top:18px">Pick a fix. The page tells you the truth.</div>
+      <div class="ctl mt-m"><button class="btn-s is-ghost" id="fix-reset" type="button">Reset</button></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> Before clicking, ask which fix is best. Then try them all. Fix C (move the rule) does nothing: specificity beats order. D (lower the winner) is the professional answer: make the strong rule weaker instead of fighting with an even stronger one.</p></aside>
+</section>
+
+<!-- ============================== 13 DEVTOOLS STRIKE ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="Read the strikethrough">
+  <p class="eyebrow"><b>Spec/06</b> Real tools</p>
+  <h2 class="h2 mt-s">DevTools already did the maths for you</h2>
+  <div class="split-5-7 mt-l items-start" style="gap:64px">
+    <div class="stack" style="--gap:22px">
+      <div class="card"><p class="card__k">Step 1</p><h3 class="h4">Right-click, Inspect</h3><p class="small muted">Select the element that looks wrong. The Styles pane lists every matching rule, strongest on top.</p></div>
+      <div class="card"><p class="card__k">Step 2</p><h3 class="h4">Find the struck-through line</h3><p class="small muted">A line with a strikethrough lost the fight. The rule above it won.</p></div>
+      <div class="card"><p class="card__k">Step 3</p><h3 class="h4">Untick to test</h3><p class="small muted">Click the checkbox next to a declaration to switch it off and watch the page. Nothing is saved, so experiment freely.</p></div>
+    </div>
+    <div>
+      <p class="lab-h">Try it: untick the winner</p>
+      <div class="dtools" id="dt-mock">
+        <div class="dtools__bar"><span class="on">Styles</span><span>Computed</span><span>Layout</span></div>
+        <div class="dtools__sec"><span class="dtools__src">style.css:14</span><span class="dtools__sel">#menu .card p</span> {
+          <div class="dtools__line" data-rule="a"><i class="ck is-on"></i><span class="p">color</span>:<span class="v">gray</span>;</div>}
+        </div>
+        <div class="dtools__sec"><span class="dtools__src">style.css:6</span><span class="dtools__sel">.card .price</span> {
+          <div class="dtools__line" data-rule="b"><i class="ck is-on"></i><span class="p">color</span>:<span class="v">seagreen</span>;</div>}
+        </div>
+        <div class="dtools__sec"><span class="dtools__src">user agent stylesheet</span><span class="dtools__sel">p</span> {
+          <div class="dtools__line is-struck"><span class="p">display</span>:<span class="v">block</span>;</div>}
+        </div>
+      </div>
+      <iframe class="frame mt-m" id="dt-frame" title="DevTools mock preview" style="height:150px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p>Then do it for real: open this very page in DevTools, select any heading and read the Styles pane. Student task for Classwork 2.</p></aside>
+</section>
+
+<!-- ============================== 14 CLASSWORK 1 ============================== -->
+<section class="slide ledger" data-phase="specificity" data-title="Classwork 1 · Fix the page">
+  <p class="eyebrow"><b>CW/01</b> 12 minutes</p>
+  <h2 class="h1 mt-s">Make the stubborn page behave</h2>
+  <p class="lead mt-m">Open <code>classwork.md</code>, copy the broken page and stylesheet, and fix each colour without using <code>!important</code>.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Find and fix</h3>
+      <ul>
+        <li>Copy the broken page into a new folder</li>
+        <li>Write the specificity score of every rule in a comment</li>
+        <li>Fix bug 1 and bug 2 by changing a selector</li>
+        <li>No <code>!important</code></li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Order and weight</h3>
+      <ul>
+        <li>Fix bug 3 by changing the order</li>
+        <li>Fix bug 4 by lowering the winning rule</li>
+        <li>Explain each fix in one sentence</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>Inspect it</h3>
+      <ul>
+        <li>Screenshot the Styles pane with the struck-through line</li>
+        <li>Rewrite the stylesheet so the highest score is 0-2-0</li>
+        <li>Count the ids in the file: aim for zero</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>12 minutes, then the break. Watch for students adding <code>!important</code> as a first reaction. Ask them to cover it, and to write the two scores in a comment first.</p></aside>
+</section>
+
+<!-- ============================== 15 INHERITANCE INTRO ============================== -->
+<section class="slide ledger" data-phase="inherit" data-title="Inheritance">
+  <p class="eyebrow"><b>Inh/01</b> The family tree</p>
+  <h2 class="h2 mt-s">Some properties travel down. Test it.</h2>
+  <div class="inh-wrap">
+    <div>
+      <p class="lab-h">Set one property on the parent</p>
+      <div class="inh-list" id="inh-list"></div>
+      <div class="inh-out" id="inh-out">Pick a property. The parent gets it, then we ask the child what it sees.</div>
+    </div>
+    <div>
+      <p class="lab-h">Live result: a parent <code>&lt;section&gt;</code> with a child <code>&lt;p&gt;</code> and a link</p>
+      <iframe class="frame" id="inh-frame" title="Inheritance preview" style="height:340px"></iframe>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> Click color first (inherits), then padding (not). Ask what the pattern is: text-related properties inherit, box-related ones do not. This is the rule of thumb. Note the verdict is measured live with getComputedStyle, not scripted.</p></aside>
+</section>
+
+<!-- ============================== 16 SORT ============================== -->
+<section class="slide ledger" data-phase="inherit" data-title="Sort: inherits or not?">
+  <p class="eyebrow"><b>Inh/02</b> Predict</p>
+  <h2 class="h2 mt-s">Click each property until it says: inherits, or does not</h2>
+  <p class="lead mt-m">Click once for "inherits", twice for "does not", then press Check.</p>
+  <div class="sortgrid" id="sortgrid"></div>
+  <div class="ctl mt-l"><button class="btn-s" id="sort-check" type="button">Check</button><button class="btn-s is-ghost" id="sort-reset" type="button">Reset</button><span class="lead" id="sort-score" style="margin-left:20px"></span></div>
+  <aside class="notes"><p>Teams of two. The rule of thumb: if it describes <i>text</i> (colour, font, alignment, spacing of letters), it inherits. If it describes the <i>box</i> (margin, padding, border, background, size), it does not.</p></aside>
+</section>
+
+<!-- ============================== 17 KEYWORDS ============================== -->
+<section class="slide ledger" data-phase="inherit" data-title="inherit, initial, unset">
+  <p class="eyebrow"><b>Inh/03</b> Take control</p>
+  <h2 class="h2 mt-s">Three keywords that override the default</h2>
+  <div class="lab lab--two" style="grid-template-columns: 1fr 640px">
+    <div>
+      <p class="lab-h">The parent is <code>color: crimson</code>. What does the link do?</p>
+      <div class="rules" id="kw-rules"></div>
+      <div class="grid cols-3 mt-m" style="--gap:14px">
+        <div class="card"><p class="card__k">inherit</p><p class="small muted">"Ask my parent."</p></div>
+        <div class="card"><p class="card__k">initial</p><p class="small muted">"The CSS default, ignore everyone."</p></div>
+        <div class="card"><p class="card__k">unset</p><p class="small muted">"Inherit if natural, else initial."</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">Live result</p>
+      <iframe class="frame" id="kw-frame" title="Keyword preview" style="height:300px"></iframe>
+      <div class="verdict-box is-none" id="kw-verdict" style="margin-top:18px"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Links are the classic example: the browser's own stylesheet gives <code>a</code> a blue colour, which beats inheritance. <code>a { color: inherit }</code> is how every nav and card link gets its parent's colour.</p></aside>
+</section>
+
+<!-- ============================== 18 HABITS ============================== -->
+<section class="slide ledger" data-phase="inherit" data-title="Predictable CSS habits">
+  <p class="eyebrow"><b>Inh/04</b> What professionals do</p>
+  <h2 class="h2 mt-s">Six habits for CSS that never surprises you</h2>
+  <div class="habits">
+    <div class="habit"><span class="pn">Habit 01</span><h3>One class per idea</h3><p><code>.btn</code>, <code>.card</code>. Score 0-1-0. Easy to reuse, easy to override.</p></div>
+    <div class="habit"><span class="pn">Habit 02</span><h3>Keep selectors short</h3><p>Two or three parts at most. Long chains such as <code>nav ul li a</code> pin you to the HTML shape.</p></div>
+    <div class="habit"><span class="pn">Habit 03</span><h3>Style with classes, not ids</h3><p>Ids are for anchors and scripts. An id in CSS sets a score nobody can beat gracefully.</p></div>
+    <div class="habit is-no"><span class="pn">Never 04</span><h3>Reach for <code>!important</code></h3><p>It starts a war you lose later. Fix the selector, not the weight.</p></div>
+    <div class="habit"><span class="pn">Habit 05</span><h3>General first, special after</h3><p>Order the file: reset, base elements, components, then variations. Position becomes a tool.</p></div>
+    <div class="habit"><span class="pn">Habit 06</span><h3>Set text on the body</h3><p>Font and colour once on <code>body</code>. Inheritance carries them everywhere for free.</p></div>
+  </div>
+  <aside class="notes"><p>Point out: frameworks such as Bootstrap and Tailwind keep nearly everything at a single class on purpose, so your own single class is enough to override it, as long as your file comes later. Students can verify this in DevTools in Classwork 2.</p></aside>
+</section>
+
+<!-- ============================== 19 CLASSWORK 2 ============================== -->
+<section class="slide ledger" data-phase="inherit" data-title="Classwork 2 · Debug a real site">
+  <p class="eyebrow"><b>CW/02</b> 14 minutes</p>
+  <h2 class="h1 mt-s">Inspect a real website, then clean your own</h2>
+  <p class="lead mt-m">Pick any restaurant or shop site. Read its Styles pane, then apply the same tools to your H/05 project.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Read the cascade</h3>
+      <ul>
+        <li>Open a real site, inspect its main heading</li>
+        <li>Find one struck-through declaration and write down why it lost</li>
+        <li>Find one inherited value (shown under "Inherited from")</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Refactor yours</h3>
+      <ul>
+        <li>Set <code>font-family</code> and <code>color</code> once on <code>body</code></li>
+        <li>Delete every duplicated font rule</li>
+        <li>Replace each id selector with a class</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>With an AI</h3>
+      <ul>
+        <li>Ask an AI to "fix my CSS" on the broken file, with no hints</li>
+        <li>Count how many <code>!important</code> it adds</li>
+        <li>Rewrite its answer so the count is zero</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>14 minutes. The AI task is eye-opening: assistants love <code>!important</code> because it makes the symptom vanish. Students learn to review AI CSS with today's vocabulary.</p></aside>
+</section>
+
+<!-- ============================== 20 SUMMARY ============================== -->
+<section class="slide ledger" data-phase="summary" data-title="Summary">
+  <p class="eyebrow"><b>Sum/01</b> You explain it</p>
+  <h2 class="h1 mt-s">Cover the card. What's on the other side?</h2>
+  <div class="flips">
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">01</p><h3 class="h3">What three questions does the cascade ask, in order?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Importance (defaults, yours, <code>!important</code>), then specificity, then order in the file.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">02</p><h3 class="h3">What is the specificity of <code>#nav .item a</code>?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><b>1-1-1</b>: one id, one class, one type. Compare column by column, from the left.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">03</p><h3 class="h3">Does an inline <code>style</code> beat an id selector?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Yes. Inline style outranks every selector. Only <code>!important</code> in a stylesheet can beat it.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">04</p><h3 class="h3">Which wins: 0-1-0 or 0-0-5?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>0-1-0. The class column is compared first. Columns never carry over, five types are never one class.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">05</p><h3 class="h3">Name two properties that inherit and two that do not.</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Inherit: <code>color</code>, <code>font-family</code>, <code>line-height</code>. Do not: <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">06</p><h3 class="h3">My rule does nothing. What do I do first?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Inspect the element, find your declaration in the Styles pane. Struck through? Something stronger won. Missing? Typo or wrong selector.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>6 minutes. Neighbours explain each card first, then you reveal. Look at who hesitates on card 04.</p></aside>
+</section>
+
+<!-- ============================== 21 HOMEWORK ============================== -->
+<section class="slide ledger" data-phase="summary" data-title="Homework">
+  <p class="eyebrow"><b>HW/06</b> Due next lecture</p>
+  <h2 class="h1 mt-s">Homework</h2>
+  <div class="hw">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Score your stylesheet</h3>
+      <ul>
+        <li>Add the specificity score as a comment above ten of your rules</li>
+        <li>Zero ids and zero <code>!important</code> in the file</li>
+        <li>Fonts and colour set once on <code>body</code></li>
+        <li>Two buttons with <code>.btn</code> and a <code>.btn.primary</code> variation</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Plus</span><span>go further</span></div>
+      <h3>Break it on purpose</h3>
+      <ul>
+        <li>Write three deliberate conflicts that fail</li>
+        <li>Screenshot the struck-through line for each</li>
+        <li>Write the one-line fix beside it</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier__k"><span>Pro</span><span>challenge</span></div>
+      <h3>Win a duel</h3>
+      <ul>
+        <li>Find a site that uses <code>!important</code> five or more times</li>
+        <li>Explain in writing why the author may have needed it</li>
+        <li>Propose a selector change that removes one</li>
+      </ul>
+    </div>
+  </div>
+  <div class="submit mt-l"><i data-icon="upload"></i><span>Submit your HTML, CSS and screenshots as a zip or a GitHub link. <b>Next lecture:</b> the box model, units and DevTools.</span></div>
+  <aside class="notes"><p>2 minutes. Plant the next problem: "Why is my box wider than the width I wrote?"</p></aside>
+</section>
+
+<!-- ============================== 22 THANKS ============================== -->
+<section class="slide s-thanks v-center" data-phase="outro" data-tone="dark" data-title="Thank you">
+  <p class="eyebrow"><b>H/06</b> End of lecture</p>
+  <h2 class="display mt-m">Case <em>closed.</em></h2>
+  <p class="lead mt-l" style="max-width:1100px">Next lecture: <b style="color:#fff">The box model, units and DevTools.</b> Everything on a page is a box, and we finally learn to measure it.</p>
+  <aside class="notes"><p>Leave time for questions. Students often ask whether there is a way to avoid specificity wars altogether. Mention cascade layers (<code>@layer</code>) as a later topic.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="_shared/vendor/icons.js"></script>
+<script src="_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="_shared/music/tracks.js"></script>
+<script src="_shared/terms.js"></script>
+<script src="_shared/deck.js"></script>
+<script>
+(function () {
+  Deck.init({
+    shared: '_shared/',
+    code: 'H/06',
+    lecture: 6,
+    title: 'Who Wins?',
+    footer: 'HTML & CSS / Lecture 06 / Cascade, specificity, inheritance',
+    breakMinutes: 10,
+    phases: [
+      { id: 'qa',          label: 'Q&A' },
+      { id: 'recap',       label: 'Recap' },
+      { id: 'problem',     label: 'Problem' },
+      { id: 'cascade',     label: 'Cascade' },
+      { id: 'specificity', label: 'Specificity' },
+      { id: 'inherit',     label: 'Inheritance' },
+      { id: 'summary',     label: 'Summary' }
+    ]
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ---------- a real page in an iframe ---------- */
+  var FRAME_BASE = 'body{margin:0;padding:26px 30px;font:20px/1.5 system-ui,Segoe UI,sans-serif;color:#222;background:#fff}';
+  function draw(frame, css, body) {
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + FRAME_BASE + css + '</style>' + body;
+  }
+  function whenLoaded(frame, fn) {
+    frame.addEventListener('load', function once() { frame.removeEventListener('load', once); fn(frame.contentDocument, frame.contentWindow); });
+  }
+
+  /* ---------- the specificity engine (used by every demo) ---------- */
+  function specificity(sel) {
+    var s = sel.replace(/\\./g, 'x').replace(/"[^"]*"|'[^']*'/g, '""');
+    var a = 0, b = 0, c = 0;
+    /* :not() / :is() / :has() count as their strongest argument; :where() as zero */
+    s = s.replace(/:where\([^)]*\)/g, '');
+    s = s.replace(/:(?:not|is|has|matches)\(([^)]*)\)/g, function (_, inner) {
+      var best = [0, 0, 0];
+      inner.split(',').forEach(function (part) {
+        var sp = specificity(part);
+        if (sp[0] > best[0] || (sp[0] === best[0] && (sp[1] > best[1] || (sp[1] === best[1] && sp[2] > best[2])))) best = sp;
+      });
+      a += best[0]; b += best[1]; c += best[2];
+      return ' ';
+    });
+    s = s.replace(/\[[^\]]*\]/g, function () { b++; return ' '; });
+    s = s.replace(/#[\w-]+/g, function () { a++; return ' '; });
+    s = s.replace(/::[\w-]+|:(?:before|after|first-line|first-letter)\b/g, function () { c++; return ' '; });
+    s = s.replace(/\.[\w-]+/g, function () { b++; return ' '; });
+    s = s.replace(/:[\w-]+(\([^)]*\))?/g, function () { b++; return ' '; });
+    s = s.replace(/[>+~,]/g, ' ');
+    s.split(/\s+/).forEach(function (tok) { if (/^[a-zA-Z][\w-]*$/.test(tok)) c++; });
+    return [a, b, c];
+  }
+  function cmp(x, y) { for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? 1 : -1; return 0; }
+  function scoreHTML(sp, cls) {
+    var lab = ['ids', 'classes', 'types'];
+    return sp.map(function (n, i) { return '<span class="score__c' + (n === 0 ? ' is-zero' : (i === 0 ? ' is-hot' : '')) + '"><b>' + n + '</b><i>' + lab[i] + '</i></span>'; }).join('');
+  }
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  /* fill the ladder scoreboards */
+  document.querySelectorAll('#ladder .lrow').forEach(function (row) {
+    row.querySelector('.score').innerHTML = scoreHTML(specificity(row.querySelector('code').textContent));
+  });
+
+  /* ======================= 05 battle ======================= */
+  (function () {
+    var RULES = [
+      { id: 'r1', sel: 'button', css: 'button{background:#8a8a8a}', text: 'background: grey', color: '#8a8a8a', kind: 'sel' },
+      { id: 'r2', sel: '.btn', css: '.btn{background:#c8381a}', text: 'background: vermilion', color: '#c8381a', kind: 'sel' },
+      { id: 'r3', sel: '#order', css: '#order{background:#1c3d7a}', text: 'background: navy', color: '#1c3d7a', kind: 'sel' },
+      { id: 'r4', sel: 'style=""', css: '', text: 'background: green', color: '#2e7d4f', kind: 'inline' },
+      { id: 'r5', sel: '.btn', css: '.btn{background:#d99a00!important}', text: 'background: gold !important', color: '#d99a00', kind: 'imp' }
+    ];
+    var on = { r1: true, r2: true, r3: false, r4: false, r5: false };
+    var box = $('battle-rules');
+    RULES.forEach(function (r, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rule'; b.dataset.id = r.id;
+      var pre = r.kind === 'inline' ? '&lt;button <code>style="' : '<code>' + esc(r.sel) + ' {';
+      var post = r.kind === 'inline' ? '"</code>&gt;' : ' }</code>';
+      b.innerHTML = '<span class="rule__box">' + CHECK + '</span><span>' + pre + ' ' + esc(r.text) + (r.kind === 'inline' ? '' : ';') + post + '</span><span class="sw" style="background:' + r.color + '"></span>';
+      b.addEventListener('click', function () { on[r.id] = !on[r.id]; render(); });
+      box.appendChild(b);
+    });
+    function rank(r, idx) {
+      if (r.kind === 'imp') return [3, 0, 0, 0, idx];
+      if (r.kind === 'inline') return [2, 0, 0, 0, idx];
+      var sp = specificity(r.sel);
+      return [1, sp[0], sp[1], sp[2], idx];
+    }
+    function better(x, y) { for (var i = 0; i < 5; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; }
+    function render() {
+      var css = '', inline = '', winner = null, wr = null, active = [];
+      RULES.forEach(function (r, i) {
+        var el = box.children[i];
+        el.classList.toggle('is-on', !!on[r.id]);
+        el.classList.remove('is-win', 'is-lose');
+        if (!on[r.id]) return;
+        active.push(r);
+        if (r.kind === 'inline') inline = 'background:' + r.color; else css += r.css;
+        var rk = rank(r, i);
+        if (!wr || better(rk, wr)) { wr = rk; winner = r; }
+      });
+      active.forEach(function (r) { box.children[RULES.indexOf(r)].classList.add(r === winner ? 'is-win' : 'is-lose'); });
+      var v = $('battle-verdict');
+      if (!winner) { v.className = 'verdict-box is-none'; v.textContent = 'No rule is on, so the browser default (a plain grey button) shows.'; }
+      else {
+        v.className = 'verdict-box';
+        var why;
+        if (winner.kind === 'imp') why = 'It is marked <b>!important</b>, the top of the ladder.';
+        else if (winner.kind === 'inline') why = 'An <b>inline style</b> outranks every selector.';
+        else {
+          var sp = specificity(winner.sel).join('-');
+          var tie = active.filter(function (r) { return r !== winner && r.kind === 'sel' && cmp(specificity(r.sel), specificity(winner.sel)) === 0; }).length;
+          why = 'Its score is <b>' + sp + '</b>' + (tie ? ', equal to another rule, so the <b>later one in the file</b> wins.' : ', the highest of the rules that are on.');
+        }
+        v.innerHTML = 'Winner: <b>' + esc(winner.sel) + ' { ' + winner.text + ' }</b>. ' + why;
+      }
+      draw($('battle-frame'), css + 'button{font:700 26px system-ui;padding:20px 44px;border:0;border-radius:10px;color:#fff;cursor:pointer}', '<button class="btn" id="order"' + (inline ? ' style="' + inline + '"' : '') + '>Order now</button>');
+    }
+    $('battle-reset').addEventListener('click', function () { on = { r1: true, r2: true, r3: false, r4: false, r5: false }; render(); });
+    $('battle-all').addEventListener('click', function () { RULES.forEach(function (r) { on[r.id] = true; }); render(); });
+    render();
+  })();
+
+  /* ======================= 07 order ======================= */
+  (function () {
+    var rules = [{ c: 'crimson', n: 'crimson' }, { c: 'royalblue', n: 'royalblue' }];
+    function render() {
+      var box = $('order-rules'); box.innerHTML = '';
+      rules.forEach(function (r, i) {
+        var d = document.createElement('div'); d.className = 'rule is-on ' + (i === 1 ? 'is-win' : 'is-lose'); d.style.cursor = 'default';
+        d.innerHTML = '<span class="rule__box">' + CHECK + '</span><span><code>.title { color: ' + r.n + '; }</code></span><span class="sw" style="background:' + r.c + '"></span>';
+        box.appendChild(d);
+      });
+      $('order-verdict').className = 'verdict-box';
+      $('order-verdict').innerHTML = 'Both selectors score <b>0-1-0</b>. The rule written <b>last</b> (' + rules[1].n + ') wins.';
+      draw($('order-frame'), rules.map(function (r) { return '.title{color:' + r.c + '}'; }).join('') + 'h2{font:700 54px system-ui;margin:0}', '<h2 class="title">Today\'s specials</h2>');
+    }
+    $('order-swap').addEventListener('click', function () { rules.reverse(); render(); });
+    render();
+  })();
+
+  /* ======================= 09 duel ======================= */
+  (function () {
+    var inA = $('duel-in-a'), inB = $('duel-in-b');
+    function parts(sel) {
+      var sp = specificity(sel);
+      var ids = (sel.match(/#[\w-]+/g) || []).length;
+      return 'ids <b>' + sp[0] + '</b> · classes etc. <b>' + sp[1] + '</b> · types <b>' + sp[2] + '</b>';
+    }
+    function update() {
+      var A = specificity(inA.value), B = specificity(inB.value), r = cmp(A, B);
+      $('duel-sa').innerHTML = scoreHTML(A); $('duel-sb').innerHTML = scoreHTML(B);
+      $('duel-ba').innerHTML = parts(inA.value); $('duel-bb').innerHTML = parts(inB.value);
+      $('duel-a').classList.toggle('is-win', r > 0); $('duel-b').classList.toggle('is-win', r < 0);
+      $('duel-sa').classList.toggle('is-win', r > 0); $('duel-sb').classList.toggle('is-win', r < 0);
+      $('duel-res').innerHTML = r === 0 ? 'A tie. The rule written <b>later</b> wins.' : '<b>' + esc(r > 0 ? inA.value : inB.value) + '</b> wins by specificity.';
+    }
+    inA.addEventListener('input', update); inB.addEventListener('input', update);
+    [['nav a', '.btn'], ['#menu a', '.menu li a'], ['p.special', '.special'], ['a:hover', 'nav a'], ['.card:not(.dark)', '.card.light.big'], ['ul li:first-child', '.item']].forEach(function (p) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chipbtn'; b.textContent = p[0] + '  vs  ' + p[1];
+      b.addEventListener('click', function () { inA.value = p[0]; inB.value = p[1]; update(); });
+      $('duel-presets').appendChild(b);
+    });
+    update();
+  })();
+
+  /* ======================= 12 fix lab ======================= */
+  (function () {
+    var BODY = '<section id="menu"><div class="card"><p class="price">€18 — Coq au vin</p></div></section>';
+    var BASE = ['#menu .card p { color: gray; }', '.card .price { color: seagreen; }'];
+    var OPTS = [
+      { k: 'A', code: '.card .price { color: seagreen !important; }', css: ['#menu .card p { color: gray; }', '.card .price { color: seagreen !important; }'], res: 'meh', why: 'Works, but you used the nuclear option. The next fix will need !important too.' },
+      { k: 'B', code: '#menu .card .price { color: seagreen; }', css: ['#menu .card p { color: gray; }', '#menu .card .price { color: seagreen; }'], res: 'meh', why: 'Works (1-2-0 beats 1-1-1) but the ids keep the arms race going.' },
+      { k: 'C', code: 'Move the .price rule above the gray rule', css: ['.card .price { color: seagreen; }', '#menu .card p { color: gray; }'], res: 'no', why: 'Nothing changes. Specificity is question two, order only matters at a tie.' },
+      { k: 'D', code: 'Lower the winner: .card p { color: gray; }', css: ['.card p { color: gray; }', '.card .price { color: seagreen; }'], res: 'ok', why: 'Best. 0-1-1 loses to 0-2-0, and both rules stay simple.' },
+      { k: 'E', code: 'p.price { color: seagreen; }', css: ['#menu .card p { color: gray; }', 'p.price { color: seagreen; }'], res: 'no', why: 'Score 0-1-1 against 1-1-1: the id still wins.' }
+    ];
+    function showCSS(lines) {
+      $('fix-css').innerHTML = lines.map(function (l) { return '<div class="dtools__line" style="padding-left:0"><span>' + esc(l) + '</span></div>'; }).join('');
+    }
+    function reset() {
+      showCSS(BASE); draw($('fix-frame'), BASE.join('') + 'p{font:700 44px system-ui;margin:0}', BODY);
+      $('fix-verdict').className = 'verdict-box is-none'; $('fix-verdict').textContent = 'Pick a fix. The page tells you the truth.';
+      document.querySelectorAll('.fixopt').forEach(function (o) { o.classList.remove('is-ok', 'is-no', 'is-meh'); o.querySelector('.why').textContent = ''; });
+    }
+    OPTS.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fixopt';
+      b.innerHTML = '<span class="k">' + o.k + '</span><code>' + esc(o.code) + '</code><span class="why"></span>';
+      b.addEventListener('click', function () {
+        showCSS(o.css);
+        var f = $('fix-frame'); whenLoaded(f, function (doc, win) {
+          var col = win.getComputedStyle(doc.querySelector('.price')).color;
+          var green = col === 'rgb(46, 139, 87)';
+          document.querySelectorAll('.fixopt').forEach(function (x) { x.classList.remove('is-ok', 'is-no', 'is-meh'); x.querySelector('.why').textContent = ''; });
+          b.classList.add('is-' + (green ? o.res : 'no')); b.querySelector('.why').textContent = green ? o.why : 'The price is still grey. ' + o.why;
+          var v = $('fix-verdict'); v.className = 'verdict-box' + (green ? '' : ' is-none');
+          v.innerHTML = 'Computed colour of the price: <b>' + col + '</b>. ' + (green ? 'It worked.' : 'It did not work.');
+        });
+        draw(f, o.css.join('') + 'p{font:700 44px system-ui;margin:0}', BODY);
+      });
+      $('fix-opts').appendChild(b);
+    });
+    $('fix-reset').addEventListener('click', reset);
+    reset();
+  })();
+
+  /* ======================= 13 devtools mock ======================= */
+  (function () {
+    var on = { a: true, b: true };
+    var BODY = '<section id="menu"><div class="card"><p class="price">€18 — Coq au vin</p></div></section>';
+    function render() {
+      var css = (on.a ? '#menu .card p{color:gray}' : '') + (on.b ? '.card .price{color:seagreen}' : '') + 'p{font:700 40px system-ui;margin:0}';
+      document.querySelectorAll('#dt-mock [data-rule]').forEach(function (l) {
+        var k = l.dataset.rule; l.querySelector('.ck').classList.toggle('is-on', on[k]);
+        /* the grey rule (1-1-1) beats the green rule (0-2-0): whoever loses is struck */
+        var struck = !on[k] || (k === 'b' && on.a);
+        l.classList.toggle('is-struck', struck);
+      });
+      draw($('dt-frame'), css, BODY);
+    }
+    document.querySelectorAll('#dt-mock [data-rule]').forEach(function (l) {
+      l.style.cursor = 'pointer';
+      l.addEventListener('click', function () { on[l.dataset.rule] = !on[l.dataset.rule]; render(); });
+    });
+    render();
+  })();
+
+  /* ======================= 15 inheritance playground ======================= */
+  (function () {
+    var PROPS = [
+      { p: 'color', v: 'crimson' }, { p: 'font-size', v: '34px' }, { p: 'font-family', v: 'Georgia, serif' }, { p: 'line-height', v: '2.2' },
+      { p: 'text-align', v: 'center' }, { p: 'font-weight', v: '800' }, { p: 'background-color', v: '#ffe08a' }, { p: 'border', v: '4px dashed crimson' },
+      { p: 'padding', v: '30px' }, { p: 'margin', v: '30px' }, { p: 'opacity', v: '.5' }, { p: 'box-shadow', v: '0 6px 20px rgba(0,0,0,.4)' }
+    ];
+    var BODY = '<section id="par"><p id="kid">I am the child paragraph, with a <a href="#">link</a> inside.</p></section>';
+    var f = $('inh-frame'), sel = null, results = {};
+    var list = $('inh-list');
+    PROPS.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'inh-btn'; b.dataset.p = it.p;
+      b.innerHTML = '<span>' + it.p + '</span><small></small>';
+      b.addEventListener('click', function () { sel = it; show(); });
+      list.appendChild(b);
+    });
+    function show() {
+      draw(f, (sel ? '#par{' + sel.p + ':' + sel.v + '}' : '') + 'body{padding:20px}p{margin:10px 0}', BODY);
+      whenLoaded(f, function (doc, win) {
+        var kid = doc.getElementById('kid'), par = doc.getElementById('par');
+        var probe = sel ? sel.p : 'color';
+        var cs = win.getComputedStyle(kid);
+        var inherited = false;
+        if (sel) {
+          /* compare the child with a child of an untouched parent */
+          var clone = doc.createElement('div'); clone.innerHTML = '<p>x</p>'; doc.body.appendChild(clone);
+          var base = win.getComputedStyle(clone.firstChild);
+          var prop = probe === 'border' ? 'border-top-width' : probe === 'box-shadow' ? 'box-shadow' : probe;
+          inherited = cs.getPropertyValue(prop) !== base.getPropertyValue(prop);
+          if (probe === 'padding') inherited = cs.paddingTop !== '0px';
+          if (probe === 'margin') inherited = false;
+          clone.remove();
+          results[probe] = inherited;
+        }
+        list.querySelectorAll('.inh-btn').forEach(function (b) {
+          b.classList.toggle('is-pick', sel && b.dataset.p === sel.p);
+          var r = results[b.dataset.p];
+          b.classList.toggle('is-yes', r === true && !(sel && b.dataset.p === sel.p));
+          b.classList.toggle('is-no', r === false && !(sel && b.dataset.p === sel.p));
+          b.querySelector('small').textContent = r === undefined ? '' : (r ? 'inherits' : 'no');
+        });
+        $('inh-out').innerHTML = sel
+          ? '<b>' + sel.p + ': ' + esc(sel.v) + '</b> set on the parent. The child ' + (inherited ? '<b style="color:var(--good)">inherited it</b>: it looks the same.' : '<b style="color:var(--bad)">did not</b>: only the parent changed.')
+          : 'Pick a property. The parent gets it, then we ask the child what it sees.';
+      });
+    }
+    show();
+  })();
+
+  /* ======================= 16 sort ======================= */
+  (function () {
+    var ITEMS = [['color', 'y'], ['font-family', 'y'], ['font-size', 'y'], ['line-height', 'y'], ['text-align', 'y'], ['letter-spacing', 'y'], ['visibility', 'y'], ['cursor', 'y'],
+                 ['margin', 'n'], ['padding', 'n'], ['border', 'n'], ['background', 'n'], ['width', 'n'], ['display', 'n'], ['box-shadow', 'n'], ['opacity', 'n']];
+    var grid = $('sortgrid');
+    function build() {
+      grid.innerHTML = '';
+      ITEMS.slice().sort(function () { return Math.random() - .5; }).forEach(function (it) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'sortchip'; b.dataset.ans = it[1];
+        b.innerHTML = '<span>' + it[0] + '</span><small>?</small>';
+        b.addEventListener('click', function () {
+          var g = b.dataset.g; g = !g ? 'y' : (g === 'y' ? 'n' : '');
+          if (g) b.dataset.g = g; else delete b.dataset.g;
+          b.querySelector('small').textContent = g === 'y' ? 'inherits' : g === 'n' ? 'does not' : '?';
+          b.classList.remove('is-right', 'is-wrong'); $('sort-score').textContent = '';
+        });
+        grid.appendChild(b);
+      });
+      $('sort-score').textContent = '';
+    }
+    $('sort-check').addEventListener('click', function () {
+      var ok = 0;
+      grid.querySelectorAll('.sortchip').forEach(function (b) {
+        var right = b.dataset.g === b.dataset.ans; if (right) ok++;
+        b.classList.toggle('is-right', right); b.classList.toggle('is-wrong', !right);
+      });
+      $('sort-score').textContent = ok + ' / ' + ITEMS.length + (ok === ITEMS.length ? ' · perfect' : ' · look at the red ones: text inherits, boxes do not');
+    });
+    $('sort-reset').addEventListener('click', build);
+    build();
+  })();
+
+  /* ======================= 17 keywords ======================= */
+  (function () {
+    var OPTS = [
+      { v: '', label: 'a { }  (no rule: the browser default)', note: 'The browser stylesheet gives links their own blue. A rule aimed straight at the element beats an inherited value.' },
+      { v: 'inherit', label: 'a { color: inherit; }', note: 'The link now asks its parent: crimson.' },
+      { v: 'initial', label: 'a { color: initial; }', note: 'The CSS default for color is the text colour of the browser (usually black), not the parent\'s.' },
+      { v: 'unset', label: 'a { color: unset; }', note: 'color inherits naturally, so unset behaves like inherit here.' }
+    ];
+    var sel = 0, box = $('kw-rules');
+    OPTS.forEach(function (o, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rule'; b.dataset.i = i;
+      b.innerHTML = '<span class="rule__box">' + CHECK + '</span><span><code>' + esc(o.label) + '</code></span><span></span>';
+      b.addEventListener('click', function () { sel = i; render(); });
+      box.appendChild(b);
+    });
+    function render() {
+      Array.prototype.forEach.call(box.children, function (b, i) { b.classList.toggle('is-on', i === sel); b.classList.toggle('is-win', i === sel); });
+      var o = OPTS[sel], f = $('kw-frame');
+      draw(f, '#par{color:crimson;font:700 40px/1.3 system-ui}' + (o.v ? 'a{color:' + o.v + '}' : ''), '<div id="par">Parent text, and <a href="#">a link</a>.</div>');
+      whenLoaded(f, function (doc, win) {
+        var c = win.getComputedStyle(doc.querySelector('a')).color;
+        var v = $('kw-verdict'); v.className = 'verdict-box'; v.innerHTML = 'Computed colour of the link: <b>' + c + '</b>. ' + o.note;
+      });
+    }
+    render();
+  })();
+
+})();
+</script>
+</body>
+</html>

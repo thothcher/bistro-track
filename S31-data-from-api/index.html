@@ -278,6 +278,21 @@
 .bm__nums .is-good b { color: var(--good); }
 .bm__k { margin: 0 0 8px; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 </style>
+<style id="lab-cards">
+/* React Flow Lab task cards and the warm-up quiz (added to every deck) */
+.labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.labs .lab { display: flex; flex-direction: column; gap: 16px; min-height: 380px; padding: 30px 30px 26px; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; box-shadow: var(--shadow-1, 0 6px 16px -10px rgba(0, 0, 0, .35)); color: inherit; text-decoration: none; transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.labs .lab:hover { translate: 0 -6px; border-color: var(--wine, currentColor); }
+.labs .lab .lab__k { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font: 700 14px/1 var(--f-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--brass, inherit); }
+.labs .lab .lab__k span { flex: none; padding: 6px 9px; border-radius: 4px; background: var(--surface-2, rgba(0, 0, 0, .07)); color: var(--ink-2, inherit); font-size: 13px; letter-spacing: .02em; }
+.labs .lab.is-fix .lab__k span { background: color-mix(in srgb, var(--bad, #c0392b) 16%, transparent); color: var(--bad, #c0392b); }
+.labs .lab h3 { margin: 0; font: 700 38px/1.1 var(--f-display, inherit); letter-spacing: -.02em; color: var(--ink, inherit); }
+.labs .lab > p:not(.lab__k) { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2, inherit); flex: 1; }
+.labs .lab .lab__go { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font: 600 19px/1 var(--f-mono, monospace); color: var(--wine, inherit); }
+.labs .lab .lab__go svg { width: 20px; height: 20px; }
+.labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
+.labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
+</style>
 </head>
 <body>
 <div class="deck">
@@ -422,6 +437,46 @@
     <p><b>Do:</b> Real questions first. If the room is quiet, press next for the backup questions and click the covers.</p>
     <p><b>Question 4</b> is the "snapshot" idea again. It matters today: a value you read inside an effect or a callback is also a snapshot of its render.</p>
   </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 1 of 2: cart.push(dish); setCart(cart); The screen d…">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 1 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06"><code style="font-size:.5em">cart.push(dish);</code> <code style="font-size:.5em">setCart(cart);</code> The screen does not change. Why?</h2>
+      <p class="lead">From state and events.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>push</code> is asynchronous</button>
+        <button class="quiz__opt" data-correct>It is the same array object, so React sees no change</button>
+        <button class="quiz__opt"><code>setCart</code> needs <code>await</code></button>
+        <button class="quiz__opt">State can hold only numbers and strings</button>
+      </div>
+      <p class="quiz__explain">React compares the old and the new value by reference. Hand it a new array: <code>setCart([...cart, dish])</code>.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 2 of 2: The cart total is shown in the header. Where…">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 2 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:66px;line-height:1.06">The cart total is shown in the header. Where does it live?</h2>
+      <p class="lead">From state and events.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">In its own <code>useState</code></button>
+        <button class="quiz__opt">In a variable outside the component</button>
+        <button class="quiz__opt" data-correct>Nowhere: it is calculated from the cart during render</button>
+        <button class="quiz__opt">In <code>localStorage</code></button>
+      </div>
+      <p class="quiz__explain">Anything you can work out from state is calculated, not stored. Two copies of one truth drift apart.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, stay on the explanation for a minute before you go on.</p></aside>
 </section>
 
 <section class="slide" data-phase="questions" data-title="Homework: show your v0.2">
@@ -764,7 +819,7 @@
   <p class="eyebrow"><b>Solution 1</b> The first real request fails · try both buttons</p>
   <h2 class="h2 mt-s">CORS: the kitchen only opens for friends</h2>
   <div class="cors">
-    <div class="schema" style="width:1020px;height:560px">
+    <div class="schema" style="width:1020px;height:528px">
       <div class="node lg" id="c-browser" style="left:0;top:40px">Browser<small>localhost:5173</small></div>
       <div class="node lg is-wine" id="c-api" style="left:720px;top:40px">Le Bistro API<small>srmsapi.stepacademy.ge</small></div>
       <div class="node lg" id="c-vite" style="left:330px;top:330px" data-step="2">Vite dev server<small>the same address as the page</small></div>
@@ -1143,6 +1198,29 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
 </section>
 
 <!-- ============================== CLASSWORK 1 ============================== -->
+
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork" data-title="Classwork 1 · warm-up: the lab">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1 · warm-up</b> 6 minutes · React Flow Lab · it checks your answer</p><h2 class="h1" style="font-size:72px">Where does the fetch go?</h2></div>
+    <div class="timer" data-timer="360"></div>
+  </div>
+  <div class="labs">
+    <a class="lab" href="../react-lab/index.html#effects-1" target="_blank" rel="noopener"><p class="lab__k">Base · everyone<span>11 blocks</span></p><h3>Where does the fetch go?</h3><p>The first render with no data, the effect, the request, the second render.</p><span class="lab__go">#effects-1<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab is-fix" href="../react-lab/index.html#effects-2" target="_blank" rel="noopener"><p class="lab__k">Plus · most of you<span>find the bug</span></p><h3>Hundreds of requests</h3><p>The Network tab fills up. Run the flow, read the red line, add one block.</p><span class="lab__go">#effects-2<i data-icon="arrow-up-right"></i></span></a>
+    <a class="lab" href="../react-lab/index.html#effects-3" target="_blank" rel="noopener"><p class="lab__k">Pro · fast finishers<span>12 blocks</span></p><h3>More than one ending</h3><p>Loading, error, empty, data: decide what the screen shows in each case.</p><span class="lab__go">#effects-3<i data-icon="arrow-up-right"></i></span></a>
+  </div>
+  <div class="labs-foot">
+    <p>Drag blocks from the left, connect right port to left port, then <b>Check Answer</b> and <b>Run Flow</b>. Say the flow aloud to your neighbour before you check it.</p>
+    <span class="sticker">A green toast = done</span>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put the link to the lab in the class chat (the cards open it in a new tab; the address ends in the task's name). Start the timer.</p>
+    <p><b>Why first:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck on the Base task after three minutes needs the idea again, not the hint.</p>
+    <p><b>After the timer:</b> open the Base task on the projector, load the matching flow from Reference Schemas, press Run Flow and read the trace with the room. Then go on to the classwork on their own project.</p>
+    <p><b>Short on time:</b> skip this slide and give the three tasks as homework.</p>
+  </aside>
+</section>
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: products from DummyJSON">
   <div class="row" style="justify-content:space-between;align-items:flex-end">

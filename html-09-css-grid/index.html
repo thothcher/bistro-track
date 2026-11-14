@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS Grid &amp; semantic tables · L9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..700&family=Source+Code+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="_shared/deck.css">
+<link rel="stylesheet" href="_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
+<style>
+/* ---------- L9 only: the demos and the small parts (cg- prefix) ---------- */
+.ba { position: relative; height: 640px; overflow: hidden; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.ba__tag { position: absolute; top: 18px; z-index: 3; padding: 9px 14px; font: 700 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.ba__tag.l, .ba__tag.r { right: 18px; }
+.ba__after { position: absolute; inset: 0; z-index: 2; }
+.recipe.narrow-steps { grid-template-columns: 450px minmax(0, 1fr); gap: 40px; }
+.cg-note { font: 500 22px/1.35 var(--f-display); font-style: italic; color: var(--ink-2); margin: 0; }
+.cg-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 6px; }
+.cg-seg button { border: 0; background: transparent; padding: 10px 14px; border-radius: 4px; font: 700 15px/1 var(--f-mono); letter-spacing: .03em; color: var(--ink-2); cursor: pointer; }
+.cg-seg button.is-on { background: var(--ink); color: var(--bg); }
+.cg-seg button:focus-visible, .cg-sort button:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; }
+.cg-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: 0 0 18px; font: 700 16px/1 var(--f-body); color: var(--ink-2); }
+.cg-ctl label { display: flex; align-items: center; gap: 12px; }
+.cg-ctl input[type=range] { width: 230px; accent-color: var(--wine); }
+.cg-ctl b { font: 700 17px/1 var(--f-mono); color: var(--ink); min-width: 80px; }
+.cg-stage { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow-1); }
+.cg-code { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 16px 20px; font: 500 17px/1.5 var(--f-mono); white-space: pre; overflow: hidden; box-shadow: var(--shadow-1); min-height: 0; }
+.cg-code .k { color: var(--tok-keyword); } .cg-code .g { color: var(--good-code); } .cg-code .c { color: var(--code-dim); }
+.cg-out { margin: 14px 0 0; font: 700 20px/1.35 var(--f-body); color: var(--ink); }
+.cg-out.is-bad { color: var(--bad-ink); } .cg-out.is-good { color: var(--good-ink); }
+.cg-kick { font: 800 13px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+
+/* demo 1: three ways to line up nine dishes */
+.cg-dish { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--wine); border-radius: 6px; padding: 14px 16px; min-height: 98px; box-sizing: border-box; margin: 0; text-align: left; vertical-align: top; }
+.cg-dish b { display: block; font: 800 19px/1.2 var(--f-body); color: var(--ink); }
+.cg-dish small { display: block; margin-top: 6px; font: 500 15px/1.35 var(--f-body); color: var(--ink-2); }
+.cg-dish.is-wide { background: var(--accent-wash); border-top-color: var(--brass); }
+.cg-menu.is-flex { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.cg-menu.is-flex .cg-dish { flex: 1 1 auto; }
+.cg-menu.is-flex .cg-dish.is-wide { flex: 2 1 auto; }
+.cg-menu.is-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cg-menu.is-grid .cg-dish.is-wide { grid-column: span 2; }
+.cg-menu-tbl { width: calc(100% + 32px); margin: -16px; border-collapse: separate; border-spacing: 16px; }
+.cg-menu-tbl td { padding: 0; }
+
+/* the grid playground, the auto-fit lab, the placement lab */
+.cg-frame { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 240px; align-content: start; }
+.cg-item { background: var(--accent-wash); border: 1px solid var(--line); border-radius: 6px; min-height: 84px; display: grid; place-items: center; font: 700 22px/1 var(--f-mono); color: var(--wine); padding: 10px; box-sizing: border-box; }
+.cg-item.is-first { background: var(--brass-soft); color: #7a2a10; border-color: var(--brass); }
+.cg-item[hidden] { display: none; }
+.cg-item.is-now { background: var(--brass-soft); color: #7a2a10; border-color: var(--brass); }
+.cg-lines { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; min-height: 0; position: relative; margin-top: 10px; }
+.cg-lines .cg-item { min-height: 120px; border-radius: 0; }
+.cg-ln { position: absolute; top: -32px; transform: translateX(-50%); font: 700 14px/1 var(--f-mono); color: var(--wine); background: #fff; padding: 5px 8px; border-radius: 4px; box-shadow: var(--shadow-1); white-space: nowrap; }
+.cg-fit { width: 100%; max-width: 100%; }
+.cg-fit .cg-item { min-height: 120px; font: 700 20px/1.1 var(--f-body); }
+
+/* the areas lab */
+.cg-frame2 { display: grid; gap: 10px; height: 380px; box-sizing: border-box; }
+.cg-frame2 > div { border-radius: 6px; display: grid; place-items: center; font: 700 17px/1 var(--f-mono); color: var(--ink); border: 1.5px dashed var(--wine); background: var(--accent-wash); }
+.cg-frame2 .ar-h { grid-area: h; background: var(--wine); color: #fff; border-style: solid; }
+.cg-frame2 .ar-s { grid-area: s; background: #f8e4d6; border-color: var(--brass); }
+.cg-frame2 .ar-m { grid-area: m; }
+.cg-frame2 .ar-f { grid-area: f; background: var(--surface-2); border-style: solid; border-color: var(--line); }
+.cg-frame2.is-desk { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: 70px minmax(0, 1fr) 70px; grid-template-areas: "h h" "s m" "f f"; }
+.cg-frame2.is-right { grid-template-columns: minmax(0, 1fr) 220px; grid-template-rows: 70px minmax(0, 1fr) 70px; grid-template-areas: "h h" "m s" "f f"; }
+.cg-frame2.is-phone { grid-template-columns: minmax(0, 1fr); grid-template-rows: 70px minmax(0, 1fr) 110px 70px; grid-template-areas: "h" "m" "s" "f"; }
+
+/* the orders: the same look from divs or from a table */
+.cg-split { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 36px; align-items: start; }
+.cg-slip { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; box-shadow: var(--shadow-1); }
+.cg-slip__title { margin: 0 0 10px; font: 800 18px/1 var(--f-body); color: var(--wine); letter-spacing: .02em; }
+.cg-rows { display: grid; grid-template-columns: 44% 15% 20% 21%; font: 600 19px/1.3 var(--f-body); }
+.cg-rows > * { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.cg-rows > .h { font: 800 13px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.cg-rows > .t { font-weight: 800; color: var(--wine); border-bottom: 0; }
+.cg-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font: 600 19px/1.3 var(--f-body); }
+.cg-tbl caption { text-align: left; font: 800 18px/1 var(--f-body); letter-spacing: .02em; color: var(--wine); padding-bottom: 12px; }
+.cg-tbl th, .cg-tbl td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+.cg-tbl th { font: 800 13px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.cg-tbl tbody th { text-transform: none; letter-spacing: 0; font: 700 19px/1.3 var(--f-body); color: var(--ink); }
+.cg-tbl tfoot th, .cg-tbl tfoot td { font-weight: 800; color: var(--wine); border-bottom: 0; }
+
+/* the phone and the table: scroll the box, not the page */
+.cg-phone { border: 2px solid var(--ink); border-radius: 14px; padding: 14px; background: #fff; width: 360px; box-sizing: border-box; max-width: 100%; }
+.cg-phone .cg-scroll { overflow-x: auto; padding-bottom: 6px; }
+.cg-phone.is-off .cg-scroll { overflow: visible; }
+.cg-phone .cg-tbl { width: 640px; table-layout: auto; }
+.cg-phone .cg-tbl th, .cg-phone .cg-tbl td { white-space: nowrap; }
+.cg-phone__tip { margin: 0 0 10px; font: 700 14px/1.2 var(--f-mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; }
+
+/* the sorter: a table or a grid? */
+.cg-sort { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cg-sort li { display: grid; grid-template-columns: minmax(0, 1fr) auto 170px; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; font: 700 19px/1.2 var(--f-body); }
+.cg-sort .cg-btns { display: flex; gap: 8px; }
+.cg-sort button { border: 1.5px solid var(--wine); background: transparent; color: var(--wine); border-radius: 6px; padding: 8px 12px; font: 700 15px/1 var(--f-body); cursor: pointer; }
+.cg-sort button:hover:not(:disabled) { background: var(--wine); color: #fff; }
+.cg-sort button:disabled { opacity: .4; cursor: default; }
+.cg-sort .mark { font: 700 15px/1.25 var(--f-mono); color: var(--ink-2); }
+.cg-sort li.is-ok { border-color: var(--good); } .cg-sort li.is-ok .mark { color: var(--good-ink); }
+.cg-sort li.is-no { border-color: var(--bad); } .cg-sort li.is-no .mark { color: var(--bad-ink); }
+
+/* the road: a tiny drawing of each lecture, made with CSS only */
+.cgs { width: 100%; height: 100%; display: grid; place-items: center; }
+.cgs-box { width: 66%; height: 56%; background: var(--accent-wash); border: 12px solid #fff; outline: 2px solid var(--wine); box-shadow: inset 0 0 0 1px var(--wine); }
+.cgs-flex { display: flex; gap: 8px; width: 80%; justify-content: space-between; align-items: center; }
+.cgs-flex i { display: block; width: 26%; height: 44px; background: var(--wine); border-radius: 4px; }
+.cgs-flex i:nth-child(2) { height: 66px; background: var(--brass); }
+.cgs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 84%; }
+.cgs-grid i { display: block; height: 40px; background: var(--wine); border-radius: 3px; }
+.cgs-grid i:first-child { grid-column: span 2; background: var(--brass); }
+.cgs-resp { width: 42%; height: 76%; border: 2px dashed var(--wine); border-radius: 6px; display: grid; gap: 6px; padding: 8px; box-sizing: border-box; grid-template-rows: 1fr 2fr; }
+.cgs-resp i { display: block; background: var(--wine); border-radius: 3px; }
+.cgs-resp i + i { background: var(--brass); }
+
+/* the timeline */
+.cg-time { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; }
+.cg-time::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 2px; background: var(--line); }
+.cg-time li { position: relative; padding-top: 52px; }
+.cg-time li::before { content: ""; position: absolute; left: 0; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 3px solid var(--wine); }
+.cg-time li.is-now::before { background: var(--brass); border-color: var(--brass); }
+.cg-time .y { font: 800 15px/1 var(--f-body); letter-spacing: .12em; color: var(--brass); }
+.cg-time .t { margin: 10px 0 8px; font: 800 24px/1.2 var(--f-body); color: var(--ink); }
+.cg-time .d { margin: 0; font: 500 18px/1.4 var(--f-body); color: var(--ink-2); }
+
+/* the table that is the wrong layout tool, and what it says */
+.cg-warn3 { display: grid; gap: 14px; }
+.cg-warn3 p { margin: 0; font: 600 20px/1.4 var(--f-body); }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== HELLO ============================== -->
+
+<section class="slide" data-phase="hello" id="cover" data-title="Grid for the page, table for the data">
+  <div class="cover">
+    <div class="stack" style="--gap:24px">
+      <p class="cover__hello">Bonjour!</p>
+      <p class="eyebrow"><b>L9</b> HTML &amp; CSS · lecture 9 · CSS Grid</p>
+      <h1 class="display" style="font-size:100px">Grid for the page,<br>table for the data</h1>
+      <p class="lead" style="max-width:940px">Last lecture everything lined up in one row. Today a page needs rows and columns at the same time, and a price list needs its headers named. Two tools, each for one job.</p>
+      <dl class="cover__meta">
+        <div><dt>Theme</dt><dd>CSS Grid and semantic tables</dd></div>
+        <div><dt>Track</dt><dd>HTML &amp; CSS · syllabus lecture 9</dd></div>
+        <div><dt>Your project</dt><dd>The landing page</dd></div>
+        <div><dt>Length</dt><dd>2 hours · one break</dd></div>
+      </dl>
+    </div>
+    <div class="cgv" aria-hidden="true">
+      <div class="cgv__code"><span>.page {</span><span>&nbsp;&nbsp;display: grid;</span><span>&nbsp;&nbsp;grid-template-columns:</span><span>&nbsp;&nbsp;&nbsp;&nbsp;200px 1fr 2fr;</span><span>}</span></div>
+      <div class="cgv__board">
+        <div class="cgv__b b-h">header</div>
+        <div class="cgv__b b-s">side</div>
+        <div class="cgv__b b-m">main</div>
+        <div class="cgv__b b-f">footer</div>
+      </div>
+      <span class="cgv__tag">2 × 1fr</span>
+      <div class="cgv__door"><img src="img/doors-two.jpg" alt=""></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> Bonjour! Last time everything went in one row: flexbox. Look at the menu of a real site: rows and columns that must line up in both directions, and a price list that a screen reader must be able to read. Today two tools, each for one job.</p>
+    <p><b>The picture:</b> the grid on the right is drawn by CSS Grid itself, from the code on top. The door is the page you will build; the tag is the fraction that splits the space.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="hello" data-title="Today's menu">
+  <div class="menu-card">
+    <div class="menu-card__head"><p class="eyebrow">HTML &amp; CSS · L9 · 120 minutes</p><h2>Today's menu</h2></div>
+    <ol class="menu-card__list">
+      <li class="course"><span class="course__k">Accueil</span><span class="course__name">Hello <small>where the landing page stands</small></span><span class="course__t">3′</span></li>
+      <li class="course"><span class="course__k">Apéritif</span><span class="course__name">Questions <small>and the homework check</small></span><span class="course__t">5′</span></li>
+      <li class="course"><span class="course__k">Entrée</span><span class="course__name">Problem 1 <small>nine dishes that must line up</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Plat</span><span class="course__name">CSS Grid <small>tracks, fr, span, areas</small></span><span class="course__t">24′</span></li>
+      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 1 <small>a grid page of your own</small></span><span class="course__t">15′</span></li>
+      <li class="course is-pause"><span class="course__k">Pause café</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Second plat</span><span class="course__name">Problem 2: a table people must read <small>headers, totals, scrolling</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Plat</span><span class="course__name">Semantic tables <small>caption, thead, th scope, tfoot</small></span><span class="course__t">20′</span></li>
+      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">15′</span></li>
+      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole landing page <small>CRAFT, then the short version</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Dessert</span><span class="course__name">Wrap-up <small>recap, homework, next time</small></span><span class="course__t">3′</span></li>
+    </ol>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the same shape as always. Problem 1: a layout that needs two directions. Problem 2: data that needs names. In between, the tools that answer each one.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" data-title="Lecture by lecture">
+  <p class="eyebrow"><b>Route</b> Lecture 9 of 13 in HTML &amp; CSS</p>
+  <h2 class="h2 mt-s">Lecture by lecture</h2>
+  <div class="road">
+    <div class="stop is-done"><div class="stop__shot"><div class="cgs"><div class="cgs-box"></div></div></div><i class="stop__dot"></i><p class="stop__n">L6 · done</p><p class="stop__t">Box model</p><p class="stop__d">Content, padding, border and margin. Every box has all four.</p></div>
+    <div class="stop is-done"><div class="stop__shot"><div class="cgs"><div class="cgs-flex"><i></i><i></i><i></i></div></div></div><i class="stop__dot"></i><p class="stop__n">L8 · done</p><p class="stop__t">Flexbox</p><p class="stop__d">One row or one column: the items decide their size.</p></div>
+    <div class="stop is-now"><div class="stop__shot"><div class="cgs"><div class="cgs-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><i class="stop__dot"></i><p class="stop__n">L9 · today</p><p class="stop__t">CSS Grid</p><p class="stop__d">Rows and columns at once. Plus semantic tables for data.</p></div>
+    <div class="stop"><div class="stop__shot"><div class="cgs"><div class="cgs-resp"><i></i><i></i></div></div></div><i class="stop__dot"></i><p class="stop__n">L10</p><p class="stop__t">Responsive</p><p class="stop__d">One layout that changes shape with the screen.</p></div>
+    <div class="stop"><div class="stop__shot"><div class="cgs"><div class="cgs-box" style="width:50%;height:50%"></div></div></div><i class="stop__dot"></i><p class="stop__n">L13</p><p class="stop__t">Project review</p><p class="stop__d">Your landing page, read line by line with your lecturer.</p></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the numbers on this road are the syllabus lecture numbers. The landing page you are building is the project of this block; today's grid is the layout tool for it.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" id="ba" data-title="Before and after today">
+  <div class="split-4-8 fill items-center" style="gap:56px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Today's goal</b> Press next to unveil it</p>
+      <h2 class="h2">From a table page to a grid page</h2>
+      <p class="lead">Left: a menu laid out with a table. It looks fine, but the markup says it is data. Under the curtain: the same menu with a grid, and a price table that is still a table.</p>
+      <ul class="checks is-done" data-step="1"><li>Columns line up across rows, with one card that spans two</li><li>The page layout is plain <code>div</code> elements</li><li>A price list has a caption, named headers and a total</li><li>The table scrolls on a phone, not the whole page</li></ul>
+    </div>
+    <div class="ba">
+      <img src="img/before-table.jpg" alt="A menu built with a table: it lines up but the markup is wrong"><span class="ba__tag l">Table layout</span>
+      <div class="ba__after" data-step="1" data-fx="wipe"><img src="img/after-grid.jpg" alt="The same menu built with CSS Grid"><span class="ba__tag r">CSS Grid</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> press next: the grid version wipes in. Both look almost the same, and that is the trap: the difference is in the markup, not in the picture.</p></aside>
+</section>
+
+<!-- ============================== QUESTIONS ============================== -->
+
+<section class="slide" data-phase="questions" data-title="Questions from last time">
+  <div class="qa">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>Apéritif</b> Before we start</p>
+      <h2 class="display">Questions from last time?</h2>
+      <p class="lead">Flexbox: main axis, cross axis, shrinking. Anything that surprised you in your nav bar is a good question.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card" data-step="1"><span class="n">01</span><h3>Why does a flex item overflow on a phone?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>A flex item's <code>min-width</code> is <code>auto</code>, so a long word or an image keeps it wide. Give the item <code>min-width: 0</code>, or let the text break with <code>overflow-wrap: anywhere</code>.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="n">02</span><h3>justify-content or align-items?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p><code>justify-content</code> works on the main axis (left to right in a row). <code>align-items</code> works on the cross axis (top to bottom in a row).</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">03</span><h3>Why does my <code>width</code> not work on a flex item?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>When <code>flex-basis</code> is not <code>auto</code>, it sets the starting size on the main axis, and <code>width</code> is ignored. Pick one of the two.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">04</span><h3>When is <code>margin-left: auto</code> better than <code>justify-content</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>When one item must go to the far side and the rest stay together: a logo on the left, a login button on the right. The auto margin takes all the free space.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> real questions first. If the room is quiet, press next for the backup questions and click the covers.</p>
+    <p><b>Question 4</b> is the bridge: an auto margin takes all the free space, the same idea as a <code>1fr</code> track. Today's grid makes that explicit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Homework: show your landing page">
+  <div class="split-7-5 fill items-center" style="gap:64px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Homework check</b> Two volunteers, two minutes each</p>
+      <h2 class="h1">Show us your landing page</h2>
+      <p class="lead">Open it in the browser. Make the window narrow, then wide. Tell us the one thing you would change first.</p>
+    </div>
+    <div class="done-when">
+      <p class="k">Look for</p>
+      <ul class="checks">
+        <li>One <code>h1</code>, and <code>header</code>, <code>main</code>, <code>footer</code> in the right places</li>
+        <li>The nav is a flex row, with no float left</li>
+        <li>Cards that wrap instead of overflowing</li>
+        <li>No fixed <code>width</code> in pixels for the whole page</li>
+        <li>The validator has no errors</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> pick two students with different designs. Praise one concrete thing in each, then one fix.</p>
+    <p><b>Then</b> ask: how would you put the cards in three columns with the wide card taking two? Expect "floats" or "widths in percent". Both are the hook for today's Problem 1.</p>
+  </aside>
+</section>
+
+<!-- ============================== PROBLEM 1 ============================== -->
+
+<section class="slide" data-phase="problem" data-tone="dark" data-title="Nine dishes, three columns">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Entrée · Problem 1</b> Before the new tool</p>
+      <h2 class="display">Nine dishes,<br>three columns</h2>
+      <p class="lead">The menu page needs cards in columns that line up, and one "Chef's special" that spans two. Flexbox can only build rows.</p>
+    </div>
+    <div class="problem-cover__photo"><img src="img/rack.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> open the menu of a real restaurant site on a wide screen. The cards look like a grid: columns that line up, one wide card. Now ask: how would you build it?</p>
+    <p><b>Why it matters:</b> a layout in two directions is the case where the old tools start to fight back.</p>
+  </aside>
+</section>
+
+<section class="slide" id="modes" data-phase="problem" data-title="Three ways to line up nine dishes">
+  <p class="eyebrow"><b>Problem 1</b> Press each button, look at the columns</p>
+  <h2 class="h2 mt-s">Three ways to line up nine dishes</h2>
+  <div class="cg-ctl" style="margin-top:22px">
+    <div class="cg-seg" id="p1-seg" role="group" aria-label="Layout method">
+      <button type="button" class="is-on" data-m="flex" aria-pressed="true">Flexbox</button>
+      <button type="button" data-m="table" aria-pressed="false">Table</button>
+      <button type="button" data-m="grid" aria-pressed="false">Grid</button>
+    </div>
+  </div>
+  <div class="cg-stage" id="p1-stage" style="min-height:400px"></div>
+  <div class="split-7-5 mt-s" style="gap:36px;align-items:start">
+    <pre class="cg-code" id="p1-code" style="font-size:16px"></pre>
+    <div class="stack" style="--gap:12px"><p class="cg-kick">Verdict</p><p class="cg-out" id="p1-out"></p></div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> Flexbox first. Each row picks its own card widths from the text, so the columns drift. Then Table: the columns line up, because a table computes its columns for every row at once. Then Grid: the same alignment, with plain <code>div</code> elements.</p>
+    <p><b>Say:</b> the table works visually. The problem is what it means: a screen reader announces "table, 3 columns, 4 rows", a data table, for a menu.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="problem" data-title="Engineering evolution">
+  <p class="eyebrow"><b>Problem 1 · history</b> Why we got here</p>
+  <h2 class="h2 mt-s">Each tool solved one direction</h2>
+  <ol class="cg-time mt-l">
+    <li data-step="1"><p class="y">1990s–2000s</p><p class="t">Tables for layout</p><p class="d">Nested tables and spacer images. Columns line up, but the page is a spreadsheet to every tool that reads it.</p></li>
+    <li data-step="2"><p class="y">2000s</p><p class="t">Floats and clearfix</p><p class="d">Columns by floating boxes, with hacks to stop them collapsing. No real rows, no alignment across them.</p></li>
+    <li data-step="3"><p class="y">2012</p><p class="t">Flexbox</p><p class="d">A row or a column. Great for a nav bar, but each row chooses its own sizes.</p></li>
+    <li data-step="4" class="is-now"><p class="y">2017 · today</p><p class="t">CSS Grid</p><p class="d">Rows and columns at once, in all major browsers. The container owns the tracks.</p></li>
+  </ol>
+  <aside class="notes">
+    <p><b>Say:</b> nothing here is wrong with the old tools; each answered the question of its time. Grid is the first one that works in both directions with plain elements.</p>
+    <p><b>Check:</b> the dates are the years the features shipped in the major browsers; flexbox was usable on all of them by about 2015.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="problem" data-title="Why a table is the wrong layout tool">
+  <div class="split-5-7 fill items-center" style="gap:64px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Problem 1</b> Read the markup, not the picture</p>
+      <h2 class="h2">Why a table is an anti-pattern for layout</h2>
+      <div class="cg-warn3">
+        <p><b>Screen readers</b> announce "table, 2 columns": a page reads like a spreadsheet, and the navigation is lost.</p>
+        <p><b>Responsive</b> is hard: the cells keep their own widths, and the page has to fight them.</p>
+        <p><b>Meaning</b> is mixed: the markup says "these are related facts", but a header and a sidebar are not facts.</p>
+      </div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <pre class="cg-code" style="font-size:19px">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Logo&lt;/td&gt;&lt;td&gt;Menu&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sidebar&lt;/td&gt;&lt;td&gt;Main text&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+      <div class="takeaway"><p class="k">Rule of thumb</p><p>A table is for data that has the same meaning in each cell of a column. A page frame is not data.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> what does a screen reader say about the header and the sidebar in that code? <b>Expect:</b> "table, 2 columns, 2 rows" and nothing about which cell is the navigation.</p></aside>
+</section>
+
+<section class="slide v-center" data-phase="problem" data-title="What would we need?">
+  <p class="eyebrow"><b>Problem 1</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">Columns that line up across rows</span>
+    <span class="chip" data-step="2" data-fx="pop">One card that spans two columns</span>
+    <span class="chip" data-step="3" data-fx="pop">Gaps without margin tricks</span>
+    <span class="chip" data-step="4" data-fx="pop">Columns that adapt to the width</span>
+    <span class="chip" data-step="5" data-fx="pop">Plain <code>div</code> elements, no table for the page</span>
+    <span class="chip is-answer" data-step="6" data-fx="pop"><i data-icon="layout-grid"></i>That is a grid: CSS Grid</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> each chip is a wish the last three slides created. A two-dimensional layout tool is what CSS Grid is.</p></aside>
+</section>
+
+<!-- ============================== SOLUTION 1 ============================== -->
+
+<section class="slide" id="lines" data-phase="solution" data-title="Lines, tracks and cells">
+  <p class="eyebrow"><b>Plat · Solution 1</b> The vocabulary, from a picture · press next</p>
+  <h2 class="h2 mt-s">A grid is lines, tracks and cells</h2>
+  <div class="split-5-7 fill items-center" style="gap:56px;margin-top:20px">
+    <div class="stack" style="--gap:18px">
+      <p class="lead" data-step="1"><b>Track:</b> the space between two lines: one column or one row.</p>
+      <p class="lead" data-step="2"><b>Line:</b> a numbered edge. A 3-column grid has 4 vertical lines.</p>
+      <p class="lead" data-step="3"><b>Cell:</b> where one row and one column cross.</p>
+      <p class="lead" data-step="4"><b>Span:</b> an item that covers more than one cell: <code>grid-column: 1 / 3</code>.</p>
+    </div>
+    <div class="cg-stage" style="padding:40px 34px 46px">
+      <div class="cg-frame cg-lines" id="lines-box">
+        <span class="cg-ln" data-step="2" style="left:0;transform:none">line 1</span><span class="cg-ln" data-step="2" style="left:33.333%">line 2</span><span class="cg-ln" data-step="2" style="left:66.666%">line 3</span><span class="cg-ln" data-step="2" style="left:100%;transform:translateX(-100%)">line 4</span>
+        <div class="cg-item" data-on="1-1:is-now;4-4:is-now">1</div>
+        <div class="cg-item" data-on="3-3:is-now">2</div>
+        <div class="cg-item">3</div>
+        <div class="cg-item" data-on="1-1:is-now;4-4:is-now" style="grid-column:span 2">4 · span 2</div>
+        <div class="cg-item">5</div>
+      </div>
+      <div class="takeaway mt-s" style="margin-top:18px" data-step="2"><p class="k">Lines</p><p>The vertical lines of this 3-column grid are numbered 1 to 4. Item 4 runs from line 1 to line 3.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> press next four times. Step 1: the first column is one track. Step 2: the lines, numbered from 1 on the left. Step 3: a cell. Step 4: item 4 is <code>grid-column: 1 / 3</code>, a span over two tracks.</p>
+    <p><b>Say:</b> students who learn the numbers early never fight the grid later. Negative numbers count from the end: <code>1 / -1</code> is the full width.</p>
+  </aside>
+</section>
+
+<section class="slide" id="play" data-phase="solution" data-title="The grid playground">
+  <p class="eyebrow"><b>Solution 1</b> Change the tracks, watch the columns · the code updates</p>
+  <h2 class="h2 mt-s">Tracks: the columns you define</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="pl-seg" role="group" aria-label="Column template">
+      <button type="button" class="is-on" data-v="repeat(3, 1fr)" aria-pressed="true">repeat(3, 1fr)</button>
+      <button type="button" data-v="200px 1fr 2fr" aria-pressed="false">200px 1fr 2fr</button>
+      <button type="button" data-v="repeat(auto-fit, minmax(160px, 1fr))" aria-pressed="false">auto-fit 160px</button>
+      <button type="button" data-v="auto 1fr" aria-pressed="false">auto 1fr</button>
+    </div>
+  </div>
+  <div class="cg-ctl" data-keys-local>
+    <label>gap <input type="range" id="pl-gap" min="0" max="40" value="16" aria-label="Gap in pixels"><b id="pl-gap-v">16px</b></label>
+    <label>items <input type="range" id="pl-n" min="2" max="6" value="6" aria-label="Number of items"><b id="pl-n-v">6</b></label>
+  </div>
+  <div class="cg-stage"><div class="cg-frame" id="pl-box" style="min-height:300px"></div></div>
+  <div class="split-7-5 mt-s" style="gap:36px;align-items:start">
+    <pre class="cg-code" id="pl-code" style="font-size:19px"></pre>
+    <div class="stack" style="--gap:12px"><p class="cg-kick">Read it back</p><p class="cg-out" id="pl-out"></p></div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> click <code>200px 1fr 2fr</code>: the first column is fixed, the second gets one share, the third two. Move the gap slider: the gap is space between tracks, not around them. Drop the items to 4: the grid makes rows, the last row stays short.</p>
+    <p><b>Say:</b> the numbers under the code are what the browser computed. Trust them when your code and your picture disagree.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Quiz: predict the middle column">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> fr is a share of what is left</p>
+      <h2 class="h1">The container is 900px wide. How wide is the middle column?</h2>
+      <pre class="cg-code" style="font-size:22px"><span class="k">grid-template-columns:</span> 200px 1fr 2fr;
+<span class="k">gap:</span> 20px;</pre>
+      <p class="lead">Count the gaps first.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">160px</button>
+        <button class="quiz__opt" data-correct>220px</button>
+        <button class="quiz__opt">300px</button>
+        <button class="quiz__opt">440px</button>
+      </div>
+      <p class="quiz__explain">Two gaps of 20px take 40px. 900 − 200 − 40 = 660px is left for the <code>fr</code> tracks. One share of 3 (1fr + 2fr) is 220px, so the middle column is 1fr = 220px and the right one is 440px.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> what if the window shrinks to 600px? <b>Expect:</b> the fixed 200px stays, the fr tracks share 360px. Then ask about a long word in the middle column: that is the next slide's mistake.</p></aside>
+</section>
+
+<section class="slide" id="fit" data-phase="solution" data-title="auto-fit or auto-fill?">
+  <p class="eyebrow"><b>Solution 1 · lab</b> Three cards, one rule · drag the width</p>
+  <h2 class="h2 mt-s">auto-fit or auto-fill?</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="ft-seg" role="group" aria-label="Repeat mode">
+      <button type="button" class="is-on" data-v="auto-fit" aria-pressed="true">auto-fit</button>
+      <button type="button" data-v="auto-fill" aria-pressed="false">auto-fill</button>
+    </div>
+    <label>box width <input type="range" id="ft-w" min="360" max="1000" step="10" value="1000" aria-label="Box width in pixels"><b id="ft-w-v">1000px</b></label>
+  </div>
+  <div class="cg-stage"><div class="cg-fit" id="ft-box" style="width:1000px"><div class="cg-frame cg-fitbox" style="display:grid;gap:16px"><div class="cg-item">Soup</div><div class="cg-item">Salad</div><div class="cg-item">Dessert</div></div></div></div>
+  <div class="split-7-5 mt-s" style="gap:36px;align-items:start">
+    <pre class="cg-code" id="ft-code" style="font-size:18px"></pre>
+    <div class="stack" style="--gap:12px"><p class="cg-kick">What the browser made</p><p class="cg-out" id="ft-out"></p></div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> keep <code>auto-fit</code> and drag to 1000px. Then press <code>auto-fill</code> at the same width. Same code, same three cards, different widths.</p>
+    <p><b>Say:</b> <code>auto-fill</code> keeps the empty track at the end, so the cards stay small and leave a gap. <code>auto-fit</code> collapses the empty track to zero, so the cards stretch. Use <code>auto-fit</code> for a gallery that may have few items.</p>
+  </aside>
+</section>
+
+<section class="slide" id="place" data-phase="solution" data-title="Place the card: span and lines">
+  <p class="eyebrow"><b>Solution 1 · lab</b> Pick the span of the first card · the rest flows around it</p>
+  <h2 class="h2 mt-s">Place one card: span and lines</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="pc-seg" role="group" aria-label="Span of the first card">
+      <button type="button" data-v="span 1" aria-pressed="false">span 1</button>
+      <button type="button" class="is-on" data-v="span 2" aria-pressed="true">span 2</button>
+      <button type="button" data-v="span 3" aria-pressed="false">span 3</button>
+      <button type="button" data-v="1 / -1" aria-pressed="false">1 / -1 (full row)</button>
+    </div>
+  </div>
+  <div class="cg-stage"><div class="cg-frame" id="pc-box" style="grid-template-columns:repeat(4,minmax(0,1fr));min-height:0">
+    <div class="cg-item is-first" id="pc-first">Chef's special</div><div class="cg-item">2</div><div class="cg-item">3</div><div class="cg-item">4</div><div class="cg-item">5</div><div class="cg-item">6</div><div class="cg-item">7</div><div class="cg-item">8</div>
+  </div></div>
+  <div class="split-7-5 mt-s" style="gap:36px;align-items:start">
+    <pre class="cg-code" id="pc-code" style="font-size:20px"></pre>
+    <div class="stack" style="--gap:12px"><p class="cg-kick">Meaning</p><p class="cg-out" id="pc-out"></p></div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> press span 1, span 2, span 3 and full row. For full row the card runs from line 1 to the last line: <code>grid-column: 1 / -1</code>.</p>
+    <p><b>Say:</b> <code>span</code> counts tracks, not pixels. The other cards are not moved by hand: the grid fills the holes in order. <code>grid-row</code> works the same way for rows.</p>
+  </aside>
+</section>
+
+<section class="slide" id="areas" data-phase="solution" data-title="Name the regions: grid-template-areas">
+  <p class="eyebrow"><b>Solution 1 · lab</b> Name the regions, then change the picture, not the HTML</p>
+  <h2 class="h2 mt-s">Name the regions with grid-template-areas</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="ar-seg" role="group" aria-label="Page layout">
+      <button type="button" class="is-on" data-v="is-desk" aria-pressed="true">Desktop</button>
+      <button type="button" data-v="is-right" aria-pressed="false">Sidebar right</button>
+      <button type="button" data-v="is-phone" aria-pressed="false">Phone</button>
+    </div>
+  </div>
+  <div class="split-7-5 mt-s" style="gap:36px;align-items:start">
+    <div class="cg-stage"><div class="cg-frame2 is-desk" id="ar-box"><div class="ar-h">header</div><div class="ar-s">side</div><div class="ar-m">main</div><div class="ar-f">footer</div></div></div>
+    <div class="stack" style="--gap:14px">
+      <pre class="cg-code" id="ar-code" style="font-size:18px"></pre>
+      <p class="cg-out" id="ar-out"></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> the HTML never changes: four <code>div</code>s with classes. Click Sidebar right: the same four boxes move. Click Phone: one column, the order from the HTML.</p>
+    <p><b>Say:</b> the text in <code>grid-template-areas</code> is a picture. Every name must form one rectangle, and every row must have the same number of cells.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Recipe: the menu grid">
+  <p class="eyebrow"><b>Solution 1 · Recipe</b> Type it with me</p>
+  <h2 class="h3 mt-s">The menu grid, step by step</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>The container</b><span><code>display: grid</code>. Its children become grid items.</span><span class="file-chip"><i data-icon="file-code"></i>style.css</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Three equal columns</b><span><code>minmax(0, 1fr)</code>: a long word can't push the page wider.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>A gap, not margins</b><span><code>gap</code> is space between tracks only. No edge to undo.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>One wide card</b><span><code>grid-column: span 2</code> on the special.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>The page frame</b><span>Names the regions, so the HTML order can stay the reading order.</span><span class="file-chip"><i data-icon="file-code"></i>index.html</span></li>
+    </ol>
+    <div class="recipe__right">
+      <script type="text/plain" data-lang="css" data-file="style.css" data-copy data-build="1:1-2;2:3;3:4-5;4:6-8;5:9-15" style="--code-size:18px">
+        .menu {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+        }
+        .menu .special {
+          grid-column: span 2;
+        }
+        .page {
+          display: grid;
+          grid-template-areas:
+            "header header"
+            "side main"
+            "footer footer";
+        }
+      </script>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> type it line by line in the editor. Step 5 is the page frame: the names only work with <code>grid-area</code> on the children (<code>header { grid-area: header; }</code>), which is in the next line of the project.</p>
+    <p><b>Try:</b> open the page, shrink the window below 600px: the three columns are still there. Responsive design fixes that in lecture 10.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="When the grid goes wrong">
+  <p class="eyebrow"><b>Solution 1</b> The four errors you will see today</p>
+  <h2 class="h2 mt-s">When the grid goes wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>A table for the page frame</h4><div class="bad">&lt;table&gt;&lt;tr&gt;&lt;td&gt;nav&lt;/td&gt;&lt;td&gt;main&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</div><div class="err">Screen readers: "table, 2 columns, 1 row". The page reads like a sheet.</div><div class="good">.page { display: grid; } + div elements</div></div>
+    <div class="mistake" data-step="2"><h4>A span wider than the grid</h4><div class="bad">grid-template-columns: repeat(3, 1fr);<br>.special { grid-column: span 4; }</div><div class="err">The grid makes a fourth, implicit column. The page grows sideways.</div><div class="good">grid-column: span 3; or 1 / -1</div></div>
+    <div class="mistake" data-step="3"><h4>Areas with a ragged row</h4><div class="bad">"header header" "side main" "footer"</div><div class="err">Rows with different numbers of cells: the whole declaration is ignored.</div><div class="good">every row has the same number of names</div></div>
+    <div class="mistake" data-step="4"><h4>A long word in a 1fr track</h4><div class="bad">grid-template-columns: repeat(3, 1fr);</div><div class="err">1fr means minmax(auto, 1fr): the track grows to fit a long word.</div><div class="good">repeat(3, minmax(0, 1fr))</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 3 is silent: nothing shows, the layout just falls back. Look at the console and the grid overlay in DevTools first when a layout does nothing. Number 4 is the most common in real projects.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Flexbox (1D) vs Grid (2D)">
+  <p class="eyebrow"><b>Solution 1</b> Which tool, and why</p>
+  <h2 class="h2 mt-s">Flexbox is 1D, Grid is 2D</h2>
+  <div class="split-6-6 mt-m" style="gap:40px">
+    <div class="card" data-step="1" style="padding:34px 36px"><p class="k">Flexbox · one axis</p><p class="lead" style="font-size:28px">A row or a column. The items decide their size from their content, one line at a time.</p><p class="small muted mt-s"><b>Use it for:</b> a nav bar, a row of buttons, centring one thing.</p></div>
+    <div class="card" data-step="2" style="padding:34px 36px"><p class="k">Grid · two axes</p><p class="lead" style="font-size:28px">Rows and columns at once. The container owns the tracks, so items in every row line up.</p><p class="small muted mt-s"><b>Use it for:</b> the page frame, card grids, anything that must line up in two directions.</p></div>
+  </div>
+  <div class="takeaway mt-m" data-step="3"><p class="k">They work together</p><p>Grid for the page skeleton, flexbox for what sits inside one cell: the nav inside the header is a flex row.</p></div>
+  <aside class="notes"><p><b>Say:</b> the choice is about the shape of the problem. One line of items: flexbox. Things that must line up in both directions: grid. Most real pages use both.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Quick check: which tool?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> One line or two directions?</p>
+      <h2 class="h1">A nav bar: the logo on the left, five links on the right, all in one line. Which tool?</h2>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt" data-correct>Flexbox: one row</button>
+        <button class="quiz__opt">Grid: rows and columns</button>
+        <button class="quiz__opt">A table</button>
+        <button class="quiz__opt">Floats</button>
+      </div>
+      <p class="quiz__explain">One row is one axis, so flexbox fits. <code>justify-content: space-between</code> or <code>margin-left: auto</code> puts the logo and the links on opposite sides. Grid would also work, but it is more machinery than the job needs.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> when would you pick grid for a nav bar? <b>Expect:</b> when the nav must line up with the columns of the page below it.</p></aside>
+</section>
+
+<section class="slide" id="real" data-phase="solution" data-title="Real sites, measured today">
+  <p class="eyebrow"><b>Solution 1 · real sites</b> Measured on 2026-11-06 in a browser, not from memory</p>
+  <h2 class="h2 mt-s">What real sites use</h2>
+  <table class="cg-tbl mt-m" style="font-size:22px">
+    <caption>Chrome 156 · 1440 × 900 · the page as it loads, counts of elements and tables</caption>
+    <thead><tr><th scope="col">Site</th><th scope="col">display: grid</th><th scope="col">display: flex</th><th scope="col">Data tables</th><th scope="col">Layout tables</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">github.com</th><td>142</td><td>505</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">en.wikipedia.org · Main Page</th><td>2</td><td>480</td><td>0</td><td>1</td></tr>
+      <tr><th scope="row">developer.mozilla.org · CSS grid</th><td>54</td><td>156</td><td>2</td><td>0</td></tr>
+      <tr><th scope="row">css-tricks.com</th><td>44</td><td>106</td><td>0</td><td>0</td></tr>
+      <tr><th scope="row">bbc.com</th><td>283</td><td>349</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <div class="takeaway mt-m"><p class="k">What it says</p><p>Flexbox is the most common on every site. Grid is in the big pages too (BBC: 283 elements). One layout table is left: Wikipedia's main page, marked <code>role="presentation"</code>. Counts change with every visit.</p></div>
+  <aside class="notes"><p><b>Do:</b> open one of the sites and press F12. Find the grid badge next to a container in the Elements panel.</p></aside>
+</section>
+
+<!-- ============================== CLASSWORK 1 ============================== -->
+
+<section class="slide" data-phase="classwork" data-title="Classwork 1: a grid page">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1</b> 15 minutes, on your own landing page</p><h2 class="h1">Give the page a grid</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="cw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>The page frame</h3>
+        <ul><li><code>.page { display: grid; grid-template-areas: "header header" "main side" "footer footer"; }</code></li><li>The header, main, aside and footer each get <code>grid-area</code>.</li><li>Six feature cards in a 3-column grid with <code>gap</code>.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>One wide card</h3>
+        <ul><li>The first card spans two columns on desktop: <code>grid-column: span 2</code>.</li><li>No <code>float</code>, no <code>table</code>, no margin tricks for the gaps.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>A gallery that adapts</h3>
+        <ul><li><code>repeat(auto-fit, minmax(200px, 1fr))</code> for six images. Shrink the window: the columns change by themselves.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>The page works at 1280 px and at 1024 px</li><li>Every grid column has <code>minmax(0, 1fr)</code> or a fixed size</li><li>No <code>table</code> or <code>float</code> is used for the layout</li><li>The gaps come from <code>gap</code>, not margins</li></ul></div>
+      <div class="hint" data-peek="click for a hint"><div><p class="k">Stuck?</p><pre>.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "header" "main" "footer";
+}
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 220px 1fr;
+    grid-template-areas: "header header" "side main" "footer footer";
+  }
+}</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Walk around.</b> Look for: a <code>table</code> for the layout, a grid without <code>display: grid</code> on the parent, a child that is not a direct child of the grid, <code>grid-area</code> names that don't match the template, and a 1fr column with a long word that pushes the page wider.</p></aside>
+</section>
+
+<!-- ============================== BREAK ============================== -->
+
+<section class="slide" data-phase="break" data-tone="dark" data-title="Pause café">
+  <div class="pause">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Pause café</b> 10 minutes</p>
+      <h2 class="display">Pause café</h2>
+      <p class="lead">Stand up, refill, rest your eyes. After the break: open your own page and resize the window slowly. Where does the layout break first?</p>
+      <button class="pause__btn" type="button" data-start-break><i data-icon="coffee"></i>Start the break</button>
+    </div>
+    <div class="cup" aria-hidden="true"><span class="cup__steam"></span><span class="cup__steam"></span><span class="cup__steam"></span><div class="cup__plate"></div><div class="cup__body"></div><div class="cup__coffee"></div><div class="cup__handle"></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> "Start the break" (or B). 10 minutes with radio. A chime and "Welcome back" at the end.</p></aside>
+</section>
+
+<!-- ============================== PROBLEM 2 ============================== -->
+
+<section class="slide" data-phase="problem2" data-tone="dark" data-title="Who ordered what?">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Second plat · Problem 2</b> The kitchen screen</p>
+      <h2 class="display">Who ordered<br>what?</h2>
+      <p class="lead">Four orders, a total at the bottom. Built from <code>div</code>s they look right. Read them with a screen reader and the numbers lose their names.</p>
+    </div>
+    <div class="problem-cover__photo"><img src="img/cork.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the same data as a list of order slips. Looking at it, nothing is wrong. Listening to it, everything is.</p>
+    <p><b>Why it matters:</b> most of the web's data is a table: prices, schedules, scores, comparisons. Its meaning lives in the headers.</p>
+  </aside>
+</section>
+
+<section class="slide" id="orders" data-phase="problem2" data-title="Same look, different sound">
+  <p class="eyebrow"><b>Problem 2</b> Both look the same · press each button and listen to the readout</p>
+  <h2 class="h2 mt-s">Same look, different markup</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="od-seg" role="group" aria-label="Markup">
+      <button type="button" class="is-on" data-v="divs" aria-pressed="true">Divs</button>
+      <button type="button" data-v="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="cg-split">
+    <div class="cg-slip" id="od-slip"></div>
+    <div class="stack" style="--gap:14px">
+      <p class="cg-kick">What a screen reader says (simulated)</p>
+      <pre class="cg-code" id="od-say" style="font-size:19px;white-space:pre-wrap;min-height:330px"></pre>
+      <p class="cg-out" id="od-out"></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> Divs first. The readout is a flat list: "Item, Qty, Price, Total, Coq au vin, 1, $18, $18". Which "$18" is the price? Then Table: each cell now says its column, so the same $18 is announced as "Price".</p>
+    <p><b>Be honest:</b> the readout is typical announcements written out, not a live reader. Try a real one (VoiceOver on a Mac, NVDA on Windows) at home.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem2" data-title="What would we need now?">
+  <p class="eyebrow"><b>Problem 2</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need now?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">Each number knows its column name</span>
+    <span class="chip" data-step="2" data-fx="pop">Each row knows its row name</span>
+    <span class="chip" data-step="3" data-fx="pop">A caption that says what this is</span>
+    <span class="chip" data-step="4" data-fx="pop">A total that is marked as a total</span>
+    <span class="chip" data-step="5" data-fx="pop">On a phone: the table scrolls, not the page</span>
+    <span class="chip is-answer" data-step="6" data-fx="pop"><i data-icon="table"></i>That is a table, used for data</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the same tool as for the grid, but for a different job. A grid places boxes. A table relates values to names.</p></aside>
+</section>
+
+<!-- ============================== SOLUTION 2 ============================== -->
+
+<section class="slide" id="parts" data-phase="solution2" data-title="The parts of a table">
+  <p class="eyebrow"><b>Solution 2</b> One table, six parts · press next</p>
+  <h2 class="h2 mt-s">The parts of a data table</h2>
+  <div class="recipe narrow-steps" style="margin-top:20px">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>caption</b><span>What this table is, read first.</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>thead</b><span>The header rows. Their <code>th</code> cells name the columns.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>tbody · th scope="row"</b><span>The data rows. The first cell names the row.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>tfoot</b><span>The closing rows: totals, not one more order.</span></li>
+    </ol>
+    <div class="recipe__right">
+      <script type="text/plain" data-lang="markup" data-file="orders.html" data-copy data-build="1:1-2;2:3-5;3:6-11;4:12-15" style="--code-size:16px">
+        <table>
+          <caption>Today's orders</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Coq au vin</th><td>1</td><td>$18</td><td>$18</td></tr>
+            <tr><th scope="row">Crème brûlée</th><td>2</td><td>$7</td><td>$14</td></tr>
+            <tr><th scope="row">Croque monsieur</th><td>1</td><td>$9</td><td>$9</td></tr>
+            <tr><th scope="row">Espresso</th><td>3</td><td>$3</td><td>$9</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td>7</td><td></td><td>$50</td></tr>
+          </tfoot>
+        </table>
+      </script>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> press next: the caption, then the names of the columns, then the rows, then the total. Each step adds one piece of the code.</p>
+    <p><b>Say:</b> <code>scope="col"</code> says "this header names the column below"; <code>scope="row"</code> says "this header names the row to the right". These two words are what the screen reader uses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="Recipe: the orders table">
+  <p class="eyebrow"><b>Solution 2 · Recipe</b> Type it with me, then give it a scroll box</p>
+  <h2 class="h3 mt-s">The orders table, step by step</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>The caption</b><span>First child of <code>table</code>. It is the table's name.</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>The header row</b><span>In <code>thead</code>. Each <code>th</code> gets <code>scope="col"</code>.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>The body</b><span>In <code>tbody</code>. The dish name is a <code>th scope="row"</code>.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>The total</b><span>In <code>tfoot</code>, the same way.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>The scroll box</b><span>Only the table scrolls, and the keyboard can reach it.</span><span class="file-chip"><i data-icon="file-code"></i>style.css</span></li>
+    </ol>
+    <div class="recipe__right">
+      <script type="text/plain" data-lang="markup" data-file="index.html · the scroll box" data-copy data-build="1:2-3;2:4;3:5;4:6;5:1,7-8" style="--code-size:17px">
+        <div class="table-box" tabindex="0">
+          <table>
+            <caption>Today's orders</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th></tr></thead>
+            <tbody><tr><th scope="row">Espresso</th><td>3</td></tr></tbody>
+            <tfoot><tr><th scope="row">Total</th><td>3</td></tr></tfoot>
+          </table>
+        </div>
+      </script>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> the example is shortened; the full table is on the previous slide. Step 5 is the important one: <code>tabindex="0"</code> lets a keyboard user focus the box and scroll it with the arrow keys.</p>
+    <p><b>Check:</b> <code>.table-box { overflow-x: auto; }</code> and <code>table { min-width: 560px; }</code> in CSS, so the table is wider than a phone and scrolls inside its box.</p>
+  </aside>
+</section>
+
+<section class="slide" id="narrow" data-phase="solution2" data-title="A table on a narrow screen">
+  <p class="eyebrow"><b>Solution 2 · lab</b> The table is 640px wide · drag the screen width</p>
+  <h2 class="h2 mt-s">Scroll the box, not the page</h2>
+  <div class="cg-ctl" data-keys-local style="margin-top:20px">
+    <div class="cg-seg" id="rs-seg" role="group" aria-label="Scroll box">
+      <button type="button" class="is-on" data-v="on" aria-pressed="true">Scroll box on</button>
+      <button type="button" data-v="off" aria-pressed="false">Scroll box off</button>
+    </div>
+    <label>screen width <input type="range" id="rs-w" min="320" max="900" step="10" value="360" aria-label="Screen width in pixels"><b id="rs-w-v">360px</b></label>
+  </div>
+  <div class="split-7-5" style="gap:36px;align-items:start">
+    <div class="cg-stage" style="display:flex;justify-content:flex-start">
+      <div class="cg-phone" id="rs-phone">
+        <p class="cg-phone__tip">screen · 360 px</p>
+        <div class="cg-scroll" id="rs-box" tabindex="0">
+          <table class="cg-tbl" id="rs-tbl">
+            <caption>Today's orders</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Coq au vin</th><td>1</td><td>$18</td><td>$18</td></tr>
+              <tr><th scope="row">Crème brûlée</th><td>2</td><td>$7</td><td>$14</td></tr>
+              <tr><th scope="row">Croque monsieur</th><td>1</td><td>$9</td><td>$9</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>4</td><td></td><td>$41</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <pre class="cg-code" id="rs-code" style="font-size:18px"></pre>
+      <p class="cg-out" id="rs-out"></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> start with the box on and drag to 320px: only the table scrolls, inside its frame. Then press "off": the table sticks out of the phone, and in a real page the whole page would scroll sideways. Measure it: the readout shows the overflow in pixels.</p>
+    <p><b>Say:</b> in a real page, the page is not a box. Try it on a phone and press Tab: the scroll box is focusable only because of <code>tabindex="0"</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" id="sorter" data-phase="solution2" data-title="Data table or layout grid?">
+  <p class="eyebrow"><b>Solution 2 · sort them</b> Six things · one button each</p>
+  <h2 class="h2 mt-s">Data table or layout grid?</h2>
+  <ul class="cg-sort mt-m" id="so-list" style="margin-top:22px" data-keys-local>
+    <li data-a="table"><span>Prices of 40 dishes, sortable by price</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+    <li data-a="grid"><span>The page frame: header, sidebar, main, footer</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+    <li data-a="table"><span>Opening hours: day, open, close</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+    <li data-a="grid"><span>A gallery of 12 photos in tiles</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+    <li data-a="table"><span>Three plans compared on eight features</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+    <li data-a="grid"><span>Three feature cards: an icon and a text each</span><span class="cg-btns"><button type="button" data-pick="table">Data table</button><button type="button" data-pick="grid">Layout grid</button></span><span class="mark"></span></li>
+  </ul>
+  <p class="cg-out mt-s" id="so-score">0 / 6 sorted. Ask: do the cells of one column mean the same thing?</p>
+  <aside class="notes">
+    <p><b>Do:</b> let the room answer first, then click. The test: if a column means the same thing in every row and you might sort it, it is data. If the boxes are there to look good, it is a grid.</p>
+    <p><b>Watch for:</b> the footer links: a list of links in four columns is a grid of links, not a data table, unless the columns compare the same facts.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="When tables go wrong">
+  <p class="eyebrow"><b>Solution 2</b> The four errors you will see today</p>
+  <h2 class="h2 mt-s">When tables go wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>A table for the whole page</h4><div class="bad">&lt;table&gt;&lt;tr&gt;&lt;td&gt;header&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;main&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</div><div class="err">Screen readers announce a data table for the page. Navigation by table is wrong.</div><div class="good">a grid on a div</div></div>
+    <div class="mistake" data-step="2"><h4>A row name with no scope</h4><div class="bad">&lt;td&gt;Coq au vin&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;</div><div class="err">The dish is a row name, but the markup says it is a data cell.</div><div class="good">&lt;th scope="row"&gt;Coq au vin&lt;/th&gt;</div></div>
+    <div class="mistake" data-step="3"><h4>The total inside tbody</h4><div class="bad">&lt;tbody&gt; … &lt;tr&gt;&lt;th&gt;Total&lt;/th&gt;&lt;td&gt;$50&lt;/td&gt;&lt;/tr&gt;</div><div class="err">The total looks like one more order. The markup doesn't say it closes the table.</div><div class="good">&lt;tfoot&gt; with the total row</div></div>
+    <div class="mistake" data-step="4"><h4>A row one cell short</h4><div class="bad">&lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;$50&lt;/td&gt;&lt;/tr&gt; (4 columns)</div><div class="err">The total lands under "Price", one column left of "Total".</div><div class="good">one cell per column, or colspan that adds up</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 4 is the one a reader can't see, but a sort or a copy-paste shows it at once. Number 2 is the screen-reader one: the sight is the same, the meaning is not.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="Quick check: where does the total go?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> The closing row</p>
+      <h2 class="h1">A table of orders ends with a "Total" row. In which element does it go?</h2>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">tbody, with the orders</button>
+        <button class="quiz__opt" data-correct>tfoot, after the body</button>
+        <button class="quiz__opt">caption</button>
+        <button class="quiz__opt">thead, with the names</button>
+      </div>
+      <p class="quiz__explain"><code>tfoot</code> is the closing part of a table: totals and notes. The browser keeps its own order, so the markup can say what the row is for.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> why not just style the last row bold? <b>Expect:</b> the bold is for the eye; the element is for the reader, the printer and the next developer.</p></aside>
+</section>
+
+<!-- ============================== CLASSWORK 2 ============================== -->
+
+<section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: a bakery page and its orders">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · with AI</b> 15 minutes, on your own landing page</p><h2 class="h1" style="font-size:74px">Prompt it: a grid page and an orders table</h2></div>
+    <div class="timer" data-timer="900"></div>
+  </div>
+  <div class="cw">
+    <div class="stack" style="--gap:14px">
+      <div class="tier base"><div class="tier__k"><span>The task</span><span>the AI writes, you check</span></div>
+        <ul class="ai-levels"><li><b>Base</b>A bakery landing page: header, hero, six products in a 3-column grid, and a footer, laid out with <code>grid-template-areas</code>.</li><li><b>Plus</b>Today's orders as a table with a caption, <code>th scope</code> on every header, and the total in <code>tfoot</code>.</li><li><b>Pro</b>The table in a scroll box with <code>tabindex="0"</code>; the W3C validator shows no errors.</li></ul></div>
+      <div class="craft-mini"><p class="craft-mini__k">Your prompt, in five parts (CRAFT)</p>
+        <div class="craft-mini__row cr-c"><span class="craft__badge">C</span><p><b>Context</b>A bakery site in plain HTML and CSS, two files. Paste your current <code>index.html</code>.</p></div>
+        <div class="craft-mini__row cr-r"><span class="craft__badge">R</span><p><b>Role</b>&quot;A patient teacher of semantic HTML and CSS Grid.&quot;</p></div>
+        <div class="craft-mini__row cr-a"><span class="craft__badge">A</span><p><b>Action</b>The Base page, then Plus in a follow-up prompt.</p></div>
+        <div class="craft-mini__row cr-f"><span class="craft__badge">F</span><p><b>Format</b>&quot;Two files, complete, with their names.&quot;</p></div>
+        <div class="craft-mini__row cr-t"><span class="craft__badge">T</span><p><b>Target</b>&quot;No table for the layout; one comment per grid rule.&quot;</p></div>
+      </div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>No <code>table</code> is used for the page layout</li><li>The orders table has a caption and <code>th scope</code> on its headers</li><li>The page works at 1280 px and 1024 px</li><li>AI.md: your prompt and one thing you changed</li></ul></div>
+      <div class="hint" data-peek="click for a sample prompt"><div><p class="k">A sample prompt · Bakery "Crumb"</p><pre class="is-prompt">CONTEXT
+Crumb, a small bakery site. Plain HTML5 and CSS3,
+two files, no framework, no JavaScript.
+Paste: my index.html and style.css.
+ROLE
+A patient teacher of semantic HTML and CSS Grid.
+ACTION
+Give the page a grid: header, hero, six products in
+three columns, a footer, with grid-template-areas.
+Add today's orders as a table: caption, th scope,
+total in tfoot, in a box that scrolls on phones.
+FORMAT
+Two files, complete, with their names.
+TARGET
+No table for the layout; one comment per grid rule.</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> same kind of task as always, the same five parts. Read every line before it goes into your project.</p>
+    <p><b>Watch for:</b> <code>&lt;table&gt;</code> for the page; <code>th</code> without <code>scope</code>; a total inside <code>tbody</code>; a fixed <code>width</code> in pixels for the whole page; <code>display: grid</code> on a table.</p>
+    <p><b>Then:</b> the Masterclass.</p>
+  </aside>
+</section>
+
+<!-- ============================== MASTERCLASS ============================== -->
+
+<section class="slide" data-phase="masterclass" data-title="Masterclass: Crumb in one prompt">
+  <p class="eyebrow"><b>Masterclass · LAB-09</b> Press next: the prompt opens part by part</p>
+  <h2 class="h2 mt-s">The bakery page, in one prompt</h2>
+  <div class="craft mt-m" data-craft>
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-09 · Crumb, lecture 9</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists and what we use</small></p><pre class="craft__text">Crumb, a small bakery website. Plain HTML5 and CSS3 in two files: index.html and style.css.
+No framework, no JavaScript. Desktop 1280 px and tablet 1024 px. Today's orders: Coq au vin 1 at $18,
+Crème brûlée 2 at $7, Croque monsieur 1 at $9, Espresso 3 at $3; the total is $50.</pre></div>
+    <div class="craft__part cr-r" data-step="2" data-fx="left" data-label="ROLE"><span class="craft__badge">R</span><p class="craft__name">Role<small>who answers</small></p><pre class="craft__text">You are a patient HTML and CSS teacher who writes code that beginners can read.</pre></div>
+    <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Lay out the page with CSS Grid and grid-template-areas: header, hero, a 3-column product grid with one
+wide "Seasonal" card that spans two columns, and a footer. Put the orders in a real table with a caption,
+th scope on every header, the dish names as row headers and the total in tfoot. Wrap the table in a box
+that scrolls sideways on small screens and can be reached with the keyboard.</pre></div>
+    <div class="craft__part cr-f" data-step="4" data-fx="left" data-label="FORMAT"><span class="craft__badge">F</span><p class="craft__name">Format<small>what the answer looks like</small></p><pre class="craft__text">The area map first, then index.html and style.css in full, each with its file name.</pre></div>
+    <div class="craft__part cr-t" data-step="5" data-fx="left" data-label="TARGET"><span class="craft__badge">T</span><p class="craft__name">Target<small>who reads it, when it's done</small></p><pre class="craft__text">Students in their third week. A comment on every grid rule, no table for the layout, no !important.
+It must pass the W3C HTML validator with no errors.</pre></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> this one prompt rebuilds today's lecture: a grid page and an accessible data table. It has the same five parts as your classwork prompts.</p>
+    <p><b>Do:</b> press next five times. For each part, one sentence: what would go wrong without it?</p>
+    <p><b>Copy</b> copies the whole prompt with its five labels. Run it once before class.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="Run it, then check it">
+  <p class="eyebrow"><b>Masterclass · LAB-09</b> The AI writes fast. You decide if it's right.</p>
+  <h2 class="h2 mt-s">Run it, then check it</h2>
+  <div class="mc-run">
+    <ol class="mc-steps" data-step="1">
+      <li><b>Copy</b> the prompt into an AI tool<span>Claude, ChatGPT, Copilot Chat: any of them; nothing to attach</span></li>
+      <li><b>Save</b> the two files<span>index.html and style.css, next to each other</span></li>
+      <li><b>Open</b> the page, then resize<span>1280 px, then 1024 px, then a phone-sized window</span></li>
+      <li><b>Validate</b> it<span>the W3C validator; each error goes straight back into the chat</span></li>
+    </ol>
+    <div class="mc-check">
+      <p class="k">Check it with what you learned today</p>
+      <ul class="checks"><li data-step="2">No <code>table</code> or <code>float</code> for the page layout</li><li data-step="3"><code>grid-template-areas</code>: every name forms one rectangle</li><li data-step="4"><code>th scope</code> on the headers; the total is in <code>tfoot</code></li><li data-step="5">The scroll box has <code>tabindex="0"</code></li><li data-step="6">Repeated columns use <code>minmax(0, 1fr)</code></li></ul>
+      <div class="callout is-warn mt-m" data-step="7"><i data-icon="sparkles"></i><div><p class="small">AIs often use a table for the whole page "because it lines up". Today you saw why that breaks the reader's view, even when the picture is right.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> show the answer you got before class, or run it live if there's time. Go through the checks one by one in the AI's code. Then open the same page next to the version you built by hand.</p>
+    <p><b>Say:</b> every check is something from today. Without today's lecture, you could not judge this code.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="The short version">
+  <p class="eyebrow"><b>Masterclass · LAB-09</b> The same five parts, without the labels</p>
+  <h2 class="h2 mt-s">The short version</h2>
+  <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-09 · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <p class="craft__short"><span class="p-r">You're a patient HTML and CSS teacher writing for beginners in their third week.</span> <span class="p-c">Build a bakery site, Crumb, in two plain files, index.html and style.css, no framework and no JavaScript, for 1280 px and 1024 px screens. Today's orders are Coq au vin 1 at $18, Crème brûlée 2 at $7, Croque monsieur 1 at $9 and Espresso 3 at $3; the total is $50.</span> <span class="p-a">Lay out the page with CSS Grid and grid-template-areas: header, hero, a 3-column product grid with one wide card that spans two columns, and a footer. Put the orders in a real table with a caption, th scope on every header and row name, and the total in tfoot, inside a box that scrolls on small screens and can be reached by keyboard.</span> <span class="p-f">Show the area map first, then both files in full, each with its name.</span> <span class="p-t">A comment on every grid rule, no table for the layout, no !important, and it must pass the W3C validator with no errors.</span></p>
+    <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
+  </div>
+  <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form to fill in. Once all five are there, the labels can go: the prompt reads like a message to a colleague.</p></div>
+  <aside class="notes">
+    <p><b>Do:</b> read it aloud first. Press next: each part lights up in its colour. Ask: if we delete the last sentence, which part is missing? (Target: nobody says when it's done.)</p>
+    <p><b>Say:</b> long or short, it's the same prompt. Use the labels while you learn; drop them when the five parts come naturally.</p>
+  </aside>
+</section>
+
+<!-- ============================== WRAP-UP ============================== -->
+
+<section class="slide" data-phase="wrap" data-title="Two problems, two toolboxes">
+  <p class="eyebrow"><b>Dessert</b> What we solved today</p>
+  <h2 class="h2 mt-s">Two problems, two toolboxes</h2>
+  <div class="recap">
+    <div class="recap__row" data-step="1">
+      <div class="recap__p"><p class="k">Problem 1</p><p>Nine dishes that must line up in two directions, with one wide card. Flexbox can only build rows.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">CSS Grid</p><p>Tracks with <code>fr</code> and <code>minmax</code>, <code>repeat</code>, <code>span</code>, <code>auto-fit</code>, and named areas for the page frame.</p></div>
+    </div>
+    <div class="recap__row" data-step="2">
+      <div class="recap__p"><p class="k">Problem 2</p><p>Prices, totals and orders, where the meaning lives in the headers. A table on a div looks right and reads wrong.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">A semantic table</p><p><code>caption</code>, <code>thead</code>, <code>th scope</code>, <code>tfoot</code>, and a scroll box with <code>tabindex</code>.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> every tool today answered a pain we felt first. If a student can say the pain before the tool, the lecture worked.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="What does this do?">
+  <p class="eyebrow"><b>Dessert</b> Click a card to check yourself</p>
+  <h2 class="h2 mt-s">What does this do?</h2>
+  <div class="flips">
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">01 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="css" style="--code-size:14px">grid-template-columns: repeat(3, minmax(0, 1fr));</script></div><div class="flip__face flip__back"><span class="flip__k">01</span><p>Three equal columns. <code>minmax(0, 1fr)</code> lets a long word shrink the column instead of pushing the page wider.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">02 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="css" style="--code-size:15px">grid-column: span 2;</script></div><div class="flip__face flip__back"><span class="flip__k">02</span><p>The card takes two tracks of the grid, and the cards after it flow around it.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">03 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="css" style="--code-size:15px">grid-template-areas: "header header" "side main" "footer footer";</script></div><div class="flip__face flip__back"><span class="flip__k">03</span><p>Names the regions as a picture. Each name forms one rectangle, and every row has the same number of cells.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">04 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="css" style="--code-size:14px">repeat(auto-fit, minmax(220px, 1fr))</script></div><div class="flip__face flip__back"><span class="flip__k">04</span><p>As many columns of at least 220px as fit. Empty ones collapse to zero, so the cards stretch to fill the row.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">05 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="markup" style="--code-size:15px"><th scope="col">Price</th></script></div><div class="flip__face flip__back"><span class="flip__k">05</span><p>This header names the column below it. A screen reader says "Price" with every cell in that column.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">06 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="markup" style="--code-size:14px"><tfoot><tr><th scope="row">Total</th><td>$50</td></tr></tfoot></script></div><div class="flip__face flip__back"><span class="flip__k">06</span><p>The closing row of the table: a total, not one more order.</p></div></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> one student reads, one explains, then flip. Card 04 is the one to stress.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="Homework: your landing page, grid">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Homework</b> Before L10</p><h2 class="h1">Your landing page, with a grid</h2></div>
+    <span class="sticker">Live link required</span>
+  </div>
+  <div class="hw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>The page frame</h3>
+        <ul><li><code>display: grid</code> with <code>grid-template-areas</code> for header, main, aside and footer.</li><li>Six feature cards in a 3-column grid with <code>gap</code>.</li><li>No <code>table</code> and no <code>float</code> for the layout.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>A data table</h3>
+        <ul><li>Opening hours or prices: a caption, <code>th scope</code> on every header, and a <code>tfoot</code> note.</li><li>The table is in a box with <code>tabindex="0"</code> and <code>overflow-x: auto</code>.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>optional</span></div><h3>A gallery that adapts</h3>
+        <ul><li><code>repeat(auto-fit, minmax(200px, 1fr))</code> for six images, and no media query.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>No <code>table</code> for the page layout</li><li>Gaps come from <code>gap</code>, not margins</li><li>The page works at 1280 px and 1024 px</li><li>The W3C validator shows no errors</li></ul></div>
+      <p class="small muted">The brief is on this slide. Ask in the class chat for anything missing.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the validator is the step students skip. Run it on the live link, not only on the local file.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-tone="dark" data-title="Merci">
+  <div class="merci">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>L9</b> Grid for the page, table for the data</p>
+      <h2 class="display">Merci!</h2>
+      <p class="lead">Questions now, or in the class chat. See you at L10.</p>
+    </div>
+    <div class="teaser" data-step="1">
+      <p class="k">Next time · L10</p>
+      <h3>The same grid, on a phone.</h3>
+      <p>Narrow the window to 360 px: three columns of text are still three columns. Next lecture: one layout that changes its shape with the screen.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> resize your own landing page to 360 px and count the columns. That is the hook for L10: media queries.</p></aside>
+</section>
+
+</div>
+</div>
+<script src="_shared/vendor/icons.js"></script>
+<script src="_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="_shared/vendor/prism/prism-jsx.min.js"></script>
+<script src="_shared/vendor/prism/prism-typescript.min.js"></script>
+<script src="_shared/vendor/prism/prism-tsx.min.js"></script>
+<script src="_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="_shared/vendor/prism/prism-json.min.js"></script>
+<script src="_shared/music/tracks.js"></script>
+<script src="_shared/deck.js"></script>
+<script>
+(function () {
+  'use strict';
+  Deck.init({
+    code: 'L9',
+    lecture: 9,
+    title: 'CSS Grid & semantic tables',
+    footer: 'HTML & CSS · L9 · CSS Grid and semantic tables',
+    shared: '_shared/',
+    breakMinutes: 10,
+    breakLine: 'Pause café. Stand up, refill, rest your eyes. Back in',
+    phases: [
+      { id: 'hello', label: 'Hello' }, { id: 'questions', label: 'Questions' },
+      { id: 'problem', label: 'Problem 1' }, { id: 'solution', label: 'Solution 1' }, { id: 'classwork', label: 'Classwork 1' },
+      { id: 'break', label: 'Break' },
+      { id: 'problem2', label: 'Problem 2' }, { id: 'solution2', label: 'Solution 2' }, { id: 'classwork2', label: 'Classwork 2 · AI' }, { id: 'masterclass', label: 'Masterclass' },
+      { id: 'wrap', label: 'Wrap-up' }
+    ]
+  });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var pxList = function (list) { return list.map(function (w) { return Math.round(parseFloat(w)) + 'px'; }).join(' · '); };
+  var cols = function (el) { return getComputedStyle(el).gridTemplateColumns.split(' ').filter(function (w) { return parseFloat(w) > 0; }); };
+
+  /* a row of buttons: one is on; fn gets the button picked */
+  function pick(seg, fn) {
+    seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b || !seg.contains(b)) return;
+      $$('button', seg).forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      fn(b);
+    });
+  }
+
+  /* the copy button of the CRAFT boxes: the parts with their labels, or the short paragraph */
+  function copyText(text, btn) {
+    var ok = function () {
+      var was = btn.innerHTML;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.innerHTML = was; }, 1400);
+    };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (err) { /* nothing to do */ }
+      ta.remove(); ok();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-craft-copy]');
+    if (!btn) return;
+    e.stopPropagation();
+    var box = btn.closest('.craft');
+    var parts = $$('.craft__part', box);
+    var text = parts.length
+      ? parts.map(function (p) { return p.getAttribute('data-label') + '\n' + $('.craft__text', p).textContent.trim(); }).join('\n\n')
+      : $('.craft__short', box).textContent.replace(/\s+/g, ' ').trim();
+    copyText(text, btn);
+  });
+  $$('[data-start-break]').forEach(function (b) { b.addEventListener('click', function () { Deck.openBreak(); }); });
+
+  /* ---------- 1 · three ways to line up nine dishes (real CSS, three markups) ---------- */
+  var DISHES = [
+    { t: "Chef's special", d: 'Coq au vin, slow for four hours', wide: true },
+    { t: 'Onion soup', d: 'Gratinée with cheese on top' },
+    { t: 'Salade niçoise', d: 'Tuna, egg, olives' },
+    { t: 'Quiche Lorraine', d: 'Bacon, cream and a flaky crust' },
+    { t: 'Ratatouille', d: 'Courgette, aubergine, tomato' },
+    { t: 'Croque monsieur', d: 'Ham and cheese, toasted' },
+    { t: 'Escargots', d: 'Garlic and parsley butter' },
+    { t: 'Crème brûlée', d: 'Vanilla with a caramel top' },
+    { t: 'Espresso', d: 'Double shot' }
+  ];
+  var P1 = {
+    flex: {
+      code: '.menu {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.dish { flex: 1 1 auto; }\n.special { flex: 2 1 auto; }',
+      out: 'Columns drift: each row picks its own widths from the text. Flexbox has no columns to line up.',
+      cls: 'is-bad'
+    },
+    table: {
+      code: '<table>\n  <tr>\n    <td colspan="2">Chef\'s special</td>\n    <td>Onion soup</td>\n  </tr>\n  <tr>\n    <td>Salade niçoise</td>\n    …\n  </tr>\n</table>',
+      out: 'The columns line up, but a screen reader hears a data table: "table, 3 columns, 4 rows" for a menu.',
+      cls: ''
+    },
+    grid: {
+      code: '.menu {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 16px;\n}\n.special { grid-column: span 2; }',
+      out: 'One set of columns for every row, the same look as the table, and plain div elements.',
+      cls: 'is-good'
+    }
+  };
+  var p1Stage = $('#p1-stage'), p1Code = $('#p1-code'), p1Out = $('#p1-out');
+  function p1Render(m) {
+    if (m === 'table') {
+      var rows = [], row = [], n = 0;
+      DISHES.forEach(function (d) {
+        var w = d.wide ? 2 : 1;
+        if (n + w > 3) { rows.push(row); row = []; n = 0; }
+        row.push(d); n += w;
+      });
+      if (row.length) rows.push(row);
+      p1Stage.innerHTML = '<table class="cg-menu-tbl"><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (d) {
+          return '<td class="cg-dish' + (d.wide ? ' is-wide' : '') + '"' + (d.wide ? ' colspan="2"' : '') + '><b>' + esc(d.t) + '</b><small>' + esc(d.d) + '</small></td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+    } else {
+      p1Stage.innerHTML = '<div class="cg-menu is-' + m + '">' + DISHES.map(function (d) {
+        return '<div class="cg-dish' + (d.wide ? ' is-wide' : '') + '"><b>' + esc(d.t) + '</b><small>' + esc(d.d) + '</small></div>';
+      }).join('') + '</div>';
+    }
+    p1Code.textContent = P1[m].code;
+    p1Out.textContent = P1[m].out;
+    p1Out.className = 'cg-out ' + P1[m].cls;
+  }
+  pick($('#p1-seg'), function (b) { p1Render(b.getAttribute('data-m')); });
+  p1Render('flex');
+
+  /* ---------- 2 · the grid playground ---------- */
+  var PL = { v: 'repeat(3, 1fr)', gap: 16, n: 6 };
+  var plBox = $('#pl-box');
+  plBox.innerHTML = [1, 2, 3, 4, 5, 6].map(function (i) { return '<div class="cg-item">' + i + '</div>'; }).join('');
+  function plRender() {
+    plBox.style.gridTemplateColumns = PL.v;
+    plBox.style.gap = PL.gap + 'px';
+    $$('.cg-item', plBox).forEach(function (el, k) { el.hidden = k >= PL.n; });
+    $('#pl-gap-v').textContent = PL.gap + 'px';
+    $('#pl-n-v').textContent = String(PL.n);
+    $('#pl-code').textContent = 'display: grid;\ngrid-template-columns: ' + PL.v + ';\ngap: ' + PL.gap + 'px;';
+    var c = cols(plBox);
+    var rows = c.length ? Math.ceil(PL.n / c.length) : 0;
+    $('#pl-out').textContent = (c.length ? c.length + ' column' + (c.length === 1 ? '' : 's') + ': ' + pxList(c) + '. ' : 'No columns yet. ') + PL.n + ' items make ' + rows + ' row' + (rows === 1 ? '' : 's') + '.';
+  }
+  pick($('#pl-seg'), function (b) { PL.v = b.getAttribute('data-v'); plRender(); });
+  $('#pl-gap').addEventListener('input', function (e) { PL.gap = Number(e.target.value); plRender(); });
+  $('#pl-n').addEventListener('input', function (e) { PL.n = Number(e.target.value); plRender(); });
+  plRender();
+
+  /* ---------- 3 · auto-fit or auto-fill ---------- */
+  var FT = { mode: 'auto-fit', w: 1000 };
+  var ftBox = $('#ft-box'), ftGrid = $('#ft-box .cg-frame');
+  function ftRender() {
+    ftBox.style.width = FT.w + 'px';
+    ftGrid.style.gridTemplateColumns = 'repeat(' + FT.mode + ', minmax(200px, 1fr))';
+    $('#ft-w-v').textContent = FT.w + 'px';
+    $('#ft-code').textContent = 'grid-template-columns:\n  repeat(' + FT.mode + ', minmax(200px, 1fr));\ngap: 16px;';
+    var tracks = cols(ftGrid);
+    var cards = $$('.cg-item', ftGrid);
+    var w = Math.round(cards[0].getBoundingClientRect().width);
+    var empty = tracks.length - cards.length;
+    var tail = FT.mode === 'auto-fill'
+      ? (empty > 0 ? empty + ' empty track' + (empty === 1 ? '' : 's') + ' stays at the end: the cards stay small.' : 'No empty track: the cards fill the row.')
+      : 'The empty tracks collapse to 0px, so the cards share the row.';
+    $('#ft-out').textContent = tracks.length + ' tracks for ' + cards.length + ' cards, each ' + w + 'px wide. ' + tail;
+  }
+  pick($('#ft-seg'), function (b) { FT.mode = b.getAttribute('data-v'); ftRender(); });
+  $('#ft-w').addEventListener('input', function (e) { FT.w = Number(e.target.value); ftRender(); });
+
+  /* ---------- 4 · place one card: span and lines ---------- */
+  var PC = 'span 2';
+  var pcFirst = $('#pc-first');
+  var PC_OUT = {
+    'span 1': 'One track: the card is as wide as one column.',
+    'span 2': 'Two tracks: the card runs over two columns, and the next card moves up beside it.',
+    'span 3': 'Three tracks: the fourth column holds the next card.',
+    '1 / -1': 'From line 1 to the last line: the full width of the grid, on its own row.'
+  };
+  function pcRender() {
+    pcFirst.style.gridColumn = PC;
+    $('#pc-code').textContent = '.special {\n  grid-column: ' + PC + ';\n}';
+    $('#pc-out').textContent = PC_OUT[PC];
+  }
+  pick($('#pc-seg'), function (b) { PC = b.getAttribute('data-v'); pcRender(); });
+  pcRender();
+
+  /* ---------- 5 · grid-template-areas: the same four boxes, three pictures ---------- */
+  var AR = {
+    'is-desk': { cols: '220px 1fr', areas: ['"header header"', '"side main"', '"footer footer"'], out: 'Two columns: the sidebar is 220px, the main takes the rest.' },
+    'is-right': { cols: '1fr 220px', areas: ['"header header"', '"main side"', '"footer footer"'], out: 'The same four boxes with the sidebar on the right. Only the template changed.' },
+    'is-phone': { cols: '1fr', areas: ['"header"', '"main"', '"side"', '"footer"'], out: 'One column: the rows follow the template, so the sidebar falls below the main text.' }
+  };
+  var arBox = $('#ar-box');
+  function arRender(k) {
+    arBox.className = 'cg-frame2 ' + k;
+    var a = AR[k];
+    $('#ar-code').textContent = 'grid-template-columns: ' + a.cols + ';\ngrid-template-areas:\n  ' + a.areas.join('\n  ') + ';';
+    $('#ar-out').textContent = a.out;
+  }
+  pick($('#ar-seg'), function (b) { arRender(b.getAttribute('data-v')); });
+  arRender('is-desk');
+
+  /* ---------- 6 · divs or a table: what a screen reader hears (simulated) ---------- */
+  var ORDERS = [
+    ['Coq au vin', 1, 18, 18],
+    ['Crème brûlée', 2, 7, 14],
+    ['Croque monsieur', 1, 9, 9],
+    ['Espresso', 3, 3, 9]
+  ];
+  var TOTAL = ['Total', 7, '', 50];
+  var odSlip = $('#od-slip');
+  var OD = { mode: 'divs' };
+  function odRender(mode) {
+    OD.mode = mode;
+    var say = $('#od-say'), out = $('#od-out');
+    if (mode === 'divs') {
+      odSlip.innerHTML = '<p class="cg-slip__title">Today\'s orders</p><div class="cg-rows">' +
+        ['Item', 'Qty', 'Price', 'Total'].map(function (h) { return '<span class="h">' + h + '</span>'; }).join('') +
+        ORDERS.map(function (r) { return r.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join(''); }).join('') +
+        '<span class="t">' + TOTAL[0] + '</span><span class="t">' + TOTAL[1] + '</span><span class="t"></span><span class="t">$' + TOTAL[3] + '</span></div>';
+      say.textContent = 'Item. Qty. Price. Total.\nCoq au vin. 1. $18. $18.\nCrème brûlée. 2. $7. $14.\nCroque monsieur. 1. $9. $9.\nEspresso. 3. $3. $9.\nTotal. 7. $50.';
+      out.textContent = 'Which "$18" is the price? Nothing ties a number to its column name.';
+      out.className = 'cg-out is-bad';
+    } else {
+      odSlip.innerHTML = '<table class="cg-tbl"><caption>Today\'s orders</caption>' +
+        '<colgroup><col style="width:44%"><col style="width:15%"><col style="width:20%"><col style="width:21%"></colgroup>' +
+        '<thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead>' +
+        '<tbody>' + ORDERS.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td><td>$' + r[2] + '</td><td>$' + r[3] + '</td></tr>'; }).join('') + '</tbody>' +
+        '<tfoot><tr><th scope="row">Total</th><td>7</td><td></td><td>$50</td></tr></tfoot></table>';
+      say.textContent = 'Table: Today\'s orders. 4 columns, 6 rows.\nHeaders: Item, Qty, Price, Total.\nRow: Coq au vin. Qty 1. Price $18. Total $18.\nRow: Crème brûlée. Qty 2. Price $7. Total $14.\nRow: Croque monsieur. Qty 1. Price $9. Total $9.\nRow: Espresso. Qty 3. Price $3. Total $9.\nRow: Total. Qty 7. Total $50.';
+      out.textContent = 'Every value now says its column: "Price $18". Same look, different meaning.';
+      out.className = 'cg-out is-good';
+    }
+  }
+  pick($('#od-seg'), function (b) { odRender(b.getAttribute('data-v')); });
+  odRender('divs');
+
+  /* ---------- 7 · scroll the box, not the page (real overflow, measured) ---------- */
+  var RS = { on: true, w: 360 };
+  var rsPhone = $('#rs-phone'), rsBox = $('#rs-box'), rsTbl = $('#rs-tbl');
+  function rsRender() {
+    rsPhone.style.width = RS.w + 'px';
+    rsPhone.classList.toggle('is-off', !RS.on);
+    $('#rs-w-v').textContent = RS.w + 'px';
+    $('.cg-phone__tip', rsPhone).textContent = 'screen · ' + RS.w + ' px';
+    var avail = rsBox.clientWidth;
+    var tw = Math.round(rsTbl.getBoundingClientRect().width);
+    var over = Math.max(0, tw - avail);
+    $('#rs-code').textContent = RS.on
+      ? '.table-box {\n  overflow-x: auto;   /* only this box scrolls */\n}\ntable { min-width: 640px; }'
+      : '/* no scroll box: the table is 640px wide */\ntable { min-width: 640px; }';
+    var out = $('#rs-out');
+    if (over === 0) {
+      out.textContent = 'The table fits at ' + RS.w + 'px: no scrolling needed.';
+      out.className = 'cg-out is-good';
+    } else if (RS.on) {
+      out.textContent = 'The page stays ' + RS.w + 'px wide. Only the table box scrolls: the table is ' + tw + 'px, the box ' + avail + 'px. The keyboard can reach it.';
+      out.className = 'cg-out is-good';
+    } else {
+      out.textContent = 'The table sticks out by ' + over + 'px. In a real page, the whole page would scroll sideways at ' + RS.w + 'px.';
+      out.className = 'cg-out is-bad';
+    }
+  }
+  pick($('#rs-seg'), function (b) { RS.on = b.getAttribute('data-v') === 'on'; rsRender(); });
+  $('#rs-w').addEventListener('input', function (e) { RS.w = Number(e.target.value); rsRender(); });
+
+  /* ---------- 8 · sort them: a data table or a layout grid? ---------- */
+  var soItems = $$('#so-list li');
+  function soScore() {
+    var done = soItems.filter(function (li) { return li.getAttribute('data-done'); }).length;
+    var ok = soItems.filter(function (li) { return li.classList.contains('is-ok'); }).length;
+    var text = ok + ' of ' + done + ' right so far. ';
+    if (done === soItems.length) text = ok + ' of 6 right. ' + (ok === 6 ? 'All six.' : 'Look again at the ones you missed: does one column mean the same thing in every row?');
+    else text += 'Ask: do the cells of one column mean the same thing?';
+    $('#so-score').textContent = text;
+  }
+  soItems.forEach(function (li) {
+    var ans = li.getAttribute('data-a');
+    $$('button', li).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (li.getAttribute('data-done')) return;
+        li.setAttribute('data-done', '1');
+        var ok = b.getAttribute('data-pick') === ans;
+        li.classList.add(ok ? 'is-ok' : 'is-no');
+        $('.mark', li).textContent = ok ? '✓ right' : '✗ it is a ' + (ans === 'table' ? 'data table' : 'layout grid');
+        $$('button', li).forEach(function (x) { x.disabled = true; });
+        soScore();
+      });
+    });
+  });
+
+  /* the labs that measure the layout run again when their slide opens and when the window changes */
+  function measure() { plRender(); ftRender(); rsRender(); }
+  Deck.onSlide('play', { enter: plRender });
+  Deck.onSlide('fit', { enter: ftRender });
+  Deck.onSlide('narrow', { enter: rsRender });
+  Deck.onSlide('orders', { enter: function () { odRender(OD.mode); } });
+  window.addEventListener('resize', measure);
+})();
+</script>
+</body>
+</html>

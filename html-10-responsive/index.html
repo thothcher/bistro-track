@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Responsive Design · H/10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="_shared/deck.css">
+<style>
+/* Responsive Design, "one page, every screen". Warm cream paper with a breakpoint ruler along the top,
+   aubergine ink, tomato and teal, Syne headlines, Manrope text, Azeret Mono numbers. Rounded cards and
+   device frames (H/08 used square corners and a navy chart). */
+:root {
+  --bg: #f6f0e4;
+  --surface: #ffffff;
+  --surface-2: #ece3d2;
+  --ink: #2b1c33;
+  --ink-2: #4b3d55;
+  --ink-3: #75677f;
+  --accent: #ff5a36;
+  --accent-ink: #ffffff;
+  --accent-t: #c8361a;
+  --teal: #0f7b78;
+  --teal-f: #a6ded6;
+  --mustard: #ffc83d;
+  --lilac: #d6c6f5;
+  --mint: #c4eed3;
+  --rose: #ffb7a6;
+  --good: #1d7f4e;
+  --bad: #c2303f;
+  --warn: #9a5a00;
+  --line: rgba(43, 28, 51, .14);
+  --hairline: inset 0 0 0 1px rgba(43, 28, 51, .14);
+  --ring: 0 0 0 2px var(--ink);
+  --lift: 0 24px 44px -26px rgba(43, 28, 51, .5), 0 0 0 2px var(--ink);
+  --shadow-1: var(--lift);
+  --shadow-2: 0 34px 60px -28px rgba(43, 28, 51, .55), 0 0 0 2px var(--ink);
+  --card-r: 16px;
+  --tag-r: 999px;
+  --pill-r: 999px;
+  --letterbox: #1c1126;
+
+  --f-display: "Syne", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Azeret Mono", ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+  --code-bg: #2b1c33;
+  --code-fg: #f7f1ff;
+  --code-dim: #9c8fb0;
+  --code-size: 18px;
+  --tok-keyword: #ffb49e;
+  --tok-string: #ffd86b;
+  --tok-fn: #a6ded6;
+  --tok-tag: #a6ded6;
+  --tok-attr: #ffd86b;
+  --tok-num: #c4eed3;
+  --tok-punct: #9c8fb0;
+  --tok-class: #ffd86b;
+  --tok-hl: rgba(255, 90, 54, .28);
+  --tok-add: rgba(196, 238, 211, .2);
+  --tok-del: rgba(255, 183, 166, .2);
+}
+
+/* ---------- type ---------- */
+.display, .h1, .h2, .h3, .h4 { font-family: var(--f-display); font-weight: 800; color: var(--ink); }
+.display { font-size: 132px; line-height: .92; letter-spacing: -.035em; }
+.h1 { font-size: 84px; line-height: .98; letter-spacing: -.03em; }
+.h2 { font-size: 66px; line-height: 1.02; letter-spacing: -.025em; }
+.h3 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+.h4 { font: 700 26px/1.25 var(--f-body); letter-spacing: -.01em; }
+.display em, .h1 em, .h2 em { font-style: normal; color: var(--teal); }
+.h1 code, .h2 code, .h3 code { background: none; padding: 0; font-size: .78em; color: var(--accent-t); letter-spacing: -.02em; }
+.eyebrow { font: 600 17px/1.2 var(--f-mono); letter-spacing: .04em; color: var(--ink-2); display: flex; align-items: center; gap: 14px; }
+.eyebrow b { background: var(--accent); color: var(--ink); padding: 7px 14px 6px; border-radius: 999px; font-weight: 600; letter-spacing: .06em; }
+[data-tone="dark"] .eyebrow b { background: var(--mustard); color: var(--ink); }
+code { font-family: var(--f-mono); font-size: .86em; background: rgba(43, 28, 51, .08); color: var(--ink); padding: 1px 6px 0; border-radius: 6px; }
+.pn { font: 600 15px/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; }
+.lead { font-size: 34px; line-height: 1.4; color: var(--ink-2); max-width: 1180px; }
+.muted { color: var(--ink-2); }
+.card .h4 { font: 700 26px/1.25 var(--f-body); }
+.card__k { color: var(--accent-t); font: 600 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- paper: a breakpoint ruler on top, a dot grid under it ---------- */
+.slide.paper {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, rgba(43, 28, 51, .38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 28, 51, .7) 2px, transparent 2px),
+    radial-gradient(rgba(43, 28, 51, .12) 1.3px, transparent 1.6px);
+  background-size: 20px 12px, 160px 22px, 24px 24px;
+  background-position: 0 0, 0 0, 12px 12px;
+  background-repeat: repeat-x, repeat-x, repeat;
+}
+.slide[data-tone="dark"] { --slide-bg: #2b1c33; --bg: #2b1c33; --ink: #fbf7ff; --ink-2: rgba(251, 247, 255, .8); --ink-3: rgba(251, 247, 255, .55); }
+
+/* surfaces */
+.callout { background: var(--surface); box-shadow: var(--ring), inset 10px 0 0 var(--teal); border-radius: var(--card-r); }
+.callout > svg { color: var(--teal); }
+.callout.is-warn { box-shadow: var(--ring), inset 10px 0 0 var(--accent); }
+.callout.is-warn > svg { color: var(--accent-t); }
+.card { border-radius: var(--card-r); box-shadow: var(--lift); }
+.code { border-radius: 14px; box-shadow: 0 0 0 2px var(--ink), 10px 10px 0 0 var(--mustard); }
+
+/* ---------- cover: three screens, one page ---------- */
+.s-cover { flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+.cover-copy { display: flex; flex-direction: column; gap: 24px; max-width: 880px; }
+.s-cover .display { font-size: 124px; }
+.s-cover .lead { font-size: 30px; }
+.cover-meta { display: grid; grid-template-columns: repeat(2, max-content); gap: 20px 64px; margin: 4px 0 0; }
+.cover-meta div { display: flex; flex-direction: column; gap: 8px; }
+.cover-meta dt { font: 600 14px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-t); }
+.cover-meta dd { margin: 0; font: 600 25px/1.3 var(--f-body); color: var(--ink); }
+.devs { position: relative; width: 800px; height: 700px; flex: none; margin-top: 20px; }
+.dev { position: absolute; background: var(--ink); padding: 14px; box-shadow: 14px 14px 0 0 var(--accent); }
+.dev > .dev__screen { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); border-radius: 10px; }
+.dev__tag { white-space: nowrap; position: absolute; left: 0; top: -40px; font: 600 17px/1 var(--f-mono); color: var(--ink); background: var(--mustard); padding: 7px 10px 6px; }
+.dev-laptop { right: 0; top: 40px; width: 640px; height: 420px; border-radius: 22px; }
+.dev-tablet { left: 170px; bottom: 36px; width: 300px; height: 430px; border-radius: 34px; box-shadow: 14px 14px 0 0 var(--teal); }
+.dev-phone { left: 0; bottom: 0; width: 186px; height: 370px; border-radius: 32px; padding: 12px; box-shadow: 14px 14px 0 0 var(--mustard); }
+.mp { display: flex; flex-direction: column; gap: 10px; padding: 14px; height: 100%; box-sizing: border-box; }
+.mp__top { height: 18px; display: flex; align-items: center; gap: 8px; }
+.mp__top i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); opacity: .6; }
+.mp__top b { margin-left: auto; width: 46px; height: 12px; background: var(--ink); border-radius: 999px; }
+.mp__hero { height: 96px; background: var(--teal); border-radius: 12px; position: relative; overflow: hidden; }
+.mp__hero::after { content: ""; position: absolute; right: -24px; bottom: -36px; width: 110px; height: 110px; border-radius: 50%; background: var(--mustard); }
+.mp__cards { display: grid; gap: 10px; }
+.mp__c { height: 92px; border-radius: 12px; box-shadow: 0 0 0 2px var(--ink); }
+.mp__c.c1 { background: var(--lilac); } .mp__c.c2 { background: var(--mint); } .mp__c.c3 { background: var(--rose); }
+.dev-laptop .mp__cards { grid-template-columns: repeat(3, 1fr); }
+.dev-tablet .mp__cards { grid-template-columns: repeat(2, 1fr); }
+.dev-phone .mp__c { height: 62px; }
+
+/* ---------- route ---------- */
+.route { position: relative; margin-top: 60px; }
+.route__track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); position: relative; }
+.route__track::before { content: ""; position: absolute; left: 3%; right: 3%; top: 55px; height: 3px; background: var(--ink); }
+.stop { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; position: relative; padding: 0 4px; }
+.stop__t { font: 600 16px/1 var(--f-mono); color: var(--ink-3); }
+.stop__dot { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3px var(--ink); margin: 10px 0 2px; position: relative; z-index: 1; }
+.stop__l { font: 700 24px/1.1 var(--f-display); }
+.stop__d { font: 500 15px/1.35 var(--f-body); color: var(--ink-2); }
+.stop.is-key .stop__dot { background: var(--accent); }
+.stop.is-key .stop__l { color: var(--accent-t); }
+.stop.is-key.is-teal .stop__dot { background: var(--teal-f); }
+.stop.is-key.is-teal .stop__l { color: var(--teal); }
+.stop.is-break .stop__dot { background: var(--ink); }
+.method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.method div { display: flex; flex-direction: column; gap: 12px; padding: 24px 26px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); }
+.method p { margin: 0; font-size: 23px; line-height: 1.42; color: var(--ink-2); }
+.method b { color: var(--ink); }
+
+/* ---------- Q&A ---------- */
+.qa-grid { display: grid; grid-template-columns: 680px minmax(0, 1fr); gap: 90px; align-items: center; flex: 1; }
+.qa-big { font: 800 110px/.94 var(--f-display); letter-spacing: -.035em; margin: 0; }
+.qa-big em { font-style: normal; color: var(--teal); }
+.qa-list { display: flex; flex-direction: column; gap: 22px; }
+.qa-item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 18px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); padding: 22px 28px; }
+.qa-item .pn { padding-top: 8px; color: var(--accent-t); }
+.qa-item h3 { font: 700 26px/1.3 var(--f-body); margin: 0; }
+.qa-item .reveal-box { grid-column: 2; min-height: 72px; }
+.qa-item .reveal-box p { font-size: 22px; line-height: 1.45; color: var(--ink-2); margin: 0; padding: 4px 0; }
+.qa-item .reveal-box__cover { justify-content: start; padding-left: 0; background: var(--surface); place-items: center start; color: var(--teal); border-radius: 0; }
+
+/* ---------- labs ---------- */
+.lab { display: grid; gap: 56px; align-items: start; margin-top: 26px; }
+.lab-h { font: 600 14px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+.lab-h.mt-s { margin-top: 16px; } .lab-h.mt-m { margin-top: 30px; }
+.rd-wrap { position: relative; overflow: hidden; background: var(--surface-2); border-radius: var(--card-r); box-shadow: var(--lift); }
+.rd-wrap iframe { position: absolute; left: 0; top: 0; border: 0; background: #fff; transform-origin: 0 0; border-radius: 0; }
+.rd-wrap.is-phone { background: var(--ink); border-radius: 36px; padding: 16px 14px; box-sizing: border-box; }
+.rd-wrap.is-phone iframe { border-radius: 22px; left: 16px; top: 16px; }
+.ut { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); overflow: hidden; }
+.ut__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 1.4; color: var(--ink-2); align-items: center; }
+.ut__row:last-child { border-bottom: 0; }
+.ut__row code { justify-self: start; font-size: 19px; background: var(--mint); color: var(--ink); padding: 4px 9px 3px; border-radius: 8px; }
+.ut__h { font: 600 13px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--bg); }
+.pct-outer { box-sizing: border-box; padding: 16px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); max-width: 100%; }
+.pct-mid { box-sizing: border-box; width: 60%; padding: 12px; background: var(--mustard); box-shadow: 0 0 0 2px var(--ink); }
+.pct-in { box-sizing: border-box; width: 50%; padding: 10px; background: var(--teal-f); font: 600 16px/1.2 var(--f-mono); box-shadow: 0 0 0 2px var(--ink); }
+.bugs { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 12px; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+.bugs li b { color: var(--ink); }
+.bugs code { font-size: .9em; }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+.readout.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.readout.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.readout div { padding: 14px 18px; background: var(--ink); border-radius: 12px; min-width: 0; }
+.readout dt { font: 600 12px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(251, 247, 255, .66); }
+.readout dd { margin: 8px 0 0; font: 600 29px/1.25 var(--f-mono); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readout dd.is-bad { color: #ffb0a3; }
+.readout dd.is-good { color: #9ff0bf; }
+.readout dd small { font-size: 16px; color: rgba(251, 247, 255, .66); }
+.verdict { margin-top: 16px; padding: 18px 24px 18px 30px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--ring), inset 10px 0 0 var(--teal); font-size: 23px; line-height: 1.42; color: var(--ink-2); min-height: 92px; }
+.verdict b { color: var(--ink); }
+.verdict.is-bad { box-shadow: var(--ring), inset 10px 0 0 var(--bad); }
+.verdict.is-good { box-shadow: var(--ring), inset 10px 0 0 var(--good); }
+.ctl { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+.ctl + .ctl { margin-top: 14px; }
+.sw-label { font: 600 14px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); min-width: 170px; }
+.sw { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.sw button, .btn-s { border: 0; padding: 12px 18px; font: 600 17px/1 var(--f-body); background: var(--surface); color: var(--ink); box-shadow: var(--ring); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, color .15s ease, transform .15s ease; }
+.sw button:hover, .btn-s:hover { transform: translate(-1px, -1px); }
+.sw button:focus-visible, .btn-s:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.sw button.is-on { background: var(--accent); color: var(--ink); box-shadow: var(--ring), 4px 4px 0 2px var(--ink); transform: translate(-2px, -2px); }
+.sw.is-teal button.is-on { background: var(--teal-f); }
+.sw.is-big button { font-size: 19px; padding: 14px 20px; }
+.sw.is-col { flex-direction: column; align-items: stretch; }
+.sw.is-col button { text-align: left; border-radius: 12px; }
+.btn-s { background: var(--ink); color: #fff; }
+.btn-s.is-ghost { background: var(--surface); color: var(--ink); }
+.slider { display: grid; grid-template-columns: 170px minmax(0, 1fr) 110px; align-items: center; gap: 16px; padding: 6px 0; }
+.slider label { font: 600 16px/1.2 var(--f-mono); color: var(--ink-2); }
+.slider output { font: 600 22px/1 var(--f-mono); color: var(--accent-t); text-align: right; }
+.slider input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+.rd-code { font: 500 19px/1.55 var(--f-mono); background: var(--code-bg); color: var(--code-fg); padding: 18px 24px; border-radius: 14px; margin: 0; white-space: pre; box-shadow: 10px 10px 0 0 var(--mustard); }
+.rd-code b { color: var(--mustard); font-weight: 500; }
+.rd-code i { color: var(--teal-f); font-style: normal; }
+.rd-code .hl { background: var(--tok-hl); display: inline-block; width: 100%; box-sizing: border-box; }
+.rd-code .dim { color: var(--code-dim); }
+.bar-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 150px; align-items: center; gap: 16px; font: 600 17px/1.2 var(--f-mono); color: var(--ink-2); padding: 6px 0; }
+.bar-row .track { height: 34px; background: var(--surface); border-radius: 999px; box-shadow: var(--ring); overflow: hidden; }
+.bar-row .fill { height: 100%; width: 0; background: var(--teal-f); border-radius: 999px; transition: width .45s var(--ease), background-color .3s ease; }
+.bar-row.is-on .fill { background: var(--accent); }
+.bar-row b { color: var(--ink); text-align: right; }
+.bar-row.is-on b { color: var(--accent-t); }
+
+/* ---------- live cells used inside labs ---------- */
+.rd-tile { position: relative; background: var(--surface); border-radius: 12px; box-shadow: var(--ring); padding: 12px 14px; }
+.rd-grid { display: grid; gap: 12px; }
+.rd-chip { font: 600 15px/1 var(--f-mono); padding: 9px 12px; border-radius: 999px; background: var(--mint); box-shadow: var(--ring); white-space: nowrap; }
+.rd-zone { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.rd-zone div { padding: 12px 14px; border-radius: 12px; background: var(--surface); box-shadow: var(--ring); font: 600 15px/1.35 var(--f-mono); color: var(--ink-2); }
+.rd-zone div.is-now { background: var(--accent); color: var(--ink); box-shadow: var(--ring), 4px 4px 0 2px var(--ink); }
+.curve { width: 100%; height: auto; display: block; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); }
+.curve text { font: 600 16px var(--f-mono); fill: var(--ink-2); }
+.pred { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 26px; align-items: start; margin-top: 26px; }
+.pred-round { font: 600 16px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.pred-box { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); padding: 28px 30px; display: flex; flex-direction: column; gap: 18px; }
+.pred-box .input { display: flex; align-items: center; gap: 14px; font: 600 24px/1 var(--f-mono); }
+.pred-box input { width: 170px; font: 700 40px/1 var(--f-mono); padding: 10px 14px; border: 0; border-radius: 12px; box-shadow: var(--ring); background: #fff; color: var(--ink); text-align: right; }
+.pred-box input:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.pred-out { font-size: 23px; line-height: 1.42; color: var(--ink-2); min-height: 92px; }
+.pred-out b { color: var(--ink); }
+.pred-out b.ok { color: var(--good); } .pred-out b.no { color: var(--bad); }
+.pred-stage { position: relative; height: 360px; background: var(--surface-2); border-radius: var(--card-r); box-shadow: var(--lift); overflow: hidden; }
+.pred-stage iframe { position: absolute; left: 0; top: 0; border: 0; background: #fff; }
+.pred-css { font: 500 18px/1.5 var(--f-mono); background: var(--code-bg); color: var(--code-fg); padding: 16px 20px; border-radius: 14px; white-space: pre-wrap; margin: 0; }
+
+/* ---------- spot the mistake ---------- */
+.spot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+.spot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+.spot .quiz { background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); padding: 26px 28px; }
+.spot .quiz pre { margin: 0 0 6px; font: 500 17px/1.5 var(--f-mono); background: var(--code-bg); color: var(--code-fg); padding: 12px 16px; border-radius: 10px; white-space: pre-wrap; }
+.spot .quiz__q { font: 700 23px/1.3 var(--f-body); margin: 0 0 10px; color: var(--ink); }
+.spot .quiz__opt { font: 600 18px/1.25 var(--f-body); padding: 11px 16px; }
+.spot .quiz__explain { font-size: 18px; line-height: 1.4; }
+
+/* ---------- classwork, flips, homework ---------- */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+.tier { display: flex; flex-direction: column; gap: 14px; padding: 30px 30px 32px; background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); }
+.tier__k { display: flex; justify-content: space-between; align-items: center; font: 600 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.tier__k span:last-child { color: var(--ink-3); }
+.tier__k span:first-child { padding: 7px 12px 6px; border-radius: 999px; background: var(--ink); color: #fff; }
+.tier.plus .tier__k span:first-child { background: var(--teal); }
+.tier.pro .tier__k span:first-child { background: var(--accent); color: var(--ink); }
+.tier h3 { font: 800 38px/1.04 var(--f-display); margin: 0; letter-spacing: -.02em; }
+.tier ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; font-size: 21px; line-height: 1.42; color: var(--ink-2); }
+.tier ul code { color: var(--ink); }
+.flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; --flip-h: 300px; }
+.flip__face { border-radius: var(--card-r); box-shadow: var(--lift); }
+.flip__back { --flip-back: var(--ink); --flip-back-ink: #fbf7ff; }
+.flip__back p { font-size: 23px; line-height: 1.42; margin: 0; }
+.flip__back code { background: rgba(255, 255, 255, .14); color: #fff; }
+.flip__front .q { margin-top: auto; font: 600 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 8px; }
+.flip__front .q svg { width: 18px; height: 18px; }
+.flips .h3 { font: 700 25px/1.3 var(--f-body); letter-spacing: -.01em; }
+.flips .h3 code { font-size: .8em; white-space: normal; }
+.hw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
+.hw .tier ul { font-size: 20px; }
+.submit { margin-top: 26px; display: flex; gap: 20px; align-items: center; font-size: 22px; color: var(--ink-2); }
+.submit b { color: var(--ink); }
+.submit svg { width: 28px; height: 28px; color: var(--accent-t); flex: none; }
+
+/* compact quizzes for the slides with two or more questions */
+.qz { gap: 12px; }
+.qz .quiz__reset { display: none; }
+.qz .quiz__q { font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
+.qz .quiz__opt { font-size: 20px; padding: 12px 16px; gap: 12px; grid-template-columns: 36px minmax(0, 1fr) 26px; }
+.qz .quiz__key { width: 34px; height: 34px; font-size: 15px; }
+.qz .quiz__explain { font-size: 19px; line-height: 1.4; }
+.spot .quiz__opt { font: 600 19px/1.25 var(--f-body); }
+.spot .quiz pre { font-size: 16px; }
+.spot .quiz .quiz__opt { font-family: var(--f-body); }
+
+/* ---------- real websites table ---------- */
+.sites { flex: none; display: grid; grid-template-columns: 214px 360px 150px 210px minmax(0, 1fr); background: var(--surface); border-radius: var(--card-r); box-shadow: var(--lift); overflow: hidden; margin-top: 26px; }
+.sites > div { padding: 6px 14px; border-bottom: 1px solid var(--line); font: 500 17px/1.3 var(--f-body); color: var(--ink-2); display: flex; align-items: center; min-width: 0; }
+.sites > div:nth-last-child(-n+5) { border-bottom: 0; }
+.sites .th { font: 600 13px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--ink); border-bottom: 0; }
+.sites .nm { font: 800 24px/1.05 var(--f-display); color: var(--ink); }
+.sites code { font-size: 15px; }
+.sites .num { font: 600 19px/1.2 var(--f-mono); color: var(--ink); }
+.sites .num small { font: 500 15px/1.3 var(--f-body); color: var(--ink-3); margin-left: 6px; }
+.sites .ok { color: var(--good); font-weight: 700; }
+.sites .meta { font: 500 14px/1.35 var(--f-mono); color: var(--ink-2); word-break: break-word; }
+
+/* ---------- Thank you ---------- */
+.s-thanks .display { font-size: 190px; }
+.s-thanks .display em { color: var(--mustard); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<!-- ============================== 01 COVER ============================== -->
+<section class="slide s-cover paper" id="s-cover" data-phase="intro" data-title="Responsive Design">
+  <div class="cover-copy">
+    <p class="eyebrow"><b>H/10</b> HTML &amp; CSS module, lecture 10</p>
+    <h1 class="display">One page.<br><em>Every screen.</em></h1>
+    <p class="lead">A page is built on a 1440-pixel laptop and opened on a 375-pixel phone. Today: how the browser tells CSS the screen size, and how CSS answers with media queries, flexible units and photos that fit.</p>
+    <dl class="cover-meta">
+      <div><dt>Theme</dt><dd>Responsive design</dd></div>
+      <div><dt>Two problems</dt><dd>A fixed page, a huge photo</dd></div>
+      <div><dt>Tools</dt><dd>viewport · @media · clamp() · srcset</dd></div>
+      <div><dt>Length</dt><dd>2 hours, one break</dd></div>
+    </dl>
+  </div>
+  <div class="devs" aria-hidden="true">
+    <div class="dev dev-laptop"><span class="dev__tag">1280 px · 3 columns</span>
+      <div class="dev__screen"><div class="mp"><div class="mp__top"><i></i><i></i><i></i><b></b></div><div class="mp__hero"></div><div class="mp__cards"><div class="mp__c c1"></div><div class="mp__c c2"></div><div class="mp__c c3"></div></div></div></div>
+    </div>
+    <div class="dev dev-tablet"><span class="dev__tag">768 px · 2 columns</span>
+      <div class="dev__screen"><div class="mp"><div class="mp__top"><i></i><i></i><i></i><b></b></div><div class="mp__hero"></div><div class="mp__cards"><div class="mp__c c1"></div><div class="mp__c c2"></div></div></div></div>
+    </div>
+    <div class="dev dev-phone"><span class="dev__tag">375 px · 1 column</span>
+      <div class="dev__screen"><div class="mp"><div class="mp__top"><i></i><i></i><i></i><b></b></div><div class="mp__hero"></div><div class="mp__cards"><div class="mp__c c1"></div></div></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "Same page, three screens. The HTML is the same; the CSS changes the layout when the screen changes. Today's question: how does the page know how big the screen is?"</p><p><b>Do:</b> let the three devices sit for a few seconds. Point at the tags: 1280, 768, 375 pixels.</p></aside>
+</section>
+
+<!-- ============================== 02 ROUTE ============================== -->
+<section class="slide paper" data-phase="intro" data-title="Today's route">
+  <p class="eyebrow"><b>H/10</b> Today's route, 120 minutes</p>
+  <h2 class="h1 mt-s">Two problems, <em>three tools.</em></h2>
+  <p class="lead mt-m">A fixed page on a phone scrolls sideways: the viewport and media queries. A photo that is too big: units and images. Each half ends with a classwork.</p>
+  <div class="route" style="margin-top:70px">
+    <div class="route__track">
+      <div class="stop"><span class="stop__t">4 min</span><span class="stop__dot"></span><span class="stop__l">Q&amp;A</span><span class="stop__d">Questions from H/08</span></div>
+      <div class="stop"><span class="stop__t">3 min</span><span class="stop__dot"></span><span class="stop__l">Recap</span><span class="stop__d">Flex and positions</span></div>
+      <div class="stop"><span class="stop__t">4 min</span><span class="stop__dot"></span><span class="stop__l">Problem 1</span><span class="stop__d">A page for one size</span></div>
+      <div class="stop is-key is-teal"><span class="stop__t">14 min</span><span class="stop__dot"></span><span class="stop__l">Viewport</span><span class="stop__d">Mobile-first</span></div>
+      <div class="stop is-key"><span class="stop__t">16 min</span><span class="stop__dot"></span><span class="stop__l">Queries</span><span class="stop__d">Media queries, breakpoints</span></div>
+      <div class="stop"><span class="stop__t">12 min</span><span class="stop__dot"></span><span class="stop__l">CW 1</span><span class="stop__d">Restaurant, three screens</span></div>
+      <div class="stop is-break"><span class="stop__t">10 min</span><span class="stop__dot"></span><span class="stop__l">Break</span><span class="stop__d">After CW 1</span></div>
+      <div class="stop"><span class="stop__t">4 min</span><span class="stop__dot"></span><span class="stop__l">Problem 2</span><span class="stop__d">Text that must fit</span></div>
+      <div class="stop is-key is-teal"><span class="stop__t">20 min</span><span class="stop__dot"></span><span class="stop__l">Units</span><span class="stop__d">%, rem, vw, clamp()</span></div>
+      <div class="stop is-key"><span class="stop__t">12 min</span><span class="stop__dot"></span><span class="stop__l">Images</span><span class="stop__d">srcset, picture</span></div>
+      <div class="stop"><span class="stop__t">16 min</span><span class="stop__dot"></span><span class="stop__l">CW 2</span><span class="stop__d">Real sites, a broken page (AI)</span></div>
+      <div class="stop"><span class="stop__t">5 min</span><span class="stop__dot"></span><span class="stop__l">Wrap-up</span><span class="stop__d">Summary, homework</span></div>
+    </div>
+  </div>
+  <div class="method mt-auto">
+    <div><span class="pn">Rule 01</span><p><b>Problem first.</b> The pain before the property.</p></div>
+    <div><span class="pn">Rule 02</span><p><b>Drag it.</b> Every width has a live slider.</p></div>
+    <div><span class="pn">Rule 03</span><p><b>Measure it.</b> The browser reports each number.</p></div>
+    <div><span class="pn">Rule 04</span><p><b>Classwork.</b> You type it, I watch.</p></div>
+  </div>
+  <aside class="notes"><p>Press B right after Classwork 1 for the break. Running late? Skip the "predict the number" game (slide 19) and the real-sites table (slide 12, leave it as a reading). The measurements on slide 12 were taken on 2026-11-04.</p></aside>
+</section>
+
+<!-- ============================== 03 Q&A ============================== -->
+<section class="slide paper" data-phase="qa" data-title="Questions from H/08">
+  <div class="qa-grid">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Q/01</b> Before we start</p>
+      <h2 class="qa-big">Questions from <em>H/08?</em></h2>
+      <p class="lead">Flexbox and positioning. If the room is quiet, we answer these three.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item" data-step="1">
+        <span class="pn">01</span>
+        <h3>My flex item will not shrink below its width. Why?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>A flex item will not go smaller than its content (<code>min-width: auto</code>). <code>min-width: 0</code> lets it shrink. Slide 15 of H/08.</p></div>
+      </div>
+      <div class="qa-item" data-step="2">
+        <span class="pn">02</span>
+        <h3>Why does <code>z-index</code> do nothing on my element?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>It only works on positioned elements (not <code>static</code>), and on flex and grid items. Check the element's <code>position</code> first.</p></div>
+      </div>
+      <div class="qa-item" data-step="3">
+        <span class="pn">03</span>
+        <h3>Can flex place a badge on top of a photo?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">[ show answer ]</button>
+          <p>No. Flex lines boxes up in a row or column. A badge on a photo is <code>position: absolute</code> inside a <code>position: relative</code> parent.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Ask:</b> let a student answer before you reveal. <b>Expect:</b> questions about <code>min-width: auto</code> and containing blocks. Keep each answer under one minute.</p></aside>
+</section>
+
+<!-- ============================== 04 RECAP ============================== -->
+<section class="slide paper" data-phase="recap" data-title="Recap: H/08 in 60 seconds">
+  <p class="eyebrow"><b>R/01</b> Recap</p>
+  <h2 class="h1 mt-s">Flex and positions both <em>assume one screen.</em></h2>
+  <div class="method mt-m" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="card"><p class="card__k">Flexbox</p><h3 class="h4">One row or one column</h3><p><code>flex-direction</code> picks the main axis. <code>justify-content</code> spends the free space on it, <code>align-items</code> handles the cross axis, <code>gap</code> spaces the items.</p></div>
+    <div class="card"><p class="card__k">Positions</p><h3 class="h4">Five values, five start points</h3><p><code>relative</code> keeps its place. <code>absolute</code> is measured from the nearest positioned parent. <code>fixed</code> from the window, <code>sticky</code> sticks inside its parent.</p></div>
+    <div class="card"><p class="card__k">Layers</p><h3 class="h4">z-index orders overlaps</h3><p>Only inside one stacking context. A big number in a child cannot beat a sibling's stacking context.</p></div>
+  </div>
+  <div class="callout is-warn mt-l"><i data-icon="lightbulb"></i><div><p class="small"><b>The bridge.</b> Every H/08 demo used a fixed window. The layout looked right because we never changed the screen. Today the screen changes, and the page must change with it.</p></div></div>
+  <aside class="notes"><p><b>Say:</b> "Flex and position place boxes. Neither one knows the screen is small." Ask one student to name a flex property in one sentence, then move on.</p></aside>
+</section>
+
+<!-- ============================== 05 PROBLEM 1 ============================== -->
+<section class="slide paper" id="s-problem" data-phase="problem" data-title="A page built for one screen">
+  <p class="eyebrow"><b>P/01</b> Problem first</p>
+  <h2 class="h1 mt-s">Built for 1100 pixels. <em>Opened on a phone.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr)">
+    <div>
+      <div class="rd-wrap" id="pr-wrap" style="height:460px"><iframe id="pr-frame" title="Fixed or fluid page"></iframe></div>
+      <div class="readout cols-3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><dt>Page width</dt><dd id="pr-page">?</dd></div>
+        <div><dt>Sideways scroll</dt><dd id="pr-scroll">?</dd></div>
+        <div><dt>Cards per row</dt><dd id="pr-cols">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">The page's width</p>
+      <div class="sw is-col" id="pr-sw" style="width:100%">
+        <button type="button" data-v="fixed" class="is-on">.page { width: 1100px }</button>
+        <button type="button" data-v="fluid">.page { width: 100% }</button>
+      </div>
+      <div class="slider" style="margin-top:22px"><label for="pr-w">Screen width</label><input id="pr-w" type="range" min="320" max="740" step="10" value="375"><output id="pr-wo">375 px</output></div>
+      <p class="small muted mt-s">Drag the slider to a phone width (375), then to a laptop (740 here, the frame's limit). The three cards have <code>flex: 1 1 240px</code> in both modes.</p>
+      <div class="verdict mt-m" id="pr-verdict"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start on "Fixed" at 375. Ask: "Where is the rest of the page?" Students drag the scroll bar at the bottom of the frame. Then switch to "Fluid": no sideways scroll. <b>Say:</b> "Fluid fixes the width. It does not change the layout: three cards still squeeze into one column on a phone. Rules for bigger screens come next."</p></aside>
+</section>
+
+<!-- ============================== 06 THREE INGREDIENTS ============================== -->
+<section class="slide paper" data-phase="problem" data-title="Three ingredients">
+  <p class="eyebrow"><b>P/02</b> The idea</p>
+  <h2 class="h1 mt-s">Responsive design is <em>three</em> things together.</h2>
+  <div class="method mt-m" style="grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px">
+    <div class="card" style="padding:34px 36px"><p class="card__k">01 · Fluid layout</p><h3 class="h3">Widths that flow</h3><p>Use <code>%</code>, <code>fr</code> and <code>max-width: 100%</code>. A box takes the space the screen gives it. The word comes from Ethan Marcotte's article in 2010.</p></div>
+    <div class="card" style="padding:34px 36px"><p class="card__k">02 · Flexible media</p><h3 class="h3">Photos that shrink</h3><p><code>max-width: 100%; height: auto</code> for every image, and <code>srcset</code> so a phone downloads a small file.</p></div>
+    <div class="card" style="padding:34px 36px"><p class="card__k">03 · Media queries</p><h3 class="h3">Rules for widths</h3><p><code>@media</code> changes the layout at chosen widths. The widths come from the content, not from a device list.</p></div>
+  </div>
+  <div class="callout is-warn mt-l"><i data-icon="triangle-alert"></i><div><p class="small"><b>Missing one ingredient is the usual bug.</b> A fluid page with a 1600-pixel photo still scrolls sideways. A page with media queries but fixed <code>px</code> text still breaks on a 320-pixel screen.</p></div></div>
+  <aside class="notes"><p><b>Ask:</b> "Which of the three did the page on slide 5 lack?" (Fluid, but no rules for the layout.) This slide is the map for the rest of the lecture: viewport and mobile-first, media queries, units, images.</p></aside>
+</section>
+
+<!-- ============================== 07 VIEWPORT ============================== -->
+<section class="slide paper" id="s-viewport" data-phase="mobile" data-title="The viewport tag">
+  <p class="eyebrow"><b>Vp/01</b> The phone lies, unless you tell it</p>
+  <h2 class="h1 mt-s">Without a tag, the phone <em>pretends it is 980 px wide.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:520px minmax(0,1fr); margin-top:30px">
+    <div>
+      <div class="rd-wrap is-phone" id="vp-wrap" style="width:407px;height:540px"><iframe id="vp-frame" title="Phone with and without the viewport tag"></iframe></div>
+    </div>
+    <div>
+      <p class="lab-h">The tag in the head of the page</p>
+      <div class="sw is-col" id="vp-sw" style="width:100%">
+        <button type="button" data-v="none" class="is-on">no meta tag (old default)</button>
+        <button type="button" data-v="meta">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</button>
+      </div>
+      <div class="readout cols-2" style="margin-top:22px">
+        <div><dt>Layout width (CSS px)</dt><dd id="vp-lw">?</dd></div>
+        <div><dt>Shown at</dt><dd id="vp-scale">?</dd></div>
+        <div style="grid-column:1 / -1"><dt>Cards in the page</dt><dd id="vp-cols">?</dd></div>
+      </div>
+      <div class="verdict mt-m" id="vp-verdict"></div>
+      <p class="tiny faint mt-s">A model of a phone: desktop browsers ignore the tag. Measured with phone emulation on 2026-11-04: 980 px without the tag, 375 px with it.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "Mobile browsers render a page at 980 pixels, then shrink it to fit the screen. That is why sites looked tiny on phones before 2010." <b>Do:</b> switch to the tag: the text grows and the 600-pixel rule picks one column. <b>Ask:</b> "Why does the second card vanish at 375 but not at 980?"</p></aside>
+</section>
+
+<!-- ============================== 08 MOBILE FIRST ============================== -->
+<section class="slide paper" id="s-mobile" data-phase="mobile" data-title="Mobile first">
+  <p class="eyebrow"><b>Mf/01</b> Mobile first</p>
+  <h2 class="h1 mt-s">Write the phone first. <em>Then add rules for bigger screens.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr)">
+    <div>
+      <div class="rd-wrap" id="mf-wrap" style="height:420px"><iframe id="mf-frame" title="Three steps of a mobile-first page"></iframe></div>
+      <div class="slider" style="margin-top:16px"><label for="mf-w">Screen width</label><input id="mf-w" type="range" min="320" max="1280" step="10" value="375"><output id="mf-wo">375 px</output></div>
+    </div>
+    <div>
+      <p class="lab-h">Step: add one layer</p>
+      <div class="sw" id="mf-sw">
+        <button type="button" data-v="1" class="is-on">1 · the phone</button>
+        <button type="button" data-v="2">2 · from 40em</button>
+        <button type="button" data-v="3">3 · from 64em</button>
+      </div>
+      <pre class="rd-code mt-m" id="mf-code"></pre>
+      <div class="readout cols-2" style="margin-top:18px">
+        <div><dt>Columns of cards now</dt><dd id="mf-cols">?</dd></div>
+        <div><dt>Media rules that match</dt><dd id="mf-match">?</dd></div>
+      </div>
+      <p class="small muted mt-s">The base rule is for every screen. Each <code>min-width</code> query adds a layer for wider screens, read in order from small to large.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start at step 1 on a 375 frame: one column, the nav is a column. Step 2 at 740 shows two columns. Step 3 needs 1024 px, so drag the slider to 1100 (the frame shrinks to fit): three columns and the nav row. <b>Say:</b> "A phone downloads only the base rule and the rules it matches. Desktop first makes a phone read the big layout and undo it." <b>Expect:</b> "why not desktop first?" Answer: it is the same result with more overrides.</p></aside>
+</section>
+
+<!-- ============================== 09 MEDIA QUERY ANATOMY ============================== -->
+<section class="slide paper" id="s-mq" data-phase="queries" data-title="Media queries">
+  <p class="eyebrow"><b>MQ/01</b> Media queries</p>
+  <h2 class="h1 mt-s">A media query is an <em>if</em> on the screen.</h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr)">
+    <div>
+      <div class="rd-wrap" id="mq-wrap" style="height:440px"><iframe id="mq-frame" title="Three cards, two breakpoints"></iframe></div>
+      <div class="slider" style="margin-top:16px"><label for="mq-w">Screen width</label><input id="mq-w" type="range" min="320" max="1280" step="10" value="420"><output id="mq-wo">420 px</output></div>
+    </div>
+    <div>
+      <pre class="rd-code" style="font-size:19px"><i>.grid</i> { grid-template-columns: 1fr; }
+
+<b>@media</b> (<b>min-width</b>: 40em) {   <span class="dim">/* 640px */</span>
+  <i>.grid</i> { grid-template-columns: 1fr 1fr; }
+}
+
+<b>@media</b> (<b>min-width</b>: 64em) {   <span class="dim">/* 1024px */</span>
+  <i>.grid</i> { grid-template-columns: repeat(3, 1fr); }
+}</pre>
+      <div class="readout cols-2 mt-m" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><dt>min-width: 40em</dt><dd id="mq-a">?</dd></div>
+        <div><dt>min-width: 64em</dt><dd id="mq-b">?</dd></div>
+        <div><dt>orientation: landscape</dt><dd id="mq-c">?</dd></div>
+      </div>
+      <p class="small muted mt-m">The browser asks the question for this frame, live. <code>em</code> is measured from the text size: 40em is 640px at the default 16px.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> drag from 320 to 1280 and say the numbers aloud as the tiles flip. <b>Ask:</b> "At what width does the first tile flip?" (640 px.) <b>Say:</b> "The tiles are the browser's own <code>matchMedia</code> answers. Nothing is typed in."</p></aside>
+</section>
+
+<!-- ============================== 10 QUERY TYPES QUIZ ============================== -->
+<section class="slide paper" data-phase="queries" data-title="Which query applies?">
+  <p class="eyebrow"><b>MQ/02</b> Quiz · press 1–3 or click</p>
+  <h2 class="h1 mt-s">Which query answers <em>this</em> question?</h2>
+  <div class="grid cols-3 mt-m" style="--gap:26px; align-items:stretch">
+    <div class="quiz card qz" data-quiz style="padding:24px 26px">
+      <p class="quiz__q">A phone is 390 px wide. Does <code>@media (min-width: 40em)</code> apply?</p>
+      <div class="quiz__opts">
+        <button class="quiz__opt">Yes, 40em is 40 pixels</button>
+        <button class="quiz__opt" data-correct>No, 40em is 640 px and 390 is less</button>
+        <button class="quiz__opt">Only in landscape</button>
+      </div>
+      <p class="quiz__explain">1em is the text size, 16px by default, so 40em is 640px. <code>em</code> queries follow the user's text setting; <code>px</code> queries do not.</p>
+    </div>
+    <div class="quiz card qz" data-quiz style="padding:24px 26px">
+      <p class="quiz__q">Which query reads the user's dark-mode setting?</p>
+      <div class="quiz__opts">
+        <button class="quiz__opt">(orientation: dark)</button>
+        <button class="quiz__opt" data-correct>(prefers-color-scheme: dark)</button>
+        <button class="quiz__opt">(min-width: dark)</button>
+      </div>
+      <p class="quiz__explain"><code>prefers-color-scheme</code> comes from the system or browser setting. <code>prefers-reduced-motion</code> works the same way for animation.</p>
+    </div>
+    <div class="quiz card qz" data-quiz style="padding:24px 26px">
+      <p class="quiz__q">Which query is true on a phone with a finger as its only pointer?</p>
+      <div class="quiz__opts">
+        <button class="quiz__opt">(hover: hover)</button>
+        <button class="quiz__opt" data-correct>(pointer: coarse)</button>
+        <button class="quiz__opt">(min-width: 0)</button>
+      </div>
+      <p class="quiz__explain"><code>pointer: coarse</code> means the main pointer is a finger. Use <code>hover: none</code> for the hover question. Do not pick a layout from the device type alone.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> show of hands before each reveal. Answers: 2 (No), 2 (prefers-color-scheme), 2 (pointer: coarse). <b>Say:</b> the feature queries answer questions about the user, not about the width. Width queries are the common case; the feature queries are the ones that save users from glare and motion sickness.</p></aside>
+</section>
+
+<!-- ============================== 11 BREAKPOINTS ============================== -->
+<section class="slide paper" id="s-bp" data-phase="queries" data-title="Breakpoints from the content">
+  <p class="eyebrow"><b>BP/01</b> Breakpoints</p>
+  <h2 class="h1 mt-s">Put the breakpoint where the <em>content breaks.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr)">
+    <div>
+      <div class="rd-wrap" id="bp-wrap" style="height:380px"><iframe id="bp-frame" title="Navigation with a breakpoint"></iframe></div>
+      <div class="slider" style="margin-top:16px"><label for="bp-w">Screen width</label><input id="bp-w" type="range" min="320" max="740" step="10" value="390"><output id="bp-wo">390 px</output></div>
+      <div class="readout" style="margin-top:14px">
+        <div><dt>Frame width</dt><dd id="bp-w2">?</dd></div>
+        <div><dt>The nav needs</dt><dd id="bp-need">?</dd></div>
+        <div><dt>Nav scrolls sideways</dt><dd id="bp-over">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">Where should the menu change?</p>
+      <div class="sw is-col" id="bp-sw" style="width:100%">
+        <button type="button" data-v="none">no breakpoint: always a row</button>
+        <button type="button" data-v="ipad" class="is-on">@media (min-width: 768px): the iPad number</button>
+        <button type="button" data-v="need">@media (min-width: the nav's own width): the content</button>
+      </div>
+      <div class="verdict mt-m" id="bp-verdict"></div>
+      <p class="small muted mt-m">Device widths change every year. The number the content asks for does not.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> start on the iPad number at 390: the menu is a column, no scroll. Then "no breakpoint": the row scrolls sideways below the nav's width. Then "the content": the switch is exactly where the row fits. <b>Say:</b> "The nav needs the number on the readout, on your screen. Fonts differ by system, so the number can differ from the slide." Ask: "Where would you put the breakpoint for a 4-link menu?"</p></aside>
+</section>
+
+<!-- ============================== 12 REAL SITES ============================== -->
+<section class="slide paper" data-phase="queries" data-title="Real websites, measured">
+  <p class="eyebrow"><b>Real/01</b> Real websites, measured 2026-11-04</p>
+  <h2 class="h2 mt-s">Eight real sites on a phone: <em>none scrolls sideways.</em></h2>
+  <div class="sites">
+    <div class="th">Site</div><div class="th">Viewport tag in the head</div><div class="th">Sideways scroll at 375 px</div><div class="th">Images: srcset · picture</div><div class="th">Width breakpoints in the CSS</div>
+    <div class="nm">GitHub</div><div class="meta">width=device-width</div><div class="num ok">0 px</div><div class="num">0 · 0 <small>of 22</small></div><div class="num">0 <small>· 1,951 @media rules, none on width</small></div>
+    <div class="nm">Wikipedia</div><div class="meta">width=device-width, initial-scale=1.0, user-scalable=yes, …</div><div class="num ok">0 px</div><div class="num">18 · 3 <small>of 24</small></div><div class="num">9 <small>· 319 → 1120 px</small></div>
+    <div class="nm">MDN</div><div class="meta">width=device-width, initial-scale=1.0</div><div class="num ok">0 px</div><div class="num">0 · 0 <small>of 1</small></div><div class="num">0 <small>· 34 @media rules, none on width</small></div>
+    <div class="nm">BBC</div><div class="meta">width=device-width, initial-scale=1</div><div class="num ok">0 px</div><div class="num">83 · 0 <small>of 158</small></div><div class="num">15 <small>· 399 → 1280 px, one at 8192</small></div>
+    <div class="nm">Stack Overflow</div><div class="meta">width=device-width, height=device-height, initial-scale=1.0, …</div><div class="num ok">0 px</div><div class="num">0 · 0 <small>of 18</small></div><div class="num">16 <small>· 398 → 1280 px</small></div>
+    <div class="nm">dev.to</div><div class="meta">width=device-width, viewport-fit=cover</div><div class="num ok">0 px</div><div class="num">0 · 0 <small>of 107</small></div><div class="num">36 <small>· 360 → 1600 px</small></div>
+    <div class="nm">web.dev</div><div class="meta">width=device-width, initial-scale=1</div><div class="num ok">0 px</div><div class="num">8 · 10 <small>of 10</small></div><div class="num">23 <small>· 320 → 1550 px</small></div>
+    <div class="nm">CSS-Tricks</div><div class="meta">width=device-width</div><div class="num ok">0 px</div><div class="num">40 · 0 <small>of 70</small></div><div class="num">25 <small>· 374 → 1400 px</small></div>
+  </div>
+  <div class="grid cols-2 mt-s" style="--gap:26px">
+    <div class="callout"><i data-icon="search"></i><div><p class="small"><b>Try it:</b> open any site in Chrome, press F12, click the phone icon, pick a phone. Then drag the width: the number of breakpoints is in the Styles tab, not on a list.</p></div></div>
+    <div class="callout is-warn"><i data-icon="lightbulb"></i><div><p class="small"><b>No site uses only three widths.</b> The breakpoints come from the content of each site. Most sites also serve images in several sizes.</p></div></div>
+  </div>
+  <p class="tiny faint mt-s">Chromium 153, phone emulation 375 × 812, device pixel ratio 2, a script read the media queries with the browser's own list (CSS.getMediaQueries) and the page with its layout. Run once, 2026-11-04. Sites change: say "on the day we measured".</p>
+  <aside class="notes"><p><b>Say:</b> "Eight real sites, one phone size. Zero sideways scroll for each. The viewport tag is on all of them." <b>Ask:</b> "GitHub has 1,951 media rules and none tests the width. Open DevTools on github.com, find one @media rule in the Styles pane: what does it test?" (Students find the answer; do not guess it in class.)</p></aside>
+</section>
+
+<!-- ============================== 13 CLASSWORK 1 ============================== -->
+<section class="slide paper" data-phase="queries" data-title="Classwork 1 · A restaurant on three screens">
+  <p class="eyebrow"><b>CW/01</b> Classwork 1 · about 12 minutes, then the break</p>
+  <h2 class="h1 mt-s">A restaurant page, <em>three screens.</em></h2>
+  <p class="lead mt-s">Start from the page in <code>classwork.md</code>: one photo, a heading, a nav and six dishes. Make it work at 375, 768 and 1280 pixels with mobile-first rules.</p>
+  <div class="tiers">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Phone first</h3>
+      <ul>
+        <li>The viewport tag in the head</li>
+        <li>One column on the phone, the nav as a column</li>
+        <li>The photo: <code>max-width: 100%; height: auto</code></li>
+      </ul>
+    </div>
+    <div class="tier plus">
+      <div class="tier__k"><span>Plus</span><span>+10 min</span></div>
+      <h3>Two columns</h3>
+      <ul>
+        <li>From <code>40em</code>: the dishes in two columns</li>
+        <li>The heading size with <code>clamp()</code></li>
+        <li>A comment next to each query: why this width?</li>
+      </ul>
+    </div>
+    <div class="tier pro">
+      <div class="tier__k"><span>Pro</span><span>+10 min</span></div>
+      <h3>Three screens</h3>
+      <ul>
+        <li>From <code>64em</code>: three columns and the nav as a row</li>
+        <li>A <code>srcset</code> photo with <code>sizes</code></li>
+        <li>No fixed <code>px</code> widths left on the page</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> 12 minutes, then press <b>B</b> for the break (10 minutes). Walk around: the usual bug is a 1200 px photo with no <code>max-width</code>, or a <code>width</code> in px on the page. <b>Done when:</b> the page has no sideways scroll at 375 (check with DevTools' device toolbar).</p></aside>
+</section>
+
+<!-- ============================== 14 PROBLEM 2 ============================== -->
+<section class="slide paper" id="s-problem2" data-phase="units" data-title="Text that must fit">
+  <p class="eyebrow"><b>P/03</b> Problem 2 · the heading</p>
+  <h2 class="h1 mt-s">Big enough for a monitor. <em>Too big for a phone.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr)">
+    <div>
+      <div class="rd-wrap" id="tx-wrap" style="height:380px"><iframe id="tx-frame" title="A heading at three sizes"></iframe></div>
+      <div class="slider" style="margin-top:16px"><label for="tx-w">Screen width</label><input id="tx-w" type="range" min="320" max="740" step="10" value="340"><output id="tx-wo">340 px</output></div>
+      <div class="readout" style="margin-top:14px">
+        <div><dt>Heading font size</dt><dd id="tx-fs">?</dd></div>
+        <div><dt>Heading lines</dt><dd id="tx-lines">?</dd></div>
+        <div><dt>Sideways scroll</dt><dd id="tx-scroll">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">The size of the heading</p>
+      <div class="sw is-col" id="tx-sw" style="width:100%">
+        <button type="button" data-v="px" class="is-on">font-size: 64px</button>
+        <button type="button" data-v="rem">font-size: 4rem</button>
+        <button type="button" data-v="clamp">font-size: clamp(2rem, 1rem + 5vw, 4rem)</button>
+      </div>
+      <div class="verdict mt-m" id="tx-verdict"></div>
+      <p class="small muted mt-m">The heading is "Steak-frites &amp; boeuf bourguignon". One word is 11 letters, and a word cannot wrap inside itself.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> 340 px, 64px: the word "bourguignon" is wider than the box and the frame scrolls. Switch to <code>4rem</code>: the same. Switch to <code>clamp</code>: the size shrinks to fit. <b>Say:</b> "rem is better than px because it follows the user's text size. clamp is better because it follows the screen." Next slides: units, then clamp.</p></aside>
+</section>
+
+<!-- ============================== 15 UNITS ============================== -->
+<section class="slide paper" id="s-units" data-phase="units" data-title="Units: what each one follows">
+  <p class="eyebrow"><b>U/01</b> Units</p>
+  <h2 class="h2 mt-s">Each unit follows <em>something different.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="un-wrap" style="height:360px"><iframe id="un-frame" title="px, rem, em and vw boxes"></iframe></div>
+      <div class="slider" style="margin-top:16px"><label for="un-fs">User font size</label><input id="un-fs" type="range" min="12" max="24" step="1" value="16"><output id="un-fso">16 px</output></div>
+      <div class="readout" style="margin-top:12px">
+        <div><dt>px box (fixed)</dt><dd id="un-px">?</dd></div>
+        <div><dt>rem box (root)</dt><dd id="un-rem">?</dd></div>
+        <div><dt>vw box (screen)</dt><dd id="un-vw">?</dd></div>
+      </div>
+    </div>
+    <div class="ut">
+      <div class="ut__row ut__h"><span>Unit</span><span>Follows</span></div>
+      <div class="ut__row"><code>px</code><span>nothing: a fixed size. Use it for 1px borders and hairlines</span></div>
+      <div class="ut__row"><code>em</code><span>the text size of the same element (for <code>padding</code>, the parent for <code>font-size</code>)</span></div>
+      <div class="ut__row"><code>rem</code><span>the root text size (<code>html</code>), which the user can change</span></div>
+      <div class="ut__row"><code>%</code><span>the parent's width (or font size, for <code>font-size</code>)</span></div>
+      <div class="ut__row"><code>vw</code><span>1% of the viewport width (some browsers count the scrollbar: slide 16)</span></div>
+    </div>
+  </div>
+  <p class="tiny faint mt-s">The user's font setting is simulated with the frame's root size. In Chrome: Settings, Appearance, Font size. A rem box grows with it; the px box does not.</p>
+  <aside class="notes"><p><b>Do:</b> drag the user font size to 24. The px tile stays at 240, the rem tile grows. <b>Say:</b> "Text sizes in rem so the user's setting wins. Boxes in % so the parent decides. Hairlines in px, the one place where px is right." <b>Ask:</b> "Why does a 1px border look blurry on some phones?" (Device pixel ratio: one CSS px can be 2 or 3 device pixels.)</p></aside>
+</section>
+
+<!-- ============================== 16 PERCENT AND VW ============================== -->
+<section class="slide paper" id="s-pct" data-phase="units" data-title="Percent and vw">
+  <p class="eyebrow"><b>U/02</b> % follows the parent · vw follows the screen</p>
+  <h2 class="h1 mt-s">% follows the parent. <em>vw follows the screen.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px">
+    <div>
+      <p class="lab-h">Percent: the parent decides</p>
+      <div class="pct-outer" id="pc-outer"><div class="pct-mid" id="pc-mid"><div class="pct-in" id="pc-in">50%</div></div></div>
+      <div class="slider" style="margin-top:20px"><label for="pc-w">Outer width</label><input id="pc-w" type="range" min="200" max="600" step="10" value="560"><output id="pc-wo">560 px</output></div>
+      <div class="readout" style="margin-top:14px">
+        <div><dt>Outer</dt><dd id="pc-par">?</dd></div>
+        <div><dt>Middle (60%)</dt><dd id="pc-midv">?</dd></div>
+        <div><dt>Inner (50% of middle)</dt><dd id="pc-inv">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">vw: the screen, with its scrollbar</p>
+      <div class="sw" id="vw-sw">
+        <button type="button" data-v="vw" class="is-on">width: 100vw</button>
+        <button type="button" data-v="pct">width: 100%</button>
+      </div>
+      <div class="rd-wrap mt-s" style="height:300px"><iframe id="vw-frame" title="A box at 100vw and at 100%"></iframe></div>
+      <div class="readout" style="margin-top:14px">
+        <div><dt>Scrollbar (px)</dt><dd id="vw-sb">?</dd></div>
+        <div><dt>Box width (px)</dt><dd id="vw-box">?</dd></div>
+        <div><dt>Sideways scroll (px)</dt><dd id="vw-scroll">?</dd></div>
+      </div>
+      <div class="verdict mt-s" id="vw-verdict"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> on the left, drag the outer width: the middle tile is 60% of the outer's content box, not of the screen. On the right, press "100vw" and compare the box with the page area. Many guides say browsers count the scrollbar in <code>100vw</code>; in our Chromium test (2026-11-04) the box matched the page area, so the readout decides on your screen. <b>Say:</b> "Use <code>100%</code> for a full-width box. Use <code>vw</code> for type and hero sizes, and test the result in your own browser."</p></aside>
+</section>
+
+<!-- ============================== 17 CLAMP ============================== -->
+<section class="slide paper" id="s-clamp" data-phase="units" data-title="clamp()">
+  <p class="eyebrow"><b>C/01</b> clamp(min, preferred, max)</p>
+  <h2 class="h1 mt-s">Fluid text that <em>never gets too small or too big.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="cl-wrap" style="height:280px"><iframe id="cl-frame" title="Heading with clamp()"></iframe></div>
+      <div class="slider" style="margin-top:14px"><label for="cl-w">Screen width</label><input id="cl-w" type="range" min="320" max="1440" step="10" value="400"><output id="cl-wo">400 px</output></div>
+      <svg class="curve mt-s" style="max-width:560px" id="cl-svg" viewBox="0 0 560 230" role="img" aria-label="Font size against screen width"></svg>
+    </div>
+    <div>
+      <pre class="rd-code">h1 {
+  font-size: <b>clamp(</b>1.5rem, <i>1rem + 2.5vw</i>, 3.5rem<b>)</b>;
+}</pre>
+      <div class="readout cols-2 mt-m" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><dt>Font size now (computed)</dt><dd id="cl-fs">?</dd></div>
+        <div><dt>1rem + 2.5vw gives</dt><dd id="cl-pref">?</dd></div>
+      </div>
+      <div class="rd-zone" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div id="cl-z1">min: 24px<br>below 320 px</div>
+        <div id="cl-z2">fluid<br>320 to 1600 px</div>
+        <div id="cl-z3">max: 56px<br>above 1600 px</div>
+      </div>
+      <p class="small muted mt-m">Read it as: at least <code>1.5rem</code>, preferably <code>1rem + 2.5vw</code>, at most <code>3.5rem</code>. The middle value wins while it sits between the other two.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> drag the slider from 320 to 1440 (the frame shrinks to fit). The number on the right moves on the curve. Point at the zones: below 320 the number is flat at 24px, above 1600 flat at 56px. <b>Say:</b> "The preferred value is the only one that moves with the screen. The other two keep the text readable." <b>Ask:</b> "Why would a 16px minimum be too small for a heading?" (It is not, here, because the minimum is 24px.)</p></aside>
+</section>
+
+<!-- ============================== 18 MIN MAX ============================== -->
+<section class="slide paper" id="s-minmax" data-phase="units" data-title="min() and max()">
+  <p class="eyebrow"><b>C/02</b> min() and max()</p>
+  <h2 class="h1 mt-s">Two candidates. <em>min() takes the smaller, max() the bigger.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="mm-wrap" style="height:340px"><iframe id="mm-frame" title="min, max and vw in three boxes"></iframe></div>
+      <div class="slider" style="margin-top:14px"><label for="mm-w">Screen width</label><input id="mm-w" type="range" min="320" max="740" step="10" value="500"><output id="mm-wo">500 px</output></div>
+      <div class="readout" style="margin-top:12px">
+        <div><dt>width: min(100%, 640px)</dt><dd id="mm-a">?</dd></div>
+        <div><dt>padding: max(16px, 4vw)</dt><dd id="mm-b">?</dd></div>
+        <div><dt>font-size: min(6vw, 48px)</dt><dd id="mm-c">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <pre class="rd-code">.box   { width: <b>min(</b>100%, 640px<b>)</b>; }
+.gap   { padding: <b>max(</b>16px, 4vw<b>)</b>; }
+.title { font-size: <b>min(</b>6vw, 48px<b>)</b>; }</pre>
+      <div class="quiz mt-m qz" data-quiz style="background:var(--surface);border-radius:16px;box-shadow:var(--lift);padding:22px 24px">
+        <p class="quiz__q">A parent box is 400 px wide. <code>width: min(100%, 640px)</code> gives?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">640 px</button>
+          <button class="quiz__opt" data-correct>400 px</button>
+          <button class="quiz__opt">100%</button>
+        </div>
+        <p class="quiz__explain">100% is 400px here; 640px is bigger, so the smaller one wins. On a 1000px screen the same box would be 640px.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> "min() reads as no bigger than, max() as no smaller than. Both take any mix of units, and they can be nested." <b>Do:</b> the first box follows the frame until it reaches 640 px, then stops at 640. The padding grows from 16px, and the title grows until it reaches 48px. Ask: "At which width does the title stop growing?" (At 800 px, 6vw equals 48px.)</p></aside>
+</section>
+
+<!-- ============================== 19 PREDICT ============================== -->
+<section class="slide paper" id="s-predict" data-phase="units" data-title="Predict the number">
+  <p class="eyebrow"><b>C/03</b> Predict, then the browser checks</p>
+  <h2 class="h1 mt-s">Predict the number. <em>The browser checks it.</em></h2>
+  <div class="pred" data-keys-local>
+    <div class="pred-box">
+      <p class="pred-round" id="pd-round">Round 1 of 3</p>
+      <pre class="pred-css" id="pd-css"></pre>
+      <p class="h4" id="pd-q" style="margin:0"></p>
+      <div class="input"><label for="pd-in">Your answer</label><input id="pd-in" type="number" step="0.1" inputmode="decimal" placeholder="px"><span>px</span><button class="btn-s" type="button" id="pd-go">Check</button></div>
+      <div class="pred-out" id="pd-out">Type a number and press Check. Wrong answers are fine: the browser shows the real value next to yours.</div>
+    </div>
+    <div class="pred-stage" id="pd-stage"><iframe id="pd-frame" title="The rule being predicted"></iframe></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> each student writes a number on paper first, then types it. The check is a hidden page drawn at the same width, read with <code>getComputedStyle</code>; the stage on the right shows the same rule at that width. <b>Expect:</b> round 1 gets 24 (8 + 16, inside 16 and 32). Round 2: 500 (90% of 700 is 630, the 500px cap wins). Round 3: 48 (5% of 1000 is 50, the 3rem cap wins).</p></aside>
+</section>
+
+<!-- ============================== 20 SPOT THE MISTAKE (1 of 2) ============================== -->
+<section class="slide paper" data-phase="units" data-title="Spot the mistake">
+  <p class="eyebrow"><b>U/03</b> Spot the mistake · 1 of 2 · quiz</p>
+  <h2 class="h1 mt-s">Two bugs from real student pages. <em>Pick the fix.</em></h2>
+  <div class="spot mt-m">
+    <div class="quiz card qz" data-quiz>
+      <p class="quiz__q">A 1600 px photo overflows a phone. Which rule fixes it?</p>
+      <pre>img { width: 1600px; }</pre>
+      <div class="quiz__opts">
+        <button class="quiz__opt">img { width: 100%; }</button>
+        <button class="quiz__opt" data-correct>img { max-width: 100%; height: auto; }</button>
+        <button class="quiz__opt">img { display: block; }</button>
+      </div>
+      <p class="quiz__explain"><code>width: 100%</code> also enlarges small photos. <code>max-width</code> only shrinks, and <code>height: auto</code> keeps the photo's shape.</p>
+    </div>
+    <div class="quiz card qz" data-quiz>
+      <p class="quiz__q">A phone is 280 px wide and a box is <code>width: 320px</code>. What happens?</p>
+      <pre>.box { width: 320px; }</pre>
+      <div class="quiz__opts">
+        <button class="quiz__opt">It shrinks to fit</button>
+        <button class="quiz__opt" data-correct>It overflows sideways</button>
+        <button class="quiz__opt">Its text wraps more</button>
+      </div>
+      <p class="quiz__explain">A fixed width is a fixed width. Use <code>max-width: 100%</code> or a fluid width, and the box follows the screen.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> 30 seconds per quiz, then ask who picked the wrong answer and why. The right answer is the second option in each quiz. <b>Say:</b> "Each one is a common student bug, and each fix is one property."</p></aside>
+</section>
+
+<!-- ============================== 20b SPOT THE MISTAKE (2 of 2) ============================== -->
+<section class="slide paper" data-phase="units" data-title="Spot the mistake, part 2">
+  <p class="eyebrow"><b>U/04</b> Spot the mistake · 2 of 2 · quiz</p>
+  <h2 class="h1 mt-s">Order and units. <em>Pick the fix.</em></h2>
+  <div class="spot mt-m">
+    <div class="quiz card qz" data-quiz>
+      <p class="quiz__q">Which order is mobile first?</p>
+      <pre>/* A */ @media (min-width: 40em) { .grid { 1fr 1fr } }
+/* B */ .grid { grid-template-columns: 1fr }</pre>
+      <div class="quiz__opts">
+        <button class="quiz__opt">A, then B</button>
+        <button class="quiz__opt" data-correct>B (the phone), then A (from 40em)</button>
+        <button class="quiz__opt">Both, in any order</button>
+      </div>
+      <p class="quiz__explain">The base rule is for the phone. A <code>min-width</code> query adds the bigger layout. Written the other way round, the phone reads the big layout first and the base rule has to undo it.</p>
+    </div>
+    <div class="quiz card qz" data-quiz>
+      <p class="quiz__q">The user makes the browser text bigger. Which padding grows with it?</p>
+      <pre>.card { padding: 24px; }   /* A */
+.card { padding: 1.5rem; }  /* B */</pre>
+      <div class="quiz__opts">
+        <button class="quiz__opt">A</button>
+        <button class="quiz__opt" data-correct>B</button>
+        <button class="quiz__opt">Both</button>
+      </div>
+      <p class="quiz__explain"><code>rem</code> follows the root text size, which the user can change. <code>px</code> is fixed.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the same routine: 30 seconds, then the question "why?". The right answer is the second option in each quiz. <b>Say:</b> "Mobile first is an order, not a mood: base rule first, then the bigger screens. And rem is the one unit that follows the user's text setting."</p></aside>
+</section>
+
+<!-- ============================== 21 PROBLEM 3 IMAGES ============================== -->
+<section class="slide paper" id="s-images" data-phase="images" data-title="One big photo">
+  <p class="eyebrow"><b>P/04</b> Problem 3 · the photo</p>
+  <h2 class="h1 mt-s">One 1920-pixel photo. <em>One 375-pixel phone.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="bar-row" id="bar-480"><span>480 px file</span><span class="track"><span class="fill"></span></span><b>14.8 KB</b></div>
+      <div class="bar-row" id="bar-960"><span>960 px file</span><span class="track"><span class="fill"></span></span><b>52.0 KB</b></div>
+      <div class="bar-row" id="bar-1600"><span>1600 px file</span><span class="track"><span class="fill"></span></span><b>129.5 KB</b></div>
+      <div class="bar-row" id="bar-orig"><span>1920 px original</span><span class="track"><span class="fill"></span></span><b>233.9 KB</b></div>
+      <div class="rd-wrap mt-s" id="im-wrap" style="height:300px"><iframe id="im-frame" title="The photo the phone loads"></iframe></div>
+      <div class="slider" style="margin-top:12px"><label for="im-w">Screen width</label><input id="im-w" type="range" min="320" max="740" step="10" value="375"><output id="im-wo">375 px</output></div>
+    </div>
+    <div>
+      <p class="lab-h">Which file goes to the phone?</p>
+      <div class="sw is-col" id="im-sw" style="width:100%">
+        <button type="button" data-v="one" class="is-on">one file for every screen: 1600 px</button>
+        <button type="button" data-v="srcset">srcset: the browser chooses</button>
+      </div>
+      <div class="readout cols-2 mt-m" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><dt>File the phone loads</dt><dd id="im-file">?</dd></div>
+        <div><dt>Bytes (measured)</dt><dd id="im-bytes">?</dd></div>
+      </div>
+      <div class="verdict mt-m" id="im-verdict"></div>
+      <p class="tiny faint mt-s">The byte sizes were measured on the files made for this lecture (2026-11-04). The original is the photo as it came from the camera. Chrome's network panel shows the real download.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> "one file" at 375: the phone loads 129.5 KB although it shows 375 px wide: a 1600-pixel file on a screen of 375 CSS pixels, at pixel ratio 2, needs about 750 pixels. Switch to srcset: the browser picks the 480 or 960 file. <b>Ask:</b> "Why not always the smallest file?" (On a 2x or 3x screen, the small file looks soft.)</p></aside>
+</section>
+
+<!-- ============================== 22 SRCSET AND SIZES ============================== -->
+<section class="slide paper" data-phase="images" data-title="srcset and sizes">
+  <p class="eyebrow"><b>I/01</b> srcset and sizes</p>
+  <h2 class="h1 mt-s">srcset offers the files. <em>sizes says how wide the photo is.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="ss-wrap" style="height:330px"><iframe id="ss-frame" title="An img with srcset and sizes"></iframe></div>
+      <div class="slider" style="margin-top:14px"><label for="ss-w">Screen width</label><input id="ss-w" type="range" min="320" max="740" step="10" value="600"><output id="ss-wo">600 px</output></div>
+      <div class="readout" style="margin-top:12px; grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div><dt>File chosen</dt><dd id="ss-file">?</dd></div>
+        <div><dt>Its width (px)</dt><dd id="ss-nat">?</dd></div>
+        <div><dt>Pixel ratio here</dt><dd id="ss-dpr">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">The photo's width in the layout</p>
+      <div class="sw is-col" id="ss-sw" style="width:100%">
+        <button type="button" data-v="vw" class="is-on">sizes="100vw": always full width</button>
+        <button type="button" data-v="mq">sizes="(min-width: 700px) 50vw, 100vw"</button>
+      </div>
+      <pre class="rd-code mt-m" id="ss-code" style="font-size:17px"></pre>
+      <div class="verdict mt-m" id="ss-verdict"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> at 600 px with "100vw", the browser asks for a file as wide as the frame (960). Switch to "50vw above 700px": at 600 the photo is the full width, so the same 960 is chosen; drag to 740 and it becomes half width, so a 480 is enough. <b>Say:</b> "The browser multiplies the width from <code>sizes</code> by the pixel ratio and picks the smallest file that is wide enough. Your screen's pixel ratio is on the readout." Be honest: the choice is the browser's; the frame is a real viewport.</p></aside>
+</section>
+
+<!-- ============================== 23 PICTURE ============================== -->
+<section class="slide paper" data-phase="images" data-title="picture: art direction">
+  <p class="eyebrow"><b>I/02</b> picture: a different photo for a different screen</p>
+  <h2 class="h1 mt-s">picture changes <em>the crop,</em> not only the size.</h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="pc2-wrap" style="height:400px"><iframe id="pc2-frame" title="A picture element with two sources"></iframe></div>
+      <div class="slider" style="margin-top:14px"><label for="pc2-w">Screen width</label><input id="pc2-w" type="range" min="320" max="740" step="10" value="360"><output id="pc2-wo">360 px</output></div>
+      <div class="readout" style="margin-top:12px">
+        <div><dt>Source chosen</dt><dd id="pc2-src">?</dd></div>
+        <div><dt>Shape on screen</dt><dd id="pc2-shape">?</dd></div>
+        <div><dt>Frame width</dt><dd id="pc2-fw">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <pre class="rd-code" style="font-size:17px">&lt;picture&gt;
+  &lt;source media="(min-width: 700px)"
+          srcset="espresso-960.jpg"&gt;
+  &lt;img src="espresso-portrait-600.jpg"
+       width="600" height="800"
+       alt="A cup of espresso"&gt;
+&lt;/picture&gt;</pre>
+      <p class="small muted mt-m">The first <code>source</code> that matches wins. Below 700 px the browser uses the portrait crop from the <code>img</code>; from 700 px, the wide photo. Always give the <code>img</code> a fallback and its <code>alt</code>.</p>
+      <div class="callout mt-m"><i data-icon="lightbulb"></i><div><p class="small"><b>Formats too:</b> a <code>source type="image/avif"</code> before a <code>type="image/jpeg"</code> fallback lets a modern browser take the smaller file. Same rule: first match wins.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> drag across 700 px: the photo changes from a tall crop to a wide one, and the readout changes source. <b>Ask:</b> "When would you use srcset, and when picture?" (srcset: the same picture at different sizes. picture: a different picture, or a different format.)</p></aside>
+</section>
+
+<!-- ============================== 24 IMAGE RULES ============================== -->
+<section class="slide paper" data-phase="images" data-title="Photos that fit their box">
+  <p class="eyebrow"><b>I/03</b> Photos that fit their box</p>
+  <h2 class="h1 mt-s">A photo must never push its card <em>out of the box.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:760px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap" id="ir-wrap" style="height:400px"><iframe id="ir-frame" title="A card with a photo"></iframe></div>
+      <div class="slider" style="margin-top:14px"><label for="ir-w">Screen width</label><input id="ir-w" type="range" min="320" max="740" step="10" value="375"><output id="ir-wo">375 px</output></div>
+      <div class="readout" style="margin-top:12px">
+        <div><dt>Photo width (px)</dt><dd id="ir-pw">?</dd></div>
+        <div><dt>Sideways scroll (px)</dt><dd id="ir-cs">?</dd></div>
+        <div><dt>Photo height (px)</dt><dd id="ir-ratio">?</dd></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab-h">The rule for every img</p>
+      <div class="sw is-col" id="ir-sw" style="width:100%">
+        <button type="button" data-v="none" class="is-on">no CSS: the photo keeps 960 px</button>
+        <button type="button" data-v="fit">img { max-width: 100%; height: auto; }</button>
+      </div>
+      <pre class="rd-code mt-m" style="font-size:17px">&lt;img src="espresso-960.jpg"
+     width="960" height="643"   &lt;!-- the box is known before the file --&gt;
+     loading="lazy"            &lt;!-- below the fold --&gt;
+     alt="A cup of espresso"&gt;</pre>
+      <div class="verdict mt-m" id="ir-verdict"></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> "no CSS" at 375: the photo is wider than its card and the page scrolls sideways. Then the rule: the photo shrinks to the card, and its height follows (the height readout changes). <b>Say:</b> "The <code>width</code> and <code>height</code> attributes tell the browser the shape before the file loads, so the text below does not jump. <code>height: auto</code> keeps that shape when the width changes."</p></aside>
+</section>
+
+<!-- ============================== 25 CLASSWORK 2 ============================== -->
+<section class="slide paper" data-phase="images" data-title="Classwork 2 · A broken page">
+  <p class="eyebrow"><b>CW/02</b> Classwork 2 · about 16 minutes, AI for Pro</p>
+  <h2 class="h1 mt-s">This page breaks at 375 px. <em>Find the four bugs.</em></h2>
+  <div class="lab" data-keys-local style="grid-template-columns:420px minmax(0,1fr); margin-top:24px">
+    <div>
+      <div class="rd-wrap is-phone" id="bg-wrap" style="width:407px;height:600px"><iframe id="bg-frame" title="A broken page at 375 px"></iframe></div>
+    </div>
+    <div>
+      <div class="sw" id="bg-sw">
+        <button type="button" data-v="broken" class="is-on">Broken (as sent)</button>
+        <button type="button" data-v="fixed">Fixed (the answer)</button>
+      </div>
+      <ol class="bugs mt-m">
+        <li><b>A fixed page width.</b> <code>.page { width: 980px }</code>. Fix: <code>width: auto</code> or <code>max-width</code>.</li>
+        <li><b>A photo with no limit.</b> <code>img</code> is 1600 px wide. Fix: <code>max-width: 100%; height: auto</code>.</li>
+        <li><b>A heading in fixed px.</b> <code>font-size: 64px</code> overflows. Fix: <code>clamp()</code>.</li>
+        <li><b>Cards in fixed px.</b> <code>.card { width: 340px }</code>. Fix: <code>flex: 1 1 240px</code> or a grid.</li>
+      </ol>
+      <div class="readout cols-2 mt-m" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><dt>Sideways scroll (px)</dt><dd id="bg-scroll">?</dd></div>
+        <div><dt>Heading lines</dt><dd id="bg-lines">?</dd></div>
+      </div>
+      <p class="small muted mt-m"><b>Pro:</b> ask an AI for the four fixes, then check each one with the readout above. Do not accept a fix you have not measured.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> students find the bugs in the frame first (Broken), then press Fixed and compare the readout. The answer key is in <code>classwork.md</code>. <b>Done when:</b> sideways scroll reads 0 at 375 px, and the whole heading is inside the frame.</p></aside>
+</section>
+
+<!-- ============================== 26 SUMMARY ============================== -->
+<section class="slide paper" data-phase="summary" data-title="Summary">
+  <p class="eyebrow"><b>Sum/01</b> You explain it</p>
+  <h2 class="h1 mt-s">Cover the card. <em>Say the rule.</em></h2>
+  <div class="flips" style="--flip-h:250px; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:22px">
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">01 · viewport</p><h3 class="h3">What width does a phone use when the page has no viewport tag?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>About 980 CSS px, then it shrinks the page to fit. The tag <code>width=device-width</code> makes the layout width the real screen width.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">02 · mobile first</p><h3 class="h3">Which rule is the base: <code>min-width</code> or <code>max-width</code>?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>The base rule is for the phone. <code>min-width</code> queries add layers for bigger screens, in order.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">03 · breakpoints</p><h3 class="h3">Where does a breakpoint go?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Where the content breaks, measured on your screen. Device widths change every year; the layout does not.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">04 · units</p><h3 class="h3">Which unit follows the user's text setting, and which follows the screen?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>rem</code> follows the root text size. <code>vw</code> follows the screen's width (some browsers count the scrollbar).</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">05 · clamp</p><h3 class="h3">What do the three parts of <code>clamp()</code> mean?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p>Minimum, preferred, maximum. The preferred value wins while it stays between the other two.</p></div>
+    </div>
+    <div class="flip" data-flip>
+      <div class="flip__face flip__front card"><p class="card__k">06 · images</p><h3 class="h3">Which two rules keep a photo inside its box, and which one picks the file?</h3><div class="q"><i data-icon="circle-help"></i>Reveal</div></div>
+      <div class="flip__face flip__back card"><p><code>max-width: 100%</code> and <code>height: auto</code>. <code>srcset</code> with <code>sizes</code> picks the file; <code>picture</code> picks the crop.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> students flip one card each; you ask the question on the front. Ask: "Which of these six would have saved the page on slide 5?" (Fluid width plus the image rule; the viewport tag too.)</p></aside>
+</section>
+
+<!-- ============================== 27 HOMEWORK ============================== -->
+<section class="slide paper" data-phase="summary" data-title="Homework">
+  <p class="eyebrow"><b>HW/10</b> Due next lecture</p>
+  <h2 class="h1 mt-s">Homework</h2>
+  <div class="hw">
+    <div class="tier base">
+      <div class="tier__k"><span>Base</span><span>required</span></div>
+      <h3>Le Bistro, three screens</h3>
+      <ul>
+        <li>The viewport tag, mobile-first rules, one column at 375</li>
+        <li>No sideways scroll at 375, 768 and 1280 px</li>
+        <li>Photos with <code>max-width: 100%</code> and a <code>srcset</code></li>
+      </ul>
+    </div>
+    <div class="tier plus">
+      <div class="tier__k"><span>Plus</span><span>+1 point</span></div>
+      <h3>Fluid type</h3>
+      <ul>
+        <li>Every heading with <code>clamp()</code>, with a comment on each min and max</li>
+        <li>A <code>picture</code> hero: a portrait crop below 700 px</li>
+      </ul>
+    </div>
+    <div class="tier pro">
+      <div class="tier__k"><span>Pro</span><span>+1 point</span></div>
+      <h3>Breakpoints from content</h3>
+      <ul>
+        <li>Find each breakpoint by dragging, then write why it is there</li>
+        <li>Measure a real site on a phone (DevTools) and write two lines about it</li>
+      </ul>
+    </div>
+  </div>
+  <div class="submit"><i data-icon="upload"></i><span>Submit: a link to your page and the screenshot at 375 px. <b>Check first:</b> drag the width to 320 and find nothing sideways.</span></div>
+  <aside class="notes"><p><b>Say:</b> the 10-point grading and the submit form are in <code>classwork.md</code>. Next lecture: Tailwind's responsive prefixes, the same breakpoints in class names. Plant it: "you will meet <code>md:</code> and <code>lg:</code> next time."</p></aside>
+</section>
+
+<!-- ============================== 28 THANKS ============================== -->
+<section class="slide s-thanks v-center" data-phase="summary" data-tone="dark" data-title="Thank you">
+  <p class="eyebrow"><b>H/10</b> End of lecture</p>
+  <h2 class="display mt-m">One page. <em>Every screen.</em></h2>
+  <p class="lead mt-l" style="max-width:1150px">Next lecture: <b style="color:#fff">Tailwind CSS.</b> The same breakpoints, written as class names: <code>md:</code> and <code>lg:</code> on the element itself.</p>
+  <aside class="notes"><p>Leave time for questions.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+<script src="_shared/vendor/icons.js"></script>
+<script src="_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="_shared/music/tracks.js"></script>
+<script src="_shared/terms.js"></script>
+<script src="_shared/deck.js"></script>
+<script>
+(function () {
+  Deck.init({
+    shared: '_shared/',
+    code: 'H/10',
+    lecture: 10,
+    title: 'Responsive Design',
+    footer: 'HTML & CSS / Lecture 10 / Responsive design',
+    breakMinutes: 10,
+    phases: [
+      { id: 'qa',      label: 'Q&A' },
+      { id: 'recap',   label: 'Recap' },
+      { id: 'problem', label: 'Problem' },
+      { id: 'mobile',  label: 'Viewport' },
+      { id: 'queries', label: 'Queries' },
+      { id: 'units',   label: 'Units' },
+      { id: 'images',  label: 'Images' },
+      { id: 'summary', label: 'Summary' }
+    ]
+  });
+
+  /* ---------- helpers ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var arr = function (x) { return Array.prototype.slice.call(x); };
+  var BASE = '*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:14px;font:17px/1.45 system-ui,"Segoe UI",sans-serif;color:#2b1c33;background:#f6f0e4}';
+  var PAGE_CSS = '.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#2b1c33;color:#fff;border-radius:10px}' +
+    '.top span{font-size:14px;opacity:.8}' +
+    '.hero{padding:22px 14px;background:#0f7b78;color:#fff;border-radius:12px;margin:12px 0}' +
+    '.hero h2{margin:0 0 6px;font:800 34px/1.1 system-ui,sans-serif}.hero p{margin:0}' +
+    '.cards{display:flex;flex-wrap:wrap;gap:14px}' +
+    '.card{flex:1 1 240px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 0 0 2px #2b1c33}' +
+    '.card h3{margin:0 0 6px;font:700 22px/1.2 system-ui,sans-serif}.card p{margin:0 0 6px}.card b{color:#c8361a}';
+  var PAGE_BODY = function (cards) {
+    return '<header class="top"><b>Le Bistro</b><span>Menu · Story · Book</span></header>' +
+      '<section class="hero"><h2>Bonjour, Tbilisi.</h2><p>Steak frites, onion soup and crème brûlée, cooked to order.</p></section>' +
+      '<main class="page"><div class="cards">' + cards + '</div></main>';
+  };
+  var DISHES = card('Steak frites', 'Grilled beef, twice-cooked fries.', '$18') + card('Onion soup', 'Gruyère, sourdough, a slow broth.', '$9') + card('Crème brûlée', 'Vanilla, a crisp sugar top.', '$8');
+  function card(t, d, p) { return '<article class="card"><h3>' + t + '</h3><p>' + d + '</p><b>' + p + '</b></article>'; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function px(n) { return Math.round(n) + ' px'; }
+  function setTxt(id, text, cls) { var el = $(id); el.textContent = text; el.className = cls || ''; }
+  function tone(el, bad) { el.classList.toggle('is-bad', !!bad); el.classList.toggle('is-good', !bad); }
+  function ready(f) { return f && f.contentDocument && f.contentDocument.body; }
+  function cur(id) { return $(id).querySelector('.is-on').dataset.v; }
+  function sw(id, fn) {
+    var btns = arr($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        later(function () { fn(b.dataset.v, b); });
+      });
+    });
+  }
+  /* A frame is built once; later changes only rewrite its <style id="dyn"> and its width. */
+  function build(frame, css, body, onReady) {
+    if (onReady) frame.addEventListener('load', function once() { frame.removeEventListener('load', once); later(onReady); });
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + BASE + css + '</style><style id="dyn"></style>' + body;
+  }
+  function dyn(frame, css) { var s = frame.contentDocument && frame.contentDocument.getElementById('dyn'); if (s) s.textContent = css; }
+  /* Show a frame of w CSS px in its wrapper; shrink it (scale) only if it is wider than the wrapper. */
+  function fit(frame, w) {
+    var wrap = frame.parentNode, W = wrap.clientWidth, H = wrap.clientHeight;
+    var k = Math.min(1, W / w);
+    frame.style.width = w + 'px';
+    frame.style.left = Math.max(0, (W - w * k) / 2) + 'px';
+    frame.style.height = (H / k) + 'px';
+    frame.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+    // the child document lays out on its own: force it now so computed styles read the new width
+    if (frame.contentDocument && frame.contentDocument.documentElement) void frame.contentDocument.documentElement.offsetWidth;
+    return k;
+  }
+  /* a child frame updates its computed styles one frame after a resize, so every render waits two frames */
+  function later(fn) { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }
+  function slider(id, fn) { $(id).addEventListener('input', function () { later(fn); }); }
+
+  /* ---------- 05 problem: a page built for 1100 px ---------- */
+  var prF = $('pr-frame');
+  function prRender() {
+    if (!ready(prF)) return;
+    var w = +$('pr-w').value, mode = cur('pr-sw');
+    $('pr-wo').textContent = w + ' px';
+    fit(prF, w);
+    dyn(prF, mode === 'fixed' ? '.page{width:1100px}' : '.page{width:auto}');
+    var d = prF.contentDocument, de = d.documentElement;
+    var pw = de.scrollWidth, sc = pw - de.clientWidth;
+    var cards = arr(d.querySelectorAll('.card')), t0 = cards[0].offsetTop;
+    var perRow = cards.filter(function (c) { return c.offsetTop === t0; }).length;
+    setTxt('pr-page', px(pw));
+    setTxt('pr-scroll', px(sc), sc > 0 ? 'is-bad' : 'is-good');
+    setTxt('pr-cols', String(perRow));
+    var v = $('pr-verdict');
+    if (mode === 'fixed') {
+      v.innerHTML = sc > 0
+        ? 'The page is <b>' + px(pw) + '</b> wide and the screen shows <b>' + w + ' px</b>. The rest is off screen, reached by a sideways scroll. The page was built for one size.'
+        : 'No sideways scroll at ' + w + ' px. Drag the slider down to a phone width.';
+    } else {
+      v.innerHTML = sc > 0
+        ? 'Still a sideways scroll of ' + px(sc) + ' at ' + w + ' px.'
+        : 'Nothing scrolls sideways. At ' + w + ' px the row holds <b>' + perRow + '</b> card' + (perRow === 1 ? '' : 's') + '. The layout has one rule for every width. Rules for bigger screens come next.';
+    }
+    tone(v, mode === 'fixed' && sc > 0);
+  }
+  build(prF, PAGE_CSS + '.page{width:1100px}', PAGE_BODY(DISHES), prRender);
+  sw('pr-sw', prRender); slider('pr-w', prRender);
+
+  /* ---------- 07 viewport: no tag = 980 px layout, squeezed onto a 375 px screen ---------- */
+  var vpF = $('vp-frame');
+  var VP_CSS = PAGE_CSS + '.card{flex:none}.cards{display:grid;grid-template-columns:1fr;gap:12px}@media (min-width:600px){.cards{grid-template-columns:1fr 1fr}}';
+  function vpRender() {
+    if (!ready(vpF)) return;
+    var mode = cur('vp-sw');
+    var layout = mode === 'none' ? 980 : 375, k = 375 / layout;
+    vpF.style.width = layout + 'px';
+    vpF.style.height = ((vpF.parentNode.clientHeight - 32) / k) + 'px';
+    vpF.style.transform = 'scale(' + k + ')';
+    var win = vpF.contentWindow, d = vpF.contentDocument;
+    var cols = getComputedStyle(d.querySelector('.cards')).gridTemplateColumns.split(' ').length;
+    var rule = win.innerWidth >= 600;
+    setTxt('vp-lw', win.innerWidth + ' px', mode === 'none' ? 'is-bad' : 'is-good');
+    setTxt('vp-scale', Math.round(k * 100) + '%', mode === 'none' ? 'is-bad' : 'is-good');
+    setTxt('vp-cols', cols + (cols === 1 ? ' column' : ' columns') + (rule ? ' · 600 px rule applies' : ' · 600 px rule does not apply'));
+    var v = $('vp-verdict');
+    v.innerHTML = mode === 'none'
+      ? 'The phone uses a <b>980 px</b> layout and shrinks the page onto a 375 px screen: the text shows at <b>38%</b> of its size. The 600 px rule sees 980 px, so it picks two columns, which is why the cards look tiny.'
+      : 'The layout is the screen\'s own <b>375 px</b>, shown at 100%. The 600 px rule does not match, so the cards stack in one column. This is the first line of every responsive page.';
+    tone(v, mode === 'none');
+  }
+  build(vpF, VP_CSS, PAGE_BODY(card('Steak frites', 'Grilled beef, twice-cooked fries.', '$18') + card('Onion soup', 'Gruyère, sourdough, a slow broth.', '$9')), vpRender);
+  sw('vp-sw', vpRender);
+
+  /* ---------- 08 mobile first: three layers, cumulative ---------- */
+  var mfF = $('mf-frame');
+  var MF_CSS = 'nav{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}' +
+    'nav a{width:max-content;padding:8px 14px;background:#fff;border-radius:999px;box-shadow:0 0 0 2px #2b1c33;color:#2b1c33;text-decoration:none;font-weight:600}' +
+    '.cards{display:grid;grid-template-columns:1fr;gap:14px}' +
+    '.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 0 0 2px #2b1c33}' +
+    '.card h3{margin:0 0 6px;font:700 20px/1.2 system-ui,sans-serif}.card p{margin:0 0 6px}.card b{color:#c8361a}';
+  var MF_BODY = '<nav aria-label="Menu"><a href="#">Starters</a><a href="#">Mains</a><a href="#">Desserts</a><a href="#">Wine</a></nav><div class="cards">' +
+    card('Steak frites', 'Grilled beef, twice-cooked fries.', '$18') + card('Onion soup', 'Gruyère, sourdough, a slow broth.', '$9') + card('Crème brûlée', 'Vanilla, a crisp sugar top.', '$8') + '</div>';
+  var MF_LAYERS = [
+    { css: '', q: null,
+      code: '.cards {\n  display: grid;\n  grid-template-columns: 1fr;   /* the phone */\n}' },
+    { css: '@media (min-width: 40em) { .cards { grid-template-columns: 1fr 1fr; } }', q: '(min-width: 40em)',
+      code: '@media (min-width: 40em) {   /* 640 px */\n  .cards { grid-template-columns: 1fr 1fr; }\n}' },
+    { css: '@media (min-width: 64em) { .cards { grid-template-columns: repeat(3, 1fr); } nav { flex-direction: row; } }', q: '(min-width: 64em)',
+      code: '@media (min-width: 64em) {   /* 1024 px */\n  .cards { grid-template-columns: repeat(3, 1fr); }\n  nav { flex-direction: row; }\n}' }
+  ];
+  function mfRender() {
+    if (!ready(mfF)) return;
+    var step = +cur('mf-sw'), w = +$('mf-w').value;
+    $('mf-wo').textContent = w + ' px';
+    fit(mfF, w);
+    var css = '', code = '', matched = 0, d = mfF.contentDocument, win = mfF.contentWindow;
+    for (var i = 0; i < step; i++) {
+      css += MF_LAYERS[i].css;
+      if (i > 0) code += '\n\n';
+      code += i === step - 1 ? '<span class="hl">' + esc(MF_LAYERS[i].code) + '</span>' : esc(MF_LAYERS[i].code);
+      if (i > 0 && win.matchMedia(MF_LAYERS[i].q).matches) matched++;
+    }
+    dyn(mfF, css);
+    $('mf-code').innerHTML = code;
+    var cols = getComputedStyle(d.querySelector('.cards')).gridTemplateColumns.split(' ').length;
+    setTxt('mf-cols', String(cols));
+    setTxt('mf-match', matched + ' of ' + (step - 1));
+  }
+  build(mfF, MF_CSS, MF_BODY, mfRender);
+  sw('mf-sw', mfRender); slider('mf-w', mfRender);
+
+  /* ---------- 09 media queries: the browser answers three questions ---------- */
+  var mqF = $('mq-frame');
+  var MQ_CSS = '.cards{display:grid;grid-template-columns:1fr;gap:12px}' +
+    '@media (min-width:40em){.cards{grid-template-columns:1fr 1fr}}' +
+    '@media (min-width:64em){.cards{grid-template-columns:repeat(3,1fr)}}' +
+    '.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 0 0 2px #2b1c33}' +
+    '.card h3{margin:0 0 6px;font:700 20px/1.2 system-ui,sans-serif}.card p{margin:0}';
+  var MQ_BODY = '<div class="cards">' +
+    '<article class="card"><h3>Starters</h3><p>Soup, salad, escargots.</p></article>' +
+    '<article class="card"><h3>Mains</h3><p>Steak frites, duck confit.</p></article>' +
+    '<article class="card"><h3>Desserts</h3><p>Crème brûlée, tarte tatin.</p></article></div>';
+  function mqRender() {
+    if (!ready(mqF)) return;
+    var w = +$('mq-w').value; $('mq-wo').textContent = w + ' px';
+    fit(mqF, w);
+    var win = mqF.contentWindow;
+    var a = win.matchMedia('(min-width: 40em)').matches, b = win.matchMedia('(min-width: 64em)').matches, c = win.matchMedia('(orientation: landscape)').matches;
+    setTxt('mq-a', a ? 'yes' : 'no', a ? 'is-good' : '');
+    setTxt('mq-b', b ? 'yes' : 'no', b ? 'is-good' : '');
+    setTxt('mq-c', c ? 'yes' : 'no', c ? 'is-good' : '');
+  }
+  build(mqF, MQ_CSS, MQ_BODY, mqRender);
+  slider('mq-w', mqRender);
+
+  /* ---------- 11 breakpoints: where does the menu change? ---------- */
+  var bpF = $('bp-frame'), NEED = 0;
+  var BP_BODY = '<nav aria-label="Menu"><a href="#">Starters</a><a href="#">Mains</a><a href="#">Desserts</a><a href="#">Wine list</a><a href="#">Coffee</a><a href="#">Reserve</a><a href="#">About</a></nav>' +
+    '<p style="margin:0">Le Bistro, Tbilisi. Open daily from noon.</p>';
+  var BP_CSS = 'nav{display:flex;gap:8px;margin:0 0 12px}nav a{flex:none;white-space:nowrap;padding:8px 14px;background:#fff;border-radius:999px;box-shadow:0 0 0 2px #2b1c33;color:#2b1c33;text-decoration:none;font-weight:600}';
+  function bpMeasure() {
+    // the menu's natural width as one row, with the frame's 14px padding on each side
+    dyn(bpF, 'nav{flex-direction:row;width:max-content}');
+    NEED = Math.ceil(bpF.contentDocument.querySelector('nav').offsetWidth) + 28;
+    dyn(bpF, '');
+    bpRender();
+  }
+  function bpRender() {
+    if (!ready(bpF)) return;
+    var w = +$('bp-w').value, m = cur('bp-sw');
+    $('bp-wo').textContent = w + ' px';
+    fit(bpF, w);
+    var css;
+    if (m === 'none') css = 'nav{flex-direction:row;overflow-x:auto}';
+    else if (m === 'ipad') css = 'nav{flex-direction:column;align-items:flex-start}@media (min-width:768px){nav{flex-direction:row;overflow-x:auto}}';
+    else css = 'nav{flex-direction:column;align-items:flex-start}@media (min-width:' + NEED + 'px){nav{flex-direction:row;overflow-x:auto}}';
+    dyn(bpF, css);
+    var nav = bpF.contentDocument.querySelector('nav');
+    var over = nav.scrollWidth - nav.clientWidth;
+    var row = getComputedStyle(nav).flexDirection === 'row';
+    setTxt('bp-w2', w + ' px');
+    setTxt('bp-need', NEED + ' px');
+    setTxt('bp-over', over + ' px', over > 0 ? 'is-bad' : 'is-good');
+    var v = $('bp-verdict');
+    if (m === 'none') {
+      v.innerHTML = over > 0
+        ? 'The row needs <b>' + NEED + ' px</b>. At ' + w + ' px the menu scrolls sideways inside its own box: a bad menu for a guest who wants to read it.'
+        : 'At ' + w + ' px the row fits. Drag below ' + NEED + ' px to see the menu scroll.';
+    } else if (m === 'ipad') {
+      v.innerHTML = (row ? 'At ' + w + ' px the menu is a row. ' : 'At ' + w + ' px the menu is a column of seven rows. ') +
+        'The 768 px number is an iPad\'s, not the menu\'s. Between ' + NEED + ' and 768 px the row would fit, but the iPad number stacks it anyway.';
+    } else {
+      v.innerHTML = 'The breakpoint is <b>' + NEED + ' px</b>: the width where the row fits, measured on this screen. Above it the row, below it the column.';
+    }
+    tone(v, m === 'none' && over > 0);
+  }
+  build(bpF, BP_CSS, BP_BODY, bpMeasure);
+  sw('bp-sw', bpRender); slider('bp-w', bpRender);
+
+  /* ---------- 14 problem 2: the heading ---------- */
+  var txF = $('tx-frame');
+  var TX_BODY = '<div><h1 class="t">Steak-frites &amp; boeuf bourguignon</h1><p style="margin:0">Two house classics, one plate.</p></div>';
+  function txRender() {
+    if (!ready(txF)) return;
+    var w = +$('tx-w').value, m = cur('tx-sw');
+    $('tx-wo').textContent = w + ' px';
+    fit(txF, w);
+    dyn(txF, m === 'px' ? '.t{font-size:64px}' : m === 'rem' ? '.t{font-size:4rem}' : '.t{font-size:clamp(2rem,1rem + 5vw,4rem)}');
+    var d = txF.contentDocument, h = d.querySelector('.t'), cs = getComputedStyle(h);
+    var fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight);
+    var lines = Math.round(h.offsetHeight / lh);
+    var over = d.documentElement.scrollWidth - d.documentElement.clientWidth;
+    setTxt('tx-fs', Math.round(fs) + ' px');
+    setTxt('tx-lines', String(lines));
+    setTxt('tx-scroll', over + ' px', over > 0 ? 'is-bad' : 'is-good');
+    var v = $('tx-verdict');
+    v.innerHTML = over > 0
+      ? 'At ' + w + ' px the heading is ' + Math.round(fs) + ' px. The word <b>bourguignon</b> cannot wrap, so it runs ' + over + ' px past the box and the page scrolls sideways.'
+      : 'It fits: the heading is ' + Math.round(fs) + ' px and the longest word fits the ' + (w - 28) + ' px box.' + (m === 'px' ? ' At 740 px it still fits, but it never gets smaller.' : '');
+    tone(v, over > 0);
+  }
+  build(txF, '.t{margin:0 0 12px;font-family:system-ui,"Segoe UI",sans-serif;font-weight:800;line-height:1.02;color:#2b1c33}', TX_BODY, txRender);
+  sw('tx-sw', txRender); slider('tx-w', txRender);
+
+  /* ---------- 15 units: px, rem, vw follow different things ---------- */
+  var unF = $('un-frame');
+  var UN_CSS = 'body{font-size:1rem}.b{background:#fff;border-radius:10px;box-shadow:0 0 0 2px #2b1c33;padding:10px 12px;margin:10px 0;font-family:system-ui,sans-serif}' +
+    '.px-box{width:240px;font-size:16px}.rem-box{width:15rem;font-size:1rem}.vw-box{width:30vw;background:#cdeee8}';
+  var UN_BODY = '<div class="b px-box" id="u1">px box · 240 px</div><div class="b rem-box" id="u2">rem box · 15 rem</div><div class="b vw-box" id="u3">vw box · 30 vw</div>';
+  function unRender() {
+    if (!ready(unF)) return;
+    var fs = +$('un-fs').value; $('un-fso').textContent = fs + ' px';
+    dyn(unF, 'html{font-size:' + fs + 'px}');
+    var d = unF.contentDocument;
+    setTxt('un-px', px(d.getElementById('u1').offsetWidth));
+    setTxt('un-rem', px(d.getElementById('u2').offsetWidth));
+    setTxt('un-vw', px(d.getElementById('u3').offsetWidth));
+  }
+  build(unF, UN_CSS, UN_BODY, unRender);
+  fit(unF, 760); // the frame is as wide as its wrapper
+  slider('un-fs', unRender);
+
+  /* ---------- 16 % and vw ---------- */
+  function pcRender() {
+    var w = +$('pc-w').value; $('pc-wo').textContent = w + ' px';
+    var outer = $('pc-outer'), mid = $('pc-mid'), inner = $('pc-in');
+    outer.style.width = w + 'px';
+    setTxt('pc-par', px(outer.offsetWidth));
+    setTxt('pc-midv', px(mid.offsetWidth));
+    setTxt('pc-inv', px(inner.offsetWidth));
+  }
+  slider('pc-w', pcRender);
+  pcRender();
+
+  var vwF = $('vw-frame');
+  var VW_CSS = 'html{overflow-y:scroll}body{padding:0;font-size:16px}.bar{height:64px;background:#0f7b78;color:#fff;font:700 18px/64px system-ui,sans-serif;padding-left:14px}p{margin:12px 14px}';
+  var VW_BODY = '<div class="bar" id="vwbar">a full-width box</div>' + new Array(14).join('<p>Steak frites, onion soup, crème brûlée: a sentence to make the page taller than the window.</p>');
+  function vwRender() {
+    if (!ready(vwF)) return;
+    var m = cur('vw-sw');
+    dyn(vwF, m === 'vw' ? '.bar{width:100vw}' : '.bar{width:100%}');
+    var win = vwF.contentWindow, d = vwF.contentDocument, de = d.documentElement;
+    var sb = win.innerWidth - de.clientWidth, box = d.getElementById('vwbar').offsetWidth, area = de.clientWidth, over = de.scrollWidth - de.clientWidth;
+    setTxt('vw-sb', px(sb));
+    setTxt('vw-box', px(box));
+    setTxt('vw-scroll', px(over), over > 0 ? 'is-bad' : 'is-good');
+    var v = $('vw-verdict');
+    if (m === 'vw') {
+      v.innerHTML = over > 0
+        ? 'The box is <b>' + px(box) + '</b>, wider than the page area (<b>' + px(area) + '</b>) by ' + px(over) + ': a sideways scroll. This browser counts the scrollbar in <code>100vw</code>.'
+        : 'The box is <b>' + px(box) + '</b>, the same as the page area (<b>' + px(area) + '</b>). In this browser <code>100vw</code> did not count the scrollbar (' + px(sb) + '). Many guides say browsers do: check yours with this readout, and use <code>100%</code> to be safe.';
+    } else {
+      v.innerHTML = 'The box is <b>' + px(box) + '</b>, the page area. Nothing sticks out, whether or not the browser counts the scrollbar.';
+    }
+    tone(v, over > 0);
+  }
+  build(vwF, VW_CSS, VW_BODY, vwRender);
+  fit(vwF, 760);
+  sw('vw-sw', vwRender);
+
+  /* ---------- 17 clamp: the curve and the frame ---------- */
+  var clF = $('cl-frame');
+  var CL_BODY = '<h1 class="t">Bonjour, Tbilisi.</h1><p style="margin:0">clamp() keeps this heading between two sizes.</p>';
+  var CL_CSS = '.t{margin:0 0 12px;font-family:system-ui,"Segoe UI",sans-serif;font-weight:800;line-height:1.05;color:#2b1c33;font-size:clamp(1.5rem, 1rem + 2.5vw, 3.5rem)}';
+  var CL_X = function (w) { return 40 + (w - 240) / (1800 - 240) * 480; };
+  var CL_Y = function (f) { return 200 - (f - 20) / (60 - 20) * 160; };
+  function clDrawCurve() {
+    var pts = [];
+    for (var w = 240; w <= 1800; w += 20) {
+      var f = Math.min(56, Math.max(24, 16 + 0.025 * w));
+      pts.push(CL_X(w).toFixed(1) + ',' + CL_Y(f).toFixed(1));
+    }
+    $('cl-svg').innerHTML =
+      '<line x1="40" y1="200" x2="530" y2="200" stroke="#2b1c33" stroke-opacity=".4"/>' +
+      '<line x1="40" y1="20" x2="40" y2="200" stroke="#2b1c33" stroke-opacity=".4"/>' +
+      '<line x1="' + CL_X(320) + '" y1="20" x2="' + CL_X(320) + '" y2="200" stroke="#2b1c33" stroke-dasharray="4 5" stroke-opacity=".35"/>' +
+      '<line x1="' + CL_X(1600) + '" y1="20" x2="' + CL_X(1600) + '" y2="200" stroke="#2b1c33" stroke-dasharray="4 5" stroke-opacity=".35"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#ff5a36" stroke-width="5" stroke-linejoin="round"/>' +
+      '<text x="' + (CL_X(320) + 6) + '" y="38">320 px</text>' +
+      '<text x="' + (CL_X(1600) - 86) + '" y="38">1600 px</text>' +
+      '<text x="46" y="16">font size</text>' +
+      '<text x="538" y="222" text-anchor="end">screen width</text>' +
+      '<circle id="cl-dot" r="10" fill="#2b1c33" stroke="#fff" stroke-width="3"/>';
+  }
+  function clRender() {
+    if (!ready(clF)) return;
+    var w = +$('cl-w').value;
+    $('cl-wo').textContent = w + ' px';
+    fit(clF, w);
+    var win = clF.contentWindow;
+    var h = clF.contentDocument.querySelector('.t');
+    var fs = parseFloat(getComputedStyle(h).fontSize);
+    var pref = 16 + 0.025 * win.innerWidth;
+    setTxt('cl-fs', Math.round(fs) + ' px');
+    setTxt('cl-pref', Math.round(pref * 10) / 10 + ' px');
+    var z = win.innerWidth <= 320 ? 1 : win.innerWidth >= 1600 ? 3 : 2;
+    [1, 2, 3].forEach(function (i) { $('cl-z' + i).classList.toggle('is-now', i === z); });
+    var dot = $('cl-dot');
+    if (dot) { dot.setAttribute('cx', CL_X(win.innerWidth)); dot.setAttribute('cy', CL_Y(Math.min(56, Math.max(24, fs)))); }
+  }
+  build(clF, CL_CSS, CL_BODY, function () { clDrawCurve(); clRender(); });
+  slider('cl-w', clRender);
+
+  /* ---------- 18 min() and max() ---------- */
+  var mmF = $('mm-frame');
+  var MM_CSS = '.a{width:min(100%, 640px);background:#0f7b78;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}' +
+    '.b{padding:max(16px, 4vw);background:#ffc83d;border-radius:10px;margin:12px 0}' +
+    '.c{font-size:min(6vw, 48px);margin:0;font-weight:800;line-height:1.1}';
+  var MM_BODY = '<div class="a" id="mma">width: min(100%, 640px)</div><div class="b" id="mmb">padding: max(16px, 4vw)</div><p class="c" id="mmc">font-size: min(6vw, 48px)</p>';
+  function mmRender() {
+    if (!ready(mmF)) return;
+    var w = +$('mm-w').value; $('mm-wo').textContent = w + ' px';
+    fit(mmF, w);
+    var d = mmF.contentDocument;
+    setTxt('mm-a', px(d.getElementById('mma').offsetWidth));
+    setTxt('mm-b', Math.round(parseFloat(getComputedStyle(d.getElementById('mmb')).paddingLeft)) + ' px');
+    setTxt('mm-c', Math.round(parseFloat(getComputedStyle(d.getElementById('mmc')).fontSize)) + ' px');
+  }
+  build(mmF, MM_CSS, MM_BODY, mmRender);
+  slider('mm-w', mmRender);
+
+  /* ---------- 19 predict the number ---------- */
+  var ROUNDS = [
+    { w: 800, show: 'p {\n  font-size: clamp(1rem, 0.5rem + 2vw, 2rem);\n}', q: 'The font size of the paragraph, in px, in an 800 px window?',
+      css: 'p{font-size:clamp(1rem, 0.5rem + 2vw, 2rem);margin:0;font-family:system-ui,sans-serif;font-weight:700}', body: '<p id="t">Tbilisi</p>', prop: 'fontSize', want: 24,
+      why: '0.5rem is 8 px and 2vw is 16 px at 800 px wide, so the middle value is 24 px. It sits between 16 px and 32 px, so the clamp keeps it.' },
+    { w: 700, show: '.box {\n  width: min(90vw, 500px);\n  height: 60px;\n}', q: 'The width of the yellow box, in px, in a 700 px window?',
+      css: '.box{width:min(90vw, 500px);height:60px;background:#ffc83d;border-radius:10px}', body: '<div class="box" id="t"></div>', prop: 'width', want: 500,
+      why: '90vw is 630 px, and the 500 px cap is smaller, so the cap wins.' },
+    { w: 1000, show: '.tag {\n  font-size: min(5vw, 3rem);\n}', q: 'The font size of the tag, in px, in a 1000 px window?',
+      css: '.tag{font-size:min(5vw, 3rem);margin:0;font-family:system-ui,sans-serif;font-weight:800;color:#c8361a}', body: '<p class="tag" id="t">Tbilisi</p>', prop: 'fontSize', want: 48,
+      why: '5vw is 50 px, and 3rem is 48 px. min() takes the smaller one: 48 px.' }
+  ];
+  var pdR = 0, pdValue = null;
+  var pdF = $('pd-frame');
+  function pdShow() {
+    var R = ROUNDS[pdR], st = $('pd-stage');
+    $('pd-round').textContent = 'Round ' + (pdR + 1) + ' of ' + ROUNDS.length;
+    $('pd-css').textContent = R.show;
+    $('pd-q').textContent = R.q;
+    $('pd-in').value = '';
+    $('pd-go').textContent = 'Check';
+    $('pd-out').innerHTML = 'Type a number and press Check. Wrong answers are fine: the browser shows the real value next to yours.';
+    pdValue = null;
+    var k = Math.min(1, st.clientWidth / R.w);
+    pdF.style.width = R.w + 'px';
+    pdF.style.height = (st.clientHeight / k) + 'px';
+    pdF.style.transformOrigin = '0 0';
+    pdF.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+    pdF.onload = function () {
+      var el = pdF.contentDocument.getElementById('t');
+      pdValue = parseFloat(getComputedStyle(el)[R.prop]);
+    };
+    pdF.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + BASE + 'body{padding:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff}' + R.css + '</style>' + R.body;
+  }
+  function pdCheck() {
+    var R = ROUNDS[pdR], out = $('pd-out'), raw = $('pd-in').value;
+    if (ready(pdF) && pdValue === null) {
+      // the frame may still be loading: read the value now, it is the same CSS
+      var el = pdF.contentDocument.getElementById('t');
+      if (el) pdValue = parseFloat(getComputedStyle(el)[R.prop]);
+    }
+    if (raw === '' || isNaN(parseFloat(raw))) { out.innerHTML = 'Type a number first.'; return; }
+    var mine = parseFloat(raw), real = Math.round(pdValue * 10) / 10;
+    if (Math.abs(mine - R.want) <= 0.5 && Math.abs(real - R.want) <= 0.5) {
+      out.innerHTML = 'Correct: <b class="ok">' + R.want + ' px</b>. The browser says ' + real + ' px. ' + R.why;
+      if (pdR < ROUNDS.length - 1) { $('pd-go').textContent = 'Next round →'; pdGo = 'next'; }
+      else { $('pd-go').textContent = 'Done'; pdGo = 'done'; }
+    } else {
+      out.innerHTML = 'Not quite: you wrote <b class="no">' + mine + ' px</b>. The browser says <b>' + real + ' px</b>. Read the rule again: ' + R.why;
+    }
+  }
+  var pdGo = 'check';
+  $('pd-go').addEventListener('click', function () {
+    if (pdGo === 'next') { pdR++; pdGo = 'check'; pdShow(); return; }
+    if (pdGo === 'done') { return; }
+    pdCheck();
+  });
+  $('pd-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('pd-go').click(); });
+  setTimeout(pdShow, 0);
+
+  /* ---------- 21 images: which file reaches the phone ---------- */
+  var imF = $('im-frame');
+  var IM_BYTES = { 'espresso-480.jpg': 14782, 'espresso-960.jpg': 52021, 'espresso-1600.jpg': 129535, 'break-lounge.jpg': 233882 };
+  var BARS = { 'espresso-480.jpg': 'bar-480', 'espresso-960.jpg': 'bar-960', 'espresso-1600.jpg': 'bar-1600', 'break-lounge.jpg': 'bar-orig' };
+  arr(document.querySelectorAll('.bar-row')).forEach(function (row) {
+    var key = Object.keys(BARS).filter(function (k) { return BARS[k] === row.id; })[0];
+    row.querySelector('.fill').style.width = (IM_BYTES[key] / IM_BYTES['break-lounge.jpg'] * 100).toFixed(1) + '%';
+  });
+  var IMG_CSS = 'img{display:block;width:100%;height:auto;border-radius:12px}';
+  var seq = {};
+  /* A new document for every state. A document reuses the images it has already loaded
+     (HTML spec, "list of available images"), so changing srcset on the same image can pick a bigger file. */
+  function freshDoc(frame, css, body, imgId, onImg) {
+    var n = seq[frame.id] = (seq[frame.id] || 0) + 1;
+    frame.onload = function () {
+      if (seq[frame.id] !== n) return;
+      var img = frame.contentDocument.getElementById(imgId);
+      var go = function () { if (seq[frame.id] === n) onImg(img); };
+      if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+    };
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>' + BASE + css + '</style>' + body;
+  }
+  function imRead(img) {
+    var name = (img.currentSrc || '').split('/').pop(), bytes = IM_BYTES[name], w = +$('im-w').value, dpr = window.devicePixelRatio || 1;
+    setTxt('im-file', name);
+    setTxt('im-bytes', bytes ? (bytes / 1000).toFixed(1) + ' KB' : '…');
+    arr(document.querySelectorAll('.bar-row')).forEach(function (row) { row.classList.toggle('is-on', BARS[name] === row.id); });
+    var v = $('im-verdict');
+    if (cur('im-sw') === 'one') {
+      v.innerHTML = 'The phone shows this photo ' + img.offsetWidth + ' px wide but loads the <b>1600 px</b> file: ' + (bytes / 1000).toFixed(1) + ' KB, most of it pixels the screen never shows.';
+    } else {
+      v.innerHTML = 'For a ' + w + ' px screen at pixel ratio ' + dpr + ', the browser picked <b>' + name + '</b> (' + (bytes / 1000).toFixed(1) + ' KB). At pixel ratio 2 it asks for twice the pixels, so a bigger file arrives sooner.';
+    }
+    tone(v, false);
+  }
+  function imRender() {
+    var w = +$('im-w').value, m = cur('im-sw');
+    $('im-wo').textContent = w + ' px';
+    fit(imF, w);
+    var attrs = m === 'one' ? 'src="img/espresso-1600.jpg"' : 'src="img/espresso-960.jpg" srcset="img/espresso-480.jpg 480w, img/espresso-960.jpg 960w, img/espresso-1600.jpg 1600w" sizes="100vw"';
+    freshDoc(imF, IMG_CSS, '<img id="im" alt="A cup of espresso" ' + attrs + '>', 'im', imRead);
+  }
+  sw('im-sw', imRender); slider('im-w', imRender);
+  imRender();
+
+  /* ---------- 22 srcset and sizes ---------- */
+  var ssF = $('ss-frame');
+  var SS_CSS = 'body{padding:0}img{display:block;width:100%;height:auto}';
+  function ssRead(img) {
+    var name = (img.currentSrc || '').split('/').pop(), w = +$('ss-w').value, m = cur('ss-sw'), dpr = window.devicePixelRatio || 1;
+    var file = (name.match(/-(\d+)\.jpg$/) || [])[1] || '?';
+    setTxt('ss-file', name);
+    setTxt('ss-nat', file + ' px');
+    setTxt('ss-dpr', String(dpr));
+    var shown = m === 'vw' ? w : (w >= 700 ? w / 2 : w);
+    var v = $('ss-verdict');
+    v.innerHTML = (m === 'vw'
+      ? 'The photo is the full width: <b>' + w + ' px</b>. '
+      : 'Above 700 px the photo is half the width (<b>' + Math.round(shown) + ' px</b>); below it, the full width. ') +
+      'The browser asks for about <b>' + Math.round(shown * dpr) + ' device pixels</b> and gets the ' + file + ' px file.';
+    tone(v, false);
+  }
+  function ssRender() {
+    var w = +$('ss-w').value, m = cur('ss-sw');
+    $('ss-wo').textContent = w + ' px';
+    fit(ssF, w);
+    var sizes = m === 'vw' ? '100vw' : '(min-width: 700px) 50vw, 100vw';
+    var css = SS_CSS + (m === 'vw' ? '' : '@media (min-width:700px){img{width:50%}}');
+    $('ss-code').textContent = '<img src="espresso-960.jpg"\n     srcset="espresso-480.jpg 480w,\n             espresso-960.jpg 960w,\n             espresso-1600.jpg 1600w"\n     sizes="' + sizes + '"\n     alt="A cup of espresso">';
+    freshDoc(ssF, css, '<img id="ss" alt="A cup of espresso" src="img/espresso-960.jpg" srcset="img/espresso-480.jpg 480w, img/espresso-960.jpg 960w, img/espresso-1600.jpg 1600w" sizes="' + sizes + '">', 'ss', ssRead);
+  }
+  sw('ss-sw', ssRender); slider('ss-w', ssRender);
+  ssRender();
+
+  /* ---------- 23 picture: a different crop for a different screen ---------- */
+  var pcF = $('pc2-frame');
+  function pcRead(img) {
+    var w = +$('pc2-w').value;
+    setTxt('pc2-src', (img.currentSrc || '').split('/').pop() || '…');
+    setTxt('pc2-shape', img.offsetWidth + ' × ' + img.offsetHeight + ' px');
+    setTxt('pc2-fw', w + ' px');
+  }
+  function picRender() {
+    var w = +$('pc2-w').value; $('pc2-wo').textContent = w + ' px';
+    fit(pcF, w);
+    freshDoc(pcF, IMG_CSS, '<picture><source media="(min-width: 700px)" srcset="img/espresso-960.jpg"><img id="pci" alt="A cup of espresso" src="img/espresso-portrait-600.jpg"></picture>', 'pci', pcRead);
+  }
+  slider('pc2-w', picRender);
+  picRender();
+
+  /* ---------- 24 image rules ---------- */
+  var irF = $('ir-frame');
+  var IR_CSS = '.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 0 0 2px #2b1c33}.card p{margin:10px 0 0}img{border-radius:8px}';
+  function irRender() {
+    if (!ready(irF)) return;
+    var w = +$('ir-w').value, m = cur('ir-sw');
+    $('ir-wo').textContent = w + ' px';
+    fit(irF, w);
+    dyn(irF, m === 'fit' ? 'img{max-width:100%;height:auto}' : '');
+    var d = irF.contentDocument, img = d.getElementById('ir'), de = d.documentElement;
+    var pw = img.offsetWidth, cw = d.querySelector('.card').offsetWidth;
+    setTxt('ir-pw', px(pw), pw > cw ? 'is-bad' : 'is-good');
+    setTxt('ir-cs', px(de.scrollWidth - de.clientWidth), de.scrollWidth > de.clientWidth ? 'is-bad' : 'is-good');
+    setTxt('ir-ratio', px(img.offsetHeight));
+    var v = $('ir-verdict');
+    v.innerHTML = m === 'none'
+      ? 'The photo is <b>' + pw + ' px</b> wide and its card is <b>' + cw + ' px</b>. It sticks out by ' + Math.max(0, pw - cw) + ' px and the page scrolls sideways.'
+      : 'The photo follows the card: <b>' + pw + ' px</b> wide and <b>' + img.offsetHeight + ' px</b> tall. The height follows the width, so the shape stays.';
+    tone(v, m === 'none');
+  }
+  build(irF, IR_CSS, '<article class="card"><img id="ir" alt="A cup of espresso" src="img/espresso-960.jpg" width="960" height="643"><p>Espresso, pulled to order.</p></article>', function () {
+    irRender();
+  });
+  sw('ir-sw', irRender); slider('ir-w', irRender);
+
+  /* ---------- 25 classwork 2: a broken page ---------- */
+  var bgF = $('bg-frame');
+  var BG_CSS = '.top{background:#2b1c33;color:#fff;padding:10px 14px;border-radius:10px;margin-bottom:12px}' +
+    '.page{width:980px}' +
+    '.t{font:800 64px/1.02 system-ui,sans-serif;margin:0 0 12px}' +
+    '.photo{display:block;width:1600px;height:auto;border-radius:12px;margin-bottom:12px}' +
+    '.cards{display:flex;flex-wrap:wrap;gap:12px}' +
+    '.card{width:340px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 0 0 2px #2b1c33}' +
+    '.card h3{margin:0 0 4px;font:700 20px system-ui,sans-serif}.card b{color:#c8361a}';
+  var BG_BODY = '<header class="top">Le Bistro</header><main class="page"><h1 class="t" id="bgt">Steak-frites &amp; boeuf bourguignon</h1>' +
+    '<img class="photo" alt="A cup of espresso" src="img/espresso-1600.jpg">' +
+    '<div class="cards"><article class="card"><h3>Steak frites</h3><b>$18</b></article><article class="card"><h3>Onion soup</h3><b>$9</b></article></div></main>';
+  var BG_FIXED = '.page{width:auto}.t{font-size:clamp(2rem, 1rem + 5vw, 4rem)}.photo{width:auto;max-width:100%}.card{width:auto;flex:1 1 240px}';
+  function bgRender() {
+    if (!ready(bgF)) return;
+    var m = cur('bg-sw');
+    bgF.style.width = '375px';
+    bgF.style.height = (bgF.parentNode.clientHeight - 32) + 'px';
+    dyn(bgF, m === 'fixed' ? BG_FIXED : '');
+    var d = bgF.contentDocument, de = d.documentElement, h = d.getElementById('bgt');
+    var over = de.scrollWidth - de.clientWidth;
+    var lines = Math.round(h.offsetHeight / parseFloat(getComputedStyle(h).lineHeight));
+    setTxt('bg-scroll', px(over), over > 0 ? 'is-bad' : 'is-good');
+    setTxt('bg-lines', String(lines));
+  }
+  build(bgF, BG_CSS, BG_BODY, bgRender);
+  sw('bg-sw', bgRender);
+
+  /* ---------- start ---------- */
+  var first = true;
+  function start() { /* frames load on their own; nothing else to set up */ }
+  start();
+  // the breakpoint ruler is drawn by CSS; the cover devices need no script
+})();
+</script>
+</body>
+</html>
