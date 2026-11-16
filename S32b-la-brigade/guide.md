@@ -2,7 +2,7 @@
 
 **Architecture and custom hooks.** One lecture between routing (S32) and context (L31-context).
 **Deck:** [`index.html`](index.html), 43 slides. **Project on screen:** `dishes-app` (Tasty Corner), as it is today.
-**Students' sheets:** [`classwork.md`](classwork.md), [`homework.md`](homework.md). **Practice:** [`../react-lab/`](../react-lab/index.html), group "Architecture and custom hooks".
+**Students' sheets:** [`classwork.md`](classwork.md), [`homework.md`](homework.md). **Practice:** [React Flow Lab](https://thothcher.github.io/react-lab/), group "Architecture and custom hooks".
 
 ---
 
@@ -24,7 +24,7 @@
 - [ ] `dishes-app` runs (`npm run dev`) and the menu loads.
 - [ ] Open these files once and keep them as tabs: `pages/MenuPage.tsx`, `hooks/useApi.ts`, `hooks/useOpenStatus.ts`, `lib/hours.ts`, `lib/api.ts`, `components/DishCard.tsx`, `components/CartDrawer.tsx`, `components/Header.tsx`, `context/CartProvider.tsx`.
 - [ ] Do the walk of slide 22 in the real app with DevTools → Network open (filter: `dishes`): Home → Menu → a dish → Home. Count the requests. Add two dishes, press F5.
-- [ ] Open the lab ([`../react-lab/index.html#architecture-1`](../react-lab/index.html#architecture-1)) and solve the five Architecture tasks once. Decide how the students get the link (class chat).
+- [ ] Open the lab ([`react-lab/#architecture-1`](https://thothcher.github.io/react-lab/#architecture-1)) and solve the five Architecture tasks once. Decide how the students get the link (class chat).
 - [ ] Run the Masterclass prompt (slide 38) on `dishes-app` with `MenuPage.tsx`, `useApi.ts` and `CartProvider.tsx` pasted. Keep the answer; mark one row that is right and one that is wrong.
 
 ## What to know about the project before you teach it

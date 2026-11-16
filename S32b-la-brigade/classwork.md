@@ -2,7 +2,7 @@
 
 Two classworks. Each starts in the React Flow Lab, where your answer is checked at once, and goes on in **your own shop**.
 
-Lab: `react-lab/index.html`, group **Architecture and custom hooks**. A task has its own address: `react-lab/index.html#architecture-1`.
+Lab: [React Flow Lab](https://thothcher.github.io/react-lab/), group **Architecture and custom hooks**. A task has its own address: `https://thothcher.github.io/react-lab/#architecture-1`.
 
 ---
 
