@@ -60,9 +60,9 @@ The deck has more slides than a calm lecture can show. That is on purpose: the e
 | Hello, questions | 11 | | Cover, road, homework check | Questions | |
 | Entrée: Problem 1 | 10 | 0, 1 | *Two sites, one kitchen*, *Ask the kitchen: GET*, *Choose the endpoints*, *React draws first*, *Where does the fetch go?* | *Fetch in the component body* (the loop) | *Our menu is a photocopy* (cover) |
 | Plat: Solution 1 | 22 | 2 to 6 | *useEffect in one picture*, *CORS and the proxy*, *Recipe: the whole menu*, *Every request has four endings*, *Recipe: the categories too* | *The dependency array decides*, *The life of an effect*, *Why two requests?* | *When effects go wrong*, *Which dependencies?*, *A click or an appearance?* |
-| Atelier | 15 | Checkpoint A | *Classwork 1* | | |
+| Classwork | 15 | Checkpoint A | *Classwork 1* | | |
 | Break | 10 | | | | |
-| Second plat | 12 | 7 to 8 | *The menu grew*, *The race condition*, *Recipe: call back the old courier* (+ *Same clicks, new result*) | — | *You might not need an effect* |
+| Part 2 | 12 | 7 to 8 | *The menu grew*, *The race condition*, *Recipe: call back the old courier* (+ *Same clicks, new result*) | — | *You might not need an effect* |
 | Classwork 2 with AI | 15 | | | | |
 | Masterclass | 8 | | | | |
 | Dessert | 3 | | | | |
@@ -295,7 +295,7 @@ A request has more endings than the happy one. The server can be slow, down, or 
 -        />
 +        {/* The four endings of one request: loading, error, empty, data */}
 +        {dishes === null && (
-+          <Section id="menu" eyebrow="La carte" title="The menu">
++          <Section id="menu" eyebrow="All dishes" title="The menu">
 +            {failed ? (
 +              <p className="error">We couldn't load the menu — please try again.</p>
 +            ) : (
@@ -304,7 +304,7 @@ A request has more endings than the happy one. The server can be slow, down, or 
 +          </Section>
 +        )}
 +        {dishes?.length === 0 && (
-+          <Section id="menu" eyebrow="La carte" title="The menu">
++          <Section id="menu" eyebrow="All dishes" title="The menu">
 +            <p className="note">The kitchen has no dishes today.</p>
 +          </Section>
 +        )}
@@ -670,7 +670,7 @@ The same thing happens in real work when the server decides: search over many it
          <Hero />
 -        {/* The four endings of one request: loading, error, empty, data */}
 -        {dishes === null && (
--          <Section id="menu" eyebrow="La carte" title="The menu">
+-          <Section id="menu" eyebrow="All dishes" title="The menu">
 -            {failed ? (
 -              <p className="error">We couldn't load the menu — please try again.</p>
 -            ) : (
@@ -679,7 +679,7 @@ The same thing happens in real work when the server decides: search over many it
 -          </Section>
 -        )}
 -        {dishes?.length === 0 && (
--          <Section id="menu" eyebrow="La carte" title="The menu">
+-          <Section id="menu" eyebrow="All dishes" title="The menu">
 -            <p className="note">The kitchen has no dishes today.</p>
 -          </Section>
 -        )}

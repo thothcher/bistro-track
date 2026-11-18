@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Le maître d' · L32</title>
+<title>Pages and addresses · L32</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..700&family=Source+Code+Pro:wght@400;500;600;700&display=swap">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../_kit/kit.css">
 <link rel="stylesheet" href="skin.css">
 <style>
+
 /* ---------- S32 (L32) only ---------- */
 .ba { position: relative; height: 640px; overflow: hidden; }
 .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -179,98 +180,6 @@
 .vc__log li.is-ok { border-color: var(--good); color: var(--good-ink); }
 .vc__big { font: 700 90px/1 var(--f-display); color: var(--bad); }
 
-/* the doors */
-.dr { display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
-.dr__k { margin: 0; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.dr__doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.dr__doors button { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 12px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
-.dr__doors b { font: 700 20px/1 var(--f-mono); color: var(--wine); }
-.dr__doors span { font: 500 16px/1.2 var(--f-body); color: var(--ink-2); }
-.dr__doors button:hover { border-color: var(--wine); }
-.dr__view { min-height: 220px; }
-.dr__log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow: hidden; justify-content: flex-end; }
-.dr__log li { padding: 9px 14px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font: 600 16px/1.3 var(--f-body); animation: s32up .3s ease; }
-.dr__log li.is-bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, #fff); color: var(--bad-ink); }
-.dr__log li.is-ok { border-color: var(--good); }
-
-/* the server forgets you */
-.sl { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; margin-top: 24px; align-items: start; }
-.sl__flow { display: flex; flex-direction: column; gap: 14px; }
-.sl__step { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; transition: opacity .3s; }
-.sl__step.is-off { opacity: .45; }
-.sl__step > div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.sl__step b { font: 800 22px/1.2 var(--f-body); }
-.sl__step code { font-size: 17px; }
-.sl__n { width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--wine); color: var(--wine); display: grid; place-items: center; font: 700 20px/1 var(--f-mono); }
-
-/* verbs */
-.vb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
-.vb__c { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
-.vb__c.is-now { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(95, 42, 115, .16); }
-.vb__v { font: 700 30px/1 var(--f-mono); }
-.vb__v.get { color: var(--good); } .vb__v.post { color: var(--wine); } .vb__v.put { color: var(--brass); } .vb__v.del { color: var(--bad); }
-.vb__c p { margin: 0; font: 500 20px/1.35 var(--f-body); }
-.vb__c code { font-size: 15px; align-self: flex-start; }
-.vb__c small { font: 600 14px/1 var(--f-mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-top: auto; }
-.vb__t { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; }
-
-/* login lab */
-.lgn { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
-.lgn__picks { display: flex; gap: 8px; flex-wrap: wrap; }
-.lgn__picks button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 9px 14px; font: 700 15px/1 var(--f-body); color: var(--ink); cursor: pointer; }
-.lgn__picks button.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.lgn__picks button.is-bad { color: var(--bad); border-color: var(--bad); }
-.lgn__picks button.is-bad.is-on { background: var(--bad); color: #fff; }
-.lgn__form { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-.lgn__form label { display: flex; flex-direction: column; gap: 6px; font: 800 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.lgn__form input { font: 500 20px/1 var(--f-mono); padding: 12px 14px; border: 2px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; }
-#lgn-me-box { opacity: .35; transition: opacity .3s; }
-#lgn-me-box.is-on { opacity: 1; }
-
-/* the token */
-.jw { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 36px; margin-top: 18px; align-items: start; }
-.jw__token { font: 600 17px/1.5 var(--f-mono); padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; word-break: break-all; }
-.jw__token .hd { color: #c0392b; } .jw__token .pl { color: #7a4bb8; } .jw__token .sg { color: #1f8a5a; } .jw__token .dot { color: var(--ink-3); }
-.jw__token .is-edited { background: var(--accent-wash); outline: 2px solid var(--brass); }
-.jw__dec { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.jw__dec pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 14px 16px; font: 500 15px/1.5 var(--f-mono); min-height: 210px; white-space: pre-wrap; word-break: break-all; }
-.jw__k { margin: 0 0 6px; font: 800 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.jw__k.hd { color: #c0392b; } .jw__k.pl { color: #7a4bb8; }
-.jw__k span { text-transform: none; letter-spacing: 0; font-weight: 600; }
-.jw__out { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; }
-.jw__out .get__status { margin: 0; align-self: flex-start; }
-.jw__out p { font: 600 18px/1.4 var(--f-body); }
-
-/* the guard tracer */
-.gd { display: grid; grid-template-columns: 700px minmax(0, 1fr); gap: 36px; margin-top: 18px; align-items: start; }
-.gd__rules { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
-.gd__rules p { margin: 0; display: flex; gap: 14px; font: 600 16px/1.3 var(--f-mono); }
-.gd__rules b { color: var(--wine); min-width: 100px; }
-.gd__rules span { color: var(--ink-2); font-weight: 500; }
-.gd__flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.gd__flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font: 600 20px/1.3 var(--f-body); animation: s32up .3s ease; }
-.gd__flow li i { width: 36px; height: 36px; border-radius: 4px; display: grid; place-items: center; font: 700 20px/1 var(--f-mono); font-style: normal; background: var(--surface-2); }
-.gd__flow li.is-yes i { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
-.gd__flow li.is-no i { background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); }
-.gd__flow li.is-end { border-width: 2px; }
-.gd__flow li.is-end.is-open { border-color: var(--good); background: color-mix(in srgb, var(--good) 8%, #fff); }
-.gd__flow li.is-end.is-stop { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, #fff); }
-.gd__flow code { font-size: 17px; }
-
-/* token life */
-.ex { display: grid; grid-template-columns: minmax(0, 1fr) 780px; gap: 36px; margin-top: 20px; align-items: start; }
-.ex__ring { display: flex; flex-direction: column; gap: 8px; }
-.ex__bar { height: 14px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
-.ex__bar i { display: block; height: 100%; width: 0; background: var(--good); }
-.ex__ring p { margin: 0; font: 700 20px/1 var(--f-mono); }
-
-/* a sign, not a lock */
-.sg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; align-items: start; }
-.sg__ls { margin: 0; font: 500 15px/1.5 var(--f-mono); white-space: pre-wrap; word-break: break-all; color: var(--code-fg); }
-.sg__ls .hl { background: rgba(246, 185, 138, .25); color: #ffe0c4; }
-.sg__view { min-height: 230px; }
-.sg__q { font: 600 16px/1.4 var(--f-mono); color: var(--ink-2); }
-
 /* why a router: an FAQ, one answer open at a time (→ opens the next one) */
 .fq { display: flex; flex-direction: column; gap: 7px; margin-top: 22px; }
 .fq__item { background: #fff; border: 1px solid var(--line); border-radius: 8px; transition: border-color .3s, box-shadow .3s; }
@@ -434,6 +343,7 @@
 .pc__404 { margin: 0; font: 600 54px/1 var(--f-display); color: var(--bad); font-variation-settings: "opsz" 20; }
 .rf__take { margin-top: 16px; padding: 16px 24px; }
 .rf__take p { font-size: 22px; }
+
 </style>
 <style id="lab-cards">
 /* React Flow Lab task cards and the warm-up quiz (added to every deck) */
@@ -449,38 +359,50 @@
 .labs .lab .lab__go svg { width: 20px; height: 20px; }
 .labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
 .labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
+/* Lab check: one or two React Flow Lab tasks right after an explanation */
+.lc { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 40px; margin-top: 28px; align-items: start; }
+.lc .labs { margin-top: 0; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+.lc .labs .lab { min-height: 0; }
+.lc .labs .lab h3 { font-size: 46px; }
+.lc .labs .lab > p:not(.lab__k) { font-size: 26px; }
+.lc__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.lc__steps { list-style: none; margin: 0; padding: 22px 26px; counter-reset: lc; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; display: flex; flex-direction: column; gap: 14px; }
+.lc__steps li { counter-increment: lc; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; font: 600 21px/1.35 var(--f-body, inherit); color: var(--ink, inherit); }
+.lc__steps li::before { content: counter(lc); width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--wine, currentColor); border-radius: 4px; color: var(--wine, inherit); font: 700 16px/1 var(--f-mono, monospace); }
+.lc__why { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 22px 26px; border-radius: 8px; background: var(--code-bg, #222); color: var(--code-fg, #eee); }
+.lc__why svg { width: 32px; height: 32px; color: var(--gold, #f6b98a); }
+.lc__why p { margin: 0; font: 500 21px/1.5 var(--f-body, inherit); }
+.lc__why b { color: var(--gold, #f6b98a); }
 </style>
 </head>
 <body>
 <div class="deck">
 <div class="stage">
 
-<!-- ============================== HELLO ============================== -->
-
-<section class="slide" data-phase="hello" id="cover" data-title="Le maître d'">
+<section class="slide" data-phase="hello" id="cover" data-title="Pages and addresses">
   <div class="cover">
     <div class="stack" style="--gap:24px">
-      <p class="cover__hello">Bonjour!</p>
+      <p class="cover__hello">Hello!</p>
       <p class="eyebrow"><b>L32</b> React · lecture 5 · Le Bistro track</p>
-      <h1 class="display">Le<br>maître d'</h1>
-      <p class="lead" style="max-width:940px">Pages, addresses and a login. A good maître d' reads your reservation, leads you to your table, and keeps the kitchen door shut. Today Le Bistro learns to do both.</p>
+      <h1 class="display">Pages and<br>addresses</h1>
+      <p class="lead" style="max-width:940px">Every page gets its own address. A good host reads your booking and walks you to your table: a router does the same with an address. Today Le Bistro becomes a house with rooms.</p>
       <dl class="cover__meta">
-        <div><dt>Theme</dt><dd>React Router, login, guards</dd></div>
-        <div><dt>Le Bistro today</dt><dd>Pages, a dish page, a login</dd></div>
-        <div><dt>Your project</dt><dd>v0.4 · pages and a login</dd></div>
+        <div><dt>Theme</dt><dd>React Router, params, search params</dd></div>
+        <div><dt>Le Bistro today</dt><dd>Pages, a dish page, a 404</dd></div>
+        <div><dt>Your project</dt><dd>v0.4 · part 1: pages</dd></div>
         <div><dt>Length</dt><dd>2 hours · one break</dd></div>
       </dl>
     </div>
     <div class="l32v">
       <div class="l32v__url"><i></i><span>lebistro.app/menu/<b class="seg5">5</b></span></div>
       <div class="book">
-        <div class="book__top"><span>Réservations</span><span>Table 32</span></div>
-        <h3 class="book__h">Le maître d'</h3>
+        <div class="book__top"><span>Bookings</span><span>Table 32</span></div>
+        <h3 class="book__h">Tonight's routes</h3>
         <ul class="book__list">
           <li><b>19:00</b><span>/</span><em>the hall</em></li>
-          <li><b>19:15</b><span>/menu</span><em>la carte</em></li>
+          <li><b>19:15</b><span>/menu</span><em>the menu</em></li>
           <li><b>19:30</b><span>/menu/5</span><em>Coq au vin</em></li>
-          <li class="is-lock"><b>20:00</b><span>/kitchen</span><em>staff only</em></li>
+          <li class="is-lock"><b>20:00</b><span>/kitchen</span><em>next time</em></li>
         </ul>
       </div>
       <span class="l32v__tag">Table 5</span>
@@ -488,29 +410,29 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Say:</b> Bonjour! In L31 the menu started to come from the real kitchen. But look at the address bar of our app: it always says <code>/</code>. Today every page gets its own address, and some doors get a lock.</p>
-    <p><b>The title:</b> the maître d'hôtel is the person at the door of a restaurant. They read the reservation ("table 5") and walk you there. That is what a <b>router</b> does with an address. They also decide who may go through the kitchen door: that is a <b>guard</b>.</p>
-    <p><b>The cover:</b> the reservation book is a route table: each line is an address and the page it leads to. The last one is locked.</p>
+    <p><b>Say:</b> Hello! In L31 the menu started to come from the real kitchen. But look at the address bar of our app: it always says <code>/</code>. Today every page gets its own address, even one dish: <code>/menu/5</code>.</p>
+    <p><b>The picture:</b> the host at the door of a restaurant reads your booking ("table 5") and walks you there. That is what a <b>router</b> does with an address.</p>
+    <p><b>The cover:</b> the booking list is a route table: each line is an address and the page it leads to. The last line, <code>/kitchen</code>, is greyed out: staff-only doors and the login are the next lecture.</p>
   </aside>
 </section>
 
-<section class="slide v-center" data-phase="hello" data-title="Today's menu">
+<section class="slide v-center" data-phase="hello" data-title="Today's plan">
   <div class="menu-card">
-    <div class="menu-card__head"><p class="eyebrow">Le Bistro · L32 · 120 minutes</p><h2>Today's menu</h2></div>
+    <div class="menu-card__head"><p class="eyebrow">Le Bistro · L32 · 120 minutes</p><h2>Today's plan</h2></div>
     <ol class="menu-card__list">
-      <li class="course"><span class="course__k">Accueil</span><span class="course__name">Hello <small>where Le Bistro is today</small></span><span class="course__t">3′</span></li>
-      <li class="course"><span class="course__k">Apéritif</span><span class="course__name">Questions <small>and two homework demos</small></span><span class="course__t">8′</span></li>
-      <li class="course"><span class="course__k">Entrée</span><span class="course__name">Problem 1 <small>one address for everything</small></span><span class="course__t">8′</span></li>
-      <li class="course"><span class="course__k">Plat</span><span class="course__name">React Router <small>routes, layouts, params</small></span><span class="course__t">24′</span></li>
-      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 1 <small>your pages</small></span><span class="course__t">15′</span></li>
-      <li class="course is-pause"><span class="course__k">Pause café</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
-      <li class="course"><span class="course__k">Second plat</span><span class="course__name">Problem 2: login and guards <small>POST, a token, a doorman</small></span><span class="course__t">26′</span></li>
-      <li class="course"><span class="course__k">Atelier</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">15′</span></li>
-      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole Le Bistro <small>CRAFT, then the short version</small></span><span class="course__t">8′</span></li>
-      <li class="course"><span class="course__k">Dessert</span><span class="course__name">Wrap-up <small>recap, homework, next time</small></span><span class="course__t">3′</span></li>
+      <li class="course"><span class="course__k">Hello</span><span class="course__name">Where Le Bistro is today <small>and where it goes</small></span><span class="course__t">3′</span></li>
+      <li class="course"><span class="course__k">Questions</span><span class="course__name">From last time <small>two quiz questions, two homework demos</small></span><span class="course__t">7′</span></li>
+      <li class="course"><span class="course__k">Problem 1</span><span class="course__name">One address for everything <small>Back leaves, F5 starts over</small></span><span class="course__t">5′</span></li>
+      <li class="course"><span class="course__k">Solution 1</span><span class="course__name">React Router <small>routes, Link, a layout with Outlet</small></span><span class="course__t">25′</span></li>
+      <li class="course"><span class="course__k">Practice</span><span class="course__name">Lab check + Classwork 1 <small>the lab, then your own pages</small></span><span class="course__t">15′</span></li>
+      <li class="course is-pause"><span class="course__k">Break</span><span class="course__name">Coffee break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Problem 2</span><span class="course__name">A link to one dish <small>params, filters, deploy</small></span><span class="course__t">35′</span></li>
+      <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">The whole Le Bistro <small>one prompt, CRAFT</small></span><span class="course__t">7′</span></li>
+      <li class="course"><span class="course__k">Wrap-up</span><span class="course__name">Recap and homework <small>and what comes next</small></span><span class="course__t">3′</span></li>
     </ol>
   </div>
-  <aside class="notes"><p><b>Say:</b> Same shape as always. Problem 1: addresses. Problem 2: who is allowed where. In between, the second HTTP method of the course: <b>POST</b>.</p></aside>
+  <aside class="notes"><p><b>Say:</b> Same shape as always. Problem 1: the whole site has one address. Problem 2: one dish, one filter, one link. After each explanation a short <b>lab check</b>: React Flow Lab checks your answer, and nobody can paste it from an AI. The login and the staff-only doors are the next lecture.</p></aside>
 </section>
 
 <section class="slide" data-phase="hello" data-title="Le Bistro, lecture by lecture">
@@ -519,19 +441,19 @@
   <div class="road">
     <div class="stop is-done"><div class="stop__shot"><img src="../img/l27-home.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L29 · done</p><p class="stop__t">Components</p><p class="stop__d">Home page and menu from components and a data file.</p></div>
     <div class="stop is-done"><div class="stop__shot"><img src="../img/l28-cart.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L30 · done</p><p class="stop__t">State</p><p class="stop__d">A cart that counts. Chips filter, search finds.</p></div>
-    <div class="stop is-done"><div class="stop__shot"><img src="../img/l29-menu.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L31 · done</p><p class="stop__t">Data from the API</p><p class="stop__d">The real menu. A search that waits. A cart that survives F5.</p></div>
-    <div class="stop is-now"><div class="stop__shot"><img src="../img/l30-dish.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32 · today</p><p class="stop__t">Routing</p><p class="stop__d">Pages with their own address. Login and staff-only doors.</p></div>
-    <div class="stop"><div class="stop__shot"><img src="../img/l31-faq.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L33</p><p class="stop__t">Context</p><p class="stop__d">One cart and one session for the whole site.</p></div>
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l29-menu.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L31 · done</p><p class="stop__t">Data from the API</p><p class="stop__d">The real menu, loading and errors, the old request cancelled.</p></div>
+    <div class="stop is-now"><div class="stop__shot"><img src="../img/l30-dish.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32 · today</p><p class="stop__t">Routing</p><p class="stop__d">Pages with their own address. A link to one dish.</p></div>
+    <div class="stop"><div class="stop__shot"><img src="../img/l30-login.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32 · part 2</p><p class="stop__t">Login and guards</p><p class="stop__d">A login, a token, doors for the staff only.</p></div>
   </div>
   <div class="lane">
     <span class="lane__k">Your project</span>
     <span class="lane__v"><b>v0.1 ✓</b>catalog from a data file</span>
     <span class="lane__v"><b>v0.2 ✓</b>cart, filters, search</span>
-    <span class="lane__v"><b>v0.3 ✓</b>real API, saved cart</span>
-    <span class="lane__v"><b>v0.4 · today</b>pages, login, guards</span>
-    <span class="lane__v"><b>v0.5</b>context and reducer</span>
+    <span class="lane__v"><b>v0.3 ✓</b>real API, loading, errors</span>
+    <span class="lane__v"><b>v0.4 · today</b>pages and addresses</span>
+    <span class="lane__v"><b>v0.4 · part 2</b>login and guards</span>
   </div>
-  <aside class="notes"><p><b>Say:</b> The numbers on this road are the syllabus lecture numbers. Le Bistro's version in the lecture is v0.4; your own shop gets the same step on DummyJSON.</p></aside>
+  <aside class="notes"><p><b>Say:</b> The numbers on this road are the syllabus lecture numbers. Routing and the login used to be one lecture; routing alone needs the full two hours, so the login gets its own lecture right after this one. Le Bistro's version is v0.4; your own shop gets the same step on DummyJSON.</p></aside>
 </section>
 
 <section class="slide" data-phase="hello" id="ba" data-title="Before and after today">
@@ -540,7 +462,7 @@
       <p class="eyebrow"><b>Today's goal</b> Press next to unveil it</p>
       <h2 class="h2">From one page to a house with rooms</h2>
       <p class="lead">Left, Le Bistro at the end of L31: real data, but one page at one address. Under the curtain: the end of today.</p>
-      <ul class="checks is-done" data-step="1"><li>Every page has its own address, even <code>/menu/5</code></li><li>A link to one dish can be shared, bookmarked and refreshed</li><li>A login on the real API, with a token</li><li>A staff-only page, behind a doorman</li></ul>
+      <ul class="checks is-done" data-step="1"><li>Every page has its own address, even <code>/menu/5</code></li><li>A link to one dish can be shared, bookmarked and refreshed</li><li>The category lives in the address: F5 keeps it</li><li>A 404 page for every wrong address, and F5 works on Vercel too</li></ul>
     </div>
     <div class="ba">
       <img src="../img/l29-menu.jpg" alt="Le Bistro after L31"><span class="ba__tag l">After L31</span>
@@ -550,14 +472,12 @@
   <aside class="notes"><p><b>Do:</b> Press next: the "after" screenshot wipes in. Look at the top of it: the address bar says <code>/menu?category=main-courses</code>. That is the whole lecture in one line.</p></aside>
 </section>
 
-<!-- ============================== QUESTIONS ============================== -->
-
 <section class="slide" data-phase="questions" data-title="Questions from last time">
   <div class="qa">
     <div class="stack" style="--gap:26px">
-      <p class="eyebrow"><b>Apéritif</b> Before we start</p>
+      <p class="eyebrow"><b>Questions</b> Before we start</p>
       <h2 class="display">Questions from last time?</h2>
-      <p class="lead">fetch, effects, races, hooks. Anything that broke in your v0.3 is a good question.</p>
+      <p class="lead">fetch, effects, cleanup, races. Anything that broke in your v0.3 is a good question.</p>
     </div>
     <div class="qa-list">
       <div class="qa-card" data-step="1"><span class="n">01</span><h3>Why does my effect run twice?</h3>
@@ -566,13 +486,13 @@
         <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>List every value from the component that the effect uses. <code>[]</code> only when it uses none: it then runs once.</p></div></div>
       <div class="qa-card" data-step="3"><span class="n">03</span><h3>What is a race condition?</h3>
         <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>Two requests are in flight and the page believes the one that arrives last. Cancel the old one in the effect's cleanup.</p></div></div>
-      <div class="qa-card" data-step="4"><span class="n">04</span><h3>When is a custom hook worth it?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>When the same state and effect lines appear in more than one place. Its name starts with <code>use</code>, and each caller gets its own state.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">04</span><h3>Why not call fetch in the component body?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>The body runs on every render. The answer calls setState, setState renders again, the render fetches again: an endless loop. Start it in <code>useEffect</code>.</p></div></div>
     </div>
   </div>
   <aside class="notes">
     <p><b>Do:</b> Real questions first. If the room is quiet, press next for the backup questions and click the covers.</p>
-    <p><b>Question 4</b> sets up today: <code>useApi</code> is what the dish page will use to load its data.</p>
+    <p><b>Question 4</b> matters today: App already loads the whole menu in an effect. Today's dish page will not fetch it again: it gets the list from App.</p>
   </aside>
 </section>
 
@@ -626,10 +546,10 @@
     <div class="done-when">
       <p class="k">Look for</p>
       <ul class="checks">
-        <li>Grey cards while it loads, a message when it fails</li>
+        <li>Products and categories come from DummyJSON</li>
+        <li>Something while it loads, a message when it fails</li>
         <li>The category effect cancels the old request</li>
         <li>No fetch in the component body</li>
-        <li>The cart is still there after F5</li>
         <li><code>npm run build</code> passes</li>
         <li>A live link that works</li>
       </ul>
@@ -637,23 +557,21 @@
   </div>
   <aside class="notes">
     <p><b>Do:</b> Pick two students with different themes. Praise one concrete thing in each, then one fix.</p>
-    <p><b>Then</b> open one live link and type <code>/products</code> at the end of the address. A blank page or a 404: both are the hook for today's Problem 1.</p>
+    <p><b>Then</b> open one live link, click into a product, and press the browser's Back arrow. You leave the site. That is the hook for today's Problem 1.</p>
   </aside>
 </section>
 
-<!-- ============================== PROBLEM 1 ============================== -->
-
-<section class="slide" data-phase="problem" data-tone="dark" data-title="Send me the link">
+<section class="slide" data-phase="problem" data-tone="dark" data-title="Back leaves the site">
   <div class="problem-cover">
     <div class="problem-cover__text">
-      <p class="eyebrow"><b>Entrée · Problem 1</b> Before the new tool</p>
-      <h2 class="display">Send me<br>the link</h2>
-      <p class="lead">A guest wants to send a friend the Coq au vin. Our whole site lives at one address: <code>/</code>.</p>
+      <p class="eyebrow"><b>Problem 1</b> Before the new tool</p>
+      <h2 class="display">Back leaves<br>the site</h2>
+      <p class="lead">Click around Le Bistro from L31, then press Back: you are out. Press F5: the home page again. Our whole site lives at one address: <code>/</code>.</p>
     </div>
     <div class="problem-cover__photo"><img src="../img/photo-duck-confit.jpg" alt=""></div>
   </div>
   <aside class="notes">
-    <p><b>Say:</b> Open your own Le Bistro from L31. Click on a dish, on the menu, on the cart. Now look at the address bar: it never changes. Ask a student to send you "the link to the Coq au vin". They can't: there is no such link.</p>
+    <p><b>Say:</b> Open your own Le Bistro from L31. Click the menu, a category, the cart. Now look at the address bar: it never changes. Press Back: the browser leaves our site, because for the browser we are one page.</p>
     <p><b>Why it matters:</b> the address is the most basic tool of the web: bookmarks, sharing, the Back button, search engines. Our app has switched all of them off.</p>
   </aside>
 </section>
@@ -682,47 +600,22 @@
   </aside>
 </section>
 
-<section class="slide" id="urllab" data-phase="problem" data-title="What an address can say">
-  <p class="eyebrow"><b>Problem 1</b> An address is more than a name · pick one, or type your own</p>
-  <h2 class="h2 mt-s">What an address can say</h2>
-  <div class="ul">
-    <div class="stack" style="--gap:14px">
-      <div class="ul__picks" id="ul-picks">
-        <button type="button" class="ul__pick is-on" data-u="https://lebistro.app/menu/5?category=drinks#reviews">lebistro.app/menu/5?category=drinks#reviews</button>
-        <button type="button" class="ul__pick" data-u="https://github.com/facebook/react/issues/12345">github.com/facebook/react/issues/12345</button>
-        <button type="button" class="ul__pick" data-u="https://en.wikipedia.org/wiki/Coq_au_vin">en.wikipedia.org/wiki/Coq_au_vin</button>
-        <button type="button" class="ul__pick" data-u="https://www.google.com/search?q=coq+au+vin&hl=en">google.com/search?q=coq+au+vin&amp;hl=en</button>
-      </div>
-      <input id="ul-input" class="ty__input" type="text" value="https://lebistro.app/menu/5?category=drinks#reviews" aria-label="An address" style="font: 500 20px/1 var(--f-mono)">
-      <div class="ul__line" id="ul-line"></div>
-    </div>
-    <div class="ul__cards" id="ul-cards"></div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> the address has parts, and each part answers a different question. The <b>path</b> says <em>which page, and which thing</em>: <code>/menu/5</code> is "the menu, item 5". The <b>query</b> says <em>how to show it</em>: <code>?category=drinks</code>. The <b>hash</b> says <em>where on the page</em>. The first part (the origin) says which site.</p>
-    <p><b>Do:</b> click the four real-looking addresses and read each one aloud. These are only strings: the parts are cut by the browser's own <code>URL</code> class, the same one React Router uses.</p>
-    <p><b>Ask:</b> in the GitHub address, which part is the issue number, and what would we call it in a route? <b>Expect:</b> the last path segment: a <b>parameter</b> (<code>:number</code>).</p>
-  </aside>
-</section>
-
 <section class="slide v-center" data-phase="problem" data-title="What would we need?">
   <p class="eyebrow"><b>Problem 1</b> Your turn</p>
   <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need?</h2>
   <div class="need">
     <span class="chip" data-step="1" data-fx="pop">Every page gets its own address</span>
     <span class="chip" data-step="2" data-fx="pop">Read the address, pick the page</span>
-    <span class="chip" data-step="3" data-fx="pop">One pattern for any dish: <code>/menu/:id</code></span>
-    <span class="chip" data-step="4" data-fx="pop">Move between pages without reloading the site</span>
-    <span class="chip" data-step="5" data-fx="pop">Back, Refresh and shared links keep working</span>
+    <span class="chip" data-step="3" data-fx="pop">Move between pages without reloading the site</span>
+    <span class="chip" data-step="4" data-fx="pop">Back and Refresh keep working</span>
+    <span class="chip" data-step="5" data-fx="pop">One frame (header, footer) for every page</span>
     <span class="chip is-answer" data-step="6" data-fx="pop"><i data-icon="signpost"></i>That is a router: React Router</span>
   </div>
   <aside class="notes"><p><b>Say:</b> each chip is a wish the last two slides created. A tool that does all of this is called a router. For React the standard one is React Router.</p></aside>
 </section>
 
-<!-- ============================== SOLUTION 1 ============================== -->
-
 <section class="slide" id="why" data-phase="solution" data-title="Why a router?">
-  <p class="eyebrow"><b>Plat · Solution 1</b> Why a router? · press → to open the next answer, or click a question</p>
+  <p class="eyebrow"><b>Solution 1</b> Why a router? · press → to open the next answer, or click a question</p>
   <h2 class="h2 mt-s">Eight things a router gives you</h2>
   <div class="fq" id="fq">
     <div class="fq__item" data-on="1-1:is-open">
@@ -788,17 +681,16 @@
       </div></div></div>
     </div>
     <div class="fq__item" data-on="7-7:is-open">
-      <button class="fq__q" type="button" id="fq-q7" aria-expanded="false" aria-controls="fq-a7"><span class="fq__n">07</span><span class="fq__ic"><i data-icon="shield-check"></i></span><span class="fq__t">Safer: one guard for many doors</span><span class="fq__tag">safety</span><span class="fq__x"><i data-icon="plus"></i></span></button>
+      <button class="fq__q" type="button" id="fq-q7" aria-expanded="false" aria-controls="fq-a7"><span class="fq__n">07</span><span class="fq__ic"><i data-icon="signpost"></i></span><span class="fq__t">Old links never break</span><span class="fq__tag">redirect</span><span class="fq__x"><i data-icon="plus"></i></span></button>
       <div class="fq__a" id="fq-a7" role="region" aria-labelledby="fq-q7"><div class="fq__in"><div class="fq__body">
         <div>
-          <p>One guard route wraps a whole group of pages, so no page can forget its own check. Every unknown address lands on <code>*</code>, never on a blank screen.</p>
-          <p class="fq__warn"><i data-icon="triangle-alert"></i><span>The guard hides the screen; the server protects the data (part 2). And never put a token or a password in the address: it stays in the history and in server logs.</span></p>
+          <p>When an address changes, the old one can send guests on: a bookmark from last year still works. Every unknown address lands on <code>*</code>, never on a blank screen.</p>
+          <p class="fq__warn"><i data-icon="triangle-alert"></i><span>Redirect with <code>replace</code>: otherwise Back lands on the old address, which sends the guest forward again.</span></p>
         </div>
         <script type="text/plain" data-lang="tsx">
-          <Route element={<RequireAuth session={session} />}>
-            {/* every page in here is guarded */}
-            <Route path="account" element={<AccountPage />} />
-          </Route>
+          <Route path="old-menu"
+            element={<Navigate to="/menu" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </script>
       </div></div></div>
     </div>
@@ -816,10 +708,10 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Say:</b> Problem 1 showed three pains: no link to share, Back leaves the site, F5 forgets. A router fixes those three and gives five more things for free.</p>
+    <p><b>Say:</b> Problem 1 showed three pains: no page has a link, Back leaves the site, F5 forgets. A router fixes those three and gives five more things for free.</p>
     <p><b>Do:</b> press → to open the answers one by one (each press closes the last one), or click any question. One or two sentences each, then move on: about 4 minutes in total. The code is a preview: we type all of it in the next slides.</p>
     <p><b>Number 6, for the curious:</b> <code>useParams&lt;"id"&gt;()</code> is typed <code>{ readonly id: string | undefined }</code>. Not a number, and maybe missing: TypeScript makes you check it.</p>
-    <p><b>If asked "is a router a security tool?":</b> no. It decides what the screen shows. Anyone can open DevTools and change the code. The data is safe only because the server checks the token on every request. That is part 2, "A sign on the door, not a lock".</p>
+    <p><b>If asked "can a router protect a page?":</b> it can hide one, not protect it. Anyone can open DevTools and change the code. That is the next lecture: the login, the guards, and why the server stays the real lock.</p>
     <p><b>Number 8:</b> <code>lazy</code> wants a default export; our pages export a name, so <code>.then</code> picks it. The full recipe is in L40.</p>
   </aside>
 </section>
@@ -847,7 +739,7 @@
         <div class="rf__nav" id="rf-nav">
           <button type="button" data-to="/"><span>Home</span><code>"/"</code></button>
           <button type="button" data-to="/menu"><span>Menu</span><code>"/menu"</code></button>
-          <button type="button" data-to="/login"><span>Log in</span><code>"/login"</code></button>
+          <button type="button" data-to="/about"><span>About</span><code>"/about"</code></button>
         </div>
       </div>
       <div class="rf__card">
@@ -883,7 +775,7 @@
         <div class="rft d3 f" data-n="0"><span class="rft__p">index</span><code>&lt;HomePage /&gt;</code><i></i></div>
         <div class="rft d3" data-n="1"><span class="rft__p">menu</span><code>&lt;MenuPage /&gt;</code><i></i></div>
         <div class="rft d3" data-n="2"><span class="rft__p">menu/<b>:id</b></span><code>&lt;DishPage /&gt;</code><i></i></div>
-        <div class="rft d3" data-n="3"><span class="rft__p">login</span><code>&lt;LoginPage /&gt;</code><i></i></div>
+        <div class="rft d3" data-n="3"><span class="rft__p">about</span><code>&lt;AboutPage /&gt;</code><i></i></div>
         <div class="rft d3" data-n="4"><span class="rft__p">*</span><code>&lt;NotFoundPage /&gt;</code><i></i></div>
       </div>
       <p class="rf__legend"><b>✓</b> wins · <i>~</i> fits, less specific · <s>✗</s> no</p>
@@ -897,7 +789,7 @@
         <div class="pc__screen">
           <div class="pc__bar"><i></i><i></i><i></i><span id="rf-purl"></span></div>
           <div class="pc__site" id="rf-site">
-            <div class="pc__hd"><b>Le Bistro</b><span data-to="/">Home</span><span data-to="/menu">Menu</span><span data-to="/login">Log in</span></div>
+            <div class="pc__hd"><b>Le Bistro</b><span data-to="/">Home</span><span data-to="/menu">Menu</span><span data-to="/about">About</span></div>
             <div class="pc__out" id="rf-out"><span class="pc__tag out" id="rf-otag"></span><div class="pc__page" id="rf-page"></div></div>
             <div class="pc__ft"><span>© Le Bistro</span><span class="pc__tag">&lt;SiteLayout /&gt;</span></div>
           </div>
@@ -924,7 +816,7 @@
     <div class="stack" style="--gap:14px">
       <input id="mt-input" class="ty__input" type="text" value="/menu/5" autocomplete="off" aria-label="An address" style="font: 600 26px/1 var(--f-mono)">
       <div class="mt__picks" id="mt-picks">
-        <button type="button" data-u="/">/</button><button type="button" data-u="/menu">/menu</button><button type="button" data-u="/menu/5" class="is-on">/menu/5</button><button type="button" data-u="/menu/abc">/menu/abc</button><button type="button" data-u="/login">/login</button><button type="button" data-u="/carte">/carte</button><button type="button" data-u="/menu/5/reviews">/menu/5/reviews</button>
+        <button type="button" data-u="/">/</button><button type="button" data-u="/menu">/menu</button><button type="button" data-u="/menu/5" class="is-on">/menu/5</button><button type="button" data-u="/menu/abc">/menu/abc</button><button type="button" data-u="/about">/about</button><button type="button" data-u="/menus">/menus</button><button type="button" data-u="/menu/5/reviews">/menu/5/reviews</button>
       </div>
       <table class="mt__table" id="mt-table">
         <thead><tr><th>path</th><th>element</th></tr></thead>
@@ -932,7 +824,7 @@
           <tr data-r="0"><td>/</td><td>&lt;HomePage /&gt;</td></tr>
           <tr data-r="1"><td>/menu</td><td>&lt;MenuPage /&gt;</td></tr>
           <tr data-r="2"><td>/menu/<b>:id</b></td><td>&lt;DishPage /&gt;</td></tr>
-          <tr data-r="3"><td>/login</td><td>&lt;LoginPage /&gt;</td></tr>
+          <tr data-r="3"><td>/about</td><td>&lt;AboutPage /&gt;</td></tr>
           <tr data-r="4"><td>*</td><td>&lt;NotFoundPage /&gt;</td></tr>
         </tbody>
       </table>
@@ -941,7 +833,7 @@
   </div>
   <aside class="notes">
     <p><b>Do:</b> click the addresses one by one. The router compares the address with a <b>table of routes</b>: the first column is a pattern, the second the element to draw. <code>:id</code> is a <b>parameter</b>: it matches any one segment, and the router hands the text to the component.</p>
-    <p><b>Notice:</b> <code>/menu/abc</code> matches <code>/menu/:id</code> with <code>id = "abc"</code>: the router doesn't know that ids are numbers (the page will have to check). <code>/carte</code> and <code>/menu/5/reviews</code> match nothing but the last row, <code>*</code>: the "everything else" route, our 404 page.</p>
+    <p><b>Notice:</b> <code>/menu/abc</code> matches <code>/menu/:id</code> with <code>id = "abc"</code>: the router doesn't know that ids are numbers (the page will have to check). <code>/menus</code> (a typo) and <code>/menu/5/reviews</code> match nothing but the last row, <code>*</code>: the "everything else" route, our 404 page.</p>
     <p><b>Say:</b> that is the whole idea. The rest of the lecture is how to write this table in React, and what else the router gives us.</p>
   </aside>
 </section>
@@ -1029,7 +921,7 @@
             <Route index element={<HomePage />} />
             <Route path="menu" element={<MenuPage />} />
             <Route path="menu/:id" element={<DishPage />} />
-            <Route path="login" element={<LoginPage />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
@@ -1040,30 +932,176 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> install <code>react-router</code> (version 8, imports come from <code>"react-router"</code>; there is no <code>react-router-dom</code> to install). Move the three sections of App into <code>HomePage</code> and <code>MenuPage</code>. The slide shows only the routing lines; the pages still get their props (cart, <code>onAdd</code>, …) exactly as in <code>code/after-L30</code>.</p>
+    <p><b>Do:</b> install <code>react-router</code> (version 8, imports come from <code>"react-router"</code>; there is no <code>react-router-dom</code> to install). Move the three sections of App into <code>HomePage</code> and <code>MenuPage</code>. The slide shows only the routing lines; the pages still get their props (the dishes from App, the cart, <code>onAdd</code>, …) as before.</p>
     <p><b>Step 3:</b> the paths of children are relative to their parent, without a leading slash.</p>
     <p><b>Try:</b> open <code>/menu</code> directly in the browser, then <code>/nope</code>.</p>
   </aside>
 </section>
 
-<section class="slide" id="dish" data-phase="solution" data-title="Recipe: the dish page">
-  <p class="eyebrow"><b>Solution 1 · Recipe</b> A parameter becomes a page · click an address</p>
+<section class="slide" data-phase="solution" data-title="When routing goes wrong">
+  <p class="eyebrow"><b>Solution 1</b> The errors you will see in the first half</p>
+  <h2 class="h2 mt-s">When routing goes wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>A Link outside the router</h4><div class="bad">&lt;App /&gt; without &lt;BrowserRouter&gt; in main.tsx</div><div class="err">useHref() may be used only in the context of a &lt;Router&gt; component.</div><div class="good">&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;</div></div>
+    <div class="mistake" data-step="2"><h4>The layout forgot its Outlet</h4><div class="bad">&lt;Header /&gt;&lt;main&gt;&lt;/main&gt;&lt;Footer /&gt;</div><div class="err">Header and Footer appear, every page is empty.</div><div class="good">&lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;</div></div>
+    <div class="mistake" data-step="3"><h4>An a between your own pages</h4><div class="bad">&lt;a href="/menu"&gt;Menu&lt;/a&gt;</div><div class="err">The whole app reloads: the cart and a typed search are gone.</div><div class="good">&lt;NavLink to="/menu"&gt;Menu&lt;/NavLink&gt;</div></div>
+    <div class="mistake" data-step="4"><h4>The old import</h4><div class="bad">import { Link } from "react-router-dom";</div><div class="err">Failed to resolve import "react-router-dom" from "src/App.tsx". Does the file exist?</div><div class="good">import { Link } from "react-router";</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 3 is the quiet one: no error at all, the page just reloads and forgets everything. Number 4: older tutorials import from <code>react-router-dom</code>; in version 8 everything comes from <code>react-router</code>.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="Which route matches?">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> The route table</p>
+      <h2 class="h1">The address is <code style="font-size:.7em">/menu/5</code>. Which path matches?</h2>
+      <p class="lead">Under the layout route, as children.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt"><code>path="menu"</code></button>
+        <button class="quiz__opt" data-correct><code>path="menu/:id"</code></button>
+        <button class="quiz__opt"><code>path="*"</code></button>
+        <button class="quiz__opt"><code>path="menu/5/:id"</code></button>
+      </div>
+      <p class="quiz__explain"><code>menu</code> matches only <code>/menu</code>. <code>menu/5/:id</code> needs three segments. <code>*</code> would match, but a more specific route always wins over it. <code>menu/:id</code> fits with <code>id = "5"</code>.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the router picks the <b>most specific</b> match, not the first one in the file. Order doesn't matter, which is why <code>*</code> can sit anywhere.</p></aside>
+</section>
+
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork" data-title="Lab check: from an address to a page">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Lab check 1 of 3</b> React Flow Lab · 5 minutes · it checks your answer</p><h2 class="h1" style="font-size:72px">The trip of one address</h2></div>
+    <div class="timer" data-timer="300"></div>
+  </div>
+  <div class="lc">
+    <div class="labs" style="--n:1">
+      <a class="lab" href="https://thothcher.github.io/react-lab/#routing-1" target="_blank" rel="noopener"><p class="lab__k">Everyone<span>6 blocks</span></p><h3>From an address to a page</h3><p>A guest opens a link to a dish. Show what happens before a single card is drawn: the address, the route that fits, the frame that stays, and the page inside it.</p><span class="lab__go">react-lab/#routing-1<i data-icon="arrow-up-right"></i></span></a>
+    </div>
+    <div class="lc__side">
+      <ol class="lc__steps"><li>Open the link: the task is already loaded</li><li>Drag the blocks, connect a right port to a left port</li><li>Press Check Answer, then Run Flow</li><li>Read the trace aloud to your neighbour</li></ol>
+      <div class="lc__why"><i data-icon="shield-check"></i><p><b>No shortcut.</b> The lab doesn't ask for code you could paste from an AI. It asks for the order, and only somebody who understood the slides knows it.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put the link in the class chat (the card opens it in a new tab; the address ends in the task's name). Start the timer.</p>
+    <p><b>Why here:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck after three minutes needs the idea again, not the hint.</p>
+    <p><b>After the timer:</b> open the task on the projector, build it with the room, press Run Flow and read the trace together. Then Classwork 1 on their own project.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="classwork" data-title="Classwork 1: your pages">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 1</b> 10 minutes, on your own project</p><h2 class="h1">Give every page an address</h2></div>
+    <div class="timer" data-timer="600"></div>
+  </div>
+  <div class="cw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>Two pages and a 404</h3>
+        <ul><li><code>npm i react-router</code>. <code>BrowserRouter</code> in <code>main.tsx</code>.</li><li>Routes: <code>/</code>, <code>/products</code> and <code>*</code> (a NotFound page).</li><li><code>NavLink</code> in the header, no <code>&lt;a href&gt;</code> between your pages.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>A layout</h3>
+        <ul><li>Header and footer in a layout route with <code>&lt;Outlet /&gt;</code>.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>An active link</h3>
+        <ul><li>Style the active <code>NavLink</code>; add <code>end</code> to Home so it is not active everywhere.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>Each page has its own address</li><li>Back and Forward move between your pages</li><li>F5 on <code>/products</code> works locally</li><li>An unknown address shows your 404 page</li></ul></div>
+      <div class="hint" data-peek="click for a hint"><div><p class="k">Stuck?</p><pre>&lt;Routes&gt;
+  &lt;Route element={&lt;Layout /&gt;}&gt;
+    &lt;Route index element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="products" element={&lt;Products /&gt;} /&gt;
+    &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Walk around.</b> Look for: <code>&lt;a href&gt;</code> in the header (the page reloads), a missing <code>BrowserRouter</code> (useHref error), a child path with a leading slash, a layout without <code>&lt;Outlet /&gt;</code>. The product page with <code>:id</code> comes after the break.</p></aside>
+</section>
+
+<section class="slide" data-phase="break" data-tone="dark" data-title="Coffee break">
+  <div class="pause">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Break</b> 10 minutes</p>
+      <h2 class="display">Coffee break</h2>
+      <p class="lead">Stand up, refill, rest your eyes. After the break: send a friend the link to one dish, with the drinks filter on.</p>
+      <button class="pause__btn" type="button" data-start-break><i data-icon="coffee"></i>Start the break</button>
+    </div>
+    <div class="cup" aria-hidden="true"><span class="cup__steam"></span><span class="cup__steam"></span><span class="cup__steam"></span><div class="cup__plate"></div><div class="cup__body"></div><div class="cup__coffee"></div><div class="cup__handle"></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> "Start the break" (or B). 10 minutes with radio. A chime and "Welcome back" at the end.</p></aside>
+</section>
+
+<section class="slide" data-phase="problem2" data-tone="dark" data-title="Send me the link">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Problem 2</b> One dish, one filter, one link</p>
+      <h2 class="display">Send me<br>the link</h2>
+      <p class="lead">The menu has its own address now. A guest wants to send a friend the Coq au vin. Another wants the drinks only, after F5 too. Which addresses would those be?</p>
+    </div>
+    <div class="problem-cover__photo"><img src="../img/photo-coq-au-vin.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the first half gave every page an address. But one dish is still not a page, and the category chips still live in <code>useState</code>: F5 forgets them, and a shared link opens the full menu.</p>
+    <p><b>Ask:</b> what should the address of the Coq au vin be? And of "the menu, drinks only"? Write two answers on the board before the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" id="urllab" data-phase="problem2" data-title="What an address can say">
+  <p class="eyebrow"><b>Problem 2</b> An address is more than a name · pick one, or type your own</p>
+  <h2 class="h2 mt-s">What an address can say</h2>
+  <div class="ul">
+    <div class="stack" style="--gap:14px">
+      <div class="ul__picks" id="ul-picks">
+        <button type="button" class="ul__pick is-on" data-u="https://lebistro.app/menu/5?category=drinks#reviews">lebistro.app/menu/5?category=drinks#reviews</button>
+        <button type="button" class="ul__pick" data-u="https://github.com/facebook/react/issues/12345">github.com/facebook/react/issues/12345</button>
+        <button type="button" class="ul__pick" data-u="https://en.wikipedia.org/wiki/Coq_au_vin">en.wikipedia.org/wiki/Coq_au_vin</button>
+        <button type="button" class="ul__pick" data-u="https://www.google.com/search?q=coq+au+vin&hl=en">google.com/search?q=coq+au+vin&amp;hl=en</button>
+      </div>
+      <input id="ul-input" class="ty__input" type="text" value="https://lebistro.app/menu/5?category=drinks#reviews" aria-label="An address" style="font: 500 20px/1 var(--f-mono)">
+      <div class="ul__line" id="ul-line"></div>
+    </div>
+    <div class="ul__cards" id="ul-cards"></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the address has parts, and each part answers a different question. The <b>path</b> says <em>which page, and which thing</em>: <code>/menu/5</code> is "the menu, item 5". The <b>query</b> says <em>how to show it</em>: <code>?category=drinks</code>. The <b>hash</b> says <em>where on the page</em>. The first part (the origin) says which site.</p>
+    <p><b>Do:</b> click the four real-looking addresses and read each one aloud. These are only strings: the parts are cut by the browser's own <code>URL</code> class, the same one React Router uses.</p>
+    <p><b>Ask:</b> in the GitHub address, which part is the issue number, and what would we call it in a route? <b>Expect:</b> the last path segment: a <b>parameter</b> (<code>:number</code>).</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem2" data-title="What would we need now?">
+  <p class="eyebrow"><b>Problem 2</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:108px;max-width:1560px;color:var(--wine)">What would we need now?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">One pattern for any dish: <code>/menu/:id</code></span>
+    <span class="chip" data-step="2" data-fx="pop">The page reads the id from the address</span>
+    <span class="chip" data-step="3" data-fx="pop">The filter in the address, not in useState</span>
+    <span class="chip" data-step="4" data-fx="pop">Old addresses lead somewhere, Back stays clean</span>
+    <span class="chip" data-step="5" data-fx="pop">F5 works on the real server too</span>
+    <span class="chip is-answer" data-step="6" data-fx="pop"><i data-icon="signpost"></i>useParams, useSearchParams, replace, a rewrite</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> five wishes, and the router has an answer for each one. The last one is not React at all: it is one line of server configuration.</p></aside>
+</section>
+
+<section class="slide" id="dish" data-phase="solution2" data-title="Recipe: the dish page">
+  <p class="eyebrow"><b>Solution 2 · Recipe</b> A parameter becomes a page · click an address</p>
   <h2 class="h3 mt-s">The dish page: useParams</h2>
   <div class="dh">
     <div class="stack" style="--gap:14px">
-      <script type="text/plain" data-lang="tsx" data-file="pages/DishPage.tsx" data-copy data-build="1:1,2,10;2:3-6;3:7;4:8,9" style="--code-size:17px">
-        export function DishPage() {
+      <script type="text/plain" data-lang="tsx" data-file="pages/DishPage.tsx · App.tsx" data-copy data-build="1:1,2,7;2:3;3:4;4:5,6;5:9" style="--code-size:17px">
+        export function DishPage({ dishes }: { dishes: Dish[] | null }) {
           const { id } = useParams(); // "5": always a string
-          const { data, loading } = useApi<Dish[]>(
-            "/api/v1/enterprise/dishes",
-          );
-          if (loading) return <Skeleton />;
-          const dish = data?.find((d) => d.id === Number(id));
+          if (dishes === null) return <Skeleton />; // still loading
+          const dish = dishes.find((d) => d.id === Number(id));
           if (!dish) return <NotFoundPage />;
           return <DishDetails dish={dish} />;
         }
+
+        <Route path="menu/:id" element={<DishPage dishes={dishes} />} />
       </script>
-      <div class="callout is-warn" data-step="2"><i data-icon="triangle-alert"></i><div><p class="small">The API has no "one dish" endpoint: <code>GET /enterprise/dishes/5</code> answers <b>405</b> (you saw it in L31). So we load the list with <code>useApi</code> and look the dish up.</p></div></div>
+      <div class="callout is-warn" data-step="2"><i data-icon="triangle-alert"></i><div><p class="small">The API has no "one dish" endpoint: <code>GET /enterprise/dishes/5</code> answers <b>405</b> (you saw it in L31). App already loads the whole menu, so the page gets the list from App and looks the dish up.</p></div></div>
     </div>
     <div class="stack" style="--gap:12px">
       <div class="mt__picks" id="dh-picks"><button type="button" data-u="/menu/5" class="is-on">/menu/5</button><button type="button" data-u="/menu/21">/menu/21</button><button type="button" data-u="/menu/999">/menu/999</button><button type="button" data-u="/menu/abc">/menu/abc</button></div>
@@ -1072,14 +1110,34 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> click the four addresses. <code>/menu/5</code> and <code>/menu/21</code> show real dishes. <code>/menu/999</code>: a well-formed address for a dish that doesn't exist. <code>/menu/abc</code>: <code>Number("abc")</code> is <code>NaN</code>, nothing equals <code>NaN</code>, so again "not found". Both are the <b>same</b> answer, the 404 page, which is the right UX.</p>
+    <p><b>Do:</b> press next five times to build the page, then click the four addresses. <code>/menu/5</code> and <code>/menu/21</code> show real dishes. <code>/menu/999</code>: a well-formed address for a dish that doesn't exist. <code>/menu/abc</code>: <code>Number("abc")</code> is <code>NaN</code>, nothing equals <code>NaN</code>, so again "not found". Both get the <b>same</b> answer, the 404 page, which is the right UX.</p>
     <p><b>Key:</b> <code>useParams</code> always gives strings. <code>d.id === id</code> (number against string) never matches: the number-one bug of this lecture.</p>
-    <p><b>Link:</b> <code>useApi</code> is the hook from L31: nothing new to write for loading and errors.</p>
+    <p><b>Why a prop and not a new fetch:</b> App loads the menu once since L31. One source of truth: the menu page and the dish page read the same list, and the dish page needs no request of its own. While App is still loading, the list is <code>null</code>: show the skeleton, not "not found".</p>
   </aside>
 </section>
 
-<section class="slide" id="params" data-phase="solution" data-title="State in the address">
-  <p class="eyebrow"><b>Solution 1</b> Pick a category, then refresh, then send the link</p>
+<section class="slide" data-phase="solution2" data-title="Lab check: this dish isn't on the menu">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Lab check 2 of 3</b> React Flow Lab · 4 minutes · find the bug</p><h2 class="h1" style="font-size:72px">A page that can't find its dish</h2></div>
+    <div class="timer" data-timer="240"></div>
+  </div>
+  <div class="lc">
+    <div class="labs" style="--n:1">
+      <a class="lab is-fix" href="https://thothcher.github.io/react-lab/#routing-2" target="_blank" rel="noopener"><p class="lab__k">Everyone<span>find the bug</span></p><h3>"This dish isn't on the menu"</h3><p>The address is /menu/3 and dish 3 exists, yet the page says "not found". The flow is already on the canvas: run it, read the red line, and add the one missing block.</p><span class="lab__go">react-lab/#routing-2<i data-icon="arrow-up-right"></i></span></a>
+    </div>
+    <div class="lc__side">
+      <ol class="lc__steps"><li>Press Run Flow first: watch where it stops</li><li>Read the red line under the block</li><li>Add one block, then Check Answer</li><li>Run it again: the page finds its dish</li></ol>
+      <div class="lc__why"><i data-icon="shield-check"></i><p><b>No shortcut.</b> An AI would rewrite the whole page. The lab wants the one block that is missing, in the right place.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> link in the chat, timer on. This is the bug from the last slide in a new costume: the trace says <code>3 === "3"</code> is false.</p>
+    <p><b>After the timer:</b> one student says the fix aloud: <code>Number(id)</code> between <code>useParams()</code> and "Find by id".</p>
+  </aside>
+</section>
+
+<section class="slide" id="params" data-phase="solution2" data-title="State in the address">
+  <p class="eyebrow"><b>Solution 2</b> Pick a category, then refresh, then send the link</p>
   <h2 class="h2 mt-s">State in the address</h2>
   <div class="sp">
     <div class="stack" style="--gap:14px">
@@ -1107,14 +1165,35 @@
   </aside>
 </section>
 
-<section class="slide" id="hist" data-phase="solution" data-title="404, redirects and Back">
-  <p class="eyebrow"><b>Solution 1</b> The history stack · press the buttons in any order</p>
+<section class="slide" data-phase="solution2" data-title="Lab check: a filter you can send">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Lab check 3 of 3</b> React Flow Lab · 6 minutes · it checks your answer</p><h2 class="h1" style="font-size:72px">The filter that survives F5</h2></div>
+    <div class="timer" data-timer="360"></div>
+  </div>
+  <div class="lc">
+    <div class="labs" style="--n:1">
+      <a class="lab" href="https://thothcher.github.io/react-lab/#routing-3" target="_blank" rel="noopener"><p class="lab__k">Everyone<span>13 blocks</span></p><h3>A filter you can send to a friend</h3><p>The selected category lives in the address (?category=desserts), not in useState. Read it from the address and let it decide which request the effect sends.</p><span class="lab__go">react-lab/#routing-3<i data-icon="arrow-up-right"></i></span></a>
+    </div>
+    <div class="lc__side">
+      <ol class="lc__steps"><li>Start from the address bar</li><li>The query decides the request: which block reads it?</li><li>The effect from L31 comes back: where does it go?</li><li>Check Answer, Run Flow, read the trace</li></ol>
+      <div class="lc__why"><i data-icon="shield-check"></i><p><b>No shortcut.</b> Thirteen blocks, one right order. It joins today's lecture with L31: the address feeds the effect.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> link in the chat, timer on. The longest task of the day: L31's effect, now fed by the address.</p>
+    <p><b>After the timer:</b> build it on the projector with the room. Ask: why is <code>category</code> in the dependency array? <b>Expect:</b> a new category in the address must send a new request.</p>
+    <p><b>Short on time:</b> give it as homework and go on.</p>
+  </aside>
+</section>
+
+<section class="slide" id="hist" data-phase="solution2" data-title="404, redirects and Back">
+  <p class="eyebrow"><b>Solution 2</b> The history stack · press the buttons in any order</p>
   <h2 class="h2 mt-s">404, redirects and the Back button</h2>
   <div class="hi">
     <div class="stack" style="--gap:12px">
       <button class="btn is-ghost hi__b" type="button" data-a="link"><i data-icon="mouse-pointer-click"></i><span><code>&lt;Link to="/menu/5"&gt;</code> <small>push</small></span></button>
       <button class="btn is-ghost hi__b" type="button" data-a="typed"><i data-icon="keyboard"></i><span>type an unknown address <code>/nope</code> <small>push · 404</small></span></button>
-      <button class="btn is-ghost hi__b" type="button" data-a="old"><i data-icon="signpost"></i><span>open the old address <code>/carte</code> <small>redirect to /menu</small></span></button>
+      <button class="btn is-ghost hi__b" type="button" data-a="old"><i data-icon="signpost"></i><span>open the old address <code>/old-menu</code> <small>redirect to /menu</small></span></button>
       <button class="btn is-ghost hi__b" type="button" data-a="order"><i data-icon="send"></i><span>"Send the order": <code>navigate("/thanks")</code> <small>push</small></span></button>
       <div class="row" style="--gap:12px;align-items:center"><button class="btn is-wine" type="button" id="hi-back"><i data-icon="arrow-left"></i>Back</button><div class="switch" id="hi-replace"><button type="button" class="is-on" data-r="1">replace</button><button type="button" data-r="0">no replace</button></div><button class="btn is-ghost" type="button" id="hi-reset"><i data-icon="rotate-ccw"></i></button></div>
     </div>
@@ -1125,14 +1204,14 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> start with "Link" and "type an unknown address": two new entries, the 404 page uses the <code>*</code> route. Now "open /carte" with <code>replace</code> on: the entry is <b>replaced</b> by <code>/menu</code>, so Back never lands on an address that bounces you forward. Switch to "no replace" and try again: Back lands on <code>/carte</code>, which redirects again, and you are stuck in a loop.</p>
+    <p><b>Do:</b> start with "Link" and "type an unknown address": two new entries, the 404 page uses the <code>*</code> route. Now "open /old-menu" with <code>replace</code> on: the entry is <b>replaced</b> by <code>/menu</code>, so Back never lands on an address that bounces you forward. Switch to "no replace" and try again: Back lands on <code>/old-menu</code>, which redirects again, and you are stuck in a loop.</p>
     <p><b>Say:</b> every <code>navigate()</code> or <code>&lt;Link&gt;</code> adds an entry to the history stack. Use <code>replace</code> when the old entry shouldn't be reachable: redirects, and after a login.</p>
-    <p><b>In code:</b> <code>&lt;Route path="carte" element={&lt;Navigate to="/menu" replace /&gt;} /&gt;</code> and <code>const navigate = useNavigate(); navigate("/thanks");</code></p>
+    <p><b>In code:</b> <code>&lt;Route path="old-menu" element={&lt;Navigate to="/menu" replace /&gt;} /&gt;</code> and <code>const navigate = useNavigate(); navigate("/thanks");</code></p>
   </aside>
 </section>
 
-<section class="slide" id="vercel" data-phase="solution" data-title="Refresh on Vercel: 404">
-  <p class="eyebrow"><b>Solution 1</b> Deploying a single-page app · try it both ways</p>
+<section class="slide" id="vercel" data-phase="solution2" data-title="Refresh on Vercel: 404">
+  <p class="eyebrow"><b>Solution 2</b> Deploying a single-page app · try it both ways</p>
   <h2 class="h2 mt-s">Refresh on Vercel: 404</h2>
   <div class="vc">
     <div class="stack" style="--gap:14px">
@@ -1162,554 +1241,99 @@
   </aside>
 </section>
 
-<section class="slide" data-phase="solution" data-title="When routing goes wrong">
-  <p class="eyebrow"><b>Solution 1</b> The errors you will see today</p>
-  <h2 class="h2 mt-s">When routing goes wrong</h2>
+<section class="slide" data-phase="solution2" data-title="When the address goes wrong">
+  <p class="eyebrow"><b>Solution 2</b> The errors of the second half</p>
+  <h2 class="h2 mt-s">When the address goes wrong</h2>
   <div class="mistakes">
-    <div class="mistake" data-step="1"><h4>A Link outside the router</h4><div class="bad">&lt;App /&gt; without &lt;BrowserRouter&gt; in main.tsx</div><div class="err">useHref() may be used only in the context of a &lt;Router&gt; component.</div><div class="good">&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;</div></div>
-    <div class="mistake" data-step="2"><h4>The layout forgot its Outlet</h4><div class="bad">&lt;Header /&gt;&lt;main&gt;&lt;/main&gt;&lt;Footer /&gt;</div><div class="err">Header and Footer appear, every page is empty.</div><div class="good">&lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;</div></div>
-    <div class="mistake" data-step="3"><h4>A param compared as a number</h4><div class="bad">data.find((d) =&gt; d.id === id)</div><div class="err">Always "not found": 5 === "5" is false.</div><div class="good">data.find((d) =&gt; d.id === Number(id))</div></div>
-    <div class="mistake" data-step="4"><h4>The old import</h4><div class="bad">import { Link } from "react-router-dom";</div><div class="err">Failed to resolve import "react-router-dom" from "src/App.tsx". Does the file exist?</div><div class="good">import { Link } from "react-router";</div></div>
+    <div class="mistake" data-step="1"><h4>A param compared as a number</h4><div class="bad">dishes.find((d) =&gt; d.id === id)</div><div class="err">Always "not found": 5 === "5" is false.</div><div class="good">dishes.find((d) =&gt; d.id === Number(id))</div></div>
+    <div class="mistake" data-step="2"><h4>A redirect without replace</h4><div class="bad">&lt;Navigate to="/menu" /&gt;</div><div class="err">Back lands on /old-menu, which sends you forward again: stuck.</div><div class="good">&lt;Navigate to="/menu" replace /&gt;</div></div>
+    <div class="mistake" data-step="3"><h4>The filter copied into useState</h4><div class="bad">const [cat, setCat] = useState(params.get("category"))</div><div class="err">After Back the address and the chips disagree: two truths.</div><div class="good">const category = params.get("category") ?? "all";</div></div>
+    <div class="mistake" data-step="4"><h4>No rewrite on the host</h4><div class="bad">F5 on my-shop.vercel.app/menu/5</div><div class="err">404: NOT_FOUND</div><div class="good">vercel.json: { "source": "/(.*)", "destination": "/index.html" }</div></div>
   </div>
-  <aside class="notes"><p><b>Say:</b> number 3 is the one students will hit most: the router gives strings. Number 4: older tutorials import from <code>react-router-dom</code>; in version 8 everything comes from <code>react-router</code>.</p></aside>
+  <aside class="notes"><p><b>Say:</b> number 1 is the one students will hit most: the router gives strings. Number 4 is the one they find after the deadline: everything works locally and the live link shows a 404 after F5.</p></aside>
 </section>
 
-<section class="slide" data-phase="solution" data-title="Which route matches?">
+<section class="slide" data-phase="solution2" data-title="What does useParams give?">
   <div class="split-5-7 fill items-center">
     <div class="stack" style="--gap:24px">
-      <p class="eyebrow"><b>Quick check</b> The route table</p>
-      <h2 class="h1">The address is <code style="font-size:.7em">/menu/5</code>. Which path matches?</h2>
-      <p class="lead">Under the layout route, as children.</p>
+      <p class="eyebrow"><b>Quick check</b> The parameter</p>
+      <h2 class="h1">The address is <code style="font-size:.7em">/menu/5</code>. What is <code style="font-size:.7em">id</code>?</h2>
+      <p class="lead">The route is <code>menu/:id</code>, and the page calls <code>const { id } = useParams();</code></p>
     </div>
     <div class="quiz" data-quiz>
       <div class="quiz__opts">
-        <button class="quiz__opt"><code>path="menu"</code></button>
-        <button class="quiz__opt" data-correct><code>path="menu/:id"</code></button>
-        <button class="quiz__opt"><code>path="*"</code></button>
-        <button class="quiz__opt"><code>path="menu/5/:id"</code></button>
+        <button class="quiz__opt">The number <code>5</code></button>
+        <button class="quiz__opt" data-correct>The text <code>"5"</code></button>
+        <button class="quiz__opt">The whole dish object</button>
+        <button class="quiz__opt"><code>"/menu/5"</code></button>
       </div>
-      <p class="quiz__explain"><code>menu</code> matches only <code>/menu</code>. <code>menu/5/:id</code> needs three segments. <code>*</code> would match, but a more specific route always wins over it. <code>menu/:id</code> fits with <code>id = "5"</code>.</p>
+      <p class="quiz__explain">Everything in an address is text. The router cuts out the part that sits where <code>:id</code> stands and hands it over as a string. Convert it once: <code>Number(id)</code>. Finding the dish is the page's job.</p>
     </div>
   </div>
-  <aside class="notes"><p><b>Say:</b> the router picks the <b>most specific</b> match, not the first one in the file. Order doesn't matter, which is why <code>*</code> can sit anywhere.</p></aside>
-</section>
-
-<!-- ============================== CLASSWORK 1 ============================== -->
-
-<!-- lab-classwork -->
-<section class="slide" data-phase="classwork" data-title="Classwork 1 · warm-up: the lab">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1 · warm-up</b> 6 minutes · React Flow Lab · it checks your answer</p><h2 class="h1" style="font-size:72px">From an address to a page</h2></div>
-    <div class="timer" data-timer="360"></div>
-  </div>
-  <div class="labs">
-    <a class="lab" href="https://thothcher.github.io/react-lab/#routing-1" target="_blank" rel="noopener"><p class="lab__k">Base · everyone<span>6 blocks</span></p><h3>From an address to a page</h3><p>The address, the route that fits, the frame that stays, the page inside it.</p><span class="lab__go">#routing-1<i data-icon="arrow-up-right"></i></span></a>
-    <a class="lab is-fix" href="https://thothcher.github.io/react-lab/#routing-2" target="_blank" rel="noopener"><p class="lab__k">Plus · most of you<span>find the bug</span></p><h3>"This dish isn't on the menu"</h3><p>Dish 3 exists and the page says "not found". Run it and read the red line.</p><span class="lab__go">#routing-2<i data-icon="arrow-up-right"></i></span></a>
-    <a class="lab" href="https://thothcher.github.io/react-lab/#routing-3" target="_blank" rel="noopener"><p class="lab__k">Pro · fast finishers<span>13 blocks</span></p><h3>A filter you can send to a friend</h3><p>The category lives in the address and decides which request is sent.</p><span class="lab__go">#routing-3<i data-icon="arrow-up-right"></i></span></a>
-  </div>
-  <div class="labs-foot">
-    <p>Drag blocks from the left, connect right port to left port, then <b>Check Answer</b> and <b>Run Flow</b>. Say the flow aloud to your neighbour before you check it.</p>
-    <span class="sticker">A green toast = done</span>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> put the link to the lab in the class chat (the cards open it in a new tab; the address ends in the task's name). Start the timer.</p>
-    <p><b>Why first:</b> the lab tells each student at once whether the explanation was enough. Walk around: a student who is stuck on the Base task after three minutes needs the idea again, not the hint.</p>
-    <p><b>After the timer:</b> open the Base task on the projector, load the matching flow from Reference Schemas, press Run Flow and read the trace with the room. Then go on to the classwork on their own project.</p>
-    <p><b>Short on time:</b> skip this slide and give the three tasks as homework.</p>
-  </aside>
-</section>
-
-<section class="slide" data-phase="classwork" data-title="Classwork 1: your pages">
-  <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Give every page an address</h2></div>
-    <div class="timer" data-timer="900"></div>
-  </div>
-  <div class="cw">
-    <div class="tiers">
-      <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>Three pages and a 404</h3>
-        <ul><li><code>npm i react-router</code>. <code>BrowserRouter</code> in <code>main.tsx</code>.</li><li>Routes: <code>/</code>, <code>/products</code>, <code>/products/:id</code> (<code>useParams</code> + <code>https://dummyjson.com/products/{id}</code>) and <code>*</code>.</li><li><code>NavLink</code> in the header, no <code>&lt;a href&gt;</code> for pages.</li></ul></div>
-      <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>A layout</h3>
-        <ul><li>Header and footer in a layout route with <code>&lt;Outlet /&gt;</code>.</li></ul></div>
-      <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>The category in the address</h3>
-        <ul><li><code>/products?category=laptops</code> with <code>useSearchParams</code>.</li></ul></div>
-    </div>
-    <div class="cw__side">
-      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>Every page has its own address</li><li>F5 on <code>/products/3</code> works locally</li><li>An unknown address shows your 404 page</li><li><code>Number(id)</code>, never <code>d.id === id</code></li></ul></div>
-      <div class="hint" data-peek="click for a hint"><div><p class="k">Stuck?</p><pre>&lt;Routes&gt;
-  &lt;Route element={&lt;Layout /&gt;}&gt;
-    &lt;Route index element={&lt;Home /&gt;} /&gt;
-    &lt;Route path="products/:id" element={&lt;Product /&gt;} /&gt;
-    &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
-  &lt;/Route&gt;
-&lt;/Routes&gt;</pre></div></div>
-    </div>
-  </div>
-  <aside class="notes"><p><b>Walk around.</b> Look for: <code>&lt;a href&gt;</code> in the header (the page reloads), a missing <code>BrowserRouter</code> (useHref error), a child path with a leading slash, the param compared as a number, a layout without <code>&lt;Outlet /&gt;</code>.</p></aside>
-</section>
-
-<!-- ============================== BREAK ============================== -->
-
-<section class="slide" data-phase="break" data-tone="dark" data-title="Pause café">
-  <div class="pause">
-    <div class="stack" style="--gap:28px">
-      <p class="eyebrow"><b>Pause café</b> 10 minutes</p>
-      <h2 class="display">Pause café</h2>
-      <p class="lead">Stand up, refill, rest your eyes. After the break: type <code>/kitchen</code> in your own app's address. Who stops you?</p>
-      <button class="pause__btn" type="button" data-start-break><i data-icon="coffee"></i>Start the break</button>
-    </div>
-    <div class="cup" aria-hidden="true"><span class="cup__steam"></span><span class="cup__steam"></span><span class="cup__steam"></span><div class="cup__plate"></div><div class="cup__body"></div><div class="cup__coffee"></div><div class="cup__handle"></div></div>
-  </div>
-  <aside class="notes"><p><b>Do:</b> "Start the break" (or B). 10 minutes with radio. A chime and "Welcome back" at the end.</p></aside>
-</section>
-
-<!-- ============================== PROBLEM 2 ============================== -->
-
-<section class="slide" data-phase="problem2" data-tone="dark" data-title="A door for the staff">
-  <div class="problem-cover">
-    <div class="problem-cover__text">
-      <p class="eyebrow"><b>Second plat · Problem 2</b> Who may open which door?</p>
-      <h2 class="display">A door<br>for the staff</h2>
-      <p class="lead">The dining room is for everyone. The kitchen and the till are not. Now that every page has an address, anyone can type any address.</p>
-    </div>
-    <div class="problem-cover__photo"><img src="../img/photo-steak-frites.jpg" alt=""></div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> the first half gave every page an address, and that created a new problem. <code>/kitchen</code> is now a real address. Who stops a guest from typing it? Right now: nobody.</p>
-  </aside>
-</section>
-
-<section class="slide" id="doors" data-phase="problem2" data-title="Every door is open">
-  <p class="eyebrow"><b>Problem 2</b> Pick a guest, then try the doors</p>
-  <h2 class="h2 mt-s">Who may open which door?</h2>
-  <div class="dr">
-    <div class="stack" style="--gap:16px">
-      <p class="dr__k">The guest is</p>
-      <div class="seg" id="dr-who"><button type="button" class="is-on" data-w="anon">nobody (not signed in)</button><button type="button" data-w="student">Student</button><button type="button" data-w="waiter">Waiter</button><button type="button" data-w="admin">Admin</button></div>
-      <p class="dr__k">tries the address</p>
-      <div class="dr__doors" id="dr-doors">
-        <button type="button" data-d="/menu"><b>/menu</b><span>the dining room</span></button>
-        <button type="button" data-d="/account"><b>/account</b><span>my orders</span></button>
-        <button type="button" data-d="/kitchen"><b>/kitchen</b><span>the order queue</span></button>
-        <button type="button" data-d="/admin"><b>/admin</b><span>the till and the numbers</span></button>
-      </div>
-    </div>
-    <div class="stack" style="--gap:14px">
-      <div class="bw"><div class="bw__bar"><span class="bw__url" id="dr-url">lebistro.app/</span></div><div class="bw__view dr__view" id="dr-view"><p class="note-i">Pick a door.</p></div></div>
-      <ul class="dr__log" id="dr-log"></ul>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> keep "nobody" and try <code>/admin</code>: the page opens, with numbers. Switch to Student and try <code>/kitchen</code>: opens. Every door opens for everybody. The log says in red what <b>should</b> have happened: <code>/menu</code> is for everyone, <code>/account</code> for signed-in guests, <code>/kitchen</code> for waiters and kitchen staff, <code>/admin</code> for admins.</p>
-    <p><b>Ask:</b> what does our app know about the guest? <b>Expect:</b> nothing: it has no idea who is on the other side. That is the second half of the problem.</p>
-  </aside>
-</section>
-
-<section class="slide" id="stateless" data-phase="problem2" data-title="The server forgets you">
-  <p class="eyebrow"><b>Problem 2</b> The real API · press the buttons in order</p>
-  <h2 class="h2 mt-s">Even the server doesn't know you</h2>
-  <div class="sl">
-    <div class="sl__flow">
-      <div class="sl__step" id="sl-1"><span class="sl__n">1</span><div><b>Sign in</b><code>POST /api/v1/auth/login</code><button type="button" class="btn is-wine" id="sl-b1"><i data-icon="log-in"></i>Send</button></div></div>
-      <div class="sl__step is-off" id="sl-2"><span class="sl__n">2</span><div><b>Ask who I am</b><code>GET /api/v1/auth/me</code><button type="button" class="btn is-wine" id="sl-b2" disabled><i data-icon="user"></i>Send</button></div></div>
-      <button type="button" class="btn is-ghost" id="sl-reset" style="align-self:flex-start"><i data-icon="rotate-ccw"></i>Again</button>
-    </div>
-    <div class="stack" style="--gap:14px">
-      <div class="devtools" id="sl-out" style="min-height:330px"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="max-height:310px"></div></div>
-      <div class="callout is-bad" data-step="1"><i data-icon="shield-alert"></i><div><p class="h4">Each request stands alone. The server answered the login, then forgot you.</p><p class="small muted mt-s">Replayed offline from the real answers (checked on 28 Oct 2026).</p></div></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> HTTP has no memory. Every request is a stranger. The login <b>worked</b> (200), and one second later <code>/auth/me</code> says "this endpoint requires a valid Bearer token". The server has no idea we just signed in.</p>
-    <p><b>Ask:</b> so how can the server ever know that a request comes from the signed-in guest? <b>Expect:</b> "we have to show a proof with every request". That proof is the token in the login answer.</p>
-  </aside>
-</section>
-
-<section class="slide v-center" data-phase="problem2" data-title="What would we need now?">
-  <p class="eyebrow"><b>Problem 2</b> Two problems, your turn</p>
-  <h2 class="display mt-m" style="font-size:108px;max-width:1560px;color:var(--wine)">What would we need now?</h2>
-  <div class="need">
-    <span class="chip" data-step="1" data-fx="pop">A way to prove who we are: log in</span>
-    <span class="chip" data-step="2" data-fx="pop">A proof to carry on every request: a token</span>
-    <span class="chip" data-step="3" data-fx="pop">A check at the door of each page: a guard</span>
-    <span class="chip" data-step="4" data-fx="pop">The role decides what the guest sees</span>
-    <span class="chip is-answer" data-step="5" data-fx="pop"><i data-icon="lock"></i>And the server stays the real lock</span>
-  </div>
-  <aside class="notes"><p><b>Say:</b> five wishes. The first three are today's tools: a login (a <b>POST</b> request), a token (a JWT) and a guard (a route that decides). The last two are the ones people forget: a hidden menu item is not security.</p></aside>
-</section>
-
-<!-- ============================== SOLUTION 2 ============================== -->
-
-<section class="slide" id="verbs" data-phase="solution2" data-title="Another method: POST">
-  <p class="eyebrow"><b>Second plat · Solution 2</b> L31 was GET. Today: POST</p>
-  <h2 class="h2 mt-s">The method says what we want to do</h2>
-  <div class="vb">
-    <div class="vb__c" data-step="1"><span class="vb__v get">GET</span><p><b>read</b> something</p><code>GET /enterprise/dishes</code><small>L31 · the menu</small></div>
-    <div class="vb__c is-now" data-step="2"><span class="vb__v post">POST</span><p><b>send</b> something: create it, or ask the server to do something</p><code>POST /auth/login</code><small>today · a login</small></div>
-    <div class="vb__c" data-step="3"><span class="vb__v put">PUT · PATCH</span><p><b>change</b> what exists</p><code>PUT /learning/cart/{id}</code><small>L37 · the cart</small></div>
-    <div class="vb__c" data-step="4"><span class="vb__v del">DELETE</span><p><b>remove</b> something</p><code>DELETE /learning/cart/{id}</code><small>L37 · the cart</small></div>
-  </div>
-  <table class="verdicts vb__t" data-step="5">
-    <thead><tr><th>the same address</th><th>method</th><th>the real answer (28 Oct 2026)</th></tr></thead>
-    <tbody>
-      <tr><td>/api/v1/enterprise/dishes</td><td>GET</td><td class="ok">200 · the list of dishes</td></tr>
-      <tr><td>/api/v1/enterprise/dishes</td><td>POST</td><td class="no">401 · needs a token (an Admin creates dishes)</td></tr>
-      <tr><td>/api/v1/enterprise/dishes</td><td>DELETE</td><td class="no">405 · the route exists, but not for this method</td></tr>
-    </tbody>
-  </table>
-  <aside class="notes">
-    <p><b>Say:</b> HTTP has <b>methods</b>, and the method together with the address decides what happens. GET reads and changes nothing: that is why a page can be refreshed or bookmarked safely. POST <b>sends data in a body</b>: a new dish, an order, or, today, your credentials. We use POST for the login because a password must never travel in an address.</p>
-    <p><b>Do:</b> press next to reveal the four methods, then the table: one address, three methods, three different answers. These are the real answers from the Le Bistro API.</p>
-    <p><b>Later:</b> PUT, PATCH and DELETE come with the cart on the server in the TanStack Query lectures (L37).</p>
-  </aside>
-</section>
-
-<section class="slide" id="login" data-phase="solution2" data-title="A login is a POST">
-  <p class="eyebrow"><b>Solution 2</b> The real API's test accounts · pick one, or break the password</p>
-  <h2 class="h2 mt-s">A login is a POST</h2>
-  <div class="lgn">
-    <div class="stack" style="--gap:14px">
-      <div class="lgn__picks" id="lgn-picks">
-        <button type="button" data-e="student@itstep.ge" data-p="Student123!">Student</button><button type="button" data-e="waiter@itstep.ge" data-p="Waiter123!">Waiter</button><button type="button" data-e="kitchen@itstep.ge" data-p="Kitchen123!">Kitchen</button><button type="button" data-e="admin@itstep.ge" data-p="Admin123!">Admin</button><button type="button" data-e="student@itstep.ge" data-p="nope" class="is-bad">wrong password</button>
-      </div>
-      <div class="lgn__form">
-        <label>Email<input id="lgn-email" type="text" value="student@itstep.ge" autocomplete="off"></label>
-        <label>Password<input id="lgn-pass" type="text" value="Student123!" autocomplete="off"></label>
-        <button class="btn is-wine" type="button" id="lgn-go"><i data-icon="log-in"></i>Sign in</button>
-      </div>
-      <p class="tiny muted">The accounts are listed on the API's Swagger page. This replay answers like the real server (checked on 28 Oct 2026).</p>
-    </div>
-    <div class="stack" style="--gap:12px">
-      <div class="get__box"><p class="get__k">1 · The request <span>what the form sends</span></p><pre id="lgn-req"></pre></div>
-      <div class="get__box"><p class="get__k">1 · The answer <span id="lgn-time"></span></p><div class="get__status" id="lgn-st"></div><pre id="lgn-res"></pre></div>
-      <div class="get__box" id="lgn-me-box"><p class="get__k">2 · Then, with the token <span>who are we?</span></p><pre id="lgn-me"></pre></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> click "Student", then "Sign in". Read the request: method <b>POST</b>, a JSON <b>body</b> with the email and password, and a header that says it is JSON. The answer: <code>200</code> and three fields: <code>accessToken</code>, <code>refreshToken</code>, <code>expiresIn: 120</code> (seconds). Then try "wrong password": <code>401</code> with <code>INVALID_CREDENTIALS</code>.</p>
-    <p><b>Second request:</b> after the login we call <code>GET /auth/me</code> and <b>show the token</b> in a header: <code>Authorization: Bearer &lt;token&gt;</code>. The answer says who we are and what our role is (Student, Waiter, Kitchen, Admin).</p>
-    <p><b>Honest note:</b> the page here is a replay: the demo never sends your password anywhere.</p>
-  </aside>
-</section>
-
-<section class="slide" id="jwt" data-phase="solution2" data-title="Inside the token">
-  <p class="eyebrow"><b>Solution 2</b> A token is three parts · try to cheat it (a simulated server)</p>
-  <h2 class="h2 mt-s">Inside the token</h2>
-  <div class="jw">
-    <div class="stack" style="--gap:14px">
-      <div class="jw__token" id="jw-token"></div>
-      <div class="jw__dec">
-        <div><p class="jw__k hd">header</p><pre id="jw-head"></pre></div>
-        <div><p class="jw__k pl">payload <span>(readable by anyone)</span></p><pre id="jw-pay"></pre></div>
-      </div>
-      <div class="row" style="--gap:12px;align-items:center;flex-wrap:wrap"><span class="jw__k">which token?</span><div class="seg" id="jw-role"><button type="button" class="is-on" data-r="student">Student (the real one)</button><button type="button" data-r="forged">Admin (edited by you)</button><button type="button" data-r="admin">Admin (a real one)</button></div></div>
-    </div>
-    <div class="stack" style="--gap:14px">
-      <button class="btn is-wine" type="button" id="jw-ask" style="align-self:flex-start"><i data-icon="send"></i>GET /admin/dashboard with this token</button>
-      <div class="jw__out" id="jw-out"><p class="note-i">Press the button.</p></div>
-      <div class="takeaway" data-step="1"><p class="k">The signature is the lock</p><p>Anyone can <b>read</b> the payload and even edit it. Only the server holds the secret that makes a matching signature, so an edited token is rejected. That is why the real check must happen on the server.</p></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> a JSON Web Token is three pieces of text joined by dots: a header (the algorithm), a payload (the <b>claims</b>: who you are, your role, when it expires) and a signature. The first two are just base64, not encrypted: anyone can decode them. The real API's token has the claims <code>nameidentifier, emailaddress, name, role, jti, nbf, exp, iss, aud</code>; the demo shortens the long names.</p>
-    <p><b>Do:</b> with "Student", ask for the dashboard: <code>403</code> (valid token, wrong role). Change the role to "Admin" in the payload and ask again: the payload now says Admin, but the signature is still the old one, so the simulated server answers <code>401</code>.</p>
-    <p><b>Be clear:</b> the server in this slide is a <em>simulation</em> with a toy signature; a real server recomputes an HMAC-SHA256 with its secret key and compares. We did not try forged tokens on the real API.</p>
-    <p><b>Also:</b> <code>exp</code> is the end of life: 120 seconds after login on this API.</p>
-  </aside>
-</section>
-
-<section class="slide" id="loginpage" data-phase="solution2" data-title="Recipe: the login page">
-  <p class="eyebrow"><b>Solution 2 · Recipe</b> Type it with me</p>
-  <h2 class="h3 mt-s">The login page</h2>
-  <div class="recipe narrow-steps">
-    <ol class="steps is-compact">
-      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>The form submits</b><span><code>preventDefault()</code> stops the browser's own reload.</span><span class="file-chip"><i data-icon="file-code"></i>LoginPage.tsx</span></li>
-      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>POST the credentials</b><span>A JSON body, and a <code>Content-Type</code> header.</span></li>
-      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Ask who we are</b><span>The token goes in the <code>Authorization</code> header.</span><span class="file-chip"><i data-icon="file-code"></i>lib/api.ts</span></li>
-      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Keep the session</b><span>The token and the user go up to <code>App</code>.</span></li>
-      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>Go where the guest wanted</b><span><code>replace</code>: Back must not return to the login.</span></li>
-    </ol>
-    <div class="recipe__right">
-      <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start">
-        <script type="text/plain" data-lang="tsx" data-file="src/pages/LoginPage.tsx (handleSubmit)" data-copy data-build="1:1,2,12;2:3-6;3:7-9;4:10;5:11" style="--code-size:17px">
-          async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-            e.preventDefault();
-            const auth = await api<AuthResponse>("/api/v1/auth/login", {
-              method: "POST",
-              body: JSON.stringify({ email, password }),
-            });
-            const me = await api<UserProfile>(
-              "/api/v1/auth/me", {}, auth.accessToken,
-            );
-            onLogin({ token: auth.accessToken, user: toUser(me) });
-            navigate(from, { replace: true });
-          }
-        </script>
-        <script type="text/plain" data-lang="tsx" data-file="src/lib/api.ts (new lines)" data-build="2:2;3:3" style="--code-size:16px">
-          const headers = new Headers(init.headers);
-          if (init.body) headers.set("Content-Type", "application/json");
-          if (token) headers.set("Authorization", `Bearer ${token}`);
-        </script>
-      </div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> the slide shows only the heart of <code>handleSubmit</code>; the full page (state for email and password, <code>busy</code>, an error message) is in <code>code/after-L30</code>. Add a third parameter <code>token?: string</code> to <code>api()</code> from L31.</p>
-    <p><b>Step 5:</b> <code>from</code> is the address the guard saved before sending the guest here. We read it in the login page with <code>useLocation().state</code>. <code>replace: true</code> overwrites the login entry in the history, so Back goes to the page before it.</p>
-    <p><b>Remember:</b> the word after <code>Bearer</code> has a space. Without "Bearer " the API answers <code>401</code> (checked on 28 Oct 2026).</p>
-  </aside>
-</section>
-
-<section class="slide" id="session" data-phase="solution2" data-title="Recipe: the session in App">
-  <p class="eyebrow"><b>Solution 2 · Recipe</b> Who is signed in? One place knows</p>
-  <h2 class="h3 mt-s">The session lives in App</h2>
-  <div class="recipe narrow-steps">
-    <ol class="steps is-compact">
-      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>One state for the session</b><span>The hook from L31: it survives F5. <code>null</code> means "nobody".</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
-      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Hand it out</b><span>The setter goes to the login page, the session to the layout.</span></li>
-      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>The header reads it</b><span>"Sign in" for nobody, "Sign out" for somebody.</span><span class="file-chip"><i data-icon="file-code"></i>Header.tsx</span></li>
-      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Notice the pipes</b><span><code>App</code> → <code>SiteLayout</code> → <code>Header</code>. Next lecture's problem.</span></li>
-    </ol>
-    <div class="recipe__right">
-      <script type="text/plain" data-lang="tsx" data-file="App.tsx · Header.tsx" data-copy data-build="1:1-5;2:6-9;3:11-16;4:17" style="--code-size:17px">
-        const [session, setSession] = useLocalStorage<Session | null>(
-          "bistro.session",
-          null,
-        );
-        const logout = () => setSession(null);
-        <SiteLayout session={session} onLogout={logout} />
-        <Route path="login" element={
-          <LoginPage onLogin={setSession} />
-        } />
-
-        // Header.tsx
-        {session ? (
-          <button onClick={onLogout}>Sign out</button>
-        ) : (
-          <NavLink to="/login">Sign in</NavLink>
-        )}
-        // session went App → SiteLayout → Header: 3 levels
-      </script>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> a session is: the token, and who it belongs to (email, display name, role). We keep it in one state in <code>App</code>, in <code>localStorage</code> through the hook we wrote in L31.</p>
-    <p><b>Honest note:</b> localStorage can be read by any script running on the page. It is acceptable for this course; the Next.js module moves sessions into <b>httpOnly cookies</b> that scripts can't read, and the security lectures come back to it.</p>
-    <p><b>Plant L33:</b> count the levels the session travelled to reach the header. The cart did the same. That "passing through" is called prop drilling.</p>
-  </aside>
-</section>
-
-<section class="slide" id="guard" data-phase="solution2" data-title="The guard is a doorman">
-  <p class="eyebrow"><b>Solution 2</b> Pick a guest and a door · follow the doorman</p>
-  <h2 class="h2 mt-s">The guard is a doorman</h2>
-  <div class="gd">
-    <div class="stack" style="--gap:14px">
-      <p class="dr__k">The guest is</p>
-      <div class="seg" id="gd-who"><button type="button" class="is-on" data-w="anon">nobody</button><button type="button" data-w="student">Student</button><button type="button" data-w="waiter">Waiter</button><button type="button" data-w="kitchen">Kitchen</button><button type="button" data-w="admin">Admin</button></div>
-      <p class="dr__k">tries the door</p>
-      <div class="seg" id="gd-door"><button type="button" data-d="/menu">/menu</button><button type="button" data-d="/account">/account</button><button type="button" class="is-on" data-d="/kitchen">/kitchen</button><button type="button" data-d="/admin">/admin</button></div>
-      <div class="gd__rules"><p><b>/menu</b> <span>no guard</span></p><p><b>/account</b> <span>RequireAuth</span></p><p><b>/kitchen</b> <span>RequireAuth roles=["kitchen","waiter"]</span></p><p><b>/admin</b> <span>RequireAuth roles=["admin"]</span></p></div>
-    </div>
-    <ol class="gd__flow" id="gd-flow"></ol>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> try "nobody" at <code>/kitchen</code>: no session → redirect to the login, remembering <code>from="/kitchen"</code>. Try Student at <code>/kitchen</code>: signed in, wrong role → <code>/forbidden</code>. Try Waiter: the door opens. Try Admin at <code>/kitchen</code>: also forbidden! The kitchen queue is for waiters and kitchen staff only (that is what the real API allows). Roles are not a ladder.</p>
-    <p><b>Say:</b> the guard asks two questions in order: <b>is there a session?</b> (if not: to the login) and <b>is the role on the list?</b> (if not: to a "forbidden" page). Only then does it draw the page.</p>
-  </aside>
-</section>
-
-<section class="slide" id="requireauth" data-phase="solution2" data-title="Recipe: RequireAuth">
-  <p class="eyebrow"><b>Solution 2 · Recipe</b> The doorman, in code</p>
-  <h2 class="h3 mt-s">RequireAuth: a layout route that decides</h2>
-  <div class="recipe narrow-steps">
-    <ol class="steps is-compact">
-      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>A layout route with a rule</b><span>It gets the session and an optional list of roles.</span><span class="file-chip"><i data-icon="file-code"></i>routes/RequireAuth.tsx</span></li>
-      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Nobody: to the login</b><span>Remember the wanted address in <code>state</code>. <code>replace</code> keeps Back clean.</span></li>
-      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Wrong role: to /forbidden</b><span>Signed in, but not allowed.</span></li>
-      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Otherwise: <code>&lt;Outlet /&gt;</code></b><span>The page behind the door is drawn.</span></li>
-      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>Wrap the doors</b><span>The routes that need the guard become its children.</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
-    </ol>
-    <div class="recipe__right">
-      <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px">
-        <script type="text/plain" data-lang="tsx" data-file="src/routes/RequireAuth.tsx" data-copy data-build="1:1,2,11;2:3-6;3:7-9;4:10" style="--code-size:16px">
-          export function RequireAuth({ session, roles }: RequireAuthProps) {
-            const location = useLocation();
-            if (session === null) {
-              const from = location.pathname;
-              return <Navigate to="/login" replace state={{ from }} />;
-            }
-            if (roles && !roles.includes(session.user.role)) {
-              return <Navigate to="/forbidden" replace />;
-            }
-            return <Outlet />;
-          }
-        </script>
-        <script type="text/plain" data-lang="tsx" data-file="src/App.tsx (the doors)" data-build="5:1-8" style="--code-size:15px">
-          <Route element={<RequireAuth session={session} />}>
-            <Route path="account" element={<AccountPage />} />
-          </Route>
-          <Route
-            element={<RequireAuth session={session} roles={["kitchen", "waiter"]} />}
-          >
-            <Route path="kitchen" element={<KitchenPage />} />
-          </Route>
-        </script>
-      </div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Say:</b> the guard is just a <b>layout route</b>, like the site layout, but with a decision. The comment in the real file says it best: "a sign on the door, not a lock: the API checks the token and the role again on every request".</p>
-    <p><b>Notice:</b> the slide's <code>/kitchen</code> list has <code>kitchen</code> and <code>waiter</code>, not <code>admin</code>: the order queue endpoint accepts only those two roles.</p>
-  </aside>
-</section>
-
-<section class="slide" id="expire" data-phase="solution2" data-title="The 2-minute token">
-  <p class="eyebrow"><b>Solution 2</b> A token does not live forever · shown 20 times faster</p>
-  <h2 class="h2 mt-s">The 2-minute token</h2>
-  <div class="ex">
-    <div class="stack" style="--gap:14px">
-      <div class="row" style="--gap:12px"><button class="btn is-wine" type="button" id="ex-login"><i data-icon="log-in"></i>Sign in</button><button class="btn is-ghost" type="button" id="ex-call"><i data-icon="user"></i>Open “My account”</button></div>
-      <div class="ex__ring"><div class="ex__bar"><i id="ex-bar"></i></div><p id="ex-left">not signed in</p></div>
-      <div class="devtools" id="ex-out" style="min-height:260px"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="max-height:240px"></div></div>
-    </div>
-    <div class="stack" style="--gap:14px">
-      <script type="text/plain" data-lang="tsx" data-file="lib/api.ts" style="--code-size:16px">
-        if (!res.ok) {
-          // the API's trap: after 2 minutes every call answers
-          // 401 + the header X-Token-Expired: true
-          const expired =
-            res.status === 401 && res.headers.get("X-Token-Expired") === "true";
-          throw new ApiError(res.status, expired ? "Your session has ended" : "…");
-        }
-      </script>
-      <div class="callout" data-step="2"><i data-icon="timer"></i><div><p class="small">On <b>401</b> from a signed-in call: clear the session and send the guest to the login. A <b>refresh token</b> can renew it quietly: that is for the Next.js security lectures.</p></div></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> "Sign in", then "Open My account" while the bar is still full: <code>200</code>. Wait for the bar to run out (6 seconds here; the real token lives 120 seconds) and click again: <code>401</code> with <code>X-Token-Expired: true</code>. The code tells this case apart from a plain "not logged in".</p>
-    <p><b>Real facts (checked on 28 Oct 2026):</b> <code>expiresIn: 120</code> in the login answer; after 125 seconds <code>GET /auth/me</code> answered <code>401</code>, header <code>X-Token-Expired: true</code> and <code>"error": "TOKEN_EXPIRED"</code>.</p>
-    <p><b>Say:</b> short-lived tokens limit the damage of a stolen one. The price: the page must handle the expiry gracefully.</p>
-  </aside>
-</section>
-
-<section class="slide" id="sign" data-phase="solution2" data-title="A sign on the door, not a lock">
-  <p class="eyebrow"><b>Solution 2</b> Cheat the guard, then ask the server · a simulated DevTools</p>
-  <h2 class="h2 mt-s">A sign on the door, not a lock</h2>
-  <div class="sg">
-    <div class="stack" style="--gap:12px">
-      <div class="row" style="--gap:10px;flex-wrap:wrap"><button class="btn is-wine" type="button" id="sg-signin"><i data-icon="log-in"></i>1 · Sign in as Student</button><button class="btn is-ghost" type="button" id="sg-edit"><i data-icon="pencil"></i>2 · Edit localStorage: role → waiter</button><button class="btn is-ghost" type="button" id="sg-reset"><i data-icon="rotate-ccw"></i></button></div>
-      <div class="devtools" id="sg-ls"><div class="devtools__head"><b>Application</b><span>Local Storage</span><span>lebistro.app</span></div><div class="devtools__body" style="min-height:150px"><pre class="sg__ls" id="sg-json">(empty)</pre></div></div>
-      <div class="callout is-warn" data-step="1"><i data-icon="shield-alert"></i><div><p class="small">The guard reads the <b>role stored in the browser</b>. The browser belongs to the guest, so the guest can change it.</p></div></div>
-    </div>
-    <div class="stack" style="--gap:12px">
-      <div class="bw"><div class="bw__bar"><span class="bw__url" id="sg-url">lebistro.app/</span><button type="button" class="bw__btn" id="sg-open" style="width:auto;padding:0 14px;font:700 15px var(--f-mono)">open /kitchen</button></div><div class="bw__view sg__view" id="sg-view"><p class="note-i">Sign in first.</p></div></div>
-      <div class="devtools" id="sg-net"><div class="devtools__head"><span>Console</span><b>Network</b></div><div class="devtools__body" style="min-height:110px"><div class="netlist"></div></div></div>
-    </div>
-  </div>
-  <aside class="notes">
-    <p><b>Do:</b> (1) sign in as the Student, press "open /kitchen": the guard sends you to /forbidden. (2) press "Edit localStorage: role → waiter", press "open /kitchen" again: <b>the door opens</b>, the page is drawn. But the page's request for the orders, <code>GET /enterprise/orders/queue</code>, gets <code>403</code>: the token inside is still a Student's, and the server reads the role from <b>the token's signature</b>, not from our storage.</p>
-    <p><b>Say:</b> the guard is a courtesy for honest guests: it hides doors they can't use. It protects nothing. Whatever is secret must be refused by the server. Remember the real answer of the API for a student on the queue: <code>403 Your token is valid, but your role is not allowed to access this endpoint.</code> (checked on 28 Oct 2026).</p>
-    <p><b>Also:</b> the token itself sits in localStorage, readable by any script on the page: one more reason the Next.js lectures move it into an httpOnly cookie.</p>
-  </aside>
-</section>
-
-<section class="slide" id="order" data-phase="solution2" data-title="Put the login in order">
-  <p class="eyebrow"><b>Solution 2</b> Drag into the right order</p>
-  <h2 class="h2 mt-s">From a locked door to an open one</h2>
-  <div class="split mt-l" style="grid-template-columns:minmax(0,1fr) 520px;gap:56px">
-    <div class="order" data-order>
-      <ol class="order__list">
-        <li data-pos="4"><code>The API answers 200 with an accessToken</code><small>The proof</small></li>
-        <li data-pos="1"><code>The guest opens /kitchen</code><small>The address</small></li>
-        <li data-pos="6"><code>The session is saved, navigate(from, { replace: true })</code><small>Back to the wanted door</small></li>
-        <li data-pos="2"><code>RequireAuth finds no session: Navigate to /login with from="/kitchen"</code><small>The doorman</small></li>
-        <li data-pos="5"><code>GET /auth/me with the Bearer token returns the role</code><small>Who are we?</small></li>
-        <li data-pos="3"><code>The form submits: POST /auth/login</code><small>The credentials</small></li>
-        <li data-pos="7"><code>RequireAuth lets the role through: the kitchen page opens</code><small>The door opens</small></li>
-      </ol>
-    </div>
-    <div class="takeaway"><p class="k">Say each step out loud</p><p>If the order is right, you have told the whole story: <b>guard → login → token → session → guard again</b>.</p></div>
-  </div>
-  <aside class="notes"><p><b>Do:</b> the room dictates, you drag. "Check order" marks wrong rows red. "Show answer" if time is short.</p></aside>
-</section>
-
-<section class="slide" data-phase="solution2" data-title="When auth goes wrong">
-  <p class="eyebrow"><b>Solution 2</b> The bugs of the second half</p>
-  <h2 class="h2 mt-s">When auth goes wrong</h2>
-  <div class="mistakes">
-    <div class="mistake" data-step="1"><h4>Redirect without replace</h4><div class="bad">&lt;Navigate to="/login" /&gt;</div><div class="err">Back from the login goes to /kitchen, which redirects to the login again: a loop.</div><div class="good">&lt;Navigate to="/login" replace /&gt;</div></div>
-    <div class="mistake" data-step="2"><h4>Storing the password</h4><div class="bad">localStorage.setItem("password", password)</div><div class="err">Anyone with the laptop, or any script on the page, can read it.</div><div class="good">Store the token. Never the password.</div></div>
-    <div class="mistake" data-step="3"><h4>A secret in the frontend</h4><div class="bad">if (code === "kitchen2026") setStaff(true)</div><div class="err">The code is in the JavaScript bundle. It's public.</div><div class="good">Roles come from the API: GET /auth/me</div></div>
-    <div class="mistake" data-step="4"><h4>Forgetting the token (or "Bearer ")</h4><div class="bad">headers.set("Authorization", token)</div><div class="err">401 UNAUTHORIZED: This endpoint requires a valid Bearer token. Log in at POST /api/v1/auth/login.</div><div class="good">headers.set("Authorization", `Bearer ${token}`)</div></div>
-  </div>
-  <aside class="notes"><p><b>Say:</b> number 3 is the one that ends up in real incidents: anything shipped to the browser is public, including "secret" codes and hidden admin addresses.</p></aside>
+  <aside class="notes"><p><b>Do:</b> hands up for each option, then press 1 to 4. If many choose "the number 5", go back to the dish slide and click <code>/menu/abc</code> once more.</p></aside>
 </section>
 
 <section class="slide" data-phase="solution2" data-title="The house at the end of today">
   <div class="split-7-5 fill items-center" style="gap:64px">
-    <figure class="shot"><div class="shot__bar"><i></i><i></i><i></i><span class="shot__url"><i data-icon="globe"></i>localhost:5173/login</span></div><div class="shot__body" style="height:600px"><img src="../img/l30-login.jpg" alt="Le Bistro's login page"></div></figure>
+    <figure class="shot"><div class="shot__bar"><i></i><i></i><i></i><span class="shot__url"><i data-icon="globe"></i>localhost:5173/menu/5</span></div><div class="shot__body" style="height:600px"><img src="../img/l30-dish.jpg" alt="Le Bistro's dish page"></div></figure>
     <div class="stack" style="--gap:20px">
-      <p class="eyebrow"><b>Solution 2</b> Le Bistro, version 0.4</p>
+      <p class="eyebrow"><b>Solution 2</b> Le Bistro, version 0.4 · part 1</p>
       <h2 class="h2">The house at the end of today</h2>
       <ul class="checks is-done">
         <li data-step="1">Every page has an address: <code>/menu/5</code>, <code>/menu?category=drinks</code></li>
-        <li data-step="2">A layout, a 404 page, redirects with <code>replace</code></li>
-        <li data-step="3">A login (POST), a token, a session that survives F5</li>
-        <li data-step="4">A guard with roles, and a server that checks again</li>
+        <li data-step="2">A layout with an Outlet, NavLinks in the header</li>
+        <li data-step="3">A 404 page, an old address that redirects with <code>replace</code></li>
+        <li data-step="4">Live on Vercel: F5 works on any address</li>
       </ul>
-      <div class="callout is-warn" data-step="5"><i data-icon="shield-alert"></i><div><p class="small">What we did with the token today is right for <b>learning</b>. In production the session belongs in an httpOnly cookie, and the checks belong on the server: <b>Next.js, L59</b>.</p></div></div>
-      <p class="small muted" data-step="6">Full code: <code>bistro-track/code/after-L30</code> (this lecture in the track's numbering). Commit it: the next lecture starts here.</p>
+      <div class="callout" data-step="5"><i data-icon="lock"></i><div><p class="small">Every door is open to everybody. <code>/kitchen</code> is just another address. That is the next lecture: a login, a token and guards.</p></div></div>
     </div>
   </div>
-  <aside class="notes"><p><b>Do:</b> show your live app: sign in as the waiter, open <code>/kitchen</code>, copy the address, open it in a private window: the guard sends you to the login, and after the login brings you back. Then sign in as a student on <code>/kitchen</code>: "forbidden".</p></aside>
+  <aside class="notes"><p><b>Do:</b> show your live app: open a dish, copy the address, open it in a private window, then press F5 on it. Then type <code>/kitchen</code>: a 404 today, and next lecture a real staff page behind a door.</p></aside>
 </section>
 
-<!-- ============================== CLASSWORK 2 · WITH AI ============================== -->
-
-<section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: a login and a locked page">
+<section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: a product page and a filter in the address">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Atelier · Classwork 2 · with AI</b> 15 minutes, on your own project</p><h2 class="h1" style="font-size:74px">Prompt it: a login and a locked page</h2></div>
-    <div class="timer" data-timer="900"></div>
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 2 · with AI</b> 10 minutes, on your own project</p><h2 class="h1" style="font-size:74px">Prompt it: a product page and a filter</h2></div>
+    <div class="timer" data-timer="600"></div>
   </div>
   <div class="cw">
     <div class="stack" style="--gap:14px">
       <div class="tier base"><div class="tier__k"><span>The task</span><span>the AI writes, you check</span></div>
-        <ul class="ai-levels"><li><b>Base</b>A login page: <code>POST https://dummyjson.com/auth/login</code>, then the session in <code>App</code> (kept in localStorage).</li><li><b>Plus</b>A <code>RequireAuth</code> layout route for <code>/account</code>; after the login go back to the wanted page.</li><li><b>Pro</b>The account page calls <code>GET /auth/me</code> with the Bearer token and handles a <code>401</code>.</li></ul></div>
+        <ul class="ai-levels"><li><b>Base</b><code>/products/:id</code>: <code>useParams</code>, <code>Number(id)</code>, <code>GET https://dummyjson.com/products/{id}</code>, a 404 page for an unknown id.</li><li><b>Plus</b>The category in the address: <code>/products?category=laptops</code> with <code>useSearchParams</code>.</li><li><b>Pro</b><code>vercel.json</code> with the rewrite, deployed: F5 on <code>/products/3</code> works live.</li></ul></div>
       <div class="craft-mini"><p class="craft-mini__k">Your prompt, in five parts (CRAFT)</p>
-        <div class="craft-mini__row cr-c"><span class="craft__badge">C</span><p><b>Context</b>Your shop and stack. DummyJSON login: <code>emilys</code> / <code>emilyspass</code>. Paste <code>App.tsx</code> and <code>api.ts</code>.</p></div>
-        <div class="craft-mini__row cr-r"><span class="craft__badge">R</span><p><b>Role</b>&quot;A React teacher who explains every guard.&quot;</p></div>
+        <div class="craft-mini__row cr-c"><span class="craft__badge">C</span><p><b>Context</b>Your shop and stack, react-router 8. Paste <code>App.tsx</code> and your product list page.</p></div>
+        <div class="craft-mini__row cr-r"><span class="craft__badge">R</span><p><b>Role</b>&quot;A React teacher who explains every line about the address.&quot;</p></div>
         <div class="craft-mini__row cr-a"><span class="craft__badge">A</span><p><b>Action</b>The Base task, then Plus in a follow-up prompt.</p></div>
         <div class="craft-mini__row cr-f"><span class="craft__badge">F</span><p><b>Format</b>&quot;Only the files that change, complete, with their paths.&quot;</p></div>
-        <div class="craft-mini__row cr-t"><span class="craft__badge">T</span><p><b>Target</b>&quot;Say why each redirect uses replace.&quot;</p></div>
+        <div class="craft-mini__row cr-t"><span class="craft__badge">T</span><p><b>Target</b>&quot;Say why the id needs Number(), and where the filter lives.&quot;</p></div>
       </div>
     </div>
     <div class="cw__side">
-      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>F5 keeps you signed in</li><li>A signed-out guest on <code>/account</code> lands on the login, then back on <code>/account</code></li><li>No password in localStorage</li><li>AI.md: your prompt and one thing you changed</li></ul></div>
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>A link to one product opens that product</li><li><code>/products/999</code> shows your 404 page</li><li>F5 keeps the chosen category</li><li>AI.md: your prompt and one thing you changed</li></ul></div>
       <div class="hint" data-peek="click for a sample prompt"><div><p class="k">A sample prompt · Tech store</p><pre class="is-prompt">CONTEXT
 My shop &quot;Circuit&quot; sells smartphones and laptops.
 Vite + React 19 + TypeScript + Tailwind 4 + react-router 8.
-DummyJSON login: POST /auth/login {username, password}
--> {accessToken, …}. App.tsx and api.ts: (pasted)
+Products: GET https://dummyjson.com/products/{id}
+(404 for an unknown id). App.tsx and ProductsPage.tsx: (pasted)
 ROLE
-A React teacher who explains every guard.
+A React teacher who explains every line about the address.
 ACTION
-Add a LoginPage, keep the session in App with
-useLocalStorage, and a RequireAuth layout route for
-/account that redirects to /login and comes back.
+Add a route /products/:id with a ProductPage that reads
+the id with useParams, loads that product in an effect
+and shows my NotFound page for an unknown id.
 FORMAT
 Only the files that change, complete, with their paths.
 TARGET
-Explain why every redirect uses replace.</pre></div></div>
+Explain why the id needs Number() and what happens on 404.</pre></div></div>
     </div>
   </div>
   <aside class="notes">
     <p><b>Say:</b> same kind of task as always, a new tool: you write the prompt, the AI writes the code, and you check it. Use the five parts. Read every line before it goes into your project.</p>
     <p><b>Do:</b> start the timer. Any AI tool works. Walk around and ask two students to explain one line.</p>
-    <p><b>Watch for:</b> <code>&lt;a href&gt;</code> for internal links; a guard without <code>replace</code>; the role checked only in the UI (fine for a sign, but never the only check); a password saved in localStorage; <code>Authorization: token</code> without <code>Bearer</code>.</p>
+    <p><b>Watch for:</b> <code>&lt;a href&gt;</code> for internal links; <code>react-router-dom</code> imports; the id compared without <code>Number()</code>; the category copied into <code>useState</code>; a fetch with no cleanup when the id changes.</p>
     <p><b>Then:</b> the Masterclass.</p>
   </aside>
 </section>
-
-<!-- ============================== MASTERCLASS ============================== -->
 
 <section class="slide" data-phase="masterclass" data-title="Masterclass: Le Bistro in one prompt">
   <p class="eyebrow"><b>Masterclass · LAB-32</b> Press next: the prompt opens part by part</p>
@@ -1717,22 +1341,20 @@ Explain why every redirect uses replace.</pre></div></div>
   <div class="craft mt-m" data-craft>
     <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-32 · Le Bistro after L32</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
     <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists and what we use</small></p><pre class="craft__text">Le Bistro, a French restaurant site. Vite + React 19 + TypeScript + Tailwind CSS 4 + react-router 8.
-API https://srmsapi.stepacademy.ge via a Vite proxy (/api/...): GET /api/v1/enterprise/dishes,
-/categories; POST /api/v1/auth/login {email,password} -> {accessToken,expiresIn:120};
-GET /api/v1/auth/me and GET /api/v1/enterprise/orders/queue (Waiter or Kitchen) take a Bearer token.</pre></div>
+API https://srmsapi.stepacademy.ge via a Vite proxy (/api/...): GET /api/v1/enterprise/dishes and
+/categories. App loads both once with useEffect, an api() helper and an AbortController.
+The API has no endpoint for one dish (GET /dishes/5 answers 405).</pre></div>
     <div class="craft__part cr-r" data-step="2" data-fx="left" data-label="ROLE"><span class="craft__badge">R</span><p class="craft__name">Role<small>who answers</small></p><pre class="craft__text">You are a senior React developer who writes code for beginners to read.</pre></div>
-    <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Give the one-page site a layout with an Outlet and the routes /, /menu, /menu/:id (the API has
-no single-dish endpoint: find the dish in the list), /login and a 404, with the category and the
-search in the address. Add a login page (POST, then GET /auth/me) and a session in App kept with
-useLocalStorage; RequireAuth layout routes for /account (any guest) and /kitchen (kitchen,
-waiter), redirecting with replace and the wanted address in state; the kitchen page loads the
-queue with the Bearer token and shows a message on 401 and 403. Add vercel.json (proxy + rewrite).</pre></div>
+    <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Give the one-page site a layout with an Outlet and NavLinks, and the routes /, /menu, /menu/:id,
+/about and a 404. The dish page gets the dishes from App as a prop and finds its dish with
+Number(id). Keep the category and the search in the address with useSearchParams. Redirect the
+old address /old-menu to /menu with replace. Add vercel.json with the proxy and the rewrite.</pre></div>
     <div class="craft__part cr-f" data-step="4" data-fx="left" data-label="FORMAT"><span class="craft__badge">F</span><p class="craft__name">Format<small>what the answer looks like</small></p><pre class="craft__text">The route table first, then every file in full with its path.</pre></div>
-    <div class="craft__part cr-t" data-step="5" data-fx="left" data-label="TARGET"><span class="craft__badge">T</span><p class="craft__name">Target<small>who reads it, when it's done</small></p><pre class="craft__text">Students in their second React week: Link and NavLink only, Number(id) for params, and one
-comment on the guard: "a sign on the door, not a lock". It must pass npm run build.</pre></div>
+    <div class="craft__part cr-t" data-step="5" data-fx="left" data-label="TARGET"><span class="craft__badge">T</span><p class="craft__name">Target<small>who reads it, when it's done</small></p><pre class="craft__text">Students in their second React week: Link and NavLink only, imports from "react-router",
+no second fetch of the menu. It must pass npm run build.</pre></div>
   </div>
   <aside class="notes">
-    <p><b>Say:</b> this one prompt rebuilds everything Le Bistro has so far, with pages and a login. It has the same five parts as your classwork prompts.</p>
+    <p><b>Say:</b> this one prompt rebuilds everything Le Bistro has so far, now with pages. It has the same five parts as your classwork prompts.</p>
     <p><b>Do:</b> press next five times. For each part, one sentence: what would go wrong without it?</p>
     <p><b>Copy</b> copies the whole prompt with its five labels. Run it once before class: answers take a minute or two.</p>
   </aside>
@@ -1746,16 +1368,16 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
       <li><b>Copy</b> the prompt into an AI tool<span>Claude, ChatGPT, Copilot Chat: any of them; nothing to attach: the data comes from the API</span></li>
       <li><b>Build</b> what it gives back<span>a new Vite project, every file pasted at its path</span></li>
       <li><b>Run</b> <code>npm run dev</code> and <code>npm run build</code><span>an error message goes straight back into the chat</span></li>
-      <li><b>Compare</b> with <code>code/after-L30</code><span>the version we built by hand (this lecture in the track's numbering)</span></li>
+      <li><b>Open</b> <code>/menu/5</code>, then press F5 and Back<span>the dish stays, Back returns to the menu</span></li>
     </ol>
     <div class="mc-check">
       <p class="k">Check it with what you learned today</p>
-      <ul class="checks"><li data-step="2">Internal links are <code>Link</code> or <code>NavLink</code>, not <code>&lt;a href&gt;</code></li><li data-step="3"><code>Number(id)</code> before comparing a param</li><li data-step="4">Redirects use <code>replace</code>; the wanted address travels in <code>state</code></li><li data-step="5">The token goes in <code>Authorization: Bearer …</code>; the password is never stored</li><li data-step="6">The kitchen page handles 401 and 403 from the server</li></ul>
-      <div class="callout is-warn mt-m" data-step="7"><i data-icon="sparkles"></i><div><p class="small">AIs often check the role only in the UI and call it "secure". You saw today why that is only a sign on the door.</p></div></div>
+      <ul class="checks"><li data-step="2">Internal links are <code>Link</code> or <code>NavLink</code>, not <code>&lt;a href&gt;</code></li><li data-step="3"><code>Number(id)</code> before comparing a param</li><li data-step="4">The category lives in the address, not in a second <code>useState</code></li><li data-step="5">The redirect uses <code>replace</code>; <code>*</code> catches the rest</li><li data-step="6"><code>vercel.json</code> has the rewrite to <code>index.html</code></li></ul>
+      <div class="callout is-warn mt-m" data-step="7"><i data-icon="sparkles"></i><div><p class="small">AIs often fetch the whole menu again inside the dish page, or import from <code>react-router-dom</code>. Both "work", and both are what you learned to avoid today.</p></div></div>
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code. Then open <code>code/after-L30</code> next to it.</p>
+    <p><b>Do:</b> show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code.</p>
     <p><b>Say:</b> every check is something from today. Without today's lecture, you could not judge this code.</p>
   </aside>
 </section>
@@ -1765,7 +1387,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   <h2 class="h2 mt-s">The short version</h2>
   <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
     <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-32 · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
-    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners in their second week.</span> <span class="p-c">Build Le Bistro as a Vite + React 19 + TypeScript + Tailwind 4 + react-router 8 app on the real API at https://srmsapi.stepacademy.ge, called as /api/... through a Vite proxy (dishes, categories, POST /auth/login, GET /auth/me, and the Waiter/Kitchen-only order queue).</span> <span class="p-a">Give the site a layout with an Outlet and the routes /, /menu, /menu/:id (find the dish in the list), /login and a 404, keep the category and search in the address, add a login page and a session in App saved with useLocalStorage, guard /account and /kitchen with a RequireAuth layout route (replace, and the wanted address in state), load the order queue with the Bearer token and show a message on 401 and 403, and add vercel.json with the proxy and the index.html rewrite.</span> <span class="p-f">Show the route table, then every file in full with its path.</span> <span class="p-t">Use Link and NavLink only, Number(id), a comment saying the guard is a sign on the door and not a lock, and make sure npm run build passes.</span></p>
+    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners in their second week.</span> <span class="p-c">Le Bistro is a Vite + React 19 + TypeScript + Tailwind 4 + react-router 8 app on the real API at https://srmsapi.stepacademy.ge, called as /api/... through a Vite proxy; App already loads the dishes and the categories once with useEffect, and there is no endpoint for one dish.</span> <span class="p-a">Give the site a layout with an Outlet and NavLinks and the routes /, /menu, /menu/:id, /about and a 404, let the dish page take the dishes from App and find its dish with Number(id), keep the category and the search in the address with useSearchParams, redirect /old-menu to /menu with replace, and add vercel.json with the proxy and the index.html rewrite.</span> <span class="p-f">Show the route table, then every file in full with its path.</span> <span class="p-t">Use Link and NavLink only, import from "react-router", don't fetch the menu twice, and make sure npm run build passes.</span></p>
     <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
   </div>
   <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form to fill in. Once all five are there, the labels can go: the prompt reads like a message to a colleague.</p></div>
@@ -1775,76 +1397,74 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   </aside>
 </section>
 
-<!-- ============================== WRAP-UP ============================== -->
-
 <section class="slide" data-phase="wrap" data-title="Two problems, two toolboxes">
-  <p class="eyebrow"><b>Dessert</b> What we solved today</p>
+  <p class="eyebrow"><b>Wrap-up</b> What we solved today</p>
   <h2 class="h2 mt-s">Two problems, two toolboxes</h2>
   <div class="recap">
     <div class="recap__row" data-step="1">
-      <div class="recap__p"><p class="k">Problem 1</p><p>One address for the whole site: no links to a dish, Back leaves, F5 starts over.</p></div>
+      <div class="recap__p"><p class="k">Problem 1</p><p>One address for the whole site: Back leaves, F5 starts over, no page can be bookmarked.</p></div>
       <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
-      <div class="recap__s"><p class="k">React Router</p><p>A route table, <code>:id</code> params, <code>Link</code>, layouts with <code>Outlet</code>, search params, <code>replace</code>, and a rewrite for the deploy.</p></div>
+      <div class="recap__s"><p class="k">React Router</p><p>A route table, <code>Link</code> and <code>NavLink</code>, a layout with <code>Outlet</code>, and <code>*</code> for every wrong address.</p></div>
     </div>
     <div class="recap__row" data-step="2">
-      <div class="recap__p"><p class="k">Problem 2</p><p>Every door is open, and even the server doesn't know who we are.</p></div>
+      <div class="recap__p"><p class="k">Problem 2</p><p>No link to one dish, and the filter dies on F5 and in a shared link.</p></div>
       <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
-      <div class="recap__s"><p class="k">POST, a token and a guard</p><p>A login, a JWT in the <code>Authorization</code> header, <code>RequireAuth</code> with roles. And the server stays the real lock.</p></div>
+      <div class="recap__s"><p class="k">Data in the address</p><p><code>useParams</code> + <code>Number(id)</code>, <code>useSearchParams</code>, <code>replace</code> for redirects, and a rewrite for the deploy.</p></div>
     </div>
   </div>
   <aside class="notes"><p><b>Say:</b> every tool today answered a pain we felt first. If a student can say the pain before the tool, the lecture worked.</p></aside>
 </section>
 
 <section class="slide" data-phase="wrap" data-title="What does this do?">
-  <p class="eyebrow"><b>Dessert</b> Click a card to check yourself</p>
+  <p class="eyebrow"><b>Wrap-up</b> Click a card to check yourself</p>
   <h2 class="h2 mt-s">What does this do?</h2>
   <div class="flips">
     <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">01 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:14px"><Route path="menu/:id" element={<DishPage />} /></script></div><div class="flip__face flip__back"><span class="flip__k">01</span><p>Any address like <code>/menu/5</code> draws DishPage. The part after <code>/menu/</code> is the parameter <code>id</code>.</p></div></div></div>
     <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">02 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">const { id } = useParams();</script></div><div class="flip__face flip__back"><span class="flip__k">02</span><p>Reads <code>:id</code> from the address. It is always a string: <code>"5"</code>.</p></div></div></div>
     <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">03 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px"><Outlet /></script></div><div class="flip__face flip__back"><span class="flip__k">03</span><p>The hole in a layout where the matching child page is drawn.</p></div></div></div>
-    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">04 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">navigate(from, { replace: true });</script></div><div class="flip__face flip__back"><span class="flip__k">04</span><p>Goes to the page the guest wanted, and overwrites the login entry so Back doesn't return to it.</p></div></div></div>
-    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">05 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">headers.set("Authorization", `Bearer ${token}`);</script></div><div class="flip__face flip__back"><span class="flip__k">05</span><p>Shows the server the proof of who we are, on every request.</p></div></div></div>
-    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">06 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">if (!roles.includes(session.user.role)) …</script></div><div class="flip__face flip__back"><span class="flip__k">06</span><p>The guard's role check: a sign on the door. The API checks again.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">04 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">setParams({ category: "drinks" });</script></div><div class="flip__face flip__back"><span class="flip__k">04</span><p>Writes the category into the address: <code>?category=drinks</code>. F5 and a shared link keep it.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">05 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:14px"><Navigate to="/menu" replace /></script></div><div class="flip__face flip__back"><span class="flip__k">05</span><p>Sends the guest on to <code>/menu</code> and replaces the old entry, so Back doesn't bounce.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">06 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">{ "source": "/(.*)", "destination": "/index.html" }</script></div><div class="flip__face flip__back"><span class="flip__k">06</span><p>Vercel answers every address with <code>index.html</code>, so F5 on <code>/menu/5</code> reaches the router.</p></div></div></div>
   </div>
-  <aside class="notes"><p><b>Do:</b> one student reads, one explains, then flip. Card 04 is the one to stress.</p></aside>
+  <aside class="notes"><p><b>Do:</b> one student reads, one explains, then flip. Card 02 is the one to stress.</p></aside>
 </section>
 
-<section class="slide" data-phase="wrap" data-title="Homework: v0.4">
+<section class="slide" data-phase="wrap" data-title="Homework: v0.4 part 1">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Homework</b> Before L33</p><h2 class="h1">Your shop, version 0.4</h2></div>
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Homework</b> Before the next lecture</p><h2 class="h1">Your shop, v0.4 · part 1</h2></div>
     <span class="sticker">Live link required</span>
   </div>
   <div class="hw">
     <div class="tiers">
       <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>Pages with addresses</h3>
-        <ul><li>Routes <code>/</code>, <code>/products</code>, <code>/products/:id</code> and a 404, inside a layout with <code>NavLink</code>s.</li><li>The product page uses <code>useParams</code> and your <code>useApi</code>.</li><li><code>vercel.json</code> with the rewrite: F5 on <code>/products/3</code> works on Vercel.</li></ul></div>
-      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>A login and a locked page</h3>
-        <ul><li>Login with DummyJSON; the session in <code>App</code>, saved in localStorage.</li><li><code>RequireAuth</code> for <code>/account</code>, which loads <code>/auth/me</code> with the token.</li><li>Sign out, and a redirect back after the login.</li></ul></div>
-      <div class="tier"><div class="tier__k"><span>Pro</span><span>optional</span></div><h3>The category in the address</h3>
-        <ul><li><code>/products?category=laptops</code> with <code>useSearchParams</code>.</li></ul></div>
+        <ul><li>Routes <code>/</code>, <code>/products</code>, <code>/products/:id</code> and a 404, inside a layout with <code>NavLink</code>s.</li><li>The product page reads <code>useParams</code>, uses <code>Number(id)</code>, and shows your 404 for an unknown id.</li><li><code>vercel.json</code> with the rewrite: F5 on <code>/products/3</code> works on Vercel.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>The filter in the address</h3>
+        <ul><li><code>/products?category=laptops</code> with <code>useSearchParams</code>; F5 and a shared link keep it.</li><li>The search text in the address too: <code>?q=phone</code>.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>optional</span></div><h3>Old links and the way back</h3>
+        <ul><li>An old address that redirects with <code>replace</code>.</li><li>"Back to the list" on the product page keeps the chosen category.</li></ul></div>
     </div>
     <div class="cw__side">
-      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>No <code>&lt;a href&gt;</code> between your own pages</li><li>Redirects use <code>replace</code></li><li>No password in localStorage</li><li><code>npm run build</code> passes, live on Vercel</li></ul></div>
-      <p class="small muted">Full brief and grading: <code>homework.md</code> of the matching track lecture.</p>
+      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>No <code>&lt;a href&gt;</code> between your own pages</li><li>Imports from <code>"react-router"</code></li><li>React Flow Lab: <code>#routing-1</code> to <code>#routing-3</code> green</li><li><code>npm run build</code> passes, live on Vercel</li></ul></div>
+      <p class="small muted">The login and the staff-only pages are part 2: the next lecture.</p>
     </div>
   </div>
-  <aside class="notes"><p><b>Say:</b> the Vercel rewrite is the thing students forget: the app works locally and shows a 404 after F5 in production.</p></aside>
+  <aside class="notes"><p><b>Say:</b> the Vercel rewrite is the thing students forget: the app works locally and shows a 404 after F5 in production. The lab tasks they didn't finish in class are part of the homework: a solved task stays green in their browser.</p></aside>
 </section>
 
-<section class="slide" data-phase="wrap" data-tone="dark" data-title="Merci">
+<section class="slide" data-phase="wrap" data-tone="dark" data-title="Thank you">
   <div class="merci">
     <div class="stack" style="--gap:22px">
-      <p class="eyebrow"><b>L32</b> Le maître d'</p>
-      <h2 class="display">Merci!</h2>
-      <p class="lead">Questions now, or in the class chat. See you at L33.</p>
+      <p class="eyebrow"><b>L32</b> Pages and addresses</p>
+      <h2 class="display">Thank you!</h2>
+      <p class="lead">Questions now, or in the class chat. See you at part 2.</p>
     </div>
     <div class="teaser" data-step="1">
-      <p class="k">Next time · L33</p>
-      <h3>Look how far the session travelled.</h3>
-      <p>App → SiteLayout → Header, just to show “Sign out”. The cart does the same trip. Every component in the middle only passes the parcel. Next lecture we put things where everyone can reach them.</p>
+      <p class="k">Next time · L32 · part 2</p>
+      <h3>Type /kitchen. Who stops you?</h3>
+      <p>Now every page has an address, and anybody can type any address. Our app doesn't even know who is on the other side. Next lecture: a login, a token, and doors for the staff only.</p>
     </div>
   </div>
-  <aside class="notes"><p><b>Do:</b> open <code>Header.tsx</code> and count the props it receives. That is the hook for L33: context and reducers.</p></aside>
+  <aside class="notes"><p><b>Do:</b> in your live app, add a <code>/kitchen</code> route with a fake order list, then type the address in a private window: it opens for anybody. That is the hook for the next lecture.</p></aside>
 </section>
 
 </div>
@@ -1867,11 +1487,11 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   Deck.init({
     code: 'L32',
     lecture: 32,
-    title: "Le maître d'",
-    footer: 'Le Bistro track · L32 · Routing, login and guards',
+    title: 'Pages and addresses',
+    footer: 'Le Bistro track · L32 · Pages and addresses',
     shared: '../_shared/',
     breakMinutes: 10,
-    breakLine: 'Pause café. Stand up, refill, rest your eyes. Back in',
+    breakLine: 'Coffee break. Stand up, refill, rest your eyes. Back in',
     phases: [
       { id: 'hello', label: 'Hello' }, { id: 'questions', label: 'Questions' },
       { id: 'problem', label: 'Problem 1' }, { id: 'solution', label: 'Solution 1' }, { id: 'classwork', label: 'Classwork 1' },
@@ -1908,7 +1528,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   /* ---------- the router, in miniature ---------- */
   var ROUTES = [
     { path: '/', el: '<HomePage />' }, { path: '/menu', el: '<MenuPage />' }, { path: '/menu/:id', el: '<DishPage />' },
-    { path: '/login', el: '<LoginPage />' }, { path: '*', el: '<NotFoundPage />' }
+    { path: '/about', el: '<AboutPage />' }, { path: '*', el: '<NotFoundPage />' }
   ];
   function norm(p) { p = String(p).split('#')[0].split('?')[0]; if (p.length > 1) p = p.replace(/\/+$/, ''); return p || '/'; }
   function match(path) {
@@ -1935,7 +1555,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
     var v = $('op-view');
     if (opLeft) { v.innerHTML = '<h4>google.com</h4><p class="note-i">You left Le Bistro. The browser had only one entry for us.</p>'; return; }
     if (opPage === 'home') v.innerHTML = '<h4>Le Bistro</h4><p>Welcome. The kitchen is open.</p><div class="bw__nav"><button type="button" data-op="menu">See the menu</button></div>';
-    else if (opPage === 'menu') v.innerHTML = '<h4>La carte</h4><ul class="bw__list">' + [5, 15, 21].map(function (id) { var d = Track.byId(id); return '<li><button type="button" data-op="dish" data-id="' + id + '"><span>' + esc(d.name) + '</span><b>' + Track.price(d.price) + '</b></button></li>'; }).join('') + '</ul><div class="bw__nav"><button type="button" data-op="home">← Home</button></div>';
+    else if (opPage === 'menu') v.innerHTML = '<h4>The menu</h4><ul class="bw__list">' + [5, 15, 21].map(function (id) { var d = Track.byId(id); return '<li><button type="button" data-op="dish" data-id="' + id + '"><span>' + esc(d.name) + '</span><b>' + Track.price(d.price) + '</b></button></li>'; }).join('') + '</ul><div class="bw__nav"><button type="button" data-op="home">← Home</button></div>';
     else v.innerHTML = dishView(Track.byId(opId)) + '<div class="bw__nav"><button type="button" data-op="menu">← Back to the menu</button></div>';
   }
   $('op-view').addEventListener('click', function (e) {
@@ -2011,7 +1631,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
 
   /* ---------- one frame, many pages ---------- */
   var lyMode = 'each', lyPage = 'home';
-  var LY_PAGES = { home: '<h4>Home</h4><p>Welcome to Le Bistro.</p>', menu: '<h4>La carte</h4><p>Starters, mains, desserts…</p>', dish: '<h4>Coq au Vin</h4><p>Chicken braised slowly in red wine.</p>' };
+  var LY_PAGES = { home: '<h4>Home</h4><p>Welcome to Le Bistro.</p>', menu: '<h4>The menu</h4><p>Starters, mains, desserts…</p>', dish: '<h4>Coq au Vin</h4><p>Chicken braised slowly in red wine.</p>' };
   function lyHeader() { return '<div class="ly__hd"><b>Le Bistro</b><input id="ly-search" placeholder="search…" aria-label="Search"><button type="button" data-p="home">Home</button><button type="button" data-p="menu">Menu</button><button type="button" data-p="dish">Dish</button></div>'; }
   function lyBuild() {
     $('ly-site').innerHTML = lyHeader() + '<div class="ly__main' + (lyMode === 'layout' ? ' is-outlet' : '') + '">' + LY_PAGES[lyPage] + '</div><div class="ly__ft">© Le Bistro</div>';
@@ -2088,34 +1708,34 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   function hiPush(url) { hiStack = hiStack.slice(0, hiIdx + 1); hiStack.push(url); hiIdx = hiStack.length - 1; }
   function hiGo(url) {
     hiPush(url);
-    if (url === '/carte') {
+    if (url === '/old-menu') {
       if (hiReplace) hiStack[hiIdx] = '/menu';   // <Navigate replace>: the old entry is overwritten
       else hiPush('/menu');                        // <Navigate>: one more entry on top
     }
   }
   function hiView(url) {
     if (url === '/') return '<h4>Home</h4>';
-    if (url === '/menu') return '<h4>La carte</h4><p>The menu page.</p>';
+    if (url === '/menu') return '<h4>The menu</h4><p>Starters, mains, desserts.</p>';
     if (url === '/menu/5') return dishView(Track.byId(5));
-    if (url === '/thanks') return '<h4>Merci!</h4><p>Your order is in the kitchen.</p>';
-    if (url === '/carte') return '<h4>…</h4><p class="note-i">redirecting</p>';
+    if (url === '/thanks') return '<h4>Thank you!</h4><p>Your order is in the kitchen.</p>';
+    if (url === '/old-menu') return '<h4>…</h4><p class="note-i">redirecting</p>';
     return notFoundView();
   }
   function hiRender(msg, cls) {
     var cur = hiStack[hiIdx];
     $('hi-url').textContent = 'lebistro.app' + cur; $('hi-view').innerHTML = hiView(cur);
     $('hi-stack').innerHTML = hiStack.map(function (u, i) { return '<li class="' + (i === hiIdx ? 'is-now' : '') + '"><span>' + esc(u) + '</span><small>' + (i === hiIdx ? 'you are here' : i > hiIdx ? 'forward' : '') + '</small></li>'; }).join('');
-    var v = $('hi-verdict'); v.className = 'verdict-line' + (cls ? ' ' + cls : ''); v.textContent = msg || 'Try: open /carte, then press Back.';
+    var v = $('hi-verdict'); v.className = 'verdict-line' + (cls ? ' ' + cls : ''); v.textContent = msg || 'Try: open /old-menu, then press Back.';
   }
   each(document.querySelectorAll('.hi__b'), function (b) { b.addEventListener('click', function () {
     var a = b.getAttribute('data-a');
-    hiGo(a === 'link' ? '/menu/5' : a === 'typed' ? '/nope' : a === 'old' ? '/carte' : '/thanks');
-    hiRender(a === 'old' ? (hiReplace ? 'The redirect replaced /carte with /menu: the old address is not in the history.' : 'The redirect added /menu on top of /carte. Now press Back…') : '', a === 'old' && hiReplace ? 'good' : '');
+    hiGo(a === 'link' ? '/menu/5' : a === 'typed' ? '/nope' : a === 'old' ? '/old-menu' : '/thanks');
+    hiRender(a === 'old' ? (hiReplace ? 'The redirect replaced /old-menu with /menu: the old address is not in the history.' : 'The redirect added /menu on top of /old-menu. Now press Back…') : '', a === 'old' && hiReplace ? 'good' : '');
   }); });
   $('hi-back').addEventListener('click', function () {
     if (hiIdx === 0) { hiRender('Nothing behind us: Back would leave the site.', 'bad'); return; }
     hiIdx--;
-    if (hiStack[hiIdx] === '/carte') { hiPush('/menu'); hiRender('Stuck! Back landed on /carte, which redirected forward again.', 'bad'); }
+    if (hiStack[hiIdx] === '/old-menu') { hiPush('/menu'); hiRender('Stuck! Back landed on /old-menu, which redirected forward again.', 'bad'); }
     else hiRender('Back goes to the page before. No bounce.', 'good');
   });
   $('hi-replace').addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; setSeg(this, b); hiReplace = b.getAttribute('data-r') === '1'; });
@@ -2141,211 +1761,6 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   $('vc-mode').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; setSeg(this, b); vcMode = b.getAttribute('data-m'); vcAt = '/'; $('vc-log').innerHTML = ''; vcShow(); });
   vcShow();
 
-  /* ---------- every door is open ---------- */
-  var DOOR = { '/menu': null, '/account': ['student', 'waiter', 'kitchen', 'admin'], '/kitchen': ['waiter', 'kitchen'], '/admin': ['admin'] };
-  var WHO = { anon: 'Nobody', student: 'A student', waiter: 'A waiter', admin: 'An admin' };
-  var DOOR_PAGE = {
-    '/menu': '<h4>La carte</h4><p>Starters, mains, desserts.</p>',
-    '/account': '<h4>My orders</h4><p>Order 1042 · Coq au Vin × 2 · delivered</p>',
-    '/kitchen': '<h4>Order queue</h4><p>#1042 Coq au Vin × 2 · PENDING</p><p>#1043 Bouillabaisse · COOKING</p>',
-    '/admin': '<h4>The till</h4><p>Revenue $2144.5 · 21 orders</p><p>Top dish: Boeuf Bourguignon</p>'
-  };
-  var drWho = 'anon';
-  $('dr-who').addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; setSeg(this, b); drWho = b.getAttribute('data-w'); });
-  $('dr-doors').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-d]'); if (!b) return;
-    var d = b.getAttribute('data-d'), rule = DOOR[d];
-    var wrong = rule !== null && (drWho === 'anon' || rule.indexOf(drWho) === -1);
-    $('dr-url').textContent = 'lebistro.app' + d; $('dr-view').innerHTML = DOOR_PAGE[d];
-    addLi($('dr-log'), esc(WHO[drWho]) + ' opened <b>' + d + '</b>. ' + (wrong ? 'This door should have stayed closed.' : 'That is fine.'), wrong ? 'is-bad' : 'is-ok', 6);
-  });
-
-  /* ---------- the server forgets you ---------- */
-  function slLog(text, kind) { return Track.log($('sl-out'), text, kind); }
-  $('sl-b1').addEventListener('click', function () {
-    slLog('POST /api/v1/auth/login → 200 OK', 'ok');
-    slLog('{ "accessToken": "eyJhbGciOiJIUzI1NiIs…", "refreshToken": "…", "expiresIn": 120 }', 'dim');
-    $('sl-2').classList.remove('is-off'); $('sl-b2').disabled = false; this.disabled = true;
-  });
-  $('sl-b2').addEventListener('click', function () {
-    slLog('GET /api/v1/auth/me → 401 Unauthorized', 'err');
-    slLog('{ "status": 401, "error": "UNAUTHORIZED", "message": "This endpoint requires a valid Bearer token. Log in at POST /api/v1/auth/login." }', 'err');
-    this.disabled = true;
-  });
-  $('sl-reset').addEventListener('click', function () { Track.clear($('sl-out')); $('sl-b1').disabled = false; $('sl-b2').disabled = true; $('sl-2').classList.add('is-off'); });
-
-  /* ---------- a simulated Le Bistro server (toy signatures; the real one uses HMAC-SHA256) ---------- */
-  var ACCTS = {
-    'student@itstep.ge': { pw: 'Student123!', name: 'Sandro Student', role: 'Student', id: '44444444-4444-4444-4444-444444444444', lang: 'en' },
-    'waiter@itstep.ge': { pw: 'Waiter123!', name: 'Wato Waiter', role: 'Waiter', id: '22222222-2222-2222-2222-222222222222', lang: 'ka' },
-    'kitchen@itstep.ge': { pw: 'Kitchen123!', name: 'Keti Kitchen', role: 'Kitchen', id: '33333333-3333-3333-3333-333333333333', lang: 'en' },
-    'admin@itstep.ge': { pw: 'Admin123!', name: 'Ana Admin', role: 'Admin', id: '11111111-1111-1111-1111-111111111111', lang: 'ka' }
-  };
-  var SECRET = 'only-the-server-knows-this';
-  function b64u(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_'); }
-  function ub64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
-  function toySig(text) {
-    var h1 = 2166136261, h2 = 5381, s = text + SECRET;
-    for (var i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 16777619) >>> 0; h2 = (Math.imul(h2, 33) + s.charCodeAt(i)) >>> 0; }
-    return (h1.toString(36) + h2.toString(36) + h1.toString(16)).slice(0, 24);
-  }
-  function makeToken(email, issuedAt) {
-    var a = ACCTS[email], now = issuedAt || Math.floor(Date.now() / 1000);
-    var h = b64u({ alg: 'HS256', typ: 'JWT' }), p = b64u({ sub: a.id, email: email, name: a.name, role: a.role, iss: 'LearningApiEngine', iat: now, exp: now + 120 });
-    return h + '.' + p + '.' + toySig(h + '.' + p);
-  }
-  function verifyToken(tok) {
-    var parts = String(tok || '').split('.');
-    if (parts.length !== 3) return { ok: false, why: 'malformed' };
-    if (toySig(parts[0] + '.' + parts[1]) !== parts[2]) return { ok: false, why: 'signature' };
-    var p = ub64(parts[1]);
-    if (p.exp < Math.floor(Date.now() / 1000)) return { ok: false, why: 'expired', payload: p };
-    return { ok: true, payload: p };
-  }
-  function short(tok) { return tok.slice(0, 22) + '…'; }
-  function pretty(o) { return JSON.stringify(o, null, 2); }
-
-  /* ---------- a login is a POST ---------- */
-  var lgnRun = 0;
-  function lgnReq(email, pw) { return 'POST /api/v1/auth/login HTTP/1.1\nContent-Type: application/json\n\n' + JSON.stringify({ email: email, password: pw }); }
-  function lgnReset() { $('lgn-req').textContent = lgnReq($('lgn-email').value, $('lgn-pass').value); $('lgn-st').textContent = ''; $('lgn-res').textContent = ''; $('lgn-time').textContent = ''; $('lgn-me').textContent = ''; $('lgn-me-box').classList.remove('is-on'); }
-  $('lgn-picks').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-e]'); if (!b) return;
-    each($('lgn-picks').children, function (x) { x.classList.toggle('is-on', x === b); });
-    $('lgn-email').value = b.getAttribute('data-e'); $('lgn-pass').value = b.getAttribute('data-p'); lgnRun++; lgnReset();
-  });
-  ['lgn-email', 'lgn-pass'].forEach(function (id) { $(id).addEventListener('input', function () { lgnRun++; lgnReset(); }); });
-  $('lgn-go').addEventListener('click', function () {
-    var run = ++lgnRun, email = $('lgn-email').value.trim(), pw = $('lgn-pass').value, a = ACCTS[email];
-    lgnReset();
-    var st = $('lgn-st'); st.className = 'get__status wait'; st.textContent = 'waiting…';
-    setTimeout(function () {
-      if (run !== lgnRun) return;
-      $('lgn-time').textContent = '358 ms';
-      if (!a || a.pw !== pw) {
-        st.className = 'get__status bad'; st.textContent = '401 Unauthorized';
-        $('lgn-res').textContent = pretty({ status: 401, error: 'INVALID_CREDENTIALS', message: 'Invalid email or password.' });
-        return;
-      }
-      var tok = makeToken(email);
-      st.className = 'get__status ok'; st.textContent = '200 OK';
-      $('lgn-res').textContent = '{\n  "accessToken": "' + short(tok) + '",\n  "refreshToken": "…",\n  "expiresIn": 120\n}';
-      setTimeout(function () {
-        if (run !== lgnRun) return;
-        $('lgn-me-box').classList.add('is-on');
-        $('lgn-me').textContent = 'GET /api/v1/auth/me\nAuthorization: Bearer ' + short(tok) + '\n\n→ 200 OK\n' + pretty({ id: a.id, email: email, displayName: a.name, role: a.role, preferredLanguage: a.lang });
-      }, 450);
-    }, 400);
-  });
-  lgnReset();
-
-  /* ---------- inside the token ---------- */
-  var jwReal = null, jwTok = null, jwMode = 'student';
-  function jwBuild() {
-    var base = jwMode === 'admin' ? makeToken('admin@itstep.ge') : makeToken('student@itstep.ge');
-    var parts = base.split('.');
-    if (jwMode === 'forged') {
-      var p = ub64(parts[1]); p.role = 'Admin';
-      jwTok = { h: parts[0], p: b64u(p), s: parts[2], edited: true };
-    } else jwTok = { h: parts[0], p: parts[1], s: parts[2], edited: false };
-    $('jw-token').innerHTML = '<span class="hd">' + jwTok.h + '</span><span class="dot">.</span><span class="pl' + (jwTok.edited ? ' is-edited' : '') + '">' + jwTok.p + '</span><span class="dot">.</span><span style="color:#1f8a5a">' + jwTok.s + '</span>';
-    $('jw-head').textContent = pretty(ub64(jwTok.h));
-    $('jw-pay').textContent = pretty(ub64(jwTok.p));
-    $('jw-out').innerHTML = '<p class="note-i">Press the button.</p>';
-  }
-  $('jw-role').addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; setSeg(this, b); jwMode = b.getAttribute('data-r'); jwBuild(); });
-  $('jw-ask').addEventListener('click', function () {
-    var tok = jwTok.h + '.' + jwTok.p + '.' + jwTok.s, v = verifyToken(tok), html;
-    if (!v.ok) html = '<span class="get__status bad">401 Unauthorized</span><p>The signature does not match the payload. (simulated server)</p><p class="small muted">signature matches? <b>✗</b> · role allowed? —</p>';
-    else if (v.payload.role !== 'Admin') html = '<span class="get__status bad">403 Forbidden</span><p>Your token is valid, but your role is not allowed to access this endpoint.</p><p class="small muted">signature matches? <b>✓</b> · role allowed? <b>✗</b> (' + esc(v.payload.role) + ')</p>';
-    else html = '<span class="get__status ok">200 OK</span><p>{ "totalOrders": 21, "totalRevenue": 2144.5, … }</p><p class="small muted">signature matches? <b>✓</b> · role allowed? <b>✓</b> (Admin)</p>';
-    $('jw-out').innerHTML = html;
-  });
-  jwBuild();
-
-  /* ---------- the guard tracer ---------- */
-  var gdWho = 'anon', gdDoor = '/kitchen';
-  var GD_ROLES = { '/menu': null, '/account': 'any', '/kitchen': ['waiter', 'kitchen'], '/admin': ['admin'] };
-  function gdRender() {
-    var rule = GD_ROLES[gdDoor], steps = [];
-    function step(ok, text) { steps.push('<li class="' + (ok ? 'is-yes' : 'is-no') + '"><i>' + (ok ? '✓' : '✗') + '</i><span>' + text + '</span></li>'); }
-    function end(open, text) { steps.push('<li class="is-end ' + (open ? 'is-open' : 'is-stop') + '"><i>' + (open ? '→' : '■') + '</i><span>' + text + '</span></li>'); }
-    steps.push('<li><i>1</i><span>The guest asks for <code>' + gdDoor + '</code></span></li>');
-    if (rule === null) { step(true, 'No guard on this route'); end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); }
-    else {
-      if (gdWho === 'anon') { step(false, 'Is there a session? <b>No</b>'); end(false, '<code>&lt;Navigate to="/login" replace state={{ from: "' + gdDoor + '" }} /&gt;</code>'); }
-      else {
-        step(true, 'Is there a session? <b>Yes</b>, a ' + esc(gdWho));
-        if (rule === 'any') { step(true, 'Is a role required? <b>No</b>, any signed-in guest'); end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); }
-        else {
-          var on = rule.indexOf(gdWho) !== -1;
-          step(on, 'Is <b>' + gdWho + '</b> on the list <code>' + JSON.stringify(rule) + '</code>? <b>' + (on ? 'Yes' : 'No') + '</b>');
-          if (on) end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); else end(false, '<code>&lt;Navigate to="/forbidden" replace /&gt;</code>');
-        }
-      }
-    }
-    $('gd-flow').innerHTML = steps.join('');
-  }
-  $('gd-who').addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; setSeg(this, b); gdWho = b.getAttribute('data-w'); gdRender(); });
-  $('gd-door').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (!b) return; setSeg(this, b); gdDoor = b.getAttribute('data-d'); gdRender(); });
-  gdRender();
-
-  /* ---------- the 2-minute token (20 times faster) ---------- */
-  var exLeft = 0, exTimer = null, exHave = false;
-  function exLog(text, kind) { Track.log($('ex-out'), text, kind); }
-  function exDraw() {
-    $('ex-bar').style.width = (exHave ? Math.max(0, exLeft) / 120 * 100 : 0) + '%';
-    $('ex-bar').style.background = exLeft > 30 ? 'var(--good)' : exLeft > 0 ? 'var(--warn)' : 'var(--bad)';
-    $('ex-left').textContent = !exHave ? 'not signed in' : exLeft > 0 ? 'token valid for ' + Math.ceil(exLeft) + ' s (shown 20× faster)' : 'the token has expired';
-  }
-  $('ex-login').addEventListener('click', function () {
-    clearInterval(exTimer); exHave = true; exLeft = 120; exDraw(); Track.clear($('ex-out'));
-    exLog('POST /api/v1/auth/login → 200 OK · "expiresIn": 120', 'ok');
-    exTimer = setInterval(function () { exLeft -= 2; if (exLeft <= 0) { exLeft = 0; clearInterval(exTimer); } exDraw(); }, 100);
-  });
-  $('ex-call').addEventListener('click', function () {
-    if (!exHave) { exLog('No token yet: sign in first.', 'warn'); return; }
-    if (exLeft > 0) exLog('GET /api/v1/auth/me → 200 OK', 'ok');
-    else {
-      exLog('GET /api/v1/auth/me → 401 Unauthorized · X-Token-Expired: true', 'err');
-      exLog('"error": "TOKEN_EXPIRED"', 'err');
-      exLog('The page: clear the session, then Navigate to /login', 'warn');
-    }
-  });
-  Deck.onSlide('expire', { leave: function () { clearInterval(exTimer); } });
-  exDraw();
-
-  /* ---------- a sign on the door, not a lock ---------- */
-  var sgSess = null, sgEdited = false;
-  function sgJson() {
-    if (!sgSess) { $('sg-json').textContent = '(empty)'; return; }
-    $('sg-json').innerHTML = '"bistro.session": {\n  "token": "' + esc(short(sgSess.token)) + '",\n  "user": {\n    "email": "' + esc(sgSess.user.email) + '",\n    "role": ' + (sgEdited ? '<span class="hl">"' + sgSess.user.role + '"</span>' : '"' + sgSess.user.role + '"') + '\n  }\n}';
-  }
-  function sgNet() { return $('sg-net').querySelector('.netlist'); }
-  $('sg-signin').addEventListener('click', function () {
-    sgSess = { token: makeToken('student@itstep.ge'), user: { email: 'student@itstep.ge', displayName: 'Sandro Student', role: 'student' } }; sgEdited = false; sgJson();
-    $('sg-view').innerHTML = '<p class="note-i">Signed in as a student. Now press “open /kitchen”.</p>'; $('sg-url').textContent = 'lebistro.app/';
-  });
-  $('sg-edit').addEventListener('click', function () {
-    if (!sgSess) { Deck.toast('Sign in first.'); return; }
-    sgSess.user.role = 'waiter'; sgEdited = true; sgJson();
-  });
-  $('sg-reset').addEventListener('click', function () { sgSess = null; sgEdited = false; sgJson(); sgNet().innerHTML = ''; $('sg-view').innerHTML = '<p class="note-i">Sign in first.</p>'; $('sg-url').textContent = 'lebistro.app/'; });
-  $('sg-open').addEventListener('click', function () {
-    $('sg-url').textContent = 'lebistro.app/kitchen';
-    if (!sgSess) { $('sg-view').innerHTML = '<h4>Sign in</h4><p class="sg__q">RequireAuth: no session → Navigate to /login</p>'; return; }
-    if (['waiter', 'kitchen'].indexOf(sgSess.user.role) === -1) { $('sg-view').innerHTML = '<h4>Forbidden</h4><p class="sg__q">RequireAuth: role “' + esc(sgSess.user.role) + '” is not on the list → Navigate to /forbidden</p>'; return; }
-    $('sg-view').innerHTML = '<h4>Order queue</h4><p class="sg__q">The guard let us in. Loading the orders…</p>';
-    var row = netRow(sgNet(), 'GET', '/api/v1/enterprise/orders/queue', '…', 'pending', 'wait');
-    setTimeout(function () {
-      var v = verifyToken(sgSess.token);
-      var allowed = v.ok && ['Waiter', 'Kitchen'].indexOf(v.payload.role) !== -1;
-      row.children[2].className = 'st ' + (allowed ? '' : 'bad'); row.children[2].textContent = allowed ? '200' : '403'; row.children[3].textContent = '97 ms';
-      $('sg-view').innerHTML = allowed ? '<h4>Order queue</h4><p>#1042 Coq au Vin × 2 · PENDING</p>' : '<h4>Order queue</h4><p class="err-i">403: Your token is valid, but your role is not allowed to access this endpoint.</p><p class="sg__q">The page is open, but the server gave us nothing. The role in the token is still “' + esc(v.payload.role) + '”.</p>';
-    }, 500);
-  });
-  sgJson();
-
   /* ---------- why a router: one answer open at a time ---------- */
   var fqItems = document.querySelectorAll('#fq .fq__item');
   function fqSync() { each(fqItems, function (it) { it.querySelector('.fq__q').setAttribute('aria-expanded', it.classList.contains('is-open') ? 'true' : 'false'); }); }
@@ -2363,13 +1778,13 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   var RF = {
     '/': { from: 'nav', leaf: 0, page: 'HomePage', link: '<NavLink to="/">' },
     '/menu': { from: 'nav', leaf: 1, page: 'MenuPage', link: '<NavLink to="/menu">' },
-    '/login': { from: 'nav', leaf: 3, page: 'LoginPage', link: '<NavLink to="/login">' },
+    '/about': { from: 'nav', leaf: 3, page: 'AboutPage', link: '<NavLink to="/about">' },
     '/menu/5': { from: 'link', leaf: 2, page: 'DishPage', link: '<Link to={`/menu/${dish.id}`}>' },
     '/menu?category=drinks': { from: 'link', leaf: 1, page: 'MenuPage', link: '<Link to="/menu?category=drinks">' },
     '/nope': { from: 'typed', leaf: 4, page: 'NotFoundPage' }
   };
   var RF_SEQ = ['/menu', '/menu/5', '/menu?category=drinks', '/nope'];   // what → plays, press by press
-  var NAV_NAME = { '/': 'Home', '/menu': 'Menu', '/login': 'Log in' };
+  var NAV_NAME = { '/': 'Home', '/menu': 'Menu', '/about': 'About' };
   var rf = $('rf'), rfSvg = $('rf-svg'), rfDot = $('rf-dot'), rfW = [$('rf-wa'), $('rf-wb'), $('rf-wc')];
   var rfCols = rf.querySelectorAll('.rf__col'), rfRows = $('rf-tree').querySelectorAll('.rft'), rfLeaves = $('rf-tree').querySelectorAll('.rft.d3');
   var rfSpeed = 1, rfRun = 0, rfAt = '/', rfStep = 0, rfFresh = true, rfHist = [], rfReqs = 1;
@@ -2395,10 +1810,10 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
       '<code>index</code> is the layout\'s own address: <code>/</code>.',
       u.search ? 'Only the path counts: <code>menu</code> fits. The query is for the page to read.' : '<code>/menu</code>: the route <code>menu</code> fits exactly.',
       '<code>menu/:id</code> wins with <code>id = "5"</code>. <code>*</code> fits too, but it is less specific.',
-      '<code>/login</code>: the route <code>login</code> fits exactly.',
+      '<code>/about</code>: the route <code>about</code> fits exactly.',
       'Nothing else fits, so <code>*</code> catches it: the 404 page.'
     ][t.leaf];
-    var active = ['/', '/menu', '/login'].filter(function (l) { return rfActive(l, u.path); })[0];
+    var active = ['/', '/menu', '/about'].filter(function (l) { return rfActive(l, u.path); })[0];
     var c4 = (t.from === 'typed' ? 'A fresh start: the whole app is drawn once. ' : 'Header and footer stay, only the ' + rfCode('<Outlet />') + ' changes. ')
       + 'It shows ' + rfCode('<' + t.page + ' />') + '. '
       + (!active ? 'No NavLink is active: none points here.'
@@ -2445,7 +1860,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   }
   function rfPageHtml(to) {
     var leaf = RF[to].leaf;
-    if (leaf === 0) return '<p class="pc__hello">Bonjour!</p><p class="pc__p">The kitchen is open tonight.</p><span class="pc__btn">See the menu</span>';
+    if (leaf === 0) return '<p class="pc__hello">Welcome!</p><p class="pc__p">The kitchen is open tonight.</p><span class="pc__btn">See the menu</span>';
     if (leaf === 1) {
       var drinks = to.indexOf('category=drinks') > -1;
       var list = Track.dishes.filter(function (d) { return !drinks || d.categorySlug === 'drinks'; }).slice(0, 3);
@@ -2456,7 +1871,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
       var d = Track.byId(5);
       return '<div class="pc__dish"><img src="' + Track.img(d) + '" alt=""><div><h5>' + esc(d.name) + '</h5><small>' + Track.price(d.price) + ' · ' + esc(d.categoryName) + '</small><p class="pc__p">' + esc(d.description) + '</p></div></div>';
     }
-    if (leaf === 3) return '<p class="pc__p"><b>Log in</b></p><div class="pc__form"><i>email</i><i>password</i><span class="pc__btn" style="align-self:flex-start">Log in</span></div>';
+    if (leaf === 3) return '<p class="pc__p"><b>About Le Bistro</b></p><p class="pc__p">A small French kitchen in Tbilisi. Open every evening from 18:00.</p><span class="pc__btn">Book a table</span>';
     return '<p class="pc__404">404</p><p class="pc__p">This page doesn’t exist.</p>';
   }
   function rfScreen(to, animate) {
@@ -2577,6 +1992,7 @@ comment on the guard: "a sign on the door, not a lock". It must pass npm run bui
   rfPaint(0);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (rfDot.style.opacity !== '1') rfWiresStatic(rfAt); });
 })();
+
 </script>
 </body>
 </html>

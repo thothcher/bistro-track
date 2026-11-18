@@ -1,4 +1,4 @@
-# L37 · Le goûteur: lecturer guide
+# L37 · The taster: lecturer guide
 
 **Testing React from the user's eyes.** Le Bistro track, lecture 11 (syllabus v2: **L39**, React lecture 12). The first lecture of the third five.
 **Deck:** [`index.html`](index.html), 48 slides. **Code:** starts from [`../code/after-L36`](../code/after-L36), ends at [`../code/after-L37`](../code/after-L37).

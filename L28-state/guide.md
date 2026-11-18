@@ -1,4 +1,4 @@
-# L28 · À la minute — lecturer guide
+# L28 · Made to order — lecturer guide
 
 **State and events.** Le Bistro track, lecture 2 of 5 (syllabus v2: L28, React lecture 3).
 **Deck:** [`index.html`](index.html), 44 slides. **Code:** starts from [`../code/after-L27`](../code/after-L27), ends at [`../code/after-L28`](../code/after-L28).

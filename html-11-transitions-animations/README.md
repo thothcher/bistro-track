@@ -16,9 +16,9 @@ HTML & CSS lecture 11. A 50-slide deck in the S31 style (same engine, phases, fo
 | Break | 23 | |
 | Problem 2 | 24–26 | "Nobody hovered": a loader, a pulse and an entrance tried with transitions |
 | Solution 2 | 27–42 | @keyframes in one picture, **Example 1: from/to (the record)**, **Example 2: percent stops (the bouncing ball, scrub)**, **Example 3: one day in 12 seconds**, the seven animation parts, fill-mode lab, count/direction lab with a real graph, six everyday keyframes, transition-or-animation sorter, jank lab (busy main thread), the four-stage pipeline (reflow/repaint/composite, GPU), which-stage sorter, real sites measured, recipe (loader + entrance), four mistakes, quiz |
-| Classwork 2 with AI | 43 | CRAFT prompt, sample prompt "Lumière" |
+| Classwork 2 with AI | 43 | CRAFT prompt, sample prompt "Lumen" |
 | Masterclass | 44–46 | LAB-11: one prompt, run and check, the short version |
-| Wrap-up | 47–50 | Recap, six flip cards, homework, Merci |
+| Wrap-up | 47–50 | Recap, six flip cards, homework, Thank you |
 
 ## The review board (slide 6)
 

@@ -1,4 +1,4 @@
-# L32 · Le garde-manger — lecturer guide
+# L32 · The pantry — lecturer guide
 
 **Zustand and "where does this state live?"** Le Bistro track, lecture 6 of 10 (syllabus v2: **L34**, React lecture 7).
 **Deck:** [`index.html`](index.html), 44 slides. **Code:** starts from [`../code/after-L31`](../code/after-L31), ends at [`../code/after-L32`](../code/after-L32).

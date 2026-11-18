@@ -26,7 +26,7 @@ export function MenuSection({ cart, onAdd, onChangeQty }: MenuSectionProps) {
   );
 
   return (
-    <Section id="menu" eyebrow="La carte" title="The menu">
+    <Section id="menu" eyebrow="All dishes" title="The menu">
       <div className="toolbar">
         <CategoryChips
           categories={categories}

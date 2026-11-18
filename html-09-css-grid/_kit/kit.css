@@ -147,7 +147,7 @@ code, .code-inline { background: color-mix(in srgb, var(--wine) 8%, transparent)
 .file-chip svg { width: 16px; height: 16px; }
 [data-tone="dark"] .file-chip { color: var(--accent-on-dark); background: rgba(255, 255, 255, .08); }
 
-/* ---------- cover: Bonjour ---------- */
+/* ---------- cover: Hello ---------- */
 .cover { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 72px; align-items: center; flex: 1; }
 .cover__hello { font: italic 500 64px/1 var(--f-display); color: var(--brass); margin: 0; }
 .cover .display { color: var(--wine); }

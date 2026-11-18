@@ -147,7 +147,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | diagram | 1 | Diagram: boxes and arrows or wires that build one step at a time; labels in the mono font. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
 | homework | 1 | Homework: tasks in tiers (Base · Plus · Pro), a "Done when" checklist and the due line. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 

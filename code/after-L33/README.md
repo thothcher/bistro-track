@@ -1,4 +1,4 @@
-# Le Bistro after L33 · Le bon de commande
+# Le Bistro after L33 · The order slip
 
 Le Bistro at the end of **L33 · forms with React Hook Form and Zod** (syllabus v2: L35). Start L34 from here.
 

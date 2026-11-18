@@ -1,7 +1,7 @@
-# Design brief · “Mise en place” style
+# Design brief · “Everything in its place” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Mise en place** (L27 · syllabus L29, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **Everything in its place** (L27 · syllabus L29, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Mise en place”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original (Le Bistro, first course: "Mise en place" — everything in its place before cooking. The original Bistro look). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Everything in its place”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original (Le Bistro, first course: "Everything in its place" — everything in its place before cooking. The original Bistro look). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -114,16 +114,16 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** Le Bistro, first course: "Mise en place" — everything in its place before cooking. The original Bistro look.
+**Concept:** Le Bistro, first course: "Everything in its place" — everything in its place before cooking. The original Bistro look.
 
 - Warm cream paper background, like a menu card; the deck feels like a quiet French bistro, not a tech conference.
 - Big wine-red serif titles (Cormorant Garamond) set in sentence case, tight line height; small brass mono eyebrows in UPPERCASE with wide letter spacing ("SOLUTION 1 · RECIPE").
-- A brass italic "Bonjour!" sits above the cover title. Body text is calm Karla in warm grey.
+- A brass italic "Hello!" sits above the cover title. Body text is calm Karla in warm grey.
 - White-cream cards with a soft two-step shadow and a thin wine left rule for numbered parts; code in a very dark brown-black panel with warm token colours.
 - Problem slides: full-bleed dark wine photo slides with a white serif statement and a photo on the right half.
 - "What would we need?" slide: a row of pale pill chips, the last one is the answer chip in solid wine with a small dot.
 
-**Cover:** Left: "Bonjour!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
+**Cover:** Left: "Hello!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
 
 **Imagery:** 22 images (22 local photos or screenshots), 115 SVG drawings and icons; dark slides: 4 of 48.
 
@@ -158,7 +158,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | summary | 1 | Summary: rows of problem → tool, one line each. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
 | homework | 1 | Homework: tasks in tiers (Base · Plus · Pro), a "Done when" checklist and the due line. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -166,7 +166,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Mise en place |
+| 01 | Hello | cover | Everything in its place |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Meet Le Bistro |
@@ -190,7 +190,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 22 | Solution 1 | quiz | Which one is a component? |
 | 23 | Classwork 1 | classwork | Classwork 1 · warm-up: the lab |
 | 24 | Classwork 1 | classwork | Classwork 1: your skeleton |
-| 25 | Break | break (dark) | Pause café |
+| 25 | Break | break (dark) | Coffee break |
 | 26 | Problem 2 | statement-dark | One card. 25 dishes. |
 | 27 | Problem 2 | code | Every card says Coq au Vin |
 | 28 | Problem 2 | what-would-we-need | A component is a function. Props are its inputs. |
@@ -213,7 +213,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 45 | Wrap-up | summary | Two problems, two tools |
 | 46 | Wrap-up | flip-cards | What does this do? |
 | 47 | Wrap-up | homework | Homework: v0.1 |
-| 48 | Wrap-up | closing (dark) | Merci |
+| 48 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

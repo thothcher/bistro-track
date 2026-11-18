@@ -1,4 +1,4 @@
-# Le Bistro after L35 · Le serveur
+# Le Bistro after L35 · The waiter
 
 Le Bistro at the end of **L35 · TanStack Query II: changing data** (syllabus v2: L37). Start L36 from here.
 

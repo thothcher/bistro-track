@@ -1,4 +1,4 @@
-# L35 · Le serveur — lecturer guide
+# L35 · The waiter — lecturer guide
 
 **TanStack Query II: changing data.** Le Bistro track, lecture 9 of 10 (syllabus v2: **L37**, React lecture 10).
 **Deck:** [`index.html`](index.html), 41 slides. **Code:** starts from [`../code/after-L34`](../code/after-L34), ends at [`../code/after-L35`](../code/after-L35).

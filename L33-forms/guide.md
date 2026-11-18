@@ -1,4 +1,4 @@
-# L33 · Le bon de commande — lecturer guide
+# L33 · The order slip — lecturer guide
 
 **Forms with React Hook Form and Zod.** Le Bistro track, lecture 7 of 10 (syllabus v2: **L35**, React lecture 8).
 **Deck:** [`index.html`](index.html), 44 slides. **Code:** starts from [`../code/after-L32`](../code/after-L32), ends at [`../code/after-L33`](../code/after-L33).

@@ -2,7 +2,7 @@
 
 One special lecture for the React / Next.js course: **the OWASP Top 10 (2025 edition), secrets handling and input validation**, taught as an attack-and-defend story. Half of every topic is an animated attack ("attacker view"), the other half is the fix ("defender view"). It uses the same deck engine and lecture shape as the Le Bistro track (hello, questions, problem, solution, classwork, break, problem, solution, Classwork 2 with AI, Masterclass, wrap-up), with its own look: a leaked-dossier poster. Warm black, bone paper, real photographs (Unsplash) in a red or acid-lime tint, big condensed headlines, hard square edges (no rounded corners, no outlines, no glow). Signal red is the attacker, acid lime is the defender, cyan is data on the move.
 
-- **Cast:** Mallory (the attacker), Alice (a normal customer), Maison (the demo shop, the same name as the shop in the CRAFT sample prompts).
+- **Cast:** Mallory (the attacker), Alice (a normal customer), Hearth (the demo shop, the same name as the shop in the CRAFT sample prompts).
 - **55 slides, about 20 animated or interactive scenes**, four real case files on the slides (and a fifth in the notes), a one-slide cheat sheet.
 - **Simulations only.** Nothing in the deck runs user text, talks to a server or contains attack tooling. The one script payload shown is pseudo-code (`sendToMallory`).
 - **Decks are in English**, like the Bistro track. Speaker notes (`N`, or the presenter window `P`) carry Say / Do / Ask / If asked.

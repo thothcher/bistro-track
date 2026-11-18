@@ -1,4 +1,4 @@
-# L30 · La maison — lecturer guide
+# L30 · The house — lecturer guide
 
 **React Router, login and protected pages.** Le Bistro track, lecture 4 of 5 (syllabus v2: L30, React lecture 5).
 **Deck:** [`index.html`](index.html), 41 slides. **Code:** starts from [`../code/after-L29`](../code/after-L29), ends at [`../code/after-L30`](../code/after-L30).

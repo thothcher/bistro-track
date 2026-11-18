@@ -1,7 +1,7 @@
-# Design brief · “Le couvert” style
+# Design brief · “The place setting” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le couvert** (L36 · syllabus L38, 45 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The place setting** (L36 · syllabus L38, 45 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le couvert”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le couvert" — the place setting that makes it possible to eat at all, for every guest: mouse, keyboard or screen reader. Classic Bistro look). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The place setting”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The place setting" — the place setting that makes it possible to eat at all, for every guest: mouse, keyboard or screen reader. Classic Bistro look). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -115,16 +115,16 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le couvert" — the place setting that makes it possible to eat at all, for every guest: mouse, keyboard or screen reader. Classic Bistro look.
+**Concept:** "The place setting" — the place setting that makes it possible to eat at all, for every guest: mouse, keyboard or screen reader. Classic Bistro look.
 
 - Warm cream paper background, like a menu card; the deck feels like a quiet French bistro, not a tech conference.
 - Big wine-red serif titles (Cormorant Garamond) set in sentence case, tight line height; small brass mono eyebrows in UPPERCASE with wide letter spacing ("SOLUTION 1 · RECIPE").
-- A brass italic "Bonjour!" sits above the cover title. Body text is calm Karla in warm grey.
+- A brass italic "Hello!" sits above the cover title. Body text is calm Karla in warm grey.
 - White-cream cards with a soft two-step shadow and a thin wine left rule for numbered parts; code in a very dark brown-black panel with warm token colours.
 - Problem slides: full-bleed dark wine photo slides with a white serif statement and a photo on the right half.
 - "What would we need?" slide: a row of pale pill chips, the last one is the answer chip in solid wine with a small dot.
 
-**Cover:** Left: "Bonjour!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
+**Cover:** Left: "Hello!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
 
 **Imagery:** 9 images (9 local photos or screenshots), 50 SVG drawings and icons; dark slides: 4 of 45.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | questions | 1 | Questions from last time: 2–3 cards whose answers sit under a cover you click to reveal. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le couvert |
+| 01 | Hello | cover | The place setting |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | code | Before and after today |
@@ -186,7 +186,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 17 | Solution 1 | mistakes | When the page cannot be used |
 | 18 | Solution 1 | quiz | Where should the focus go? |
 | 19 | Classwork 1 | classwork | Classwork 1: your shop without a mouse |
-| 20 | Break | break (dark) | Pause café |
+| 20 | Break | break (dark) | Coffee break |
 | 21 | Problem 2 | statement-dark | Three more requests |
 | 22 | Problem 2 | live-demo | Each request is a widget with its own rules |
 | 23 | Problem 2 | what-would-we-need | What would we need now? |
@@ -211,7 +211,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 42 | Wrap-up | flip-cards | What does this do? |
 | 43 | Wrap-up | homework | Homework: v1.0 |
 | 44 | Wrap-up | summary | Ten lectures, one restaurant |
-| 45 | Wrap-up | closing (dark) | Merci |
+| 45 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

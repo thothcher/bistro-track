@@ -1,4 +1,4 @@
-# Le Bistro after L37 · Le goûteur
+# Le Bistro after L37 · The taster
 
 Le Bistro at the end of **L37 · testing React** (syllabus v2: L39): the first lecture of the third Le Bistro track. The app hardly changes (one small refactor, below). It gets a net of **115 tests** and a robot that runs them on every pull request.
 

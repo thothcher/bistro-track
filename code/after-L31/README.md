@@ -1,4 +1,4 @@
-# Le Bistro after L31 · Le passe
+# Le Bistro after L31 · The pass
 
 Le Bistro at the end of **L31 · context, useReducer and compound components**: the end of the Le Bistro track. Start L32 from here.
 

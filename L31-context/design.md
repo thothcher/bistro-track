@@ -1,7 +1,7 @@
-# Design brief · “Le passe” style
+# Design brief · “The pass” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le passe** (L31 · syllabus L33, 49 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The pass** (L31 · syllabus L33, 49 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le passe”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le passe" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The pass”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,13 +118,13 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le passe" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service.
+**Concept:** "The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service.
 
 - Dark plum-black background with a soft glow; wide display font (Syne) in off-white; Manrope body; Geist Mono labels.
 - Peach-salmon accent pills for tags and the current phase; dark glassy cards with thin borders.
 - An arched photo with floating labels (AuthContext, CartContext, useContext()) pointing at it.
 
-**Cover:** "Bonjour!" in peach italic, lecture pill, a two-line white title, lead, meta grid. Right: an arched dessert photo with three floating context labels and a caption "one place for everyone".
+**Cover:** "Hello!" in peach italic, lecture pill, a two-line white title, lead, meta grid. Right: an arched dessert photo with three floating context labels and a caption "one place for everyone".
 
 **Imagery:** 18 images (18 local photos or screenshots), 109 SVG drawings and icons; dark slides: 4 of 49.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le passe |
+| 01 | Hello | cover | The pass |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | code | Before and after today |
@@ -188,7 +188,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 19 | Solution 1 | mistakes | When context goes wrong |
 | 20 | Solution 1 | quiz | Quick check: context |
 | 21 | Classwork 1 | classwork | Classwork 1: your session, everywhere |
-| 22 | Break | break (dark) | Pause café |
+| 22 | Break | break (dark) | Coffee break |
 | 23 | Problem 2 | statement-dark | Too many cooks |
 | 24 | Problem 2 | live-demo | Order the usual |
 | 25 | Problem 2 | what-would-we-need | Where do the cart's rules live? |
@@ -215,7 +215,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 46 | Wrap-up | flip-cards | What does this do? |
 | 47 | Wrap-up | homework | Homework: v0.5 |
 | 48 | Wrap-up | route | Five lectures, one restaurant |
-| 49 | Wrap-up | closing (dark) | Merci |
+| 49 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

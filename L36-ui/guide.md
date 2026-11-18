@@ -1,4 +1,4 @@
-# L36 · Le couvert: lecturer guide
+# L36 · The place setting: lecturer guide
 
 **Accessible UI and shadcn/ui.** Le Bistro track, lecture 10 of 10 (syllabus v2: **L38**, React lecture 11). The last lecture of the second five.
 **Deck:** [`index.html`](index.html), 45 slides. **Code:** starts from [`../code/after-L35`](../code/after-L35), ends at [`../code/after-L36`](../code/after-L36).
@@ -216,7 +216,7 @@ All of them use real keys. **Click once inside the demo first.**
 | 15 | A role and a name | Switch the three attributes on and off: the tree and what a screen reader says change |
 | 16 | Leave one out | All four rules start off. Open it with Enter, press Tab: the focus is on the page behind. Switch the rules on one at a time and test again. "All four on" then switch one off: the dialog breaks in exactly one way |
 | 22 | Each request has its own rules | Click through six widgets: their keyboard rules (from the WAI-ARIA Authoring Practices Guide) and the number of rules in each list |
-| 27 | Two layers of names | Click a palette: the page and the `:root` block change together, and five contrast ratios are computed live. "Le Bistro, first version" fails the ring (1.66) and the menu highlight (1.19); Rosé fails four of five; Brass passes as a ring and fails as text |
+| 27 | Two layers of names | Click a palette: the page and the `:root` block change together, and five contrast ratios are computed live. "Le Bistro, first version" fails the ring (1.66) and the menu highlight (1.19); Rose fails four of five; Brass passes as a ring and fails as text |
 | 32 | The menu | After the three parts of the file appear, try the demo: Enter, arrows (no wrap), Home/End, a letter (one at a time), Esc, Tab (nothing) |
 | 37 | The sample prompt | Click the blurred box on the Classwork 2 slide |
 | 38 | The prompt, part by part | Press next five times; **Copy** copies the whole prompt with its five labels |

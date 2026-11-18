@@ -1,4 +1,4 @@
-# L38 · Le coup de feu: lecturer guide
+# L38 · The rush: lecturer guide
 
 **Speed and resilience: a page that stays quick, and a page that does not fall over.** Le Bistro track, lecture 12 (syllabus v2: **L40**, React lecture 13). The second lecture of the third five.
 **Deck:** [`index.html`](index.html), 54 slides. **Code:** starts from [`../code/after-L37`](../code/after-L37), ends at [`../code/after-L38`](../code/after-L38).

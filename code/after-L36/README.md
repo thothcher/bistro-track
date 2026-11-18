@@ -1,4 +1,4 @@
-# Le Bistro after L36 · Le couvert
+# Le Bistro after L36 · The place setting
 
 Le Bistro at the end of **L36 · accessible UI and shadcn/ui** (syllabus v2: L38): the last lecture of the second Le Bistro track.
 

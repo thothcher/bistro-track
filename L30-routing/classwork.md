@@ -141,7 +141,7 @@ The second classwork is done **with an AI**. You write the prompt, the AI writes
 
 ```text
 CONTEXT
-My shop "Atelier" sells clothes. Vite + React 19 +
+My shop "Classwork" sells clothes. Vite + React 19 +
 TypeScript + Tailwind 4, react-router 8 (import from
 "react-router"). DummyJSON: POST /auth/login
 { username, password } -> accessToken;

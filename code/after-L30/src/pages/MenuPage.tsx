@@ -46,7 +46,7 @@ export function MenuPage({ cart, onAdd, onChangeQty }: MenuPageProps) {
   }
 
   return (
-    <Section eyebrow="La carte" title="The menu">
+    <Section eyebrow="All dishes" title="The menu">
       <div className="toolbar">
         <CategoryChips
           categories={categories.data ?? []}

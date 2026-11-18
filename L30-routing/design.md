@@ -1,7 +1,7 @@
-# Design brief · “La maison” style
+# Design brief · “The house” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **La maison** (L30 · syllabus L32 (first version), 41 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The house** (L30 · syllabus L32 (first version), 41 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “La maison”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("La maison" — a house has rooms with their own doors, and some doors are for staff only. Bright royal blue). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The house”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The house" — a house has rooms with their own doors, and some doors are for staff only. Bright royal blue). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,13 +118,13 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "La maison" — a house has rooms with their own doors, and some doors are for staff only. Bright royal blue.
+**Concept:** "The house" — a house has rooms with their own doors, and some doors are for staff only. Bright royal blue.
 
-- Very light blue-grey background; titles in a bold geometric grotesque (Space Grotesk) in royal blue; coral italic serif "Bonjour!".
+- Very light blue-grey background; titles in a bold geometric grotesque (Space Grotesk) in royal blue; coral italic serif "Hello!".
 - Space Mono labels; navy pill tags; white cards with soft shadow; dark navy code panels with a file tab and Copy button.
 - A browser address pill ("lebistro.app/maison"); an arched photo with a "ROOMS AND DOORS Nº 30" plaque; a vertical route line through the lectures with the current one in coral.
 
-**Cover:** "Bonjour!", lecture pill, big blue title, lead, meta grid. Right: an address-bar pill above an arched food photo and a vertical lecture timeline (L27 Components → L31 Context) with "you are here".
+**Cover:** "Hello!", lecture pill, big blue title, lead, meta grid. Right: an address-bar pill above an arched food photo and a vertical lecture timeline (L27 Components → L31 Context) with "you are here".
 
 **Imagery:** 22 images (22 local photos or screenshots), 85 SVG drawings and icons; dark slides: 4 of 41.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | La maison |
+| 01 | Hello | cover | The house |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -187,7 +187,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 18 | Solution 1 | mistakes | When routing goes wrong |
 | 19 | Solution 1 | quiz | Which route matches? |
 | 20 | Classwork 1 | classwork | Classwork 1: your pages |
-| 21 | Break | break (dark) | Pause café |
+| 21 | Break | break (dark) | Coffee break |
 | 22 | Problem 2 | statement-dark | Staff only |
 | 23 | Problem 2 | what-would-we-need | Who may open which door? |
 | 24 | Solution 2 | concept | How a login works |
@@ -207,7 +207,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 38 | Wrap-up | summary | Two problems, two tools |
 | 39 | Wrap-up | flip-cards | What does this do? |
 | 40 | Wrap-up | homework | Homework: v0.4 |
-| 41 | Wrap-up | closing (dark) | Merci |
+| 41 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

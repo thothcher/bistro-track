@@ -1,4 +1,4 @@
-# L34 · La chambre froide — lecturer guide
+# L34 · The cold room — lecturer guide
 
 **TanStack Query I: reading data.** Le Bistro track, lecture 8 of 10 (syllabus v2: **L36**, React lecture 9).
 **Deck:** [`index.html`](index.html), 43 slides. **Code:** starts from [`../code/after-L33`](../code/after-L33), ends at [`../code/after-L34`](../code/after-L34).

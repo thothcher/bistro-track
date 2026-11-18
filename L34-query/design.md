@@ -1,7 +1,7 @@
-# Design brief · “La chambre froide” style
+# Design brief · “The cold room” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **La chambre froide** (L34 · syllabus L36, 43 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The cold room** (L34 · syllabus L36, 43 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “La chambre froide”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("La chambre froide" — the cold room: every box has a label and a date; fresh enough? use it; too old? fetch again. Classic Bistro look). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The cold room”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The cold room" — the cold room: every box has a label and a date; fresh enough? use it; too old? fetch again. Classic Bistro look). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -115,16 +115,16 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "La chambre froide" — the cold room: every box has a label and a date; fresh enough? use it; too old? fetch again. Classic Bistro look.
+**Concept:** "The cold room" — the cold room: every box has a label and a date; fresh enough? use it; too old? fetch again. Classic Bistro look.
 
 - Warm cream paper background, like a menu card; the deck feels like a quiet French bistro, not a tech conference.
 - Big wine-red serif titles (Cormorant Garamond) set in sentence case, tight line height; small brass mono eyebrows in UPPERCASE with wide letter spacing ("SOLUTION 1 · RECIPE").
-- A brass italic "Bonjour!" sits above the cover title. Body text is calm Karla in warm grey.
+- A brass italic "Hello!" sits above the cover title. Body text is calm Karla in warm grey.
 - White-cream cards with a soft two-step shadow and a thin wine left rule for numbered parts; code in a very dark brown-black panel with warm token colours.
 - Problem slides: full-bleed dark wine photo slides with a white serif statement and a photo on the right half.
 - "What would we need?" slide: a row of pale pill chips, the last one is the answer chip in solid wine with a small dot.
 
-**Cover:** Left: "Bonjour!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
+**Cover:** Left: "Hello!" (brass italic), a mono eyebrow with the lecture code, a two-line serif title in wine, one lead paragraph, then a 2×2 meta grid (Theme · Le Bistro today · Your project · Length) with tiny uppercase mono labels. Right: a round food photo inside a cream plate rim with a soft shadow, and a small tilted paper label with an italic quote.
 
 **Imagery:** 24 images (24 local photos or screenshots), 71 SVG drawings and icons; dark slides: 4 of 43.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | diagram | 1 | Diagram: boxes and arrows or wires that build one step at a time; labels in the mono font. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | La chambre froide |
+| 01 | Hello | cover | The cold room |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | code | Before and after today |
@@ -187,7 +187,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 18 | Solution 1 | mistakes | When a cache goes wrong |
 | 19 | Solution 1 | quiz | Which key is wrong? |
 | 20 | Classwork 1 | classwork | Classwork 1: your product list in a cache |
-| 21 | Break | break (dark) | Pause café |
+| 21 | Break | break (dark) | Coffee break |
 | 22 | Problem 2 | statement-dark | Three seconds of nothing |
 | 23 | Problem 2 | live-demo | Click a category, wait |
 | 24 | Problem 2 | summary | The queue is as old as the page |
@@ -209,7 +209,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 40 | Wrap-up | summary | Two problems, two answers |
 | 41 | Wrap-up | flip-cards | What does this do? |
 | 42 | Wrap-up | homework | Homework: v0.8 |
-| 43 | Wrap-up | closing (dark) | Merci |
+| 43 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

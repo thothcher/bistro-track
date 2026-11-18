@@ -20,7 +20,7 @@ export default function App() {
         <Section id="favourites" eyebrow="From the kitchen" title="Today's favourites">
           <DishGrid dishes={favourites} />
         </Section>
-        <Section id="menu" eyebrow="La carte" title="The menu">
+        <Section id="menu" eyebrow="All dishes" title="The menu">
           <CategoryChips categories={categories} />
           <DishGrid dishes={dishes} />
         </Section>

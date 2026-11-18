@@ -1,4 +1,4 @@
-# Le Bistro after L38 · Le coup de feu
+# Le Bistro after L38 · The rush
 
 Le Bistro at the end of **L38 · speed and resilience** (syllabus v2: L40): the second lecture of the third Le Bistro track. The site **looks the same** and behaves differently: it sends less code first, it does not lose letters in the search box, one bad dish no longer turns the page white, and a kitchen screen with 800 orders stays smooth. It also gets a size budget that the robot of L37 enforces.
 

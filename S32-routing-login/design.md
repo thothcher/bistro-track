@@ -1,7 +1,7 @@
-# Design brief · “Le maître d’” style
+# Design brief · “Pages and addresses” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le maître d’** (Syllabus L32, 51 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **Pages and addresses** (Syllabus L32, 42 slides, IT Step). Everything below section 1 was measured from the real deck: fonts, colours and shapes on 14 Nov 2026 (when it still had the login half, 51 slides), the slide list, counts and demos on 16 Nov 2026.
 
 ## 1. Your lecture — fill this in
 
@@ -16,21 +16,21 @@ RUNNING EXAMPLE:
 TWO PROBLEMS TO SOLVE:
 ```
 
-*Only LECTURE TOPIC is required. RUNNING EXAMPLE is the project the class builds or uses (the original: “Pages, a dish page, a login”). TWO PROBLEMS: what goes wrong without today’s tools — the lecture opens each half with one of them.*
+*Only LECTURE TOPIC is required. RUNNING EXAMPLE is the project the class builds or uses (the original: “Pages, a dish page, a 404”). TWO PROBLEMS: what goes wrong without today’s tools — the lecture opens each half with one of them.*
 
 ## 2. Your task
 
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le maître d’”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le maître d’" — reads your reservation, leads you to your table, keeps the kitchen door shut. Plum and gold, a grand restaurant). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Pages and addresses”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("Pages and addresses" — a host reads your booking and walks you to your table, as a router reads an address. Plum and gold, a grand restaurant). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
 1. One file, `index.html`, with HTML, CSS and vanilla JavaScript inside. No framework, no build step, no CDN except the Google Fonts link below. Photos: Unsplash image URLs, or a labelled placeholder box if you cannot link one.
 2. A fixed 1920×1080 stage, scaled to fit any window (keep 16:9, fill the bars with #140a1a). All sizes in this brief are px on that stage.
-3. About one slide per 2½ minutes of LENGTH (the original has 51 slides for 2 hours · one break).
+3. About one slide per 2½ minutes of LENGTH (the original has 42 slides for 2 hours · one break).
 4. Speaker notes on every slide in `<aside class="notes">` (hidden on the slide), with lines that start **Say:**, **Do:**, **Ask:**, **Expect:**.
 5. It works offline once loaded, shows no console errors, and every button does something.
 6. Answer with the whole file in one code block, then a short list: number of slides, the demos you built, anything you could not do.
@@ -118,22 +118,22 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le maître d’" — reads your reservation, leads you to your table, keeps the kitchen door shut. Plum and gold, a grand restaurant.
+**Concept:** "Pages and addresses" — a host reads your booking and walks you to your table, as a router reads an address. Plum and gold, a grand restaurant. All titles in plain English.
 
-- Pale lilac background; high-contrast Didone serif titles (Bodoni Moda) in deep plum; gold-orange italic "Bonjour!".
+- Pale lilac background; high-contrast Didone serif titles (Bodoni Moda) in deep plum; gold-orange italic "Hello!".
 - Nunito Sans body, Source Code Pro code; outlined tag labels; problem slides on a dark plum background with an arched food photo.
-- A reservation book card ("RÉSERVATIONS · TABLE 51") with times, paths and handwritten-style names; a purple ribbon bookmark; an address bar.
+- A booking card ("BOOKINGS · TABLE 32", "Tonight's routes") with times, paths and handwritten-style names; a purple ribbon bookmark; an address bar.
 
-**Cover:** "Bonjour!", lecture tag, a big plum serif title, lead, meta grid. Right: an address bar ("lebistro.app/menu/5"), the reservation book card and a plate photo with a "TABLE 5" tag.
+**Cover:** "Hello!", lecture tag, a big plum serif title ("Pages and addresses"), lead, meta grid. Right: an address bar ("lebistro.app/menu/5"), the booking card and a plate photo with a "TABLE 5" tag.
 
-**Imagery:** 16 images (16 local photos or screenshots), 132 SVG drawings and icons; dark slides: 4 of 51.
+**Imagery:** 16 images (local photos and screenshots), about 100 SVG icons; dark slides: 4 of 42.
 
 ## 8. Slide frame and controls
 
 - Top bar: on the left the lecture code ("L32") and the lecture phases as a small mono rail (Hello · Questions · Problem 1 · Solution 1 · Classwork 1 · Break · Problem 2 · Solution 2 · Classwork 2 · AI · Masterclass · Wrap-up); the current phase is highlighted. On the right a clock (time since the start) and a "Break" button.
-- Bottom bar: footer text on the left ("Le Bistro track · L32 · Routing, login and guards"); on the right ‹ › buttons and a counter "07 / 51". A thin progress line in the accent colour.
+- Bottom bar: footer text on the left ("Le Bistro track · L32 · Pages and addresses"); on the right ‹ › buttons and a counter "07 / 42". A thin progress line in the accent colour.
 - Keys: → / Space / PageDown = next step, then next slide · ← / PageUp = back · Home / End · F fullscreen · N notes drawer · P presenter window (current slide, next slide, notes, timer) · O overview of all slides · B coffee break: a full-screen 10-minute countdown · C hide the bars · ? help · 1–4 answer the quiz on screen.
-- Steps: elements marked as step 1, 2, 3… appear one per key press (effects used in this deck: pop (11×), left (5×), wipe (1×)); going back hides them again.
+- Steps: elements marked as step 1, 2, 3… appear one per key press (effects used in this deck: pop (12×), left (5×), wipe (1×)); going back hides them again.
 - The URL hash keeps the slide number (#12), so a reload stays on the same slide.
 - Typing, clicking or dragging inside a demo never moves the slide.
 
@@ -141,23 +141,23 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 | Type | In the original | How it looks |
 |---|---|---|
-| live-demo | 17 | Live demo: controls (buttons, sliders, inputs) on one side, the live result and big number readouts on the other, one sentence that says what to notice. Everything is simulated inside the page. |
-| route | 6 | Today’s route: the lecture phases as numbered stops (with minutes) and where the running project is today. |
-| concept | 4 | Concept: a title and 2–3 short blocks (a card, a small table, a callout). One idea per slide. |
-| quiz | 3 | Quiz: the question large on the left (or on top), 3–4 answer rows A–D on the right; keys 1–4 or click; wrong answers shake red, the right one turns green and shows a one-line explanation; a small "reset" link. |
-| classwork | 3 | Classwork: task cards in three tiers (Base · Plus · Pro), a 15:00 timer with play and reset, a "Done when" checklist, and a blurred "Stuck?" hint that sharpens on click. |
+| live-demo | 9 | Live demo: controls (buttons, sliders, inputs) on one side, the live result and big number readouts on the other, one sentence that says what to notice. Everything is simulated inside the page. |
+| route | 5 | Today’s plan, the road of the course, and the zoom-ins of the router (an FAQ accordion, a route table you type into, a recipe). |
+| quiz | 4 | Quiz: the question large on the left, 3–4 answer rows A–D on the right; keys 1–4 or click; wrong answers shake red, the right one turns green and shows a one-line explanation; a small "reset" link. |
+| lab-check | 3 | Lab check: right after an explanation, one React Flow Lab task as a big card (it opens the task in a new tab), a 4–6 minute timer, four how-to steps, and a dark box: "No shortcut: the lab asks for the order, not for code you could paste from an AI." |
+| concept | 3 | Concept: a title and 2–3 short blocks (a card, a small table, a callout). One idea per slide. |
+| classwork | 2 | Classwork: task cards in three tiers (Base · Plus · Pro), a timer with play and reset, a "Done when" checklist, and a blurred "Stuck?" hint that sharpens on click. The second one is written with an AI (CRAFT prompt parts). |
 | homework | 2 | Homework: tasks in tiers (Base · Plus · Pro), a "Done when" checklist and the due line. |
-| statement-dark | 2 | Dark statement slide: the problem in 2–3 short lines of the display font on a dark background, often with a photo filling one half. |
+| statement-dark | 2 | Dark statement slide: the problem in 2–3 short lines of the display font on a dark background, a photo in an arched frame. |
 | what-would-we-need | 2 | "What would we need?": 4–6 pill chips appear one per key press; the last chip is the answer, filled with the accent colour. |
-| mistakes | 2 | Mistakes: 2–4 cards, each with the wrong code (red ✗), the error the student will see, and the fix (green ✓). |
-| recipe | 2 | Recipe: numbered steps on the left (about 560px wide), the code they produce on the right; the lines of each step appear and highlight as you press next. |
-| ai-prompt | 2 | AI prompt: a prompt box split into labelled, coloured parts (Context · Role · Ask · Format · Tone) with a Copy button, then "run it, then check it" checks. |
+| mistakes | 2 | Mistakes: 4 cards, each with the wrong code (red ✗), the error the student will see, and the fix (green ✓). |
+| ai-prompt | 2 | AI prompt: a prompt box split into labelled, coloured parts (Context · Role · Action · Format · Target) with a Copy button, then the same prompt as one paragraph. |
 | cover | 1 | Title slide — see section 7, "Cover". |
-| questions | 1 | Questions from last time: 2–3 cards whose answers sit under a cover you click to reveal. |
+| questions | 1 | Questions from last time: 4 cards whose answers sit under a cover you click to reveal. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
-| flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| flip-cards | 1 | Flip cards: six cards ("What does this do?") that turn over on click to show the answer. |
+| closing | 1 | Closing: a dark "Thank you!" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -165,64 +165,56 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le maître d' |
-| 02 | Hello | route | Today's menu |
+| 01 | Hello | cover | Pages and addresses |
+| 02 | Hello | route | Today's plan |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
 | 05 | Questions | questions | Questions from last time |
 | 06 | Questions | quiz | Quiz 1 of 2: useEffect(load) has no second argument, and … |
 | 07 | Questions | quiz | Quiz 2 of 2: In development the Network tab shows two req… |
 | 08 | Questions | homework | Homework: show your v0.3 |
-| 09 | Problem 1 | statement-dark | Send me the link |
+| 09 | Problem 1 | statement-dark | Back leaves the site |
 | 10 | Problem 1 | live-demo | One address for everything |
-| 11 | Problem 1 | live-demo | What an address can say |
-| 12 | Problem 1 | what-would-we-need | What would we need? |
-| 13 | Solution 1 | route | Why a router? |
-| 14 | Solution 1 | live-demo | From a click to the screen |
-| 15 | Solution 1 | route | The router reads the address |
-| 16 | Solution 1 | live-demo | Link, not a |
-| 17 | Solution 1 | live-demo | One frame, many pages |
-| 18 | Solution 1 | route | Recipe: the routes |
-| 19 | Solution 1 | live-demo | Recipe: the dish page |
-| 20 | Solution 1 | live-demo | State in the address |
-| 21 | Solution 1 | live-demo | 404, redirects and Back |
-| 22 | Solution 1 | live-demo | Refresh on Vercel: 404 |
-| 23 | Solution 1 | mistakes | When routing goes wrong |
-| 24 | Solution 1 | quiz | Which route matches? |
-| 25 | Classwork 1 | classwork | Classwork 1 · warm-up: the lab |
-| 26 | Classwork 1 | classwork | Classwork 1: your pages |
-| 27 | Break | break (dark) | Pause café |
-| 28 | Problem 2 | statement-dark | A door for the staff |
-| 29 | Problem 2 | live-demo | Every door is open |
-| 30 | Problem 2 | live-demo | The server forgets you |
-| 31 | Problem 2 | what-would-we-need | What would we need now? |
-| 32 | Solution 2 | concept | Another method: POST |
-| 33 | Solution 2 | live-demo | A login is a POST |
-| 34 | Solution 2 | live-demo | Inside the token |
-| 35 | Solution 2 | recipe | Recipe: the login page |
-| 36 | Solution 2 | recipe | Recipe: the session in App |
-| 37 | Solution 2 | live-demo | The guard is a doorman |
-| 38 | Solution 2 | route | Recipe: RequireAuth |
-| 39 | Solution 2 | live-demo | The 2-minute token |
-| 40 | Solution 2 | live-demo | A sign on the door, not a lock |
-| 41 | Solution 2 | live-demo | Put the login in order |
-| 42 | Solution 2 | mistakes | When auth goes wrong |
-| 43 | Solution 2 | concept | The house at the end of today |
-| 44 | Classwork 2 · AI | classwork | Classwork 2 with AI: a login and a locked page |
-| 45 | Masterclass | ai-prompt | Masterclass: Le Bistro in one prompt |
-| 46 | Masterclass | concept | Run it, then check it |
-| 47 | Masterclass | ai-prompt | The short version |
-| 48 | Wrap-up | summary | Two problems, two toolboxes |
-| 49 | Wrap-up | flip-cards | What does this do? |
-| 50 | Wrap-up | homework | Homework: v0.4 |
-| 51 | Wrap-up | closing (dark) | Merci |
+| 11 | Problem 1 | what-would-we-need | What would we need? |
+| 12 | Solution 1 | route | Why a router? |
+| 13 | Solution 1 | live-demo | From a click to the screen |
+| 14 | Solution 1 | route | The router reads the address |
+| 15 | Solution 1 | live-demo | Link, not a |
+| 16 | Solution 1 | live-demo | One frame, many pages |
+| 17 | Solution 1 | route | Recipe: the routes |
+| 18 | Solution 1 | mistakes | When routing goes wrong |
+| 19 | Solution 1 | quiz | Which route matches? |
+| 20 | Classwork 1 | lab-check | Lab check: from an address to a page |
+| 21 | Classwork 1 | classwork | Classwork 1: your pages |
+| 22 | Break | break (dark) | Coffee break |
+| 23 | Problem 2 | statement-dark | Send me the link |
+| 24 | Problem 2 | live-demo | What an address can say |
+| 25 | Problem 2 | what-would-we-need | What would we need now? |
+| 26 | Solution 2 | live-demo | Recipe: the dish page |
+| 27 | Solution 2 | lab-check | Lab check: this dish isn't on the menu |
+| 28 | Solution 2 | live-demo | State in the address |
+| 29 | Solution 2 | lab-check | Lab check: a filter you can send |
+| 30 | Solution 2 | live-demo | 404, redirects and Back |
+| 31 | Solution 2 | live-demo | Refresh on Vercel: 404 |
+| 32 | Solution 2 | mistakes | When the address goes wrong |
+| 33 | Solution 2 | quiz | What does useParams give? |
+| 34 | Solution 2 | concept | The house at the end of today |
+| 35 | Classwork 2 · AI | classwork | Classwork 2 with AI: a product page and a filter in the address |
+| 36 | Masterclass | ai-prompt | Masterclass: Le Bistro in one prompt |
+| 37 | Masterclass | concept | Run it, then check it |
+| 38 | Masterclass | ai-prompt | The short version |
+| 39 | Wrap-up | summary | Two problems, two toolboxes |
+| 40 | Wrap-up | flip-cards | What does this do? |
+| 41 | Wrap-up | homework | Homework: v0.4 part 1 |
+| 42 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 
-The original has 141 buttons, 7 inputs and sliders, 3 quizzes, 3 timers, 4 click-to-reveal answers, 6 flip cards. Its signature demos:
+The original has 111 buttons, 5 inputs, 4 quizzes, 5 timers, 4 click-to-reveal answers, 6 flip cards and 3 lab checks. Its signature demos:
 
 - The router reads the address — type a path; the route table highlights the match and a side panel shows params.
-- A door for the staff — dark plum problem slide with a large arched photo.
+- From a click to the screen — a link, the address with its history, the route tree and a little monitor; a dot travels along SVG wires, press by press.
+- Lab checks — a React Flow Lab task right after each explanation; the lab checks the order of the blocks itself.
 - Quiz from last time — A–D rows, question in serif with inline code chips.
 
 Build 4–6 demos of the same kind for the new topic: each has a heading, real controls, a live result with number readouts, and one sentence that says what to notice. Simulate everything inside the page (no server, no real network).
@@ -234,6 +226,7 @@ Build 4–6 demos of the same kind for the new topic: each has a heading, real c
 - Every concept gets something to touch: a demo, a quiz or a predict-then-click.
 - Real, checkable facts. If a number comes from a real website or tool, print the date next to it.
 - A quiz on last lecture at the start, two classwork blocks (before and after the break), homework at the end.
+- After each explanation a short lab check in React Flow Lab: the student builds the flow, the lab checks it, and an AI can't do it for them.
 - Labels and code in English; people in examples are “they”.
 
 ## 13. Check before you answer

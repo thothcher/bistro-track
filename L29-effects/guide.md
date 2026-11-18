@@ -1,4 +1,4 @@
-# L29 · Le marché — lecturer guide
+# L29 · The market — lecturer guide
 
 **useEffect, useRef and custom hooks: real data.** Le Bistro track, lecture 3 of 5 (syllabus v2: L29, React lecture 4).
 **Deck:** [`index.html`](index.html), 47 slides. **Code:** starts from [`../code/after-L28`](../code/after-L28), ends at [`../code/after-L29`](../code/after-L29).

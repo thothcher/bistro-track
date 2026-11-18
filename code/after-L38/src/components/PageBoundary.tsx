@@ -7,7 +7,7 @@ import { Link, useLocation } from "react-router";
 function PageCrash({ resetErrorBoundary }: FallbackProps) {
   return (
     <section className="status-page" role="alert">
-      <p className="eyebrow">Oh là là</p>
+      <p className="eyebrow">Oops</p>
       <h1 className="title">Something burnt in the kitchen</h1>
       <p className="status-page__text">
         This page stopped working. The rest of the house is fine.

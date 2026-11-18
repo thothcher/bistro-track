@@ -1,7 +1,7 @@
-# Design brief · “Le goûteur” style
+# Design brief · “The taster” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le goûteur** (L37 · syllabus L39, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The taster** (L37 · syllabus L39, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le goûteur”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le goûteur" — the taster who checks every dish before it leaves the kitchen. A lab test report: precise, square, signed). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The taster”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The taster" — the taster who checks every dish before it leaves the kitchen. A lab test report: precise, square, signed). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -117,13 +117,13 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le goûteur" — the taster who checks every dish before it leaves the kitchen. A lab test report: precise, square, signed.
+**Concept:** "The taster" — the taster who checks every dish before it leaves the kitchen. A lab test report: precise, square, signed.
 
-- Pale green-grey graph paper with crop marks in the corners; titles in IBM Plex Sans bold, near-black; IBM Plex Serif italic "Bonjour!".
+- Pale green-grey graph paper with crop marks in the corners; titles in IBM Plex Sans bold, near-black; IBM Plex Serif italic "Hello!".
 - IBM Plex Mono labels; a yellow highlighter stroke behind a key word of the title; black tag labels.
 - Square boxes with 1px dark borders; a paper test report card with a green "PASS" rubber stamp; checklists with green ✓.
 
-**Cover:** "Bonjour!" (serif italic), lecture tag, a big two-line title with a yellow highlighter under the second word, lead, meta grid. Right: a tilted "TEST REPORT" card (specimen, method, files, tests, duration, checked by) with a green PASS stamp.
+**Cover:** "Hello!" (serif italic), lecture tag, a big two-line title with a yellow highlighter under the second word, lead, meta grid. Right: a tilted "TEST REPORT" card (specimen, method, files, tests, duration, checked by) with a green PASS stamp.
 
 **Imagery:** 0 images, 72 SVG drawings and icons; dark slides: 4 of 48.
 
@@ -158,7 +158,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | mistakes | 1 | Mistakes: 2–4 cards, each with the wrong code (red ✗), the error the student will see, and the fix (green ✓). |
 | quiz | 1 | Quiz: the question large on the left (or on top), 3–4 answer rows A–D on the right; keys 1–4 or click; wrong answers shake red, the right one turns green and shows a one-line explanation; a small "reset" link. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -166,7 +166,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le goûteur |
+| 01 | Hello | cover | The taster |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | concept | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -188,7 +188,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 20 | Solution 1 | live-demo | The waiting game |
 | 21 | Solution 1 | recipe | Recipe: test a form like a guest |
 | 22 | Classwork 1 | classwork | Classwork 1: the first tests of your shop |
-| 23 | Break | break (dark) | Pause café |
+| 23 | Break | break (dark) | Coffee break |
 | 24 | Problem 2 | statement-dark | Whose kitchen is this? |
 | 25 | Problem 2 | live-demo | Run the tests against the real kitchen |
 | 26 | Problem 2 | what-would-we-need | What would we need? |
@@ -213,7 +213,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 45 | Wrap-up | flip-cards | What does this do? |
 | 46 | Wrap-up | homework | Homework: v1.1 |
 | 47 | Wrap-up | summary | Eleven lectures, one restaurant |
-| 48 | Wrap-up | closing (dark) | Merci |
+| 48 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

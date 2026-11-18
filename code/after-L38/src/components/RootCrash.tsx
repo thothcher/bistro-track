@@ -3,7 +3,7 @@
 export function RootCrash() {
   return (
     <section className="status-page" role="alert">
-      <p className="eyebrow">Oh là là</p>
+      <p className="eyebrow">Oops</p>
       <h1 className="title">Le Bistro is having a bad moment</h1>
       <p className="status-page__text">Please reload the page. If it happens again, tell us.</p>
       <button type="button" className="btn" onClick={() => window.location.reload()}>

@@ -1,7 +1,7 @@
-# Design brief · “Le coup de feu” style
+# Design brief · “The rush” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le coup de feu** (L38 · syllabus L40, 54 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The rush** (L38 · syllabus L40, 54 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le coup de feu”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le coup de feu" — the rush hour when every ticket arrives at once. A dark ops dashboard with hazard stripes). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The rush”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The rush" — the rush hour when every ticket arrives at once. A dark ops dashboard with hazard stripes). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -117,13 +117,13 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le coup de feu" — the rush hour when every ticket arrives at once. A dark ops dashboard with hazard stripes.
+**Concept:** "The rush" — the rush hour when every ticket arrives at once. A dark ops dashboard with hazard stripes.
 
 - Charcoal background with a faint grid and a yellow-black hazard stripe along the top edge.
 - Condensed UPPERCASE titles (Barlow Condensed, bold) in white with the second line in amber; Barlow body; JetBrains Mono numbers.
 - Amber tags and numbered amber squares; dark cards; metrics shown as before → after numbers (red → green) with hatched bars.
 
-**Cover:** "Bonjour!", lecture tag, a two-line uppercase title (white / amber), lead, meta grid. Right: a session dashboard card with three before → after metrics (letters lost 6 → 0, JS 196 → 160 kB, main thread 425 → 82 ms).
+**Cover:** "Hello!", lecture tag, a two-line uppercase title (white / amber), lead, meta grid. Right: a session dashboard card with three before → after metrics (letters lost 6 → 0, JS 196 → 160 kB, main thread 425 → 82 ms).
 
 **Imagery:** 2 images (2 local photos or screenshots), 46 SVG drawings and icons; dark slides: 4 of 54.
 
@@ -157,7 +157,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | questions | 1 | Questions from last time: 2–3 cards whose answers sit under a cover you click to reveal. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -165,7 +165,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le coup de feu |
+| 01 | Hello | cover | The rush |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | concept | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -218,7 +218,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 51 | Wrap-up | flip-cards | What does this do? |
 | 52 | Wrap-up | homework | Homework: v1.2 |
 | 53 | Wrap-up | summary | Twelve lectures, one restaurant |
-| 54 | Wrap-up | closing (dark) | Merci |
+| 54 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

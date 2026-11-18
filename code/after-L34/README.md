@@ -1,4 +1,4 @@
-# Le Bistro after L34 · La chambre froide
+# Le Bistro after L34 · The cold room
 
 Le Bistro at the end of **L34 · TanStack Query I: reading data** (syllabus v2: L36). Start L35 from here.
 

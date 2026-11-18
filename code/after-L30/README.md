@@ -1,4 +1,4 @@
-# Le Bistro after L30 · La maison
+# Le Bistro after L30 · The house
 
 Le Bistro at the end of **L30 · routing, login and guards**. Start L31 from here.
 

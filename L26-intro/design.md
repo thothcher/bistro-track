@@ -111,7 +111,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | quiz | 5 | Quiz: the question large on the left (or on top), 3–4 answer rows A–D on the right; keys 1–4 or click; wrong answers shake red, the right one turns green and shows a one-line explanation; a small "reset" link. |
 | cover | 1 | Title slide — see section 7, "Cover". |
 | statement-dark | 1 | Dark statement slide: the problem in 2–3 short lines of the display font on a dark background, often with a photo filling one half. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 

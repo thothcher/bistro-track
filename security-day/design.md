@@ -16,7 +16,7 @@ RUNNING EXAMPLE:
 TWO PROBLEMS TO SOLVE:
 ```
 
-*Only LECTURE TOPIC is required. RUNNING EXAMPLE is the project the class builds or uses (the original: “Maison, a web shop”). TWO PROBLEMS: what goes wrong without today’s tools — the lecture opens each half with one of them.*
+*Only LECTURE TOPIC is required. RUNNING EXAMPLE is the project the class builds or uses (the original: “Hearth, a web shop”). TWO PROBLEMS: what goes wrong without today’s tools — the lecture opens each half with one of them.*
 
 ## 2. Your task
 
@@ -155,7 +155,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | mistakes | 1 | Mistakes: 2–4 cards, each with the wrong code (red ✗), the error the student will see, and the fix (green ✓). |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -184,7 +184,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 19 | Solution 1 | live-demo (dark) | A05: text, HTML, or sanitized |
 | 20 | Solution 1 | statement-dark | A05: four layers against XSS |
 | 21 | Solution 1 | quiz (dark) | Quick check: where is the hole? |
-| 22 | Solution 1 | live-demo (dark) | A04: the café Wi-Fi |
+| 22 | Solution 1 | live-demo (dark) | A04: the coffee-shop Wi-Fi |
 | 23 | Solution 1 | live-demo (dark) | A04: if the database leaks |
 | 24 | Solution 1 | live-demo (dark) | A07: guess, guess, guess |
 | 25 | Solution 1 | diagram (dark) | A03: a poisoned package |
@@ -210,14 +210,14 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 45 | Solution 2 | quiz (dark) | Quick check: validation |
 | 46 | Solution 2 | statement-dark | Layers: the Swiss cheese |
 | 47 | Classwork 2 · AI | classwork (dark) | Classwork 2 with AI: a secure checkout |
-| 48 | Masterclass | ai-prompt (dark) | Masterclass: harden Maison in one prompt |
+| 48 | Masterclass | ai-prompt (dark) | Masterclass: harden Hearth in one prompt |
 | 49 | Masterclass | statement-dark | Run it, then attack it |
 | 50 | Masterclass | ai-prompt (dark) | The short version |
 | 51 | Wrap-up | statement-dark | Three problems, three habits |
 | 52 | Wrap-up | flip-cards (dark) | Which OWASP item is it? |
 | 53 | Wrap-up | statement-dark | Ten rules for a shop that sleeps well |
 | 54 | Wrap-up | homework (dark) | Homework: the security pass |
-| 55 | Wrap-up | closing (dark) | Merci |
+| 55 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

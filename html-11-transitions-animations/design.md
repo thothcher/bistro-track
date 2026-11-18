@@ -120,11 +120,11 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 **Concept:** A film exposure sheet: "Between two frames." Motion explained frame by frame; teal and gold, calm and precise.
 
-- Pale mint-grey background; deep teal serif titles (Playfair Display); gold italic "Bonjour!".
+- Pale mint-grey background; deep teal serif titles (Playfair Display); gold italic "Hello!".
 - Public Sans body, IBM Plex Mono labels; gold/sand tag labels ("QUICK CHECK", "EXAMPLE 1"); teal pill for the current phase.
 - Objects: a paper "FEUILLE D’EXPOSITION" receipt listing the topics with values, a vinyl record turntable, a film strip of frames.
 
-**Cover:** "Bonjour!" (gold italic), lecture tag, a big two-line teal serif title, lead, meta grid (Theme · Track · Your project · Length). Right: a tilted paper receipt ("Motion: 1× transition 300ms…") and a small dark card with a bouncing ball animation.
+**Cover:** "Hello!" (gold italic), lecture tag, a big two-line teal serif title, lead, meta grid (Theme · Track · Your project · Length). Right: a tilted paper receipt ("Motion: 1× transition 300ms…") and a small dark card with a bouncing ball animation.
 
 **Imagery:** 4 images (4 local photos or screenshots), 70 SVG drawings and icons; dark slides: 4 of 50.
 
@@ -158,7 +158,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | questions | 1 | Questions from last time: 2–3 cards whose answers sit under a cover you click to reveal. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -188,7 +188,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 20 | Solution 1 | mistakes | When transitions go wrong |
 | 21 | Solution 1 | quiz | Quick check: which one glides? |
 | 22 | Classwork 1 | classwork | Classwork 1: your page reacts |
-| 23 | Break | break (dark) | Pause café |
+| 23 | Break | break (dark) | Coffee break |
 | 24 | Problem 2 | statement-dark | Nobody hovered |
 | 25 | Problem 2 | live-demo | Try it with a transition |
 | 26 | Problem 2 | what-would-we-need | What would we need now? |
@@ -209,13 +209,13 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 41 | Solution 2 | mistakes | When keyframes go wrong |
 | 42 | Solution 2 | quiz | Quick check: the blink |
 | 43 | Classwork 2 · AI | classwork | Classwork 2 with AI: a page that moves with care |
-| 44 | Masterclass | ai-prompt | Masterclass: Lumière in one prompt |
+| 44 | Masterclass | ai-prompt | Masterclass: Lumen in one prompt |
 | 45 | Masterclass | concept | Run it, then check it |
 | 46 | Masterclass | ai-prompt | The short version |
 | 47 | Wrap-up | summary | Two problems, two toolboxes |
 | 48 | Wrap-up | flip-cards | What does this do? |
 | 49 | Wrap-up | homework | Homework: your landing page, in motion |
-| 50 | Wrap-up | closing (dark) | Merci |
+| 50 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

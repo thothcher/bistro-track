@@ -1,7 +1,7 @@
-# Design brief · “La livraison” style
+# Design brief · “The delivery” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **La livraison** (Syllabus L31, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The delivery** (Syllabus L31, 48 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “La livraison”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("La livraison" — a courier brings the vegetables; the dining room is laid before the courier arrives. Teal and gold). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The delivery”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The delivery" — a courier brings the vegetables; the dining room is laid before the courier arrives. Teal and gold). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,14 +118,14 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "La livraison" — a courier brings the vegetables; the dining room is laid before the courier arrives. Teal and gold.
+**Concept:** "The delivery" — a courier brings the vegetables; the dining room is laid before the courier arrives. Teal and gold.
 
-- Pale mint-grey background; deep teal serif titles (Playfair Display); gold italic "Bonjour!".
+- Pale mint-grey background; deep teal serif titles (Playfair Display); gold italic "Hello!".
 - Public Sans body, IBM Plex Mono labels; gold tag labels; teal pill for the current phase.
 - A paper delivery note ("BON DE LIVRAISON") lists the topics as delivery lines; a croissant photo with a "200 OK" tag.
 - Mistake cards: pale red row with ✗ and the wrong code, pale green row with ✓ and the fix.
 
-**Cover:** "Bonjour!", lecture tag, big teal serif title, lead, meta grid (Theme · Le Bistro today · Your project · Length). Right: the tilted delivery note and a photo card overlapping it.
+**Cover:** "Hello!", lecture tag, big teal serif title, lead, meta grid (Theme · Le Bistro today · Your project · Length). Right: the tilted delivery note and a photo card overlapping it.
 
 **Imagery:** 23 images (23 local photos or screenshots), 111 SVG drawings and icons; dark slides: 4 of 48.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | La livraison |
+| 01 | Hello | cover | The delivery |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -197,7 +197,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 28 | Solution 1 | live-demo | A click or an appearance? |
 | 29 | Classwork 1 | classwork | Classwork 1 · warm-up: the lab |
 | 30 | Classwork 1 | classwork | Classwork 1: products from DummyJSON |
-| 31 | Break | break (dark) | Pause café |
+| 31 | Break | break (dark) | Coffee break |
 | 32 | Problem 2 | statement-dark | The slow courier wins |
 | 33 | Problem 2 | code | The menu grew |
 | 34 | Problem 2 | live-demo | The race condition |
@@ -214,7 +214,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 45 | Wrap-up | flip-cards | Vocabulary: the words of today |
 | 46 | Wrap-up | flip-cards | What does this do? |
 | 47 | Wrap-up | homework | Homework: v0.3 |
-| 48 | Wrap-up | closing (dark) | Merci |
+| 48 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

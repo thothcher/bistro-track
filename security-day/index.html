@@ -397,7 +397,7 @@
       <p class="lead" style="max-width:900px">Today we play both sides. First we break a shop like an attacker. Then we fix it like the developer who gets the 3 a.m. phone call.</p>
       <dl class="cover__meta">
         <div><dt>Theme</dt><dd>How data gets stolen, and how to stop it</dd></div>
-        <div><dt>Today's target</dt><dd>Maison, a web shop</dd></div>
+        <div><dt>Today's target</dt><dd>Hearth, a web shop</dd></div>
       </dl>
     </div>
   </div>
@@ -418,11 +418,11 @@
       <li class="op"><span class="op__k">Check-in</span><span class="op__name">Questions <small>and two shop demos</small></span><span class="op__t">8′</span></li>
       <li class="op"><span class="op__k">Problem 1</span><span class="op__name">The internet never closes <small>how a heist works</small></span><span class="op__t">5′</span></li>
       <li class="op"><span class="op__k">Solution 1</span><span class="op__name">The OWASP Top 10, attack by attack <small>break it, then fix it</small></span><span class="op__t">24′</span></li>
-      <li class="op"><span class="op__k">Atelier</span><span class="op__name">Classwork 1 <small>audit your own shop</small></span><span class="op__t">15′</span></li>
+      <li class="op"><span class="op__k">Classwork</span><span class="op__name">Classwork 1 <small>audit your own shop</small></span><span class="op__t">15′</span></li>
       <li class="op is-pause"><span class="op__k">Break</span><span class="op__name">Break <small>screens off, music on</small></span><span class="op__t">10′</span></li>
       <li class="op"><span class="op__k">Problem 2</span><span class="op__name">Secrets and input validation <small>the key in the bundle, the form that lies</small></span><span class="op__t">27′</span></li>
-      <li class="op is-ai"><span class="op__k">Atelier · AI</span><span class="op__name">Classwork 2 with AI <small>prompt a secure checkout</small></span><span class="op__t">15′</span></li>
-      <li class="op is-ai"><span class="op__k">Masterclass</span><span class="op__name">Harden Maison in one prompt <small>CRAFT, then the short version</small></span><span class="op__t">8′</span></li>
+      <li class="op is-ai"><span class="op__k">Classwork · AI</span><span class="op__name">Classwork 2 with AI <small>prompt a secure checkout</small></span><span class="op__t">15′</span></li>
+      <li class="op is-ai"><span class="op__k">Masterclass</span><span class="op__name">Harden Hearth in one prompt <small>CRAFT, then the short version</small></span><span class="op__t">8′</span></li>
       <li class="op"><span class="op__k">Debrief</span><span class="op__name">Wrap-up <small>recap, homework</small></span><span class="op__t">5′</span></li>
     </ol>
   </div>
@@ -453,7 +453,7 @@
     </div>
   </div>
   <div class="rule" data-step="4" data-fx="zoom">
-    <div class="rule__main"><i data-icon="triangle-alert"></i><p>We attack <b>only what we own</b> or have <b>written permission</b> to test. Today that means the Maison demo on this screen and your own code on localhost.</p></div>
+    <div class="rule__main"><i data-icon="triangle-alert"></i><p>We attack <b>only what we own</b> or have <b>written permission</b> to test. Today that means the Hearth demo on this screen and your own code on localhost.</p></div>
     <div class="rule__more"><span class="k">Practise legally</span><span class="chip is-net">Your own code on localhost</span><span class="chip is-net">OWASP Juice Shop</span><span class="chip is-net">PortSwigger Web Security Academy</span></div>
   </div>
   <aside class="notes">
@@ -488,9 +488,9 @@
       <p class="lead">Under the blind: the security scan of your shop at the end of today.</p>
       <ul class="checks is-done" data-step="1"><li>You can name how data really gets stolen</li><li>You know which door each attack uses</li><li>Keys stay on the server, input gets checked there</li><li>You can ask an AI for secure code and judge the answer</li></ul>
     </div>
-    <div data-step="1" data-fx="curtain" data-curtain="Maison · security scan · after today">
+    <div data-step="1" data-fx="curtain" data-curtain="Hearth · security scan · after today">
       <div class="report">
-        <div class="report__head"><span><i data-icon="shield-check"></i>Security scan · Maison</span><span class="grade">A</span></div>
+        <div class="report__head"><span><i data-icon="shield-check"></i>Security scan · Hearth</span><span class="grade">A</span></div>
         <div class="report__row"><i data-icon="key-round"></i><span>No secrets in git or in the JavaScript bundle</span><b>clean</b></div>
         <div class="report__row"><i data-icon="code"></i><span>No raw HTML from users on the page</span><b>clean</b></div>
         <div class="report__row"><i data-icon="list-checks"></i><span>Every request is checked on the server</span><b>clean</b></div>
@@ -558,7 +558,7 @@
       <p class="lead">The moment a server goes online, bots start knocking. They do not know you and they do not care. They try every door, every hour.</p>
     </div>
     <div class="problem-cover__side">
-      <div class="logfeed__top"><span>access.log · maison.example</span><span class="live">live</span></div>
+      <div class="logfeed__top"><span>access.log · hearth.example</span><span class="live">live</span></div>
       <div class="logfeed" id="p1-feed" data-max="16"></div>
     </div>
   </div>
@@ -576,7 +576,7 @@
     <div class="dev is-atk lg" id="ht-mal" style="--w:170px;left:20px;top:38px"><div class="dev__ico"><i data-icon="hat-glasses"></i><span class="badge" data-step="4" data-fx="pop" style="--badge:var(--warn)"><i data-icon="dollar-sign"></i></span></div><div class="dev__name">Mallory</div><div class="dev__sub">anywhere on Earth</div></div>
     <div class="dev is-net" id="ht-net" style="--w:170px;left:370px;top:48px"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div><div class="dev__sub">looks like any visitor</div></div>
     <div class="dev is-def" id="ht-fw" style="--w:170px;left:720px;top:48px"><div class="dev__ico"><i data-icon="shield"></i></div><div class="dev__name">Firewall</div><div class="dev__sub">checks addresses and ports</div></div>
-    <div class="dev is-net" id="ht-app" style="--w:170px;left:1070px;top:48px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison app</div><div class="dev__sub">has the weak spot</div></div>
+    <div class="dev is-net" id="ht-app" style="--w:170px;left:1070px;top:48px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth app</div><div class="dev__sub">has the weak spot</div></div>
     <div class="dev is-net" id="ht-db" style="--w:170px;left:1420px;top:48px"><div class="dev__ico"><i data-icon="database"></i></div><div class="dev__name">Database</div><div class="dev__sub">10,000 customers</div></div>
     <div class="dev sm is-vio" id="ht-env" style="--w:170px;left:1245px;top:236px"><div class="dev__ico"><i data-icon="file-lock"></i></div><div class="dev__name">.env</div><div class="dev__sub">holds the DB password</div></div>
     <b class="wire" data-id="ht-1" data-from="ht-mal" data-to="ht-net" data-on="1:is-atk"></b>
@@ -611,7 +611,7 @@
       <div class="zone is-warn" style="left:0;top:336px;width:410px;height:204px" data-step="1"></div>
       <span class="zone-label warn" style="left:20px;top:350px" data-step="1">The shop's office</span>
       <div class="zone is-vio" style="left:730px;top:0;width:902px;height:540px" data-step="3"></div>
-      <span class="zone-label vio" style="left:752px;top:14px" data-step="3">Maison's cloud</span>
+      <span class="zone-label vio" style="left:752px;top:14px" data-step="3">Hearth's cloud</span>
 
       <div class="dev sm" id="mp-al" style="--w:150px;left:20px;top:46px" data-step="1" data-fx="left"><div class="dev__ico"><i data-icon="laptop"></i></div><div class="dev__name">Alice</div><div class="dev__sub">laptop</div></div>
       <div class="dev sm" id="mp-ph" style="--w:150px;left:20px;top:188px" data-step="1" data-fx="left"><div class="dev__ico"><i data-icon="smartphone"></i></div><div class="dev__name">Alice</div><div class="dev__sub">phone</div></div>
@@ -619,10 +619,10 @@
 
       <div class="dev sm" id="mp-r1" style="--w:150px;left:230px;top:112px" data-step="2"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Router</div><div class="dev__sub">home Wi-Fi</div></div>
       <div class="dev sm" id="mp-r2" style="--w:150px;left:230px;top:410px" data-step="2"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Router</div><div class="dev__sub">office</div></div>
-      <div class="dev is-net" id="mp-net" style="--w:170px;left:500px;top:206px" data-step="2"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div><div class="dev__sub">ISPs, cafés, cables</div></div>
+      <div class="dev is-net" id="mp-net" style="--w:170px;left:500px;top:206px" data-step="2"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div><div class="dev__sub">ISPs, coffee shops, cables</div></div>
 
       <div class="dev is-def" id="mp-fw" style="--w:150px;left:770px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="shield"></i></div><div class="dev__name">Firewall</div><div class="dev__sub">first gate</div></div>
-      <div class="dev is-net" id="mp-app" style="--w:170px;left:1030px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison app</div><div class="dev__sub">pages + API</div></div>
+      <div class="dev is-net" id="mp-app" style="--w:170px;left:1030px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth app</div><div class="dev__sub">pages + API</div></div>
       <div class="dev is-net" id="mp-db" style="--w:170px;left:1370px;top:34px" data-step="3"><div class="dev__ico"><i data-icon="database"></i></div><div class="dev__name">Database</div><div class="dev__sub">customers, orders</div></div>
       <div class="dev is-vio" id="mp-env" style="--w:170px;left:1370px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="key-round"></i></div><div class="dev__name">Secrets</div><div class="dev__sub">API keys, DB password</div></div>
       <div class="dev" id="mp-pay" style="--w:170px;left:1370px;top:384px" data-step="3"><div class="dev__ico"><i data-icon="credit-card"></i></div><div class="dev__name">Payments</div><div class="dev__sub">a third party</div></div>
@@ -664,7 +664,7 @@
       <div class="zone is-warn" style="left:0;top:336px;width:410px;height:204px" data-step="1"></div>
       <span class="zone-label warn" style="left:20px;top:350px" data-step="1">The shop's office</span>
       <div class="zone is-vio" style="left:730px;top:0;width:902px;height:540px" data-step="3"></div>
-      <span class="zone-label vio" style="left:752px;top:14px" data-step="3">Maison's cloud</span>
+      <span class="zone-label vio" style="left:752px;top:14px" data-step="3">Hearth's cloud</span>
 
       <div class="dev sm" id="pn-al" style="--w:150px;left:20px;top:46px" data-step="1" data-fx="left"><div class="dev__ico"><i data-icon="laptop"></i></div><div class="dev__name">Alice</div><div class="dev__sub">laptop</div></div>
       <div class="dev sm" id="pn-ph" style="--w:150px;left:20px;top:188px" data-step="1" data-fx="left"><div class="dev__ico"><i data-icon="smartphone"></i></div><div class="dev__name">Alice</div><div class="dev__sub">phone</div></div>
@@ -672,10 +672,10 @@
 
       <div class="dev sm" id="pn-r1" style="--w:150px;left:230px;top:112px" data-step="2"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Router</div><div class="dev__sub">home Wi-Fi</div></div>
       <div class="dev sm" id="pn-r2" style="--w:150px;left:230px;top:410px" data-step="2"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Router</div><div class="dev__sub">office</div></div>
-      <div class="dev is-net" id="pn-net" style="--w:170px;left:500px;top:206px" data-step="2"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div><div class="dev__sub">ISPs, cafés, cables</div></div>
+      <div class="dev is-net" id="pn-net" style="--w:170px;left:500px;top:206px" data-step="2"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div><div class="dev__sub">ISPs, coffee shops, cables</div></div>
 
       <div class="dev is-def" id="pn-fw" style="--w:150px;left:770px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="shield"></i></div><div class="dev__name">Firewall</div><div class="dev__sub">first gate</div></div>
-      <div class="dev is-net" id="pn-app" style="--w:170px;left:1030px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison app</div><div class="dev__sub">pages + API</div></div>
+      <div class="dev is-net" id="pn-app" style="--w:170px;left:1030px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth app</div><div class="dev__sub">pages + API</div></div>
       <div class="dev is-net" id="pn-db" style="--w:170px;left:1370px;top:34px" data-step="3"><div class="dev__ico"><i data-icon="database"></i></div><div class="dev__name">Database</div><div class="dev__sub">customers, orders</div></div>
       <div class="dev is-vio" id="pn-env" style="--w:170px;left:1370px;top:206px" data-step="3"><div class="dev__ico"><i data-icon="key-round"></i></div><div class="dev__name">Secrets</div><div class="dev__sub">API keys, DB password</div></div>
       <div class="dev" id="pn-pay" style="--w:170px;left:1370px;top:384px" data-step="3"><div class="dev__ico"><i data-icon="credit-card"></i></div><div class="dev__name">Payments</div><div class="dev__sub">a third party</div></div>
@@ -766,7 +766,7 @@
   <div class="idor">
     <div class="frame">
       <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div>
-        <div class="frame__url"><i data-icon="lock"></i><span>maison.example/orders/</span><input id="id-in" value="1010" inputmode="numeric" maxlength="4" aria-label="order id" data-keys-local><button type="button" class="sbtn is-teal" id="id-go" style="padding:5px 10px;font-size:13px">Go</button></div></div>
+        <div class="frame__url"><i data-icon="lock"></i><span>hearth.example/orders/</span><input id="id-in" value="1010" inputmode="numeric" maxlength="4" aria-label="order id" data-keys-local><button type="button" class="sbtn is-teal" id="id-go" style="padding:5px 10px;font-size:13px">Go</button></div></div>
       <div class="frame__body site" id="id-page"></div>
     </div>
     <div class="idor__side">
@@ -842,16 +842,16 @@
   <h2 class="h3 mt-s">When text becomes code</h2>
   <div class="schema" id="sq-scene" style="width:1632px;height:156px;margin-top:2px">
     <div class="dev sm is-atk" id="sq-mal" style="--w:170px;left:60px;top:8px"><div class="dev__ico"><i data-icon="hat-glasses"></i></div><div class="dev__name">Mallory</div></div>
-    <div class="dev sm is-net" id="sq-app" style="--w:170px;left:730px;top:8px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison app</div></div>
+    <div class="dev sm is-net" id="sq-app" style="--w:170px;left:730px;top:8px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth app</div></div>
     <div class="dev sm is-net" id="sq-db" style="--w:170px;left:1400px;top:8px"><div class="dev__ico"><i data-icon="database"></i></div><div class="dev__name">Database</div></div>
     <b class="wire is-dash is-flow" data-id="sq-1" data-from="sq-mal" data-to="sq-app" data-sides="r l"></b>
     <b class="wire is-dash is-flow" data-id="sq-2" data-from="sq-app" data-to="sq-db" data-sides="r l"></b>
   </div>
   <div class="sqli">
     <div class="frame">
-      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>maison.example/<b>search</b></span></div></div>
+      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>hearth.example/<b>search</b></span></div></div>
       <div class="frame__body site" id="sq-page">
-        <div class="site__nav"><span class="site__logo">Maison<small>shop</small></span><span><i data-icon="search"></i>Search the shop</span></div>
+        <div class="site__nav"><span class="site__logo">Hearth<small>shop</small></span><span><i data-icon="search"></i>Search the shop</span></div>
         <div class="site__body">
           <div class="sqsearch"><input class="sinput" id="sq-in" value="lamp" data-keys-local aria-label="search text"><button class="sbtn is-teal" type="button" id="sq-go">Search</button></div>
           <div class="sqres" id="sq-res"></div>
@@ -931,7 +931,7 @@
   <h2 class="h3 mt-s">One review, every visitor</h2>
   <div class="schema" id="xs-scene" style="width:1632px;height:410px;margin-top:6px">
     <div class="dev is-atk" id="xs-mal" style="--w:190px;left:20px;top:36px"><div class="dev__ico"><i data-icon="hat-glasses"></i></div><div class="dev__name">Mallory</div><div class="dev__sub">posts a "review"</div></div>
-    <div class="dev is-net" id="xs-app" style="--w:190px;left:640px;top:36px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison</div><div class="dev__sub">builds product pages</div></div>
+    <div class="dev is-net" id="xs-app" style="--w:190px;left:640px;top:36px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth</div><div class="dev__sub">builds product pages</div></div>
     <div class="dev is-net" id="xs-db" style="--w:190px;left:640px;top:244px"><div class="dev__ico"><i data-icon="database"></i><span class="badge" data-step="2" data-fx="pop" style="--badge:var(--atk)"><i data-icon="bug"></i></span></div><div class="dev__name">Reviews</div><div class="dev__sub">stored exactly as typed</div></div>
     <div class="dev" id="xs-al" style="--w:190px;left:1280px;top:36px"><div class="dev__ico"><i data-icon="laptop"></i></div><div class="dev__name">Alice</div><div class="dev__sub">opens a product page</div></div>
     <div class="dev is-atk" id="xs-ev" style="--w:190px;left:1280px;top:244px"><div class="dev__ico"><i data-icon="server"></i><span class="badge" data-step="4" data-fx="pop" style="--badge:var(--vio)"><i data-icon="key-round"></i></span></div><div class="dev__name">evil.example</div><div class="dev__sub">Mallory's server</div></div>
@@ -960,9 +960,9 @@
   <h2 class="h3 mt-s">Text, raw HTML, or sanitized</h2>
   <div class="xsd">
     <div class="frame">
-      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>maison.example/products/<b>7</b></span></div></div>
+      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>hearth.example/products/<b>7</b></span></div></div>
       <div class="frame__body site">
-        <div class="site__nav"><span class="site__logo">Maison<small>shop</small></span><span><i data-icon="user"></i>Alice W.</span></div>
+        <div class="site__nav"><span class="site__logo">Hearth<small>shop</small></span><span><i data-icon="user"></i>Alice W.</span></div>
         <div class="site__body">
           <h4>Arc lamp · reviews</h4>
           <label class="slabel" for="xd-in">A new review (try typing HTML)</label>
@@ -1036,7 +1036,7 @@
 </section>
 
 
-<section class="slide" data-tone="dark" id="wifi" data-phase="solution" data-view="atk" data-title="A04: the café Wi-Fi">
+<section class="slide" data-tone="dark" id="wifi" data-phase="solution" data-view="atk" data-title="A04: the coffee-shop Wi-Fi">
   <div class="bg bleed m-band" style="--img:url(img/cafe.jpg);--pos:50% 55%;--br:.75" aria-hidden="true"><i class="bg__img"></i></div>
   <p class="eyebrow"><span class="vbadge atk"><i data-icon="skull"></i>Attacker view</span><b>A04</b> Cryptographic failures · in transit</p>
   <div class="row" style="justify-content:space-between;align-items:flex-end">
@@ -1045,12 +1045,12 @@
   </div>
   <div class="schema" id="wf-scene" style="width:1632px;height:400px;margin-top:8px">
     <div class="zone is-warn" style="left:230px;top:0;width:360px;height:392px"></div>
-    <span class="zone-label warn" style="left:250px;top:14px">Café Wi-Fi · no password</span>
-    <div class="dev" id="wf-al" style="--w:170px;left:20px;top:60px"><div class="dev__ico"><i data-icon="laptop"></i></div><div class="dev__name">Alice</div><div class="dev__sub">logs in to Maison</div></div>
-    <div class="dev sm is-warn" id="wf-r" style="--w:170px;left:325px;top:76px"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Café router</div></div>
+    <span class="zone-label warn" style="left:250px;top:14px">Coffee-shop Wi-Fi · no password</span>
+    <div class="dev" id="wf-al" style="--w:170px;left:20px;top:60px"><div class="dev__ico"><i data-icon="laptop"></i></div><div class="dev__name">Alice</div><div class="dev__sub">logs in to Hearth</div></div>
+    <div class="dev sm is-warn" id="wf-r" style="--w:170px;left:325px;top:76px"><div class="dev__ico"><i data-icon="router"></i></div><div class="dev__name">Coffee-shop router</div></div>
     <div class="dev sm is-atk" id="wf-mal" style="--w:170px;left:325px;top:252px"><div class="dev__ico"><i data-icon="hat-glasses"></i></div><div class="dev__name">Mallory</div><div class="dev__sub">listening</div></div>
     <div class="dev is-net" id="wf-net" style="--w:170px;left:790px;top:60px"><div class="dev__ico"><i data-icon="globe"></i></div><div class="dev__name">Internet</div></div>
-    <div class="dev is-net" id="wf-srv" style="--w:170px;left:1250px;top:60px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">maison.example</div></div>
+    <div class="dev is-net" id="wf-srv" style="--w:170px;left:1250px;top:60px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">hearth.example</div></div>
     <b class="wire" data-id="wf-1" data-from="wf-al" data-to="wf-r" data-sides="r l"></b>
     <b class="wire" data-id="wf-2" data-from="wf-r" data-to="wf-net" data-sides="r l"></b>
     <b class="wire" data-id="wf-3" data-from="wf-net" data-to="wf-srv" data-sides="r l"></b>
@@ -1062,9 +1062,9 @@
   </div>
   <i data-step="1" hidden></i><i data-step="2" hidden></i>
   <aside class="notes">
-    <p><b>Do:</b> Press next twice. 1) Over plain <code>http://</code>: Alice's login travels as readable text, and the café router hands a copy to anyone listening. 2) Over <code>https://</code>: the same packet is scrambled, Mallory sees only that Alice talks to maison.example. You can also flip the switch and press "Alice logs in".</p>
-    <p><b>Say:</b> The data in a network is not private by default. Every router, café, hotel and ISP on the way can see what passes, unless it is encrypted from the browser to our server. That is HTTPS (TLS). Today almost every host gives it for free; the remaining job is to never allow plain HTTP: redirect to HTTPS and send the <code>Strict-Transport-Security</code> header so browsers do not even try HTTP.</p>
-    <p><b>Ask:</b> If I log in on my phone's mobile data instead of the café Wi-Fi, is it safe to use http://? (Less exposed, but the same chain of routers is still on the road. The answer is: always HTTPS.)</p>
+    <p><b>Do:</b> Press next twice. 1) Over plain <code>http://</code>: Alice's login travels as readable text, and the coffee-shop router hands a copy to anyone listening. 2) Over <code>https://</code>: the same packet is scrambled, Mallory sees only that Alice talks to hearth.example. You can also flip the switch and press "Alice logs in".</p>
+    <p><b>Say:</b> The data in a network is not private by default. Every router, coffee shop, hotel and ISP on the way can see what passes, unless it is encrypted from the browser to our server. That is HTTPS (TLS). Today almost every host gives it for free; the remaining job is to never allow plain HTTP: redirect to HTTPS and send the <code>Strict-Transport-Security</code> header so browsers do not even try HTTP.</p>
+    <p><b>Ask:</b> If I log in on my phone's mobile data instead of the coffee-shop Wi-Fi, is it safe to use http://? (Less exposed, but the same chain of routers is still on the road. The answer is: always HTTPS.)</p>
   </aside>
 </section>
 
@@ -1262,7 +1262,7 @@
 <section class="slide" data-tone="dark" data-phase="classwork" data-view="def" data-title="Classwork 1: audit your own shop">
   <div class="bg bleed m-band" style="--img:url(img/cork.jpg);--pos:50% 50%;--br:.8" aria-hidden="true"><i class="bg__img"></i></div>
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><span class="vbadge def"><i data-icon="shield-check"></i>Defender view</span><b>Atelier · Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Audit your own shop</h2></div>
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><span class="vbadge def"><i data-icon="shield-check"></i>Defender view</span><b>Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Audit your own shop</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">
@@ -1409,7 +1409,7 @@ npm audit</pre></div></div>
   </div>
   <div class="schema" id="px-scene" style="width:1632px;height:380px;margin-top:8px">
     <div class="dev" id="px-al" style="--w:170px;left:20px;top:30px"><div class="dev__ico"><i data-icon="laptop"></i><span class="badge" id="px-kb" style="--badge:var(--vio)"><i data-icon="key-round"></i></span></div><div class="dev__name">Alice's browser</div></div>
-    <div class="dev is-net" id="px-api" style="--w:190px;left:640px;top:30px"><div class="dev__ico"><i data-icon="server"></i><span class="badge" id="px-ks" style="--badge:var(--vio)"><i data-icon="key-round"></i></span></div><div class="dev__name">Maison API route</div><div class="dev__sub" id="px-apisub">holds the key</div></div>
+    <div class="dev is-net" id="px-api" style="--w:190px;left:640px;top:30px"><div class="dev__ico"><i data-icon="server"></i><span class="badge" id="px-ks" style="--badge:var(--vio)"><i data-icon="key-round"></i></span></div><div class="dev__name">Hearth API route</div><div class="dev__sub" id="px-apisub">holds the key</div></div>
     <div class="dev" id="px-3p" style="--w:190px;left:1280px;top:30px"><div class="dev__ico"><i data-icon="credit-card"></i></div><div class="dev__name">Provider</div><div class="dev__sub">payments or AI</div></div>
     <div class="dev sm is-atk" id="px-mal" style="--w:170px;left:20px;top:250px"><div class="dev__ico"><i data-icon="hat-glasses"></i></div><div class="dev__name">Mallory</div><div class="dev__sub">presses F12</div></div>
     <b class="wire" data-id="px-1" data-from="px-al" data-to="px-api" data-sides="r l"></b>
@@ -1442,7 +1442,7 @@ npm audit</pre></div></div>
       <script type="text/plain" data-lang="bash" data-file=".env.local · .gitignore" data-step="1" data-fx="left" style="--code-size:16px">
         # .env.local  (never committed; .env* is in .gitignore)
         AI_API_KEY=sk-live-…                 # no prefix: stays on the server
-        NEXT_PUBLIC_SITE_NAME=Maison         # prefix: shipped to every browser
+        NEXT_PUBLIC_SITE_NAME=Hearth         # prefix: shipped to every browser
       </script>
       <script type="text/plain" data-lang="ts" data-file="lib/ai.ts" data-step="3" data-fx="left" style="--code-size:16px">
         import "server-only";   // the build fails if a client file imports this
@@ -1541,9 +1541,9 @@ npm audit</pre></div></div>
   </div>
   <div class="edit">
     <div class="frame">
-      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>maison.example/<b>checkout</b></span></div></div>
+      <div class="frame__bar"><div class="frame__dots"><i></i><i></i><i></i></div><div class="frame__url"><i data-icon="lock"></i><span>hearth.example/<b>checkout</b></span></div></div>
       <div class="frame__body site">
-        <div class="site__nav"><span class="site__logo">Maison<small>shop</small></span><span><i data-icon="shopping-bag"></i>Cart</span></div>
+        <div class="site__nav"><span class="site__logo">Hearth<small>shop</small></span><span><i data-icon="shopping-bag"></i>Cart</span></div>
         <div class="site__body">
           <h4>Arc lamp · ₾89</h4>
           <label class="slabel">Quantity (1 to 10)</label>
@@ -1589,7 +1589,7 @@ npm audit</pre></div></div>
     <div class="dev sm is-warn" id="bd-form" style="--w:190px;left:430px;top:80px"><div class="dev__ico"><i data-icon="list-checks"></i></div><div class="dev__name">Form checks</div><div class="dev__sub">friendly errors (UX)</div></div>
     <div class="dev is-atk" id="bd-mal" style="--w:170px;left:30px;top:222px"><div class="dev__ico"><i data-icon="hat-glasses"></i></div><div class="dev__name">Mallory</div><div class="dev__sub">her own script</div></div>
     <div class="dev is-def" id="bd-gate" style="--w:190px;left:1010px;top:120px"><div class="dev__ico"><i data-icon="shield-check"></i></div><div class="dev__name">Schema check</div><div class="dev__sub">the real validation</div></div>
-    <div class="dev is-net" id="bd-app" style="--w:170px;left:1400px;top:120px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Maison app</div></div>
+    <div class="dev is-net" id="bd-app" style="--w:170px;left:1400px;top:120px"><div class="dev__ico"><i data-icon="server"></i></div><div class="dev__name">Hearth app</div></div>
     <b class="wire" data-id="bd-1" data-from="bd-al" data-to="bd-form" data-sides="r l"></b>
     <b class="wire" data-id="bd-2" data-from="bd-form" data-to="bd-gate" data-sides="r l"></b>
     <b class="wire is-atk is-dash" data-id="bd-3" data-from="bd-mal" data-to="bd-gate" data-sides="r b" data-bend="0.12"></b>
@@ -1731,7 +1731,7 @@ npm audit</pre></div></div>
 <section class="slide" data-tone="dark" data-phase="classwork2" data-view="def" data-title="Classwork 2 with AI: a secure checkout">
   <div class="bg bleed m-band" style="--img:url(img/students.jpg);--pos:50% 45%;--br:.8" aria-hidden="true"><i class="bg__img"></i></div>
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><span class="vbadge def"><i data-icon="shield-check"></i>Defender view</span><b>Atelier · Classwork 2 · with AI</b> 15 minutes</p><h2 class="h1">Prompt a secure checkout</h2></div>
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><span class="vbadge def"><i data-icon="shield-check"></i>Defender view</span><b>Classwork 2 · with AI</b> 15 minutes</p><h2 class="h1">Prompt a secure checkout</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">
@@ -1749,7 +1749,7 @@ npm audit</pre></div></div>
     <div class="cw__side">
       <div class="done-when"><p class="k">Done when you tried the attacks</p><ul class="checks"><li><code>quantity: -5</code> gets a 400</li><li>A <code>price</code> in the body changes nothing</li><li>No login gets a 401</li><li>Someone else's order gets a 403</li><li>AI.md: your prompt, and one thing the AI got wrong</li></ul></div>
       <div class="hint" data-peek="click for a sample prompt"><div><p class="k">A sample prompt · Furniture shop</p><pre class="is-prompt">CONTEXT
-Shop "Maison": Next.js 16, TypeScript, Drizzle + Postgres,
+Shop "Hearth": Next.js 16, TypeScript, Drizzle + Postgres,
 Better Auth. orders(id, userId, productId, quantity, total),
 products(id, price, stock).
 ROLE
@@ -1775,13 +1775,13 @@ I will test: quantity -5, a price in the body, no login.</pre></div></div>
 
 <!-- ============================== MASTERCLASS ============================== -->
 
-<section class="slide" data-tone="dark" data-phase="masterclass" data-view="def" data-title="Masterclass: harden Maison in one prompt">
+<section class="slide" data-tone="dark" data-phase="masterclass" data-view="def" data-title="Masterclass: harden Hearth in one prompt">
   <div class="bg bleed m-band" style="--img:url(img/fans.jpg);--pos:50% 30%" aria-hidden="true"><i class="bg__img"></i></div>
   <p class="eyebrow"><b>Masterclass · LAB-SEC</b> Press next: the prompt opens part by part</p>
-  <h2 class="h2 mt-s">Harden Maison, in one prompt</h2>
+  <h2 class="h2 mt-s">Harden Hearth, in one prompt</h2>
   <div class="craft mt-m" data-craft>
     <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-SEC · the hardened ordering API</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
-    <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists</small></p><pre class="craft__text" style="--craft-size:15.5px">Maison, a furniture shop. Next.js 16 App Router, TypeScript, Drizzle with
+    <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists</small></p><pre class="craft__text" style="--craft-size:15.5px">Hearth, a furniture shop. Next.js 16 App Router, TypeScript, Drizzle with
 Postgres, Better Auth for sessions (getSession() returns { userId, role }), Zod.
 Tables: users(id, email, role), products(id, name, price, stock),
 orders(id, userId, productId, quantity, total, createdAt).
@@ -1836,7 +1836,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
   <h2 class="h2 mt-s">The short version</h2>
   <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
     <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-SEC · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
-    <p class="craft__short" style="--craft-size:19.5px"><span class="p-r">You are a senior security engineer writing for beginners.</span> <span class="p-c">Maison is a Next.js 16 shop with TypeScript, Drizzle and Postgres, Better Auth sessions and Zod; tables users, products and orders; a payment key in PAY_SECRET.</span> <span class="p-a">Build the ordering API: POST /api/orders needs a session, a Zod-checked body, a price and total from the products table, extra fields ignored, 400 on bad input and 429 above five a minute; GET /api/orders/[id] only for the owner or an admin; PAY_SECRET only in a server-only module; generic errors with no stack trace; security headers in next.config.ts.</span> <span class="p-f">Give every file in full with its path, a comment on each check naming its OWASP item, and a table of attack against the line that stops it.</span> <span class="p-t">A student will attack it with quantity -5, a price in the body, someone else's order, no login, twenty orders and broken JSON, and it must pass npm run build.</span></p>
+    <p class="craft__short" style="--craft-size:19.5px"><span class="p-r">You are a senior security engineer writing for beginners.</span> <span class="p-c">Hearth is a Next.js 16 shop with TypeScript, Drizzle and Postgres, Better Auth sessions and Zod; tables users, products and orders; a payment key in PAY_SECRET.</span> <span class="p-a">Build the ordering API: POST /api/orders needs a session, a Zod-checked body, a price and total from the products table, extra fields ignored, 400 on bad input and 429 above five a minute; GET /api/orders/[id] only for the owner or an admin; PAY_SECRET only in a server-only module; generic errors with no stack trace; security headers in next.config.ts.</span> <span class="p-f">Give every file in full with its path, a comment on each check naming its OWASP item, and a table of attack against the line that stops it.</span> <span class="p-t">A student will attack it with quantity -5, a price in the body, someone else's order, no login, twenty orders and broken JSON, and it must pass npm run build.</span></p>
     <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
   </div>
   <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form. For security prompts the <b>Target</b> is the most useful part: it is the list of attacks you will run to judge the answer.</p></div>
@@ -1854,7 +1854,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
   <h2 class="h2 mt-s">Three problems, three habits</h2>
   <div class="recap">
     <div class="recap__row" data-step="1">
-      <div class="recap__p"><p class="k">Problem 1</p><p>Data walks out through the doors we forgot: an order number, a search box, a review, a café Wi-Fi, a password list, a package.</p></div>
+      <div class="recap__p"><p class="k">Problem 1</p><p>Data walks out through the doors we forgot: an order number, a search box, a review, a coffee-shop Wi-Fi, a password list, a package.</p></div>
       <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
       <div class="recap__s"><p class="k">The OWASP map</p><p>Check who is asking and whose it is. Parameters, not glue. Escape output. HTTPS, slow hashes, limited guesses, patched dependencies.</p></div>
     </div>
@@ -1927,7 +1927,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
   </div>
 </section>
 
-<section class="slide" data-tone="dark" data-phase="wrap" data-view="def" data-title="Merci">
+<section class="slide" data-tone="dark" data-phase="wrap" data-view="def" data-title="Thank you">
   <div class="bg bleed m-right m-color" style="--img:url(img/lamp-orange.jpg);--pos:50% 50%" aria-hidden="true"><i class="bg__img"></i></div>
   <div class="merci">
     <div class="stack" style="--gap:22px">
@@ -2114,7 +2114,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
     var mode = 'off', page = $('id-page'), input = $('id-in');
 
     function card(o, leak) {
-      return '<div class="site__nav"><span class="site__logo">Maison<small>shop</small></span><span><i data-icon="user"></i>Alice W. · my orders</span></div>' +
+      return '<div class="site__nav"><span class="site__logo">Hearth<small>shop</small></span><span><i data-icon="user"></i>Alice W. · my orders</span></div>' +
         '<div class="site__body"><h4>Order #' + o.id + (leak ? '<span class="tag is-bad">not Alice\'s order</span>' : '<span class="tag is-ok">yours</span>') + '</h4>' +
         '<div class="ordercard' + (leak ? ' is-leak' : '') + '"><div class="who">' + esc(o.name) + '</div>' +
         '<div class="row2"><span>Email</span><b>' + esc(o.email) + '</b></div><div class="row2"><span>Delivery address</span><b>' + esc(o.address) + '</b></div>' +
@@ -2123,7 +2123,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
     }
     function blank(kind) {
       var denied = kind === 403;
-      return '<div class="site__nav"><span class="site__logo">Maison<small>shop</small></span><span><i data-icon="user"></i>Alice W. · my orders</span></div>' +
+      return '<div class="site__nav"><span class="site__logo">Hearth<small>shop</small></span><span><i data-icon="user"></i>Alice W. · my orders</span></div>' +
         '<div class="site__body"><div class="ordercard ' + (denied ? 'is-denied' : 'is-missing') + '"><h4>' + kind + '</h4><p>' + (denied ? 'Forbidden. This order belongs to somebody else.' : 'No order with that number.') + '</p></div></div>';
     }
     function setHTML(el, html) { el.innerHTML = html; Deck.hydrate ? Deck.hydrate(el) : hydrateIcons(el); }
@@ -2193,7 +2193,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
   /* ---------- A05: SQL injection, a small simulation (no real database) ---------- */
   (function () {
     var PRODUCTS = [['Arc lamp', 89], ['Table lamp', 59], ['Oak chair', 120], ['Linen cushion', 25], ['Brass hooks', 15], ['Ceramic vase', 40]];
-    var USERS = [['alice.w@example.com', '$2b$12$kT9fQ…Zx1'], ['nika.g@example.com', '$2b$12$P1mW…c8E'], ['dato.j@example.com', '$2b$12$u7Hs…dQ2'], ['admin@maison.example', '$2b$12$a0Zr…yK4']];
+    var USERS = [['alice.w@example.com', '$2b$12$kT9fQ…Zx1'], ['nika.g@example.com', '$2b$12$P1mW…c8E'], ['dato.j@example.com', '$2b$12$u7Hs…dQ2'], ['admin@hearth.example', '$2b$12$a0Zr…yK4']];
     var PRE = "SELECT name, price FROM products WHERE name LIKE '%", POST = "%'";
     var mode = 'glued', busy = 0, sc = $('sq-scene');
     var input = $('sq-in');
@@ -2365,7 +2365,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
 
 
 /* ---------- 60-auth.js ---------- */
-  /* ---------- A04: the café Wi-Fi, http against https ---------- */
+  /* ---------- A04: the coffee-shop Wi-Fi, http against https ---------- */
   (function () {
     var mode = 'http', sc = $('wf-scene'), token = 0;
     function tunnel(on) {
@@ -2396,13 +2396,13 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
       if (!(await copy) || my !== token) return;
       if (http) {
         $('wf-mal').classList.add('is-owned');
-        $('wf-sniff').innerHTML = '<span class="k">// Mallory\'s sniffer: one packet captured</span>\nPOST /login HTTP/1.1\nHost: maison.example\n\nemail=alice.w@example.com&amp;<span class="hl">password=Summer2024!</span>';
+        $('wf-sniff').innerHTML = '<span class="k">// Mallory\'s sniffer: one packet captured</span>\nPOST /login HTTP/1.1\nHost: hearth.example\n\nemail=alice.w@example.com&amp;<span class="hl">password=Summer2024!</span>';
         $('wf-says').innerHTML = 'Mallory reads Alice\'s <b>email and password</b>, as plain text. She did not hack anything: she listened.';
         $('wf-take').className = 'takeaway is-bad';
       } else {
         ring($('wf-mal'), 1200, 'var(--warn)');
-        $('wf-sniff').innerHTML = '<span class="k">// Mallory\'s sniffer: one packet captured</span>\n17 03 03 00 5a <span class="enc">8f e1 2c 9d 4b a7 31 c0 6e 02 f9 …</span>\n<span class="k">// she can see: maison.example, about 1.2 KB. Not the content.</span>';
-        $('wf-says').innerHTML = 'Mallory sees <b>that</b> Alice talks to maison.example, not <b>what</b> she sends. Same café, same Wi-Fi.';
+        $('wf-sniff').innerHTML = '<span class="k">// Mallory\'s sniffer: one packet captured</span>\n17 03 03 00 5a <span class="enc">8f e1 2c 9d 4b a7 31 c0 6e 02 f9 …</span>\n<span class="k">// she can see: hearth.example, about 1.2 KB. Not the content.</span>';
+        $('wf-says').innerHTML = 'Mallory sees <b>that</b> Alice talks to hearth.example, not <b>what</b> she sends. Same coffee shop, same Wi-Fi.';
         $('wf-take').className = 'takeaway is-ok';
       }
       if (!(await onward) || my !== token) return;
@@ -2623,11 +2623,11 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
   /* ---------- secret or public ---------- */
   (function () {
     var CARDS = [
-      ['NEXT_PUBLIC_API_URL', 'https://api.maison.example', 'public', 'It is only an address. Anyone can see it in the Network tab anyway.'],
+      ['NEXT_PUBLIC_API_URL', 'https://api.hearth.example', 'public', 'It is only an address. Anyone can see it in the Network tab anyway.'],
       ['Stripe publishable key', 'pk_live_51N…', 'public', 'Made for browsers: "pk" is for publishable. It can start a payment, not take money out.'],
       ['Stripe secret key', 'sk_live_51N…', 'secret', 'It can create charges and refunds. Server only.'],
       ['DATABASE_URL', 'postgres://user:password@host/db', 'secret', 'It contains the database password.'],
-      ['Maps browser key', 'AIza… (restricted to maison.example)', 'public', 'Public by design. The protection is the domain restriction and quota at the provider.'],
+      ['Maps browser key', 'AIza… (restricted to hearth.example)', 'public', 'Public by design. The protection is the domain restriction and quota at the provider.'],
       ['SESSION_SECRET', 'k9$Wq2…', 'secret', 'Whoever has it can forge a login session for anybody.'],
       ['AI provider key', 'sk-…', 'secret', 'Every call is billed to you. Server only, behind a rate limit.'],
       ['Analytics site id', 'G-7F3X2A…', 'public', 'It is meant to appear in every page. Not a secret.']

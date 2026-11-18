@@ -10,11 +10,11 @@ Five React lectures (syllabus v2: L27–L31, from components to context), built 
 
 | Lecture | Deck | Theme | Le Bistro gets | Students' shop | Slides |
 |---|---|---|---|---|---|
-| L27 | [Mise en place](L27-components/index.html) | Components, JSX, props, lists and keys | A home page and a menu from components and a data file | v0.1 · a catalog from a data file | 45 |
-| L28 | [À la minute](L28-state/index.html) | `useState`, events, lifting state, derived values | A working cart, a stepper, filter chips, search | v0.2 · cart, filters, search | 44 |
-| L29 | [Le marché](L29-effects/index.html) | `useEffect`, fetching, race conditions, custom hooks, `useRef` | The real menu from the API, skeletons, a debounced search, a cart that survives F5 | v0.3 · real API, saved cart | 47 |
-| L30 | [La maison](L30-routing/index.html) | React Router, params, search params, login, guards | Pages, a page per dish, a login, staff-only doors | v0.4 · pages and a login | 41 |
-| L31 | [Le passe](L31-context/index.html) | Context, `useReducer`, compound components | One cart and one session for the whole site, an FAQ | v0.5 · context and a reducer | 46 |
+| L27 | [Everything in its place](L27-components/index.html) | Components, JSX, props, lists and keys | A home page and a menu from components and a data file | v0.1 · a catalog from a data file | 45 |
+| L28 | [Made to order](L28-state/index.html) | `useState`, events, lifting state, derived values | A working cart, a stepper, filter chips, search | v0.2 · cart, filters, search | 44 |
+| L29 | [The market](L29-effects/index.html) | `useEffect`, fetching, race conditions, custom hooks, `useRef` | The real menu from the API, skeletons, a debounced search, a cart that survives F5 | v0.3 · real API, saved cart | 47 |
+| L30 | [The house](L30-routing/index.html) | React Router, params, search params, login, guards | Pages, a page per dish, a login, staff-only doors | v0.4 · pages and a login | 41 |
+| L31 | [The pass](L31-context/index.html) | Context, `useReducer`, compound components | One cart and one session for the whole site, an FAQ | v0.5 · context and a reducer | 46 |
 
 TypeScript (L26) comes before this track and is not part of it.
 
@@ -22,11 +22,11 @@ TypeScript (L26) comes before this track and is not part of it.
 
 | Lecture | Deck | Theme | Le Bistro gets | Students' shop | Slides | Syllabus |
 |---|---|---|---|---|---|---|
-| L32 | [Le garde-manger](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | The cart and the session in stores, not providers | v0.6 · a store, not a provider | 44 | L34 |
-| L33 | [Le bon de commande](L33-forms/index.html) | React Hook Form and Zod: schemas, errors, dynamic lists, steps | A sign-up, a login, table notes | v0.7 · forms with a schema | 44 | L35 |
-| L34 | [La chambre froide](L34-query/index.html) | TanStack Query: reading, keys, fresh and stale, prefetch, polling | The menu fetched once, a cache in the DevTools | v0.8 · a cache for the API | 43 | L36 |
-| L35 | [Le serveur](L35-mutations/index.html) | TanStack Query: mutations, invalidation, optimistic updates, infinite lists | "Send to the kitchen", "My orders", the kitchen's buttons | v0.9 · orders and optimistic UI | 41 | L37 |
-| L36 | [Le couvert](L36-ui/index.html) | Accessible UI and shadcn/ui: focus, dialogs, tokens, Radix | A cart for the keyboard, dialogs, a menu, Sonner | v1.0 · accessible components | 45 | L38 |
+| L32 | [The pantry](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | The cart and the session in stores, not providers | v0.6 · a store, not a provider | 44 | L34 |
+| L33 | [The order slip](L33-forms/index.html) | React Hook Form and Zod: schemas, errors, dynamic lists, steps | A sign-up, a login, table notes | v0.7 · forms with a schema | 44 | L35 |
+| L34 | [The cold room](L34-query/index.html) | TanStack Query: reading, keys, fresh and stale, prefetch, polling | The menu fetched once, a cache in the DevTools | v0.8 · a cache for the API | 43 | L36 |
+| L35 | [The waiter](L35-mutations/index.html) | TanStack Query: mutations, invalidation, optimistic updates, infinite lists | "Send to the kitchen", "My orders", the kitchen's buttons | v0.9 · orders and optimistic UI | 41 | L37 |
+| L36 | [The place setting](L36-ui/index.html) | Accessible UI and shadcn/ui: focus, dialogs, tokens, Radix | A cart for the keyboard, dialogs, a menu, Sonner | v1.0 · accessible components | 45 | L38 |
 
 The shape is the same as above (same blocks, same timings, same files), and `code/after-L31` is the starting point of L32. What is new:
 
@@ -40,8 +40,8 @@ The shape is the same as above (same blocks, same timings, same files), and `cod
 
 | Lecture | Deck | Theme | Le Bistro gets | Students' shop | Slides | Syllabus |
 |---|---|---|---|---|---|---|
-| L37 | [Le goûteur](L37-testing/index.html) | Testing React: Vitest, Testing Library, MSW, what jsdom cannot see, coverage, a CI check | 115 tests, a fake kitchen, a GitHub Actions workflow | v1.1 · tests and a CI check | 48 | L39 |
-| L38 | [Le coup de feu](L38-performance/index.html) | Speed and resilience: renders (React Scan, the Profiler), the React Compiler, `memo`, bundles, `lazy`, error boundaries, transitions, virtual lists, a size budget | A search box that does not lose letters, lazy pages, boundaries, a kitchen with 800 orders, a size check in CI | v1.2 · measured, faster, harder to break | 54 | L40 |
+| L37 | [The taster](L37-testing/index.html) | Testing React: Vitest, Testing Library, MSW, what jsdom cannot see, coverage, a CI check | 115 tests, a fake kitchen, a GitHub Actions workflow | v1.1 · tests and a CI check | 48 | L39 |
+| L38 | [The rush](L38-performance/index.html) | Speed and resilience: renders (React Scan, the Profiler), the React Compiler, `memo`, bundles, `lazy`, error boundaries, transitions, virtual lists, a size budget | A search box that does not lose letters, lazy pages, boundaries, a kitchen with 800 orders, a size check in CI | v1.2 · measured, faster, harder to break | 54 | L40 |
 
 The shape, the timings and the files are the same. What is new:
 
@@ -54,7 +54,7 @@ The shape, the timings and the files are the same. What is new:
 
 | Block | Time | What happens |
 |---|---|---|
-| Hello | 3′ | Bonjour, today's menu, the road map (Le Bistro and the students' shop), the goal behind a curtain |
+| Hello | 3′ | Hello, today's menu, the road map (Le Bistro and the students' shop), the goal behind a curtain |
 | Questions | 8′ | Questions from last time (answers revealed on click), two students show their homework |
 | Problem 1 | 5′ | Something hurts before the new tool appears: a dark photo slide, then an interactive demo of the problem, then "What would we need?" |
 | Solution 1 | 24′ | The new tool as schemas you reveal step by step, then recipe slides: the steps on the left, the code growing on the right. Mistakes with their real error messages, a quick quiz |

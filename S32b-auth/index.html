@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login and guards · L32 part 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500..800&family=Albert+Sans:ital,wght@0,400..800;1,400..600&family=Chivo+Mono:wght@400..700&display=swap">
+<link rel="stylesheet" href="../_shared/deck.css">
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="skin.css">
+<style>
+/* ---------- L32 part 2 only ---------- */
+@keyframes akup { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+#order .order__item { padding-top: 10px; padding-bottom: 10px; }
+#order .order__item code { font-size: 21px; letter-spacing: -.02em; }
+#order .split { margin-top: 18px; }
+/* ---------- shared with the routing deck ---------- */
+.ba { position: relative; height: 640px; overflow: hidden; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ba__tag { position: absolute; top: 18px; z-index: 3; padding: 9px 14px; font: 700 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.ba__tag.l { left: 18px; } .ba__tag.r { right: 18px; }
+.ba__after { position: absolute; inset: 0; z-index: 2; }
+.recipe.narrow-steps { grid-template-columns: 450px minmax(0, 1fr); gap: 40px; }
+
+/* shared little parts */
+.note-i { font: italic 500 22px/1.3 var(--f-display); color: var(--ink-2); margin: 0; }
+.err-i { font: 700 20px/1.35 var(--f-body); color: var(--bad); margin: 0; }
+.verdict-line { font: 700 18px/1.3 var(--f-mono); padding: 12px 16px; border-radius: 6px; }
+.verdict-line.bad { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad-ink); }
+.verdict-line.good { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good-ink); }
+.counter-pill { display: inline-flex; align-items: center; gap: 14px; background: var(--surface); box-shadow: var(--shadow-1); border-radius: 6px; padding: 10px 20px; font: 600 18px/1 var(--f-mono); color: var(--ink-2); }
+.counter-pill b { font-size: 30px; color: var(--wine); }
+.switch { display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 6px; }
+.switch button { border: 0; background: transparent; padding: 10px 16px; border-radius: 4px; font: 700 14px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; }
+.switch button.is-on { background: var(--ink); color: var(--bg); }
+.readout { background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 16px 20px; font: 500 17px/1.5 var(--f-mono); white-space: pre; box-shadow: var(--shadow-1); overflow: hidden; }
+.readout .k { color: var(--code-dim); } .readout .s { color: var(--tok-string); } .readout .n { color: var(--tok-num); } .readout b { color: var(--gold); font-weight: 600; } .readout .x { color: #ff9d8a; font-weight: 700; }
+.skel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.skel i { display: block; height: 120px; border-radius: 4px; background: linear-gradient(90deg, #d7e0da 25%, #e9efeb 50%, #d7e0da 75%) 0 0 / 200% 100%; animation: akshim 1.3s linear infinite; }
+@keyframes akshim { to { background-position: -200% 0; } }
+.get__box { background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 14px 20px 16px; }
+.get__k { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 14px; font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.get__k span { color: var(--on-dark-dim); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.get__box pre { margin: 0; font: 500 16px/1.45 var(--f-mono); white-space: pre-wrap; word-break: break-all; }
+.get__status { display: inline-block; font: 700 21px/1 var(--f-mono); padding: 6px 12px; border-radius: 4px; margin-bottom: 10px; }
+.get__status:empty { display: none; }
+.get__status.ok { background: rgba(168, 230, 192, .18); color: var(--good-on-dark); }
+.get__status.bad { background: rgba(255, 180, 168, .18); color: var(--bad-on-dark); }
+.get__status.wait { background: rgba(242, 193, 78, .18); color: var(--gold); }
+.verdicts { width: 100%; border-collapse: collapse; }
+.verdicts th { text-align: left; font: 700 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); padding: 0 12px 10px 0; }
+.verdicts td { padding: 11px 12px 11px 0; border-top: 1px solid var(--line); font: 500 18px/1.3 var(--f-mono); }
+.verdicts .ok { color: var(--good); font-weight: 700; }
+.verdicts .no { color: var(--bad); font-weight: 700; }
+.ty__input { width: 100%; font: 500 26px/1 var(--f-body); padding: 16px 22px; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.ty__input:focus { outline: 0; border-color: var(--wine); }
+
+/* the little browser */
+.bw { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-2); min-width: 0; }
+.bw__bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #e2ebe5; }
+.bw__btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .7); color: var(--ink); cursor: pointer; flex: none; }
+.bw__btn svg { width: 18px; height: 18px; }
+.bw__btn:hover { background: #fff; }
+.bw__btn[disabled] { opacity: .35; pointer-events: none; }
+.bw__url { flex: 1; min-width: 0; padding: 8px 14px; border-radius: 6px; background: #fff; font: 600 17px/1.2 var(--f-mono); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bw__url b { color: var(--wine); }
+.bw__view { padding: 16px 20px 20px; min-height: 230px; display: flex; flex-direction: column; gap: 12px; background: #f7faf8; }
+.bw__view h4 { margin: 0; font: 600 26px/1.15 var(--f-display); color: var(--ink); }
+.bw__view p { margin: 0; }
+.bw__nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.bw__nav button, .bw__link { border: 1.5px solid var(--bz-wine, var(--wine)); background: transparent; color: var(--bz-wine, var(--wine)); padding: 7px 13px; font: 700 14px/1 var(--f-body); cursor: pointer; border-radius: 0; }
+.bw__nav button:hover, .bw__link:hover { background: var(--bz-wine, var(--wine)); color: #fff; }
+.bw__dish { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; }
+.bw__dish img { width: 150px; height: 120px; object-fit: cover; }
+.bw__dish h4 { font-size: 24px; }
+.bw__dish small { font: 600 14px/1.3 var(--f-body); color: var(--ink-2); }
+.bw .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bw .mcard img { aspect-ratio: 16 / 10; }
+.bw .mcard__desc, .bw .mcard__foot { display: none; }
+.bw .mcard__title { font-size: 14px; }
+.bw__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bw__list button { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); background: #fff; padding: 9px 12px; font: 600 16px/1.2 var(--f-body); cursor: pointer; }
+.bw__list button:hover { border-color: var(--wine); }
+.bw__list b { font-family: var(--f-mono); color: var(--brass); font-size: 14px; }
+
+/* the doors */
+.dr { display: grid; grid-template-columns: 620px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
+.dr__k { margin: 0; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.dr__doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dr__doors button { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 12px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.dr__doors b { font: 700 20px/1 var(--f-mono); color: var(--wine); }
+.dr__doors span { font: 500 16px/1.2 var(--f-body); color: var(--ink-2); }
+.dr__doors button:hover { border-color: var(--wine); }
+.dr__view { min-height: 220px; }
+.dr__log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow: hidden; justify-content: flex-end; }
+.dr__log li { padding: 9px 14px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font: 600 16px/1.3 var(--f-body); animation: akup .3s ease; }
+.dr__log li.is-bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, #fff); color: var(--bad-ink); }
+.dr__log li.is-ok { border-color: var(--good); }
+
+/* the server forgets you */
+.sl { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; margin-top: 24px; align-items: start; }
+.sl__flow { display: flex; flex-direction: column; gap: 14px; }
+.sl__step { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; transition: opacity .3s; }
+.sl__step.is-off { opacity: .45; }
+.sl__step > div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.sl__step b { font: 800 22px/1.2 var(--f-body); }
+.sl__step code { font-size: 17px; }
+.sl__n { width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--wine); color: var(--wine); display: grid; place-items: center; font: 700 20px/1 var(--f-mono); }
+
+/* verbs */
+.vb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.vb__c { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.vb__c.is-now { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(15, 106, 80, .16); }
+.vb__v { font: 700 30px/1 var(--f-mono); }
+.vb__v.get { color: var(--good); } .vb__v.post { color: var(--wine); } .vb__v.put { color: var(--brass); } .vb__v.del { color: var(--bad); }
+.vb__c p { margin: 0; font: 500 20px/1.35 var(--f-body); }
+.vb__c code { font-size: 15px; align-self: flex-start; }
+.vb__c small { font: 600 14px/1 var(--f-mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-top: auto; }
+.vb__t { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; }
+
+/* login lab */
+.lgn { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 36px; margin-top: 20px; align-items: start; }
+.lgn__picks { display: flex; gap: 8px; flex-wrap: wrap; }
+.lgn__picks button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 9px 14px; font: 700 15px/1 var(--f-body); color: var(--ink); cursor: pointer; }
+.lgn__picks button.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lgn__picks button.is-bad { color: var(--bad); border-color: var(--bad); }
+.lgn__picks button.is-bad.is-on { background: var(--bad); color: #fff; }
+.lgn__form { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.lgn__form label { display: flex; flex-direction: column; gap: 6px; font: 800 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.lgn__form input { font: 500 20px/1 var(--f-mono); padding: 12px 14px; border: 2px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; }
+#lgn-me-box { opacity: .35; transition: opacity .3s; }
+#lgn-me-box.is-on { opacity: 1; }
+
+/* the token */
+.jw { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 36px; margin-top: 18px; align-items: start; }
+.jw__token { font: 600 17px/1.5 var(--f-mono); padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; word-break: break-all; }
+.jw__token .hd { color: #c0392b; } .jw__token .pl { color: #7a4bb8; } .jw__token .sg { color: #1f8a5a; } .jw__token .dot { color: var(--ink-3); }
+.jw__token .is-edited { background: var(--accent-wash); outline: 2px solid var(--brass); }
+.jw__dec { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.jw__dec pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 14px 16px; font: 500 15px/1.5 var(--f-mono); min-height: 210px; white-space: pre-wrap; word-break: break-all; }
+.jw__k { margin: 0 0 6px; font: 800 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.jw__k.hd { color: #c0392b; } .jw__k.pl { color: #7a4bb8; }
+.jw__k span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.jw__out { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; }
+.jw__out .get__status { margin: 0; align-self: flex-start; }
+.jw__out p { font: 600 18px/1.4 var(--f-body); }
+
+/* the guard tracer */
+.gd { display: grid; grid-template-columns: 700px minmax(0, 1fr); gap: 36px; margin-top: 18px; align-items: start; }
+.gd__rules { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.gd__rules p { margin: 0; display: flex; gap: 14px; font: 600 16px/1.3 var(--f-mono); }
+.gd__rules b { color: var(--wine); min-width: 100px; }
+.gd__rules span { color: var(--ink-2); font-weight: 500; }
+.gd__flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gd__flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font: 600 20px/1.3 var(--f-body); animation: akup .3s ease; }
+.gd__flow li i { width: 36px; height: 36px; border-radius: 4px; display: grid; place-items: center; font: 700 20px/1 var(--f-mono); font-style: normal; background: var(--surface-2); }
+.gd__flow li.is-yes i { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+.gd__flow li.is-no i { background: color-mix(in srgb, var(--bad) 20%, transparent); color: var(--bad); }
+.gd__flow li.is-end { border-width: 2px; }
+.gd__flow li.is-end.is-open { border-color: var(--good); background: color-mix(in srgb, var(--good) 8%, #fff); }
+.gd__flow li.is-end.is-stop { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, #fff); }
+.gd__flow code { font-size: 17px; }
+
+/* token life */
+.ex { display: grid; grid-template-columns: minmax(0, 1fr) 780px; gap: 36px; margin-top: 20px; align-items: start; }
+.ex__ring { display: flex; flex-direction: column; gap: 8px; }
+.ex__bar { height: 14px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.ex__bar i { display: block; height: 100%; width: 0; background: var(--good); }
+.ex__ring p { margin: 0; font: 700 20px/1 var(--f-mono); }
+
+/* a sign, not a lock */
+.sg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; align-items: start; }
+.sg__ls { margin: 0; font: 500 15px/1.5 var(--f-mono); white-space: pre-wrap; word-break: break-all; color: var(--code-fg); }
+.sg__ls .hl { background: rgba(242, 193, 78, .25); color: #fff0c9; }
+.sg__view { min-height: 230px; }
+.sg__q { font: 600 16px/1.4 var(--f-mono); color: var(--ink-2); }
+
+/* every form a login needs: a six-sided prism of forms (turns left), the login round trip, the API's endpoints */
+.af { display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 56px; margin-top: 16px; align-items: start; }
+.af__left { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 6px; }
+.af__scene { --cw: 360px; --ch: 490px; --apo: calc(var(--cw) * .866); width: var(--cw); height: var(--ch); }
+/* the perspective sits on the lift, not on the scene: one 3D layer less, so a click reaches the front form */
+.af__lift { width: 100%; height: 100%; perspective: 1150px; }
+.af__lift, .af__cube, .af__face { pointer-events: none; }
+.af__face:not([inert]) { pointer-events: auto; }
+.af__scene.is-turning .af__lift { animation: afDip 1s cubic-bezier(.65, 0, .25, 1); }
+.af__scene.is-turning + .af__shadow { animation: afShadow 1s cubic-bezier(.65, 0, .25, 1); }
+@keyframes afDip { 50% { transform: translateY(-10px) scale(.93); } }
+@keyframes afShadow { 50% { transform: scaleX(.78); opacity: .5; } }
+.af__cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: translateZ(calc(var(--apo) * -1)) rotateY(var(--turn, 0deg)); transition: transform 1s cubic-bezier(.65, 0, .25, 1); }
+.af__face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 11px; padding: 22px 24px 16px; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 24px; backface-visibility: hidden; box-shadow: 0 1px 2px rgba(20, 32, 28, .06), 0 30px 54px -32px rgba(15, 106, 80, .45); transform: rotateY(var(--a)) translateZ(var(--apo)); }
+.af__face > * { flex-shrink: 0; }
+.af__face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.af__face[inert]::after { opacity: .38; }
+.af__face::before { content: ""; position: absolute; left: 50%; top: 9px; width: 70px; height: 9px; margin-left: -35px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18); }
+.af__shadow { width: 320px; height: 20px; margin-top: -4px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 32, 28, .2), transparent); }
+.af__hd { display: flex; align-items: center; gap: 14px; margin: 8px 0 auto; }
+.af__ic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--accent-wash); color: var(--wine); }
+.af__ic svg { width: 23px; height: 23px; }
+.af__t { margin: 0; font: 700 23px/1.15 var(--f-display); letter-spacing: -.02em; color: var(--ink); }
+.af__s { margin: 2px 0 0; font: 500 15px/1.3 var(--f-body); color: var(--ink-2); }
+.af__f { display: grid; gap: 6px; }
+.af__l { display: flex; align-items: center; gap: 10px; min-height: 16px; font: 700 12px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.af__err { margin-left: auto; font: 700 12.5px/1.2 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--bad); }
+.af__in { width: 100%; height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #f6f9f7; color: var(--ink); font: 500 17px var(--f-body); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.af__in:hover { border-color: #b7c7bd; }
+.af__in:focus { outline: none; background: #fff; border-color: var(--wine); box-shadow: 0 0 0 4px rgba(15, 106, 80, .14); }
+.af__f.is-bad .af__in { border-color: var(--bad); background: #fff6f4; }
+.af__pw { position: relative; display: block; }
+.af__pw .af__in { padding-right: 48px; }
+.af__eye { position: absolute; right: 0; top: 0; width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 12px; color: var(--ink-3); cursor: pointer; }
+.af__eye:hover, .af__eye[aria-pressed="true"] { color: var(--ink); }
+.af__eye svg { width: 19px; height: 19px; }
+.af__meter { display: inline-flex; align-items: center; gap: 3px; }
+.af__meter i { width: 16px; height: 5px; border-radius: 3px; background: var(--surface-2); transition: background-color .25s; }
+.af__meter b { margin-left: 4px; font-weight: 700; letter-spacing: .04em; }
+.af__meter[data-s="1"] i:nth-child(-n+1) { background: var(--bad); } .af__meter[data-s="1"] b { color: var(--bad); }
+.af__meter[data-s="2"] i:nth-child(-n+2) { background: var(--warn); } .af__meter[data-s="2"] b { color: var(--warn); }
+.af__meter[data-s="3"] i:nth-child(-n+3) { background: var(--good); } .af__meter[data-s="3"] b { color: var(--good); }
+.af__meter[data-s="4"] i { background: var(--wine); } .af__meter[data-s="4"] b { color: var(--wine); }
+.af__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.af__row > * { white-space: nowrap; }
+.af__chk { display: flex; align-items: center; gap: 9px; font: 500 15px var(--f-body); color: var(--ink-2); cursor: pointer; }
+.af__chk input { width: 18px; height: 18px; margin: 0; accent-color: var(--wine); }
+.af__link { border: 0; background: transparent; padding: 0; font: 600 14.5px var(--f-body); color: var(--wine); cursor: pointer; }
+.af__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.af__link:disabled { color: var(--ink-3); cursor: default; text-decoration: none; }
+.af__note { margin: 0; padding: 9px 12px; border-radius: 12px; background: #f3f7f4; font: 500 14.5px/1.4 var(--f-body); color: var(--ink-2); }
+.af__note code { font-size: 12.5px; }
+.af__otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.af__otp .af__in { padding: 0; text-align: center; font: 700 22px var(--f-mono); }
+.af__btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; border: 0; border-radius: 999px; background: var(--ink); color: #f3f8f5; font: 700 17px var(--f-body); cursor: pointer; transition: background-color .2s, transform .15s; }
+.af__btn:hover { background: var(--wine); }
+.af__btn:active { transform: scale(.98); }
+.af__btn.is-busy { background: var(--wine); }
+.af__btn.is-busy::after { content: ""; width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: afSpin .7s linear infinite; }
+.af__btn.is-done { background: var(--good); }
+@keyframes afSpin { to { transform: rotate(360deg); } }
+.af__btn:focus-visible, .af__eye:focus-visible, .af__link:focus-visible, .af__tab:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.af__ft { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 11px; border-top: 1px dashed var(--line); }
+.af__route { font: 600 13.5px var(--f-mono); color: var(--ink-2); white-space: nowrap; }
+.af__route b { color: var(--wine); }
+.af__pill { padding: 5px 10px; border-radius: 999px; background: var(--accent-wash); color: var(--wine); font: 700 12px/1 var(--f-mono); letter-spacing: .06em; white-space: nowrap; }
+.af__pill.is-no { background: #fbe6e2; color: var(--bad-ink); }
+.af__tabs { display: grid; grid-template-columns: repeat(6, auto); gap: 6px; margin-top: 2px; }
+.af__tab { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: 700 14px/1 var(--f-body); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+.af__tab:hover { border-color: var(--wine); color: var(--ink); }
+.af__tab[aria-selected="true"] { background: var(--wine); border-color: var(--wine); color: #fff; }
+
+/* the round trip of one login, step by step */
+.af__right { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.afw__k { margin: 0 0 10px; display: flex; align-items: baseline; gap: 14px; font: 700 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.afw__k span { font: 500 15px/1.2 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.afw { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px 18px; }
+.afw__lane { display: grid; grid-template-columns: 190px minmax(0, 1fr) 250px; gap: 16px; align-items: stretch; }
+.afw__node { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; background: #f3f7f4; border: 1.5px solid transparent; opacity: .45; transition: opacity .35s, border-color .35s, box-shadow .35s; }
+.afw__node svg { width: 26px; height: 26px; color: var(--wine); }
+.afw__node b { font: 700 18px/1.1 var(--f-display); color: var(--ink); }
+.afw__node small { font: 500 14.5px/1.45 var(--f-body); color: var(--ink-2); }
+.afw__node.is-on { opacity: 1; border-color: var(--wine); box-shadow: 0 10px 22px -16px rgba(15, 106, 80, .8); }
+.afw__wire { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+.afw__msg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: .25; transition: opacity .35s, translate .35s; translate: -10px 0; }
+.afw__msg.is-back { translate: 10px 0; justify-content: flex-end; }
+.afw__msg.is-on { opacity: 1; translate: 0 0; }
+.afw__msg code { font-size: 14.5px; }
+.afw__msg small { font: 600 14px var(--f-mono); color: var(--ink-3); }
+.afw__m { padding: 5px 9px; border-radius: 999px; background: var(--wine); color: #fff; font: 700 12.5px/1 var(--f-mono); letter-spacing: .06em; }
+.afw__m.ok { background: var(--good); }
+.afw__track { position: relative; height: 4px; border-radius: 999px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 13px); }
+.afw__dot { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(242, 193, 78, .3); opacity: 0; }
+.afw.s1 .afw__dot { opacity: 1; animation: afGo 1.6s cubic-bezier(.5, 0, .3, 1) both; }
+.afw.s3 .afw__dot { opacity: 1; background: var(--good); box-shadow: 0 0 0 4px rgba(30, 138, 85, .3); animation: afBack 1.6s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes afGo { from { left: 0; } to { left: 100%; } }
+@keyframes afBack { from { left: 100%; } to { left: 0; } }
+.afw__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.afw__slot { display: flex; flex-direction: column; gap: 4px; padding: 11px 14px; border-radius: 14px; background: #f3f7f4; box-shadow: inset 4px 0 0 var(--c); opacity: .3; transition: opacity .35s, translate .35s; translate: 0 8px; }
+.afw__slot.is-on { opacity: 1; translate: 0 0; }
+.afw__slot b { font: 700 15px/1.1 var(--f-mono); color: var(--c); }
+.afw__slot span { font: 500 15px/1.35 var(--f-body); color: var(--ink); }
+
+/* the endpoints: the open form lights its own */
+.afe__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.af__ep { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line); transition: border-color .3s, box-shadow .3s, background-color .3s; }
+.af__ep code { background: transparent; padding: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af__ep p { grid-column: 1 / -1; margin: 0; font: 500 14px/1.3 var(--f-body); color: var(--ink-2); }
+.af__ep.is-on { border-color: var(--wine); background: var(--accent-wash); box-shadow: 0 8px 18px -12px rgba(15, 106, 80, .7); }
+.af__ep.is-no { background: repeating-linear-gradient(135deg, #f7f4f2 0 8px, #fbf9f8 8px 16px); }
+.af__ep.is-no.is-on { border-color: var(--bad); background: #fdeeea; box-shadow: 0 8px 18px -12px rgba(207, 63, 41, .6); }
+.afe__m { padding: 4px 7px; border-radius: 999px; background: var(--wine); color: #fff; font: 700 11px/1 var(--f-mono); letter-spacing: .04em; }
+.afe__m.get { background: var(--good); }
+.afe__t { padding: 4px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font: 700 11px/1 var(--f-mono); letter-spacing: .04em; white-space: nowrap; }
+.afe__t.br { background: #fbecc9; color: #7a4e08; }
+.afe__t.no { background: #fbe6e2; color: var(--bad-ink); }
+@media (prefers-reduced-motion: reduce) { .af__cube, .af__scene.is-turning .af__lift { transition: none; animation: none; } }
+/* the doorman on real sites (measured redirects of signed-out visitors) */
+.rs { display: grid; grid-template-columns: 720px minmax(0, 1fr); gap: 40px; margin-top: 22px; align-items: start; }
+.rs__list { display: flex; flex-direction: column; gap: 8px; }
+.rs__row { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 13px 18px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left; cursor: pointer; transition: border-color .25s, background-color .25s, translate .25s; }
+.rs__row:hover { border-color: var(--wine); translate: 4px 0; }
+.rs__row b { font: 700 20px/1 var(--f-display); letter-spacing: -.02em; color: var(--ink); }
+.rs__row code { background: transparent; padding: 0; font-size: 16px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs__row span { padding: 6px 11px; border-radius: 999px; background: #fbecc9; color: #7a4e08; font: 700 13px/1 var(--f-mono); white-space: nowrap; }
+.rs__row.is-spa span { background: var(--surface-2); color: var(--ink-2); }
+.rs__row.is-ours span { background: var(--accent-wash); color: var(--wine); }
+.rs__row.is-on { border-color: var(--wine); background: #fff; box-shadow: 0 10px 22px -16px rgba(15, 106, 80, .8), inset 6px 0 0 var(--wine); }
+.rs__bw .bw__bar { background: #e2ebe5; }
+.rs__bw .bw__url { transition: color .3s; }
+.rs__bw .bw__url mark { background: var(--gold-soft); color: #6b4510; border-radius: 4px; padding: 0 3px; }
+.rs__view { min-height: 230px; justify-content: center; background: #f7faf8; }
+.rs__view h4 { font: 700 30px/1.1 var(--f-display); letter-spacing: -.02em; }
+.rs__view .rs__hop { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 15px/1 var(--f-mono); }
+.rs__view .rs__hop.is-ok { background: var(--good); }
+.rs__view .rs__hop.is-spa { background: var(--wine); }
+.rs__view p { font: 500 19px/1.4 var(--f-body); color: var(--ink-2); }
+.rs__form { display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+.rs__form i { display: block; height: 34px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font: 500 14px/31px var(--f-mono); font-style: normal; color: var(--ink-3); padding: 0 12px; }
+.rs__read { white-space: pre-wrap; word-break: break-all; font-size: 16px; min-height: 120px; }
+.rs__swap { animation: rsSwap .5s ease; }
+@keyframes rsSwap { from { opacity: .2; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+/* Lab check: one or two React Flow Lab tasks right after an explanation */
+.lc { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 40px; margin-top: 28px; align-items: start; }
+.lc .labs { margin-top: 0; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+.lc .labs .lab { min-height: 0; }
+.lc .labs .lab h3 { font-size: 46px; }
+.lc .labs .lab > p:not(.lab__k) { font-size: 26px; }
+.lc__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.lc__steps { list-style: none; margin: 0; padding: 22px 26px; counter-reset: lc; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; display: flex; flex-direction: column; gap: 14px; }
+.lc__steps li { counter-increment: lc; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; font: 600 21px/1.35 var(--f-body, inherit); color: var(--ink, inherit); }
+.lc__steps li::before { content: counter(lc); width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--wine, currentColor); border-radius: 4px; color: var(--wine, inherit); font: 700 16px/1 var(--f-mono, monospace); }
+.lc__why { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 22px 26px; border-radius: 8px; background: var(--code-bg, #222); color: var(--code-fg, #eee); }
+.lc__why svg { width: 32px; height: 32px; color: var(--gold, #f6b98a); }
+.lc__why p { margin: 0; font: 500 21px/1.5 var(--f-body, inherit); }
+.lc__why b { color: var(--gold, #f6b98a); }
+</style>
+<style id="lab-cards">
+/* React Flow Lab task cards and the warm-up quiz (added to every deck) */
+.labs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; }
+.labs .lab { display: flex; flex-direction: column; gap: 16px; min-height: 380px; padding: 30px 30px 26px; background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 8px; box-shadow: var(--shadow-1, 0 6px 16px -10px rgba(0, 0, 0, .35)); color: inherit; text-decoration: none; transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.labs .lab:hover { translate: 0 -6px; border-color: var(--wine, currentColor); }
+.labs .lab .lab__k { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; white-space: nowrap; font: 700 14px/1 var(--f-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--brass, inherit); }
+.labs .lab .lab__k span { flex: none; padding: 6px 9px; border-radius: 4px; background: var(--surface-2, rgba(0, 0, 0, .07)); color: var(--ink-2, inherit); font-size: 13px; letter-spacing: .02em; }
+.labs .lab.is-fix .lab__k span { background: color-mix(in srgb, var(--bad, #c0392b) 16%, transparent); color: var(--bad, #c0392b); }
+.labs .lab h3 { margin: 0; font: 700 38px/1.1 var(--f-display, inherit); letter-spacing: -.02em; color: var(--ink, inherit); }
+.labs .lab > p:not(.lab__k) { margin: 0; font-size: 24px; line-height: 1.4; color: var(--ink-2, inherit); flex: 1; }
+.labs .lab .lab__go { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line, #ddd); font: 600 19px/1 var(--f-mono, monospace); color: var(--wine, inherit); }
+.labs .lab .lab__go svg { width: 20px; height: 20px; }
+.labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
+.labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<section class="slide" data-phase="hello" id="cover" data-title="Login and guards">
+  <div class="cover">
+    <div class="stack" style="--gap:24px">
+      <p class="cover__hello">Hello again!</p>
+      <p class="eyebrow"><b>L32 · part 2</b> React · lecture 6 · Le Bistro track</p>
+      <h1 class="display">Who are<br><em>you?</em></h1>
+      <p class="lead" style="max-width:930px">Every page has an address now, and anybody can type any address. Today Le Bistro learns who is on the other side: a login, a token that proves it, and doors for the staff only.</p>
+      <dl class="cover__meta">
+        <div><dt>Theme</dt><dd>Login, tokens, guards, roles</dd></div>
+        <div><dt>Le Bistro today</dt><dd>A login page, a kitchen for the staff</dd></div>
+        <div><dt>Your project</dt><dd>v0.4 · part 2: login and guards</dd></div>
+        <div><dt>Length</dt><dd>2 hours · one break</dd></div>
+      </dl>
+    </div>
+    <div class="akc" aria-hidden="true">
+      <div class="akc__url"><i data-icon="lock"></i><span>lebistro.app<b>/kitchen</b></span></div>
+      <div class="akc__door"></div>
+      <div class="akc__reader"><i data-icon="fingerprint"></i><span class="akc__led"></span><small>TAP CARD</small></div>
+      <div class="akc__card">
+        <div class="akc__band"><b>LE BISTRO</b>STAFF ACCESS</div>
+        <div class="akc__face">WW</div>
+        <span class="akc__chip"></span>
+        <div class="akc__who"><h3>Wato Waiter</h3><span class="akc__role">ROLE · WAITER</span></div>
+        <p class="akc__jwt"><i class="akc__h">eyJhbGciOiJIUzI1NiJ9</i>.<i class="akc__p">eyJyb2xlIjoiV2FpdGVyIn0</i>.<i class="akc__s">kQ3x…</i></p>
+        <p class="akc__exp"><span>EXP</span><b>120 S</b></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> Hello again! Last lecture every page got its own address. That created a new problem: <code>/kitchen</code> is a real address now, and anybody can type it. Today: who is on the other side, and who may open which door.</p>
+    <p><b>The cover:</b> a staff card taps the reader on the kitchen door and the light turns green. The card is the <b>token</b>: it says who you are and what your role is, and it expires (the real API's token lives 120 seconds). The reader is the <b>guard</b>.</p>
+    <p><b>Honest note:</b> "Wato Waiter" is one of the real test accounts of the Le Bistro API.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="hello" data-title="Today's plan">
+  <div class="menu-card">
+    <div class="menu-card__head"><p class="eyebrow">Le Bistro · L32 · part 2 · 120 minutes</p><h2>Today's plan</h2></div>
+    <ol class="menu-card__list">
+      <li class="course"><span class="course__k">Hello</span><span class="course__name">Where Le Bistro is today <small>pages, but no doors</small></span><span class="course__t">3′</span></li>
+      <li class="course"><span class="course__k">Questions</span><span class="course__name">From last time <small>routing: quiz and homework</small></span><span class="course__t">7′</span></li>
+      <li class="course"><span class="course__k">Problem 1</span><span class="course__name">Who are you? <small>the server forgets us</small></span><span class="course__t">5′</span></li>
+      <li class="course"><span class="course__k">Solution 1</span><span class="course__name">A login and a token <small>POST, the forms, JWT</small></span><span class="course__t">25′</span></li>
+      <li class="course"><span class="course__k">Practice</span><span class="course__name">Lab check + Classwork 1 <small>your login page</small></span><span class="course__t">15′</span></li>
+      <li class="course is-pause"><span class="course__k">Break</span><span class="course__name">Coffee break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Problem 2</span><span class="course__name">Staff only <small>guards, roles, expiry</small></span><span class="course__t">35′</span></li>
+      <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">10′</span></li>
+      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">The whole Le Bistro <small>one prompt, CRAFT</small></span><span class="course__t">7′</span></li>
+      <li class="course"><span class="course__k">Wrap-up</span><span class="course__name">Recap and homework <small>and what comes next</small></span><span class="course__t">3′</span></li>
+    </ol>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the second half of the routing topic gets a whole lecture. Problem 1: the server forgets who we are. Problem 2: who may open which door. After each explanation a short lab check in React Flow Lab: it checks your answer, and nobody can paste it from an AI.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" data-title="Le Bistro, lecture by lecture">
+  <p class="eyebrow"><b>Route</b> Lecture 6 of 7 in React</p>
+  <h2 class="h2 mt-s">Le Bistro, lecture by lecture</h2>
+  <div class="road">
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l28-cart.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L30 · done</p><p class="stop__t">State</p><p class="stop__d">A cart that counts. Chips filter, search finds.</p></div>
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l29-menu.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L31 · done</p><p class="stop__t">Data from the API</p><p class="stop__d">The real menu, loading and errors, the old request cancelled.</p></div>
+    <div class="stop is-done"><div class="stop__shot"><img src="../img/l30-dish.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32 · done</p><p class="stop__t">Routing</p><p class="stop__d">Pages with their own address. A link to one dish.</p></div>
+    <div class="stop is-now"><div class="stop__shot"><img src="../img/l30-login.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L32 · part 2 · today</p><p class="stop__t">Login and guards</p><p class="stop__d">A login, a token, doors for the staff only.</p></div>
+    <div class="stop"><div class="stop__shot"><img src="../img/l31-faq.jpg" alt=""></div><i class="stop__dot"></i><p class="stop__n">L33</p><p class="stop__t">Context</p><p class="stop__d">One cart and one session for the whole site.</p></div>
+  </div>
+  <div class="lane">
+    <span class="lane__k">Your project</span>
+    <span class="lane__v"><b>v0.2 ✓</b>cart, filters, search</span>
+    <span class="lane__v"><b>v0.3 ✓</b>real API, loading, errors</span>
+    <span class="lane__v"><b>v0.4 ✓</b>pages and addresses</span>
+    <span class="lane__v"><b>v0.4 · today</b>login and guards</span>
+    <span class="lane__v"><b>v0.5</b>context and reducer</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the numbers on this road are the syllabus lecture numbers. Routing and the login used to be one lecture; routing alone took the full two hours, so the login has its own lecture. Le Bistro's version is still v0.4: today finishes it.</p></aside>
+</section>
+
+<section class="slide" data-phase="hello" id="ba" data-title="Before and after today">
+  <div class="split-4-8 fill items-center" style="gap:56px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Today's goal</b> Press next to unveil it</p>
+      <h2 class="h2">From open doors to a staff entrance</h2>
+      <p class="lead">Left, Le Bistro after the routing lecture: every page has an address, and every door is open. Under the curtain: the end of today.</p>
+      <ul class="checks is-done" data-step="1"><li>A login on the real API, with a token</li><li>A session that survives F5</li><li>A staff-only page behind a doorman</li><li>A clear page for a wrong role, and a server that checks again</li></ul>
+    </div>
+    <div class="ba">
+      <img src="../img/l30-menu-url.jpg" alt="Le Bistro after the routing lecture"><span class="ba__tag l">After L32</span>
+      <div class="ba__after" data-step="1" data-fx="wipe"><img src="../img/l30-login.jpg" alt="Le Bistro's login page"><span class="ba__tag r">After today</span></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> press next: the login page wipes in. Today's whole story: a form sends a POST, the answer is a token, the token opens doors, and the server checks it again on every request.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Questions from last time">
+  <div class="qa">
+    <div class="stack" style="--gap:26px">
+      <p class="eyebrow"><b>Questions</b> Before we start</p>
+      <h2 class="display">Questions from last time?</h2>
+      <p class="lead">Routes, params, the filter in the address, the deploy. Anything that broke in your v0.4 is a good question.</p>
+    </div>
+    <div class="qa-list">
+      <div class="qa-card" data-step="1"><span class="n">01</span><h3>Why does <code>useParams</code> give me a string?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>Everything in an address is text. Convert it once, at the edge: <code>Number(id)</code>. <code>5 === "5"</code> is false.</p></div></div>
+      <div class="qa-card" data-step="2"><span class="n">02</span><h3>Why <code>Link</code> and not <code>&lt;a href&gt;</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p><code>&lt;a&gt;</code> reloads the whole app and its state is gone. <code>Link</code> only changes the address and lets React draw the new page.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">03</span><h3>When do I use <code>replace</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>When the old entry must not be reachable with Back: a redirect, and (today) right after a login.</p></div></div>
+      <div class="qa-card" data-step="4"><span class="n">04</span><h3>F5 on Vercel gives 404. Why?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Show answer</button><p>The router lives inside <code>index.html</code>. Vercel has no file <code>/menu/5</code>: the rewrite in <code>vercel.json</code> sends <code>index.html</code> for every address.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> real questions first. If the room is quiet, press next for the backup questions and click the covers.</p>
+    <p><b>Question 3</b> comes back today: after a login the guest goes back to the page they wanted, with <code>replace</code>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 1 of 2: the address /menu?category=drinks">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 1 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:64px;line-height:1.08">The address is <code style="font-size:.62em">/menu?category=drinks</code>. Which route draws the page?</h2>
+      <p class="lead">From routing: pages and addresses.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt" data-correct><code>path="menu"</code></button>
+        <button class="quiz__opt"><code>path="menu/:id"</code></button>
+        <button class="quiz__opt"><code>path="*"</code>: the query makes it unknown</button>
+        <button class="quiz__opt">None: the page reloads</button>
+      </div>
+      <p class="quiz__explain">The router matches only the path, <code>/menu</code>. The query is for the page to read with <code>useSearchParams</code>.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands for each option before you click one. Keys 1 to 4 answer. If more than a third of the room is wrong, open last lecture's "From a click to the screen" slide for a minute.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Quiz 2 of 2: a redirect without replace">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quiz · last time</b> 2 of 2 · hands up, then press 1 to 4</p>
+      <h2 class="h1" style="font-size:64px;line-height:1.08"><code style="font-size:.62em">/old-menu</code> redirects to <code style="font-size:.62em">/menu</code> without <code style="font-size:.62em">replace</code>. The guest presses Back. What happens?</h2>
+      <p class="lead">From routing: pages and addresses.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">They go to the page before <code>/old-menu</code></button>
+        <button class="quiz__opt" data-correct>Back lands on <code>/old-menu</code>, which sends them forward again</button>
+        <button class="quiz__opt">The app crashes</button>
+        <button class="quiz__opt">Nothing: Back is disabled</button>
+      </div>
+      <p class="quiz__explain">Without <code>replace</code> the redirect adds a new entry on top of the old one. Back returns to the old address, and the redirect fires again: the guest is stuck. Today's login has the same trap.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> ask for hands, then answer. Say: keep this one in mind, the guard and the login page both redirect today.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" data-title="Homework: show your v0.4 part 1">
+  <div class="split-7-5 fill items-center" style="gap:64px">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>Homework check</b> Two volunteers, two minutes each</p>
+      <h2 class="h1">Show us your pages</h2>
+      <p class="lead">Open your live Vercel link. Click into a product, copy the address, open it in a private window, press F5.</p>
+    </div>
+    <div class="done-when">
+      <p class="k">Look for</p>
+      <ul class="checks">
+        <li>A layout with <code>NavLink</code>s, no <code>&lt;a href&gt;</code></li>
+        <li><code>/products/3</code> opens product 3, <code>/products/999</code> your 404</li>
+        <li>The category stays after F5</li>
+        <li>F5 works live on Vercel</li>
+        <li>React Flow Lab: routing 1 to 3 green</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> pick two students with different themes. Praise one concrete thing in each, then one fix.</p>
+    <p><b>Then</b> type <code>/account</code> or <code>/admin</code> into one student's live app. A 404, or worse, a page that opens for anybody: that is today's problem.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="problem" data-tone="dark" data-title="Who are you?">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Problem 1</b> Before the new tool</p>
+      <h2 class="display">Who are<br>you?</h2>
+      <p class="lead">The kitchen wants to show its order queue to the staff. The guest's cart should still be theirs tomorrow. But our app has no idea who is on the other side, and neither does the server.</p>
+    </div>
+    <div class="problem-cover__photo"><span class="akl"></span><img src="../img/photo-boeuf-bourguignon.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> every page has an address now. Some pages are for everybody (the menu), some for one guest (my orders), some for the staff (the kitchen queue). To decide, the app has to know <b>who</b> is asking. Ask the room: how does Gmail know it's you?</p>
+    <p><b>Expect:</b> "I logged in." Good: what did the login give the browser? That is the next two slides.</p>
+  </aside>
+</section>
+
+<section class="slide" id="stateless" data-phase="problem" data-title="The server forgets you">
+  <p class="eyebrow"><b>Problem 1</b> The real API · press the buttons in order</p>
+  <h2 class="h2 mt-s">Even the server doesn't know you</h2>
+  <div class="sl">
+    <div class="sl__flow">
+      <div class="sl__step" id="sl-1"><span class="sl__n">1</span><div><b>Sign in</b><code>POST /api/v1/auth/login</code><button type="button" class="btn is-wine" id="sl-b1"><i data-icon="log-in"></i>Send</button></div></div>
+      <div class="sl__step is-off" id="sl-2"><span class="sl__n">2</span><div><b>Ask who I am</b><code>GET /api/v1/auth/me</code><button type="button" class="btn is-wine" id="sl-b2" disabled><i data-icon="user"></i>Send</button></div></div>
+      <button type="button" class="btn is-ghost" id="sl-reset" style="align-self:flex-start"><i data-icon="rotate-ccw"></i>Again</button>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <div class="devtools" id="sl-out" style="min-height:330px"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="max-height:310px"></div></div>
+      <div class="callout is-bad" data-step="1"><i data-icon="shield-alert"></i><div><p class="h4">Each request stands alone. The server answered the login, then forgot you.</p><p class="small muted mt-s">Replayed offline from the real answers (checked on 28 Oct 2026).</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> HTTP has no memory. Every request is a stranger. The login <b>worked</b> (200), and one second later <code>/auth/me</code> says "this endpoint requires a valid Bearer token". The server has no idea we just signed in.</p>
+    <p><b>Ask:</b> so how can the server ever know that a request comes from the signed-in guest? <b>Expect:</b> "we have to show a proof with every request". That proof is the token in the login answer.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem" data-title="What would we need?">
+  <p class="eyebrow"><b>Problem 1</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:112px;max-width:1500px;color:var(--wine)">What would we need?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">A way to prove who we are: a login</span>
+    <span class="chip" data-step="2" data-fx="pop">A proof the browser can carry: a token</span>
+    <span class="chip" data-step="3" data-fx="pop">The proof on every request that needs it</span>
+    <span class="chip" data-step="4" data-fx="pop">A place that remembers it, even after F5</span>
+    <span class="chip is-answer" data-step="5" data-fx="pop"><i data-icon="key-round"></i>POST /auth/login, a JWT, a session</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> four wishes. A login is a request that <b>sends</b> something, so it is our second HTTP method: POST. The answer is a token. The token goes with every request that needs it, and the app keeps it in a session.</p></aside>
+</section>
+
+<section class="slide" id="verbs" data-phase="solution" data-title="Another method: POST">
+  <p class="eyebrow"><b>Solution 1</b> L31 was GET. Today: POST</p>
+  <h2 class="h2 mt-s">The method says what we want to do</h2>
+  <div class="vb">
+    <div class="vb__c" data-step="1"><span class="vb__v get">GET</span><p><b>read</b> something</p><code>GET /enterprise/dishes</code><small>L31 · the menu</small></div>
+    <div class="vb__c is-now" data-step="2"><span class="vb__v post">POST</span><p><b>send</b> something: create it, or ask the server to do something</p><code>POST /auth/login</code><small>today · a login</small></div>
+    <div class="vb__c" data-step="3"><span class="vb__v put">PUT · PATCH</span><p><b>change</b> what exists</p><code>PUT /learning/cart/{id}</code><small>L37 · the cart</small></div>
+    <div class="vb__c" data-step="4"><span class="vb__v del">DELETE</span><p><b>remove</b> something</p><code>DELETE /learning/cart/{id}</code><small>L37 · the cart</small></div>
+  </div>
+  <table class="verdicts vb__t" data-step="5">
+    <thead><tr><th>the same address</th><th>method</th><th>the real answer (28 Oct 2026)</th></tr></thead>
+    <tbody>
+      <tr><td>/api/v1/enterprise/dishes</td><td>GET</td><td class="ok">200 · the list of dishes</td></tr>
+      <tr><td>/api/v1/enterprise/dishes</td><td>POST</td><td class="no">401 · needs a token (an Admin creates dishes)</td></tr>
+      <tr><td>/api/v1/enterprise/dishes</td><td>DELETE</td><td class="no">405 · the route exists, but not for this method</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes">
+    <p><b>Say:</b> HTTP has <b>methods</b>, and the method together with the address decides what happens. GET reads and changes nothing: that is why a page can be refreshed or bookmarked safely. POST <b>sends data in a body</b>: a new dish, an order, or, today, your credentials. We use POST for the login because a password must never travel in an address.</p>
+    <p><b>Do:</b> press next to reveal the four methods, then the table: one address, three methods, three different answers. These are the real answers from the Le Bistro API.</p>
+    <p><b>Later:</b> PUT, PATCH and DELETE come with the cart on the server in the TanStack Query lectures (L37).</p>
+  </aside>
+</section>
+
+<section class="slide" id="forms" data-phase="solution" data-title="Every form a login needs">
+  <p class="eyebrow"><b>Solution 1</b> Six forms, one system · the prism turns by itself; click it or a tab to stop it</p>
+  <h2 class="h2 mt-s">Every form a login needs</h2>
+  <div class="af">
+    <div class="af__left">
+      <div class="af__scene" id="af-scene">
+        <div class="af__lift">
+          <div class="af__cube" id="af-cube">
+
+            <form class="af__face" data-face="login" style="--a:0deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="log-in"></i></span><div><p class="af__t">Sign in</p><p class="af__s">Welcome back to Le Bistro</p></div></div>
+              <label class="af__f" data-rule="email"><span class="af__l">Email<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="email" value="waiter@itstep.ge" autocomplete="off"></label>
+              <label class="af__f" data-rule="password"><span class="af__l">Password<span class="af__err" aria-live="polite"></span></span><span class="af__pw"><input class="af__in" type="password" value="Waiter123!" autocomplete="off"><button type="button" class="af__eye" aria-label="Show the password" aria-pressed="false"><i data-icon="eye"></i></button></span></label>
+              <div class="af__row"><label class="af__chk"><input type="checkbox" checked>Remember me</label><button type="button" class="af__link" data-goto="forgot">Forgot password?</button></div>
+              <button class="af__btn" data-done="✓ Signed in">Sign in</button>
+              <div class="af__ft"><span class="af__route"><b>POST</b> /auth/login</span><button type="button" class="af__link" data-goto="register">Create account →</button></div>
+            </form>
+
+            <form class="af__face" data-face="register" data-next="login" style="--a:60deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="user-check"></i></span><div><p class="af__t">Create account</p><p class="af__s">On our API: always a Student</p></div></div>
+              <label class="af__f" data-rule="name"><span class="af__l">Display name<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="text" value="Nino Beridze" autocomplete="off"></label>
+              <label class="af__f" data-rule="email"><span class="af__l">Email<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="email" value="nino@example.ge" autocomplete="off"></label>
+              <label class="af__f" data-rule="new-password"><span class="af__l">Password<span class="af__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span class="af__err" aria-live="polite"></span></span><input class="af__in" type="password" value="Tbilisi-2026" autocomplete="off"></label>
+              <button class="af__btn" data-done="✓ Account created">Create account</button>
+              <div class="af__ft"><span class="af__route"><b>POST</b> /auth/register</span><button type="button" class="af__link" data-goto="login">Sign in →</button></div>
+            </form>
+
+            <form class="af__face" data-face="password" style="--a:120deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="key-round"></i></span><div><p class="af__t">Change password</p><p class="af__s">Signed in: the token goes along</p></div></div>
+              <label class="af__f" data-rule="password"><span class="af__l">Current password<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="password" value="Waiter123!" autocomplete="off"></label>
+              <label class="af__f" data-rule="new-password"><span class="af__l">New password<span class="af__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span class="af__err" aria-live="polite"></span></span><input class="af__in" type="password" value="Kitchen-door-7" autocomplete="off"></label>
+              <p class="af__note"><code>Authorization: Bearer eyJhbGciOi…</code> goes with the request.</p>
+              <button class="af__btn" data-done="✓ Password changed">Change password</button>
+              <div class="af__ft"><span class="af__route"><b>PATCH</b> /profile/password</span><span class="af__pill">Bearer</span></div>
+            </form>
+
+            <form class="af__face" data-face="forgot" data-next="code" style="--a:180deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="mail"></i></span><div><p class="af__t">Forgot password</p><p class="af__s">We send a code to your email</p></div></div>
+              <label class="af__f" data-rule="email"><span class="af__l">Email<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="email" value="waiter@itstep.ge" autocomplete="off"></label>
+              <p class="af__note">The answer is always the same, so nobody can learn whether an email has an account.</p>
+              <button class="af__btn" data-done="✓ Code sent">Send the code</button>
+              <div class="af__ft"><span class="af__route"><b>POST</b> /auth/forgot-password</span><span class="af__pill is-no">not on our API</span></div>
+            </form>
+
+            <form class="af__face" data-face="code" data-next="reset" style="--a:240deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="shield-check"></i></span><div><p class="af__t">Enter the code</p><p class="af__s">6 digits, sent to w•••@itstep.ge</p></div></div>
+              <div class="af__f" data-rule="code"><span class="af__l">Code from the email<span class="af__err" aria-live="polite"></span></span>
+                <div class="af__otp" role="group" aria-label="6-digit code"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="off"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 2" autocomplete="off"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 4" autocomplete="off"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off"><input class="af__in" inputmode="numeric" maxlength="1" aria-label="Digit 6" autocomplete="off"></div></div>
+              <div class="af__row"><span class="af__s">Valid for 10 minutes</span><button type="button" class="af__link" data-resend>Send again</button></div>
+              <button class="af__btn" data-done="✓ Code accepted">Confirm</button>
+              <div class="af__ft"><span class="af__route"><b>POST</b> /auth/verify-code</span><span class="af__pill is-no">not on our API</span></div>
+            </form>
+
+            <form class="af__face" data-face="reset" data-next="login" style="--a:300deg" novalidate>
+              <div class="af__hd"><span class="af__ic"><i data-icon="lock"></i></span><div><p class="af__t">New password</p><p class="af__s">A one-time link · 15 minutes</p></div></div>
+              <label class="af__f" data-rule="new-password"><span class="af__l">New password<span class="af__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><span class="af__err" aria-live="polite"></span></span><input class="af__in" type="password" value="n3w-Passw0rd!" autocomplete="off"></label>
+              <label class="af__f" data-rule="confirm"><span class="af__l">Repeat it<span class="af__err" aria-live="polite"></span></span><input class="af__in" type="password" value="n3w-Passw0rd!" autocomplete="off"></label>
+              <p class="af__note"><code>?token=7f3a9c…</code> comes from the link; the server accepts it once.</p>
+              <button class="af__btn" data-done="✓ Password saved">Save the password</button>
+              <div class="af__ft"><span class="af__route"><b>POST</b> /auth/reset-password</span><span class="af__pill is-no">not on our API</span></div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+      <div class="af__shadow" aria-hidden="true"></div>
+      <div class="af__tabs" role="tablist" aria-label="The forms">
+        <button type="button" class="af__tab" role="tab" data-af-tab="login" aria-selected="true">Sign in</button>
+        <button type="button" class="af__tab" role="tab" data-af-tab="register" aria-selected="false">Sign up</button>
+        <button type="button" class="af__tab" role="tab" data-af-tab="password" aria-selected="false">Change</button>
+        <button type="button" class="af__tab" role="tab" data-af-tab="forgot" aria-selected="false">Forgot</button>
+        <button type="button" class="af__tab" role="tab" data-af-tab="code" aria-selected="false">Code</button>
+        <button type="button" class="af__tab" role="tab" data-af-tab="reset" aria-selected="false">New</button>
+      </div>
+    </div>
+
+    <div class="af__right">
+      <div class="afw" id="afw">
+        <p class="afw__k">A login, one round trip <span>the request · the answer · where each part goes</span></p>
+        <div class="afw__lane">
+          <div class="afw__node" data-s="1"><i data-icon="monitor"></i><b>Browser</b><small>the form · fetch()</small></div>
+          <div class="afw__wire">
+            <div class="afw__msg" data-s="1"><span class="afw__m">POST</span><code>/api/v1/auth/login</code><small>{ email, password }</small></div>
+            <div class="afw__track"><i class="afw__dot"></i></div>
+            <div class="afw__msg is-back" data-s="3"><span class="afw__m ok">200</span><code>{ accessToken, refreshToken, expiresIn: 120 }</code></div>
+          </div>
+          <div class="afw__node is-server" data-s="2"><i data-icon="server"></i><b>Le Bistro API</b><small>✓ checks the password hash<br>✓ signs a JWT for 120 s<br>✓ keeps the refresh token</small></div>
+        </div>
+        <div class="afw__slots">
+          <div class="afw__slot" data-s="4" style="--c:var(--wine)"><b>accessToken</b><span>→ the session in App, and a copy in localStorage (this course)</span></div>
+          <div class="afw__slot" data-s="4" style="--c:var(--good)"><b>the user</b><span>→ GET /auth/me with the token: name and role</span></div>
+          <div class="afw__slot" data-s="4" style="--c:var(--brass)"><b>refreshToken</b><span>→ not used here; real apps keep it in an httpOnly cookie (L59)</span></div>
+        </div>
+      </div>
+      <div class="afe">
+        <p class="afw__k">Le Bistro API <span>from its Swagger, checked on 16 Nov 2026 · the open form lights its endpoint</span></p>
+        <div class="afe__grid">
+          <div class="af__ep" data-ep="register"><span class="afe__m">POST</span><code>/auth/register</code><span class="afe__t">public</span><p>name, email, password → a Student</p></div>
+          <div class="af__ep is-on" data-ep="login"><span class="afe__m">POST</span><code>/auth/login</code><span class="afe__t">public</span><p>email + password → the tokens</p></div>
+          <div class="af__ep" data-ep="login password"><span class="afe__m get">GET</span><code>/auth/me</code><span class="afe__t br">Bearer</span><p>who am I? → name and role</p></div>
+          <div class="af__ep" data-ep="password"><span class="afe__m">PATCH</span><code>/profile/password</code><span class="afe__t br">Bearer</span><p>current + new password</p></div>
+          <div class="af__ep" data-ep=""><span class="afe__m">POST</span><code>/auth/refresh</code><span class="afe__t">public</span><p>refresh token → a new access token</p></div>
+          <div class="af__ep" data-ep=""><span class="afe__m">POST</span><code>/auth/logout</code><span class="afe__t br">Bearer</span><p>revokes the refresh token</p></div>
+          <div class="af__ep is-no" data-ep="forgot"><span class="afe__m">POST</span><code>/auth/forgot-password</code><span class="afe__t no">not ours</span><p>real sites: email → the same answer</p></div>
+          <div class="af__ep is-no" data-ep="code"><span class="afe__m">POST</span><code>/auth/verify-code</code><span class="afe__t no">not ours</span><p>real sites: 6 digits → confirmed</p></div>
+          <div class="af__ep is-no" data-ep="reset"><span class="afe__m">POST</span><code>/auth/reset-password</code><span class="afe__t no">not ours</span><p>real sites: link token + new password</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> a login is not one form. Real sites have six: sign in, sign up, change the password, forgot it, enter the code from the email, set a new one. Each form is just a POST (or PATCH) to one endpoint. Today we build the first one, sign in; sign-up with validation comes with the forms lecture.</p>
+    <p><b>Do:</b> the prism turns to the left by itself, and the endpoint of the open form lights up below. Click a tab or the prism to stop it. Try it live: clear the email and press "Sign in" (a red message), type a short password on "Sign up" (the meter), enter <code>000000</code> on "Code" (a server-style error). Everything here is a simulation: nothing is sent.</p>
+    <p><b>Read the right side:</b> the login answer has three parts. The <b>access token</b> goes into our session. The <b>user</b> is not in the answer: we ask <code>GET /auth/me</code> with the token. The <b>refresh token</b> we don't use in this course; real apps keep it in an httpOnly cookie that scripts can't read (the Next.js module, L59).</p>
+    <p><b>Honest note:</b> our API has register, login, me, change password, refresh and logout (checked in its Swagger on 16 Nov 2026). Forgot, code and reset are on almost every real site, but not on ours: that is why they say "not ours".</p>
+  </aside>
+</section>
+
+<section class="slide" id="login" data-phase="solution" data-title="A login is a POST">
+  <p class="eyebrow"><b>Solution 1</b> The real API's test accounts · pick one, or break the password</p>
+  <h2 class="h2 mt-s">A login is a POST</h2>
+  <div class="lgn">
+    <div class="stack" style="--gap:14px">
+      <div class="lgn__picks" id="lgn-picks">
+        <button type="button" data-e="student@itstep.ge" data-p="Student123!">Student</button><button type="button" data-e="waiter@itstep.ge" data-p="Waiter123!">Waiter</button><button type="button" data-e="kitchen@itstep.ge" data-p="Kitchen123!">Kitchen</button><button type="button" data-e="admin@itstep.ge" data-p="Admin123!">Admin</button><button type="button" data-e="student@itstep.ge" data-p="nope" class="is-bad">wrong password</button>
+      </div>
+      <div class="lgn__form">
+        <label>Email<input id="lgn-email" type="text" value="student@itstep.ge" autocomplete="off"></label>
+        <label>Password<input id="lgn-pass" type="text" value="Student123!" autocomplete="off"></label>
+        <button class="btn is-wine" type="button" id="lgn-go"><i data-icon="log-in"></i>Sign in</button>
+      </div>
+      <p class="tiny muted">The accounts are listed on the API's Swagger page. This replay answers like the real server (checked on 28 Oct 2026).</p>
+    </div>
+    <div class="stack" style="--gap:12px">
+      <div class="get__box"><p class="get__k">1 · The request <span>what the form sends</span></p><pre id="lgn-req"></pre></div>
+      <div class="get__box"><p class="get__k">1 · The answer <span id="lgn-time"></span></p><div class="get__status" id="lgn-st"></div><pre id="lgn-res"></pre></div>
+      <div class="get__box" id="lgn-me-box"><p class="get__k">2 · Then, with the token <span>who are we?</span></p><pre id="lgn-me"></pre></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> click "Student", then "Sign in". Read the request: method <b>POST</b>, a JSON <b>body</b> with the email and password, and a header that says it is JSON. The answer: <code>200</code> and three fields: <code>accessToken</code>, <code>refreshToken</code>, <code>expiresIn: 120</code> (seconds). Then try "wrong password": <code>401</code> with <code>INVALID_CREDENTIALS</code>.</p>
+    <p><b>Second request:</b> after the login we call <code>GET /auth/me</code> and <b>show the token</b> in a header: <code>Authorization: Bearer &lt;token&gt;</code>. The answer says who we are and what our role is (Student, Waiter, Kitchen, Admin).</p>
+    <p><b>Honest note:</b> the page here is a replay: the demo never sends your password anywhere.</p>
+  </aside>
+</section>
+
+<section class="slide" id="jwt" data-phase="solution" data-title="Inside the token">
+  <p class="eyebrow"><b>Solution 1</b> A token is three parts · try to cheat it (a simulated server)</p>
+  <h2 class="h2 mt-s">Inside the token</h2>
+  <div class="jw">
+    <div class="stack" style="--gap:14px">
+      <div class="jw__token" id="jw-token"></div>
+      <div class="jw__dec">
+        <div><p class="jw__k hd">header</p><pre id="jw-head"></pre></div>
+        <div><p class="jw__k pl">payload <span>(readable by anyone)</span></p><pre id="jw-pay"></pre></div>
+      </div>
+      <div class="row" style="--gap:12px;align-items:center;flex-wrap:wrap"><span class="jw__k">which token?</span><div class="seg" id="jw-role"><button type="button" class="is-on" data-r="student">Student (the real one)</button><button type="button" data-r="forged">Admin (edited by you)</button><button type="button" data-r="admin">Admin (a real one)</button></div></div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <button class="btn is-wine" type="button" id="jw-ask" style="align-self:flex-start"><i data-icon="send"></i>GET /admin/dashboard with this token</button>
+      <div class="jw__out" id="jw-out"><p class="note-i">Press the button.</p></div>
+      <div class="takeaway" data-step="1"><p class="k">The signature is the lock</p><p>Anyone can <b>read</b> the payload and even edit it. Only the server holds the secret that makes a matching signature, so an edited token is rejected. That is why the real check must happen on the server.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> a JSON Web Token is three pieces of text joined by dots: a header (the algorithm), a payload (the <b>claims</b>: who you are, your role, when it expires) and a signature. The first two are just base64, not encrypted: anyone can decode them. The real API's token has the claims <code>nameidentifier, emailaddress, name, role, jti, nbf, exp, iss, aud</code>; the demo shortens the long names.</p>
+    <p><b>Do:</b> with "Student", ask for the dashboard: <code>403</code> (valid token, wrong role). Change the role to "Admin" in the payload and ask again: the payload now says Admin, but the signature is still the old one, so the simulated server answers <code>401</code>.</p>
+    <p><b>Be clear:</b> the server in this slide is a <em>simulation</em> with a toy signature; a real server recomputes an HMAC-SHA256 with its secret key and compares. We did not try forged tokens on the real API.</p>
+    <p><b>Also:</b> <code>exp</code> is the end of life: 120 seconds after login on this API.</p>
+  </aside>
+</section>
+
+<section class="slide" id="loginpage" data-phase="solution" data-title="Recipe: the login page">
+  <p class="eyebrow"><b>Solution 1 · Recipe</b> Type it with me</p>
+  <h2 class="h3 mt-s">The login page</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>The form submits</b><span><code>preventDefault()</code> stops the browser's own reload.</span><span class="file-chip"><i data-icon="file-code"></i>LoginPage.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>POST the credentials</b><span>A JSON body, and a <code>Content-Type</code> header.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Ask who we are</b><span>The token goes in the <code>Authorization</code> header.</span><span class="file-chip"><i data-icon="file-code"></i>lib/api.ts</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Keep the session</b><span>The token and the user go up to <code>App</code>.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>Go where the guest wanted</b><span><code>replace</code>: Back must not return to the login.</span></li>
+    </ol>
+    <div class="recipe__right">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px;align-items:start">
+        <script type="text/plain" data-lang="tsx" data-file="src/pages/LoginPage.tsx (handleSubmit)" data-copy data-build="1:1,2,12;2:3-6;3:7-9;4:10;5:11" style="--code-size:17px">
+          async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+            e.preventDefault();
+            const auth = await api<AuthResponse>("/api/v1/auth/login", {
+              method: "POST",
+              body: JSON.stringify({ email, password }),
+            });
+            const me = await api<UserProfile>(
+              "/api/v1/auth/me", {}, auth.accessToken,
+            );
+            onLogin({ token: auth.accessToken, user: toUser(me) });
+            navigate(from, { replace: true });
+          }
+        </script>
+        <script type="text/plain" data-lang="tsx" data-file="src/lib/api.ts (new lines)" data-build="2:2;3:3" style="--code-size:16px">
+          const headers = new Headers(init.headers);
+          if (init.body) headers.set("Content-Type", "application/json");
+          if (token) headers.set("Authorization", `Bearer ${token}`);
+        </script>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> the slide shows only the heart of <code>handleSubmit</code>; the full page (state for email and password, <code>busy</code>, an error message) is in <code>code/after-L30</code> (the track's numbering). Add a third parameter <code>token?: string</code> to <code>api()</code> from L31.</p>
+    <p><b>Step 5:</b> <code>from</code> is the address the guard saved before sending the guest here. We read it in the login page with <code>useLocation().state</code>. <code>replace: true</code> overwrites the login entry in the history, so Back goes to the page before it.</p>
+    <p><b>Remember:</b> the word after <code>Bearer</code> has a space. Without "Bearer " the API answers <code>401</code> (checked on 28 Oct 2026).</p>
+  </aside>
+</section>
+
+<section class="slide" id="session" data-phase="solution" data-title="Recipe: the session in App">
+  <p class="eyebrow"><b>Solution 1 · Recipe</b> Who is signed in? One place knows</p>
+  <h2 class="h3 mt-s">The session lives in App</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>One state, read once</b><span>A function as the first value: React calls it at the first render only. <code>null</code> means "nobody".</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>login: save, then set</b><span>A copy in localStorage, so F5 finds it again.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>logout: remove, then clear</b><span>The token leaves the browser too.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Hand it out</b><span><code>login</code> to the login page, the session to the layout.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>The header reads it</b><span>"Sign in" for nobody, "Sign out" for somebody. Count the pipes.</span><span class="file-chip"><i data-icon="file-code"></i>Header.tsx</span></li>
+    </ol>
+    <div class="recipe__right">
+      <script type="text/plain" data-lang="tsx" data-file="App.tsx · Header.tsx" data-copy data-build="1:1-4;2:5-8;3:9-12;4:13,14;5:16-22" style="--code-size:16px">
+        const [session, setSession] = useState<Session | null>(() => {
+          const saved = localStorage.getItem("bistro.session");
+          return saved ? (JSON.parse(saved) as Session) : null;
+        });
+        function login(next: Session) {
+          localStorage.setItem("bistro.session", JSON.stringify(next));
+          setSession(next);
+        }
+        function logout() {
+          localStorage.removeItem("bistro.session");
+          setSession(null);
+        }
+        <Route path="login" element={<LoginPage onLogin={login} />} />
+        <SiteLayout session={session} onLogout={logout} />
+
+        // Header.tsx
+        {session ? (
+          <button onClick={onLogout}>Sign out</button>
+        ) : (
+          <NavLink to="/login">Sign in</NavLink>
+        )}
+        // session went App → SiteLayout → Header: 3 levels
+      </script>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> a session is two things: the token, and who it belongs to (email, display name, role). We keep it in one state in <code>App</code>. localStorage is from JavaScript (L21): it keeps text only, so <code>JSON.stringify</code> on the way in and <code>JSON.parse</code> on the way out.</p>
+    <p><b>Step 1:</b> <code>useState(() => …)</code> with a function: React calls it once, at the first render. Without the arrow, <code>localStorage</code> would be read on every render for nothing.</p>
+    <p><b>Honest note:</b> any script running on the page can read localStorage. It is acceptable for this course; the Next.js module moves sessions into <b>httpOnly cookies</b> that scripts can't read (L59).</p>
+    <p><b>Plant L33:</b> count the levels the session travelled to reach the header. The cart did the same. That "passing through" is called prop drilling.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" data-title="When the login goes wrong">
+  <p class="eyebrow"><b>Solution 1</b> The bugs of the first half</p>
+  <h2 class="h2 mt-s">When the login goes wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>Forgetting "Bearer "</h4><div class="bad">headers.set("Authorization", token)</div><div class="err">401 UNAUTHORIZED: This endpoint requires a valid Bearer token. Log in at POST /api/v1/auth/login.</div><div class="good">headers.set("Authorization", `Bearer ${token}`)</div></div>
+    <div class="mistake" data-step="2"><h4>Storing the password</h4><div class="bad">localStorage.setItem("password", password)</div><div class="err">Anyone with the laptop, or any script on the page, can read it.</div><div class="good">Store the token and the user. Never the password.</div></div>
+    <div class="mistake" data-step="3"><h4>No preventDefault</h4><div class="bad">function handleSubmit(e) { api(…) }</div><div class="err">The browser reloads the page: the request is cancelled, the state is gone.</div><div class="good">e.preventDefault(); then the request</div></div>
+    <div class="mistake" data-step="4"><h4>The login in an effect</h4><div class="bad">useEffect(() =&gt; { login(email, password) }, [email])</div><div class="err">A login request on every keystroke, before the guest has finished typing the email.</div><div class="good">A click causes it: the submit handler</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 1 is the one everybody hits once: the word "Bearer", then a space, then the token. Number 4 connects to L31: an effect is for things that should happen because the screen shows something. A login happens because somebody clicked.</p></aside>
+</section>
+
+<!-- lab-classwork -->
+<section class="slide" data-phase="classwork" data-title="Lab check: a login and a token">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Lab check 1 of 2</b> React Flow Lab · 7 minutes · it checks your answer</p><h2 class="h1" style="font-size:70px">A login, block by block</h2></div>
+    <div class="timer" data-timer="420"></div>
+  </div>
+  <div class="lc">
+    <div class="labs" style="--n:2">
+      <a class="lab" href="https://thothcher.github.io/react-lab/#auth-1" target="_blank" rel="noopener"><p class="lab__k">Everyone<span>8 blocks</span></p><h3>Prove who you are</h3><p>A waiter signs in: the form, the POST, the token, "who am I?", the session. In the order it happens.</p><span class="lab__go">react-lab/#auth-1<i data-icon="arrow-up-right"></i></span></a>
+      <a class="lab is-fix" href="https://thothcher.github.io/react-lab/#auth-2" target="_blank" rel="noopener"><p class="lab__k">Then<span>find the bug</span></p><h3>A key left at home</h3><p>Signed in, and the kitchen's queue never loads. Run it, read the red line, add one block.</p><span class="lab__go">react-lab/#auth-2<i data-icon="arrow-up-right"></i></span></a>
+    </div>
+    <div class="lc__side">
+      <ol class="lc__steps"><li>Open the first link: the task is loaded</li><li>Drag, connect, Check Answer, Run Flow</li><li>Read the trace: two requests, one token</li><li>Then the bug: run it first, then repair</li></ol>
+      <div class="lc__why"><i data-icon="shield-check"></i><p><b>No shortcut.</b> An AI can write a login page in a second. It can't tell you why the token must go before <code>/auth/me</code>. The lab asks exactly that.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> put both links in the class chat. Start the timer. The first task is a chain of 8 blocks; the second is a "fix it" with the flow already on the canvas.</p>
+    <p><b>Watch for:</b> students who put "Save the session" right after the POST. Ask them: what does the session need besides the token? (The user: name and role, from <code>/auth/me</code>.)</p>
+    <p><b>After the timer:</b> build auth-1 on the projector and read the trace: the POST gives the token, the token gets the user, the password is never kept. Then Classwork 1.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="classwork" data-title="Classwork 1: your login page">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 1</b> 8 minutes, on your own project</p><h2 class="h1">A login page on DummyJSON</h2></div>
+    <div class="timer" data-timer="480"></div>
+  </div>
+  <div class="cw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>Sign in, show the name</h3>
+        <ul><li>A <code>/login</code> page with a form: <code>POST https://dummyjson.com/auth/login</code>, body <code>{ username, password }</code>.</li><li>Test account: <code>emilys</code> / <code>emilyspass</code>. Show "Hello, Emily" after the answer.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>The session in App</h3>
+        <ul><li><code>login</code> and <code>logout</code> in App, a copy in localStorage: F5 keeps you signed in.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>Who am I?</h3>
+        <ul><li><code>GET https://dummyjson.com/auth/me</code> with <code>Authorization: Bearer …</code>; the header shows the name.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>The page does not reload on submit</li><li>A wrong password shows a message</li><li>No password in localStorage</li><li>F5 keeps you signed in (Plus)</li></ul></div>
+      <div class="hint" data-peek="click for a hint"><div><p class="k">Stuck?</p><pre>const res = await fetch(
+  "https://dummyjson.com/auth/login", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ username, password }),
+});
+if (!res.ok) throw new Error("Wrong login");
+const auth = await res.json(); // { accessToken, … }</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Walk around.</b> Look for: a missing <code>e.preventDefault()</code> (the page reloads), the <code>Content-Type</code> header forgotten, the password saved "for later", <code>res.ok</code> not checked (a 400 still looks like success). The guard and the locked page come after the break.</p>
+    <p><b>DummyJSON facts (checked on 16 Nov 2026):</b> without <code>Content-Type: application/json</code> the login answers <code>400 {"message":"Username and password required"}</code>; a wrong password is <code>400 {"message":"Invalid credentials"}</code>, not 401. <code>/auth/me</code> also accepts the token without the word "Bearer"; the Le Bistro API does not, so write it anyway.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="break" data-tone="dark" data-title="Coffee break">
+  <div class="pause">
+    <div class="stack" style="--gap:28px">
+      <p class="eyebrow"><b>Break</b> 10 minutes</p>
+      <h2 class="display">Coffee break</h2>
+      <p class="lead">Stand up, refill, rest your eyes. After the break: sign in as a student, then type <code>/kitchen</code>. Who stops you?</p>
+      <button class="pause__btn" type="button" data-start-break><i data-icon="coffee"></i>Start the break</button>
+    </div>
+    <div class="cup" aria-hidden="true"><span class="cup__steam"></span><span class="cup__steam"></span><span class="cup__steam"></span><div class="cup__plate"></div><div class="cup__body"></div><div class="cup__coffee"></div><div class="cup__handle"></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> "Start the break" (or B). 10 minutes with radio. A chime and "Welcome back" at the end.</p></aside>
+</section>
+
+<section class="slide" data-phase="problem2" data-tone="dark" data-title="Staff only">
+  <div class="problem-cover">
+    <div class="problem-cover__text">
+      <p class="eyebrow"><b>Problem 2</b> Who may open which door?</p>
+      <h2 class="display">Staff<br>only</h2>
+      <p class="lead">Now the app knows who you are. But no page asks. A guest who is not signed in, a student, a waiter: every door opens for all of them.</p>
+    </div>
+    <div class="problem-cover__photo"><span class="akl"></span><img src="../img/photo-bouillabaisse.jpg" alt=""></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the first half gave us a session. That doesn't lock anything by itself: <code>/kitchen</code> still opens for anybody who types it. Let's try the doors.</p>
+  </aside>
+</section>
+
+<section class="slide" id="doors" data-phase="problem2" data-title="Every door is open">
+  <p class="eyebrow"><b>Problem 2</b> Pick a guest, then try the doors</p>
+  <h2 class="h2 mt-s">Who may open which door?</h2>
+  <div class="dr">
+    <div class="stack" style="--gap:16px">
+      <p class="dr__k">The guest is</p>
+      <div class="seg" id="dr-who"><button type="button" class="is-on" data-w="anon">nobody (not signed in)</button><button type="button" data-w="student">Student</button><button type="button" data-w="waiter">Waiter</button><button type="button" data-w="admin">Admin</button></div>
+      <p class="dr__k">tries the address</p>
+      <div class="dr__doors" id="dr-doors">
+        <button type="button" data-d="/menu"><b>/menu</b><span>the dining room</span></button>
+        <button type="button" data-d="/account"><b>/account</b><span>my orders</span></button>
+        <button type="button" data-d="/kitchen"><b>/kitchen</b><span>the order queue</span></button>
+        <button type="button" data-d="/admin"><b>/admin</b><span>the till and the numbers</span></button>
+      </div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <div class="bw"><div class="bw__bar"><span class="bw__url" id="dr-url">lebistro.app/</span></div><div class="bw__view dr__view" id="dr-view"><p class="note-i">Pick a door.</p></div></div>
+      <ul class="dr__log" id="dr-log"></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> keep "nobody" and try <code>/admin</code>: the page opens, with numbers. Switch to Student and try <code>/kitchen</code>: opens. Every door opens for everybody. The log says in red what <b>should</b> have happened: <code>/menu</code> is for everyone, <code>/account</code> for signed-in guests, <code>/kitchen</code> for waiters and kitchen staff, <code>/admin</code> for admins.</p>
+    <p><b>Ask:</b> the app has a session now. Why does the kitchen still open? <b>Expect:</b> no page asks for it. Knowing who you are is not the same as checking it at the door.</p>
+  </aside>
+</section>
+
+<section class="slide v-center" data-phase="problem2" data-title="What would we need now?">
+  <p class="eyebrow"><b>Problem 2</b> Your turn</p>
+  <h2 class="display mt-m" style="font-size:108px;max-width:1560px;color:var(--wine)">What would we need now?</h2>
+  <div class="need">
+    <span class="chip" data-step="1" data-fx="pop">A check at the door of each page</span>
+    <span class="chip" data-step="2" data-fx="pop">Nobody signed in: to the login, and back after it</span>
+    <span class="chip" data-step="3" data-fx="pop">The wrong role: a clear "staff only" page</span>
+    <span class="chip" data-step="4" data-fx="pop">A plan for the token that expires</span>
+    <span class="chip is-answer" data-step="5" data-fx="pop"><i data-icon="shield-check"></i>A guard, and the server stays the real lock</span>
+  </div>
+  <aside class="notes"><p><b>Say:</b> five wishes. The first three are one component: a guard, a route that decides. The fourth is a few lines in <code>api()</code>. The fifth is the one people forget: a hidden page is not a locked page.</p></aside>
+</section>
+
+<section class="slide" id="guard" data-phase="solution2" data-title="The guard is a doorman">
+  <p class="eyebrow"><b>Solution 2</b> Pick a guest and a door · follow the doorman</p>
+  <h2 class="h2 mt-s">The guard is a doorman</h2>
+  <div class="gd">
+    <div class="stack" style="--gap:14px">
+      <p class="dr__k">The guest is</p>
+      <div class="seg" id="gd-who"><button type="button" class="is-on" data-w="anon">nobody</button><button type="button" data-w="student">Student</button><button type="button" data-w="waiter">Waiter</button><button type="button" data-w="kitchen">Kitchen</button><button type="button" data-w="admin">Admin</button></div>
+      <p class="dr__k">tries the door</p>
+      <div class="seg" id="gd-door"><button type="button" data-d="/menu">/menu</button><button type="button" data-d="/account">/account</button><button type="button" class="is-on" data-d="/kitchen">/kitchen</button><button type="button" data-d="/admin">/admin</button></div>
+      <div class="gd__rules"><p><b>/menu</b> <span>no guard</span></p><p><b>/account</b> <span>RequireAuth</span></p><p><b>/kitchen</b> <span>RequireAuth roles=["kitchen","waiter"]</span></p><p><b>/admin</b> <span>RequireAuth roles=["admin"]</span></p></div>
+    </div>
+    <ol class="gd__flow" id="gd-flow"></ol>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> try "nobody" at <code>/kitchen</code>: no session → redirect to the login, remembering <code>from="/kitchen"</code>. Try Student at <code>/kitchen</code>: signed in, wrong role → <code>/forbidden</code>. Try Waiter: the door opens. Try Admin at <code>/kitchen</code>: also forbidden! The kitchen queue is for waiters and kitchen staff only (that is what the real API allows). Roles are not a ladder.</p>
+    <p><b>Say:</b> the guard asks two questions in order: <b>is there a session?</b> (if not: to the login) and <b>is the role on the list?</b> (if not: to a "forbidden" page). Only then does it draw the page.</p>
+  </aside>
+</section>
+
+<section class="slide" id="requireauth" data-phase="solution2" data-title="Recipe: RequireAuth">
+  <p class="eyebrow"><b>Solution 2 · Recipe</b> The doorman, in code</p>
+  <h2 class="h3 mt-s">RequireAuth: a layout route that decides</h2>
+  <div class="recipe narrow-steps">
+    <ol class="steps is-compact">
+      <li data-step="1" data-on="1-1:is-now;2:is-done"><b>A layout route with a rule</b><span>It gets the session and an optional list of roles.</span><span class="file-chip"><i data-icon="file-code"></i>routes/RequireAuth.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>Nobody: to the login</b><span>Remember the wanted address in <code>state</code>. <code>replace</code> keeps Back clean.</span></li>
+      <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Wrong role: to /forbidden</b><span>Signed in, but not allowed.</span></li>
+      <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Otherwise: <code>&lt;Outlet /&gt;</code></b><span>The page behind the door is drawn.</span></li>
+      <li data-step="5" data-on="5-5:is-now;6:is-done"><b>Wrap the doors</b><span>The routes that need the guard become its children.</span><span class="file-chip"><i data-icon="file-code"></i>App.tsx</span></li>
+    </ol>
+    <div class="recipe__right">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr);gap:16px">
+        <script type="text/plain" data-lang="tsx" data-file="src/routes/RequireAuth.tsx" data-copy data-build="1:1,2,11;2:3-6;3:7-9;4:10" style="--code-size:16px">
+          export function RequireAuth({ session, roles }: RequireAuthProps) {
+            const location = useLocation();
+            if (session === null) {
+              const from = location.pathname;
+              return <Navigate to="/login" replace state={{ from }} />;
+            }
+            if (roles && !roles.includes(session.user.role)) {
+              return <Navigate to="/forbidden" replace />;
+            }
+            return <Outlet />;
+          }
+        </script>
+        <script type="text/plain" data-lang="tsx" data-file="src/App.tsx (the doors)" data-build="5:1-8" style="--code-size:15px">
+          <Route element={<RequireAuth session={session} />}>
+            <Route path="account" element={<AccountPage />} />
+          </Route>
+          <Route
+            element={<RequireAuth session={session} roles={["kitchen", "waiter"]} />}
+          >
+            <Route path="kitchen" element={<KitchenPage />} />
+          </Route>
+        </script>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the guard is just a <b>layout route</b>, like the site layout, but with a decision. The comment in the real file says it best: "a sign on the door, not a lock: the API checks the token and the role again on every request".</p>
+    <p><b>Notice:</b> the slide's <code>/kitchen</code> list has <code>kitchen</code> and <code>waiter</code>, not <code>admin</code>: the order queue endpoint accepts only those two roles.</p>
+  </aside>
+</section>
+
+<section class="slide" id="realsites" data-phase="solution2" data-title="The doorman on real sites">
+  <p class="eyebrow"><b>Solution 2</b> Real sites, measured on 16 Nov 2026 · click a site, signed out</p>
+  <h2 class="h2 mt-s">Every doorman remembers where you were going</h2>
+  <div class="rs">
+    <div class="rs__list" id="rs-list">
+      <button type="button" class="rs__row is-on" data-k="github"><b>GitHub</b><code>github.com/settings/profile</code><span>return_to</span></button>
+      <button type="button" class="rs__row" data-k="linkedin"><b>LinkedIn</b><code>linkedin.com/feed/</code><span>session_redirect</span></button>
+      <button type="button" class="rs__row" data-k="gmail"><b>Gmail</b><code>mail.google.com/mail/u/0/</code><span>continue</span></button>
+      <button type="button" class="rs__row" data-k="netflix"><b>Netflix</b><code>netflix.com/browse</code><span>nextpage</span></button>
+      <button type="button" class="rs__row" data-k="amazon"><b>Amazon</b><code>amazon.com/gp/css/order-history</code><span>openid.return_to</span></button>
+      <button type="button" class="rs__row is-spa" data-k="wolt"><b>Wolt</b><code>wolt.com/en/me</code><span>in the app</span></button>
+      <button type="button" class="rs__row is-ours" data-k="bistro"><b>Le Bistro</b><code>lebistro.app/kitchen</code><span>state.from</span></button>
+    </div>
+    <div class="stack" style="--gap:14px;min-width:0">
+      <div class="bw rs__bw"><div class="bw__bar"><span class="bw__url" id="rs-url">github.com/settings/profile</span></div><div class="bw__view rs__view" id="rs-view"></div></div>
+      <div class="readout rs__read" id="rs-read"></div>
+      <div class="takeaway"><p class="k">Same idea, two places</p><p>A server that builds every page answers <b>302</b> and puts the wanted address <b>in the login's address</b>. A single-page app like ours gets no request at all: the router sends the guest to <code>/login</code> and keeps the wanted address <b>in the history state</b>.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> click the sites one by one. Each one is a page you can only see when signed in. The address bar first shows what the guest typed, then where the site sent them. The highlighted part is how the site remembers the wanted page: GitHub calls it <code>return_to</code>, Google <code>continue</code>, Netflix <code>nextpage</code>. Our <code>from</code> is the same idea.</p>
+    <p><b>Wolt:</b> its server answers <code>200</code> for <code>/en/me</code>: it sends the app, and the app decides in the browser, like our <code>RequireAuth</code>. The data behind the page is still protected by Wolt's API.</p>
+    <p><b>How it was measured:</b> one request per address with no cookies (a signed-out visitor), on 16 Nov 2026, reading the status and the <code>Location</code> header. Sites change: open them in a private window to see today's answer. Amazon's address is shortened on the slide; its real one has nine parameters.</p>
+  </aside>
+</section>
+
+<section class="slide" id="order" data-phase="solution2" data-title="Put the login in order">
+  <p class="eyebrow"><b>Solution 2</b> Drag into the right order</p>
+  <h2 class="h2 mt-s">From a locked door to an open one</h2>
+  <div class="split mt-l" style="grid-template-columns:minmax(0,1fr) 520px;gap:56px">
+    <div class="order" data-order>
+      <ol class="order__list">
+        <li data-pos="4"><code>The API answers 200 with an accessToken</code><small>The proof</small></li>
+        <li data-pos="1"><code>The guest opens /kitchen</code><small>The address</small></li>
+        <li data-pos="6"><code>The session is saved, navigate(from, { replace: true })</code><small>Back to the wanted door</small></li>
+        <li data-pos="2"><code>RequireAuth finds no session: Navigate to /login with from="/kitchen"</code><small>The doorman</small></li>
+        <li data-pos="5"><code>GET /auth/me with the Bearer token returns the role</code><small>Who are we?</small></li>
+        <li data-pos="3"><code>The form submits: POST /auth/login</code><small>The credentials</small></li>
+        <li data-pos="7"><code>RequireAuth lets the role through: the kitchen page opens</code><small>The door opens</small></li>
+      </ol>
+    </div>
+    <div class="takeaway"><p class="k">Say each step out loud</p><p>If the order is right, you have told the whole story: <b>guard → login → token → session → guard again</b>.</p></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> the room dictates, you drag. "Check order" marks wrong rows red. "Show answer" if time is short.</p></aside>
+</section>
+
+<section class="slide" id="expire" data-phase="solution2" data-title="The 2-minute token">
+  <p class="eyebrow"><b>Solution 2</b> A token does not live forever · shown 20 times faster</p>
+  <h2 class="h2 mt-s">The 2-minute token</h2>
+  <div class="ex">
+    <div class="stack" style="--gap:14px">
+      <div class="row" style="--gap:12px"><button class="btn is-wine" type="button" id="ex-login"><i data-icon="log-in"></i>Sign in</button><button class="btn is-ghost" type="button" id="ex-call"><i data-icon="user"></i>Open “My account”</button></div>
+      <div class="ex__ring"><div class="ex__bar"><i id="ex-bar"></i></div><p id="ex-left">not signed in</p></div>
+      <div class="devtools" id="ex-out" style="min-height:260px"><div class="devtools__head"><b>Console</b><span>Network</span></div><div class="devtools__body" style="max-height:240px"></div></div>
+    </div>
+    <div class="stack" style="--gap:14px">
+      <script type="text/plain" data-lang="tsx" data-file="lib/api.ts" style="--code-size:16px">
+        if (!res.ok) {
+          // the API's trap: after 2 minutes every call answers
+          // 401 + the header X-Token-Expired: true
+          const expired =
+            res.status === 401 && res.headers.get("X-Token-Expired") === "true";
+          throw new ApiError(res.status, expired ? "Your session has ended" : "…");
+        }
+      </script>
+      <div class="callout" data-step="2"><i data-icon="timer"></i><div><p class="small">On <b>401</b> from a signed-in call: clear the session and send the guest to the login. A <b>refresh token</b> can renew it quietly: that is for the Next.js security lectures.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> "Sign in", then "Open My account" while the bar is still full: <code>200</code>. Wait for the bar to run out (6 seconds here; the real token lives 120 seconds) and click again: <code>401</code> with <code>X-Token-Expired: true</code>. The code tells this case apart from a plain "not logged in".</p>
+    <p><b>Real facts (checked on 28 Oct 2026):</b> <code>expiresIn: 120</code> in the login answer; after 125 seconds <code>GET /auth/me</code> answered <code>401</code>, header <code>X-Token-Expired: true</code> and <code>"error": "TOKEN_EXPIRED"</code>.</p>
+    <p><b>Say:</b> short-lived tokens limit the damage of a stolen one. The price: the page must handle the expiry gracefully.</p>
+  </aside>
+</section>
+
+<section class="slide" id="sign" data-phase="solution2" data-title="A sign on the door, not a lock">
+  <p class="eyebrow"><b>Solution 2</b> Cheat the guard, then ask the server · a simulated DevTools</p>
+  <h2 class="h2 mt-s">A sign on the door, not a lock</h2>
+  <div class="sg">
+    <div class="stack" style="--gap:12px">
+      <div class="row" style="--gap:10px;flex-wrap:wrap"><button class="btn is-wine" type="button" id="sg-signin"><i data-icon="log-in"></i>1 · Sign in as Student</button><button class="btn is-ghost" type="button" id="sg-edit"><i data-icon="pencil"></i>2 · Edit localStorage: role → waiter</button><button class="btn is-ghost" type="button" id="sg-reset"><i data-icon="rotate-ccw"></i></button></div>
+      <div class="devtools" id="sg-ls"><div class="devtools__head"><b>Application</b><span>Local Storage</span><span>lebistro.app</span></div><div class="devtools__body" style="min-height:150px"><pre class="sg__ls" id="sg-json">(empty)</pre></div></div>
+      <div class="callout is-warn" data-step="1"><i data-icon="shield-alert"></i><div><p class="small">The guard reads the <b>role stored in the browser</b>. The browser belongs to the guest, so the guest can change it.</p></div></div>
+    </div>
+    <div class="stack" style="--gap:12px">
+      <div class="bw"><div class="bw__bar"><span class="bw__url" id="sg-url">lebistro.app/</span><button type="button" class="bw__btn" id="sg-open" style="width:auto;padding:0 14px;font:700 15px var(--f-mono)">open /kitchen</button></div><div class="bw__view sg__view" id="sg-view"><p class="note-i">Sign in first.</p></div></div>
+      <div class="devtools" id="sg-net"><div class="devtools__head"><span>Console</span><b>Network</b></div><div class="devtools__body" style="min-height:110px"><div class="netlist"></div></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> (1) sign in as the Student, press "open /kitchen": the guard sends you to /forbidden. (2) press "Edit localStorage: role → waiter", press "open /kitchen" again: <b>the door opens</b>, the page is drawn. But the page's request for the orders, <code>GET /enterprise/orders/queue</code>, gets <code>403</code>: the token inside is still a Student's, and the server reads the role from <b>the token's signature</b>, not from our storage.</p>
+    <p><b>Say:</b> the guard is a courtesy for honest guests: it hides doors they can't use. It protects nothing. Whatever is secret must be refused by the server. Remember the real answer of the API for a student on the queue: <code>403 Your token is valid, but your role is not allowed to access this endpoint.</code> (checked on 28 Oct 2026).</p>
+    <p><b>Also:</b> the token itself sits in localStorage, readable by any script on the page: one more reason the Next.js lectures move it into an httpOnly cookie.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="When the guard goes wrong">
+  <p class="eyebrow"><b>Solution 2</b> The bugs of the second half</p>
+  <h2 class="h2 mt-s">When the guard goes wrong</h2>
+  <div class="mistakes">
+    <div class="mistake" data-step="1"><h4>Redirect without replace</h4><div class="bad">&lt;Navigate to="/login" /&gt;</div><div class="err">Back from the login goes to /kitchen, which redirects to the login again: a loop.</div><div class="good">&lt;Navigate to="/login" replace /&gt;</div></div>
+    <div class="mistake" data-step="2"><h4>A secret in the frontend</h4><div class="bad">if (code === "kitchen2026") setStaff(true)</div><div class="err">The code is in the JavaScript bundle. It's public.</div><div class="good">Roles come from the API: GET /auth/me</div></div>
+    <div class="mistake" data-step="3"><h4>Roles as a ladder</h4><div class="bad">roles={["kitchen", "waiter", "admin"]}</div><div class="err">The page opens for an Admin, then the queue answers 403: the API never allowed Admins there.</div><div class="good">The list the server really checks: ["kitchen", "waiter"]</div></div>
+    <div class="mistake" data-step="4"><h4>A hidden link called security</h4><div class="bad">{isStaff &amp;&amp; &lt;NavLink to="/kitchen"&gt;}</div><div class="err">Anybody can still type /kitchen, or call the API from DevTools.</div><div class="good">Hide it for honest guests; the server's 403 is the lock</div></div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> number 2 ends up in real incidents: anything shipped to the browser is public, including "secret" codes and hidden admin addresses. Number 3 is the real API's rule: the order queue accepts Waiter and Kitchen tokens only (checked on 28 Oct 2026).</p></aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="Quick check: a student at the kitchen">
+  <div class="split-5-7 fill items-center">
+    <div class="stack" style="--gap:24px">
+      <p class="eyebrow"><b>Quick check</b> The doorman's two questions</p>
+      <h2 class="h1" style="font-size:72px;line-height:1.05">A signed-in Student opens <code style="font-size:.6em">/kitchen</code>. Where do they land?</h2>
+      <p class="lead">The route has <code>RequireAuth roles={["kitchen", "waiter"]}</code>.</p>
+    </div>
+    <div class="quiz" data-quiz>
+      <div class="quiz__opts">
+        <button class="quiz__opt">On <code>/login</code></button>
+        <button class="quiz__opt" data-correct>On <code>/forbidden</code></button>
+        <button class="quiz__opt">On the kitchen page</button>
+        <button class="quiz__opt">On the 404 page</button>
+      </div>
+      <p class="quiz__explain">Question 1, "is there a session?": yes, so not the login. Question 2, "is the role on the list?": no, so <code>/forbidden</code>. Sending a signed-in guest to the login would be a loop of useless logins.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> hands up for each option, then press 1 to 4. If many choose the login, go back to "The guard is a doorman" and try Student at <code>/kitchen</code> once more.</p></aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="Lab check: the doorman">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Lab check 2 of 2</b> React Flow Lab · 7 minutes · it checks your answer</p><h2 class="h1" style="font-size:70px">The doorman, block by block</h2></div>
+    <div class="timer" data-timer="420"></div>
+  </div>
+  <div class="lc">
+    <div class="labs" style="--n:2">
+      <a class="lab" href="https://thothcher.github.io/react-lab/#auth-3" target="_blank" rel="noopener"><p class="lab__k">Everyone<span>8 blocks</span></p><h3>The doorman works twice</h3><p>A guest types /kitchen with no session: to the login, and back. The same guard runs twice.</p><span class="lab__go">react-lab/#auth-3<i data-icon="arrow-up-right"></i></span></a>
+      <a class="lab is-fix" href="https://thothcher.github.io/react-lab/#auth-4" target="_blank" rel="noopener"><p class="lab__k">Then<span>find the bug</span></p><h3>A student in the kitchen</h3><p>The guard lets a Student in, the server says 403. Add the question the doorman forgot.</p><span class="lab__go">react-lab/#auth-4<i data-icon="arrow-up-right"></i></span></a>
+    </div>
+    <div class="lc__side">
+      <ol class="lc__steps"><li>auth-3: the guard appears twice. Why?</li><li>auth-4: run it first, read the 403</li><li>Add one block, Check Answer, Run Flow</li><li>Compare the trace: which request is gone?</li></ol>
+      <div class="lc__why"><i data-icon="shield-check"></i><p><b>No shortcut.</b> The fixed flow ends on a page that says "staff only", and the 403 never happens. Only somebody who knows the two questions of the doorman can say why.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> both links in the chat, timer on.</p>
+    <p><b>After the timer:</b> run auth-4 broken, then fixed, on the projector. Broken: the page is drawn and the queue request gets <code>403</code>. Fixed: the role check sends the Student to <code>/forbidden</code> and the request is never sent. Say: the guard did not make anything safer; the server's 403 was the lock all along. The guard made the page honest.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution2" data-title="The house at the end of today">
+  <div class="split-7-5 fill items-center" style="gap:64px">
+    <figure class="shot"><div class="shot__bar"><i></i><i></i><i></i><span class="shot__url"><i data-icon="globe"></i>localhost:5173/login</span></div><div class="shot__body" style="height:600px"><img src="../img/l30-login.jpg" alt="Le Bistro's login page"></div></figure>
+    <div class="stack" style="--gap:20px">
+      <p class="eyebrow"><b>Solution 2</b> Le Bistro, version 0.4 · complete</p>
+      <h2 class="h2">The house at the end of today</h2>
+      <ul class="checks is-done">
+        <li data-step="1">A login (POST), a token, <code>/auth/me</code> for the role</li>
+        <li data-step="2">A session in App that survives F5</li>
+        <li data-step="3">A guard with roles, back to the wanted page after the login</li>
+        <li data-step="4">A plan for the 2-minute token, and a server that checks again</li>
+      </ul>
+      <div class="callout is-warn" data-step="5"><i data-icon="shield-alert"></i><div><p class="small">What we did with the token today is right for <b>learning</b>. In production the session belongs in an httpOnly cookie, and the checks belong on the server: <b>Next.js, L59</b>.</p></div></div>
+      <p class="small muted" data-step="6">Full code: <code>bistro-track/code/after-L30</code> (this lecture in the track's numbering). Commit it: the next lecture starts here.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> show your live app: sign in as the waiter, open <code>/kitchen</code>, copy the address, open it in a private window: the guard sends you to the login, and after the login brings you back. Then sign in as a student on <code>/kitchen</code>: "forbidden".</p></aside>
+</section>
+
+<section class="slide" data-phase="classwork2" data-title="Classwork 2 with AI: a locked page">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 2 · with AI</b> 10 minutes, on your own project</p><h2 class="h1" style="font-size:74px">Prompt it: a locked page</h2></div>
+    <div class="timer" data-timer="600"></div>
+  </div>
+  <div class="cw">
+    <div class="stack" style="--gap:14px">
+      <div class="tier base"><div class="tier__k"><span>The task</span><span>the AI writes, you check</span></div>
+        <ul class="ai-levels"><li><b>Base</b>A <code>RequireAuth</code> layout route for <code>/account</code>: no session → <code>/login</code> with <code>replace</code> and the wanted address in <code>state</code>.</li><li><b>Plus</b>After the login, back to the wanted page; the account page calls <code>/auth/me</code> with the Bearer token.</li><li><b>Pro</b>On a <code>401</code> from any signed-in call: clear the session and go to the login.</li></ul></div>
+      <div class="craft-mini"><p class="craft-mini__k">Your prompt, in five parts (CRAFT)</p>
+        <div class="craft-mini__row cr-c"><span class="craft__badge">C</span><p><b>Context</b>Your shop, react-router 8, your login from Classwork 1. Paste <code>App.tsx</code> and <code>LoginPage.tsx</code>.</p></div>
+        <div class="craft-mini__row cr-r"><span class="craft__badge">R</span><p><b>Role</b>&quot;A React teacher who explains every guard.&quot;</p></div>
+        <div class="craft-mini__row cr-a"><span class="craft__badge">A</span><p><b>Action</b>The Base task, then Plus in a follow-up prompt.</p></div>
+        <div class="craft-mini__row cr-f"><span class="craft__badge">F</span><p><b>Format</b>&quot;Only the files that change, complete, with their paths.&quot;</p></div>
+        <div class="craft-mini__row cr-t"><span class="craft__badge">T</span><p><b>Target</b>&quot;Say why each redirect uses replace.&quot;</p></div>
+      </div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Done when</p><ul class="checks"><li>A signed-out guest on <code>/account</code> lands on the login, then back on <code>/account</code></li><li>Back after the login doesn't return to it</li><li>No password in localStorage</li><li>AI.md: your prompt and one thing you changed</li></ul></div>
+      <div class="hint" data-peek="click for a sample prompt"><div><p class="k">A sample prompt · Tech store</p><pre class="is-prompt">CONTEXT
+My shop &quot;Circuit&quot; sells smartphones and laptops.
+Vite + React 19 + TypeScript + react-router 8.
+DummyJSON login works; the session is in App
+(login/logout, saved in localStorage). App.tsx and
+LoginPage.tsx: (pasted)
+ROLE
+A React teacher who explains every guard.
+ACTION
+Add a RequireAuth layout route for /account that
+sends a signed-out guest to /login with replace and
+the wanted address in state, and back after the login.
+FORMAT
+Only the files that change, complete, with their paths.
+TARGET
+Explain why every redirect uses replace.</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> same kind of task as always, a new tool: you write the prompt, the AI writes the code, and you check it. Use the five parts. Read every line before it goes into your project.</p>
+    <p><b>Watch for:</b> <code>&lt;a href&gt;</code> for internal links; a guard without <code>replace</code>; the role checked only in the UI and called "secure"; a password saved in localStorage; <code>Authorization: token</code> without <code>Bearer</code>; <code>react-router-dom</code> imports.</p>
+    <p><b>Then:</b> the Masterclass.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="Masterclass: Le Bistro in one prompt">
+  <p class="eyebrow"><b>Masterclass · LAB-32b</b> Press next: the prompt opens part by part</p>
+  <h2 class="h2 mt-s">Le Bistro so far, in one prompt</h2>
+  <div class="craft mt-m" data-craft>
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-32b · Le Bistro after the login</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <div class="craft__part cr-c" data-step="1" data-fx="left" data-label="CONTEXT"><span class="craft__badge">C</span><p class="craft__name">Context<small>what exists and what we use</small></p><pre class="craft__text">Le Bistro, a French restaurant site: Vite + React 19 + TypeScript + Tailwind CSS 4 + react-router 8,
+with a layout, /, /menu, /menu/:id and a 404, on https://srmsapi.stepacademy.ge via a Vite proxy.
+POST /api/v1/auth/login {email,password} -> {accessToken,refreshToken,expiresIn:120};
+GET /api/v1/auth/me and GET /api/v1/enterprise/orders/queue (Waiter or Kitchen) need a Bearer token.</pre></div>
+    <div class="craft__part cr-r" data-step="2" data-fx="left" data-label="ROLE"><span class="craft__badge">R</span><p class="craft__name">Role<small>who answers</small></p><pre class="craft__text">You are a senior React developer who writes code for beginners to read.</pre></div>
+    <div class="craft__part cr-a" data-step="3" data-fx="left" data-label="ACTION"><span class="craft__badge">A</span><p class="craft__name">Action<small>what to build, step by step</small></p><pre class="craft__text">Add a login page (a form, POST, then GET /auth/me with the token) and a session in App: one useState
+read from localStorage once, login() and logout() that save or remove it. Add RequireAuth layout
+routes for /account (anybody signed in) and /kitchen (kitchen, waiter): no session -> /login with
+replace and the wanted address in state, a wrong role -> /forbidden. The kitchen page loads the queue
+with the Bearer token, and on 401 + X-Token-Expired clears the session and goes to the login.</pre></div>
+    <div class="craft__part cr-f" data-step="4" data-fx="left" data-label="FORMAT"><span class="craft__badge">F</span><p class="craft__name">Format<small>what the answer looks like</small></p><pre class="craft__text">The route table first, then every new or changed file in full with its path.</pre></div>
+    <div class="craft__part cr-t" data-step="5" data-fx="left" data-label="TARGET"><span class="craft__badge">T</span><p class="craft__name">Target<small>who reads it, when it's done</small></p><pre class="craft__text">Students in their second React week: never store the password, "Bearer " before the token, and one
+comment on the guard: "a sign on the door, not a lock". It must pass npm run build.</pre></div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> this one prompt adds today's whole lecture to the routing project. It has the same five parts as your classwork prompts.</p>
+    <p><b>Do:</b> press next five times. For each part, one sentence: what would go wrong without it?</p>
+    <p><b>Copy</b> copies the whole prompt with its five labels. Run it once before class: answers take a minute or two.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="Run it, then check it">
+  <p class="eyebrow"><b>Masterclass · LAB-32b</b> The AI writes fast. You decide if it's right.</p>
+  <h2 class="h2 mt-s">Run it, then check it</h2>
+  <div class="mc-run">
+    <ol class="mc-steps" data-step="1">
+      <li><b>Copy</b> the prompt into an AI tool<span>Claude, ChatGPT, Copilot Chat: any of them; paste your routing project's App.tsx too</span></li>
+      <li><b>Build</b> what it gives back<span>every file pasted at its path</span></li>
+      <li><b>Run</b> <code>npm run dev</code> and <code>npm run build</code><span>an error message goes straight back into the chat</span></li>
+      <li><b>Try</b> the doors as a student, then as a waiter<span>student@itstep.ge / Student123!, waiter@itstep.ge / Waiter123!</span></li>
+    </ol>
+    <div class="mc-check">
+      <p class="k">Check it with what you learned today</p>
+      <ul class="checks"><li data-step="2">The login runs in the submit handler, with <code>e.preventDefault()</code></li><li data-step="3">The token goes in <code>Authorization: Bearer …</code>; the password is never stored</li><li data-step="4">No session → <code>/login</code>; a wrong role → <code>/forbidden</code>; both with <code>replace</code></li><li data-step="5">After the login: back to the wanted page</li><li data-step="6">The kitchen page handles 401 and 403 from the server</li></ul>
+      <div class="callout is-warn mt-m" data-step="7"><i data-icon="sparkles"></i><div><p class="small">AIs often check the role only in the UI and call it "secure". You saw today why that is only a sign on the door.</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Do:</b> show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code.</p>
+    <p><b>Say:</b> every check is something from today. Without today's lecture, you could not judge this code.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="masterclass" data-title="The short version">
+  <p class="eyebrow"><b>Masterclass · LAB-32b</b> The same five parts, without the labels</p>
+  <h2 class="h2 mt-s">The short version</h2>
+  <div class="craft craft--short mt-m" data-craft data-on="1:show-parts">
+    <div class="craft__bar"><span><i data-icon="message-square"></i>Prompt · LAB-32b · the short version</span><button type="button" class="copy-btn" data-craft-copy><i data-icon="copy"></i>Copy</button></div>
+    <p class="craft__short"><span class="p-r">You're a senior React developer writing for beginners in their second week.</span> <span class="p-c">Le Bistro is a Vite + React 19 + TypeScript + Tailwind 4 + react-router 8 app with pages and a 404 on the API at https://srmsapi.stepacademy.ge (a Vite proxy), where POST /auth/login returns a 2-minute access token and /auth/me and the Waiter/Kitchen-only order queue need it as a Bearer token.</span> <span class="p-a">Add a login page that posts the form and then asks /auth/me, a session in App read once from localStorage with login() and logout(), RequireAuth layout routes for /account and for /kitchen (kitchen, waiter) that send nobody to /login with replace and the wanted address in state and a wrong role to /forbidden, and a kitchen page that loads the queue with the token and signs out on an expired one.</span> <span class="p-f">Show the route table, then every new or changed file in full with its path.</span> <span class="p-t">Never store the password, write "Bearer " before the token, comment that the guard is a sign on the door and not a lock, and make sure npm run build passes.</span></p>
+    <div class="craft__legend" data-step="1"><span class="cr-c">Context</span><span class="cr-r">Role</span><span class="cr-a">Action</span><span class="cr-f">Format</span><span class="cr-t">Target</span></div>
+  </div>
+  <div class="takeaway mt-m" data-step="2"><p class="k">How CRAFT works</p><p>The five parts are a checklist for your thinking, not a form to fill in. Once all five are there, the labels can go: the prompt reads like a message to a colleague.</p></div>
+  <aside class="notes">
+    <p><b>Do:</b> read it aloud first. Press next: each part lights up in its colour. Ask: if we delete the last sentence, which part is missing? (Target: nobody says when it's done.)</p>
+    <p><b>Say:</b> long or short, it's the same prompt. Use the labels while you learn; drop them when the five parts come naturally.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="Two problems, two toolboxes">
+  <p class="eyebrow"><b>Wrap-up</b> What we solved today</p>
+  <h2 class="h2 mt-s">Two problems, two toolboxes</h2>
+  <div class="recap">
+    <div class="recap__row" data-step="1">
+      <div class="recap__p"><p class="k">Problem 1</p><p>Nobody knows who we are: the server forgets us between two requests.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">A login and a token</p><p>A form that sends a <code>POST</code>, a JWT in <code>Authorization: Bearer</code>, <code>/auth/me</code> for the role, a session in App.</p></div>
+    </div>
+    <div class="recap__row" data-step="2">
+      <div class="recap__p"><p class="k">Problem 2</p><p>Every door opens for everybody, and the token dies after two minutes.</p></div>
+      <div class="recap__arrow"><i data-icon="arrow-right"></i></div>
+      <div class="recap__s"><p class="k">A guard and a plan</p><p><code>RequireAuth</code> with roles, <code>replace</code> and <code>from</code>, a 401 that signs out. And the server stays the real lock.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> every tool today answered a pain we felt first. If a student can say the pain before the tool, the lecture worked.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="What does this do?">
+  <p class="eyebrow"><b>Wrap-up</b> Click a card to check yourself</p>
+  <h2 class="h2 mt-s">What does this do?</h2>
+  <div class="flips">
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">01 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">e.preventDefault();</script></div><div class="flip__face flip__back"><span class="flip__k">01</span><p>Stops the browser's own reload when the form is sent, so our code can send the request.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">02 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">api(path, { method: "POST", body })</script></div><div class="flip__face flip__back"><span class="flip__k">02</span><p>Sends the email and the password in the body. The answer is a token, not the user.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">03 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">headers.set("Authorization", `Bearer ${token}`);</script></div><div class="flip__face flip__back"><span class="flip__k">03</span><p>Shows the server the proof of who we are, on every request that needs it.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">04 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px"><Navigate to="/login" replace state={{ from }} /></script></div><div class="flip__face flip__back"><span class="flip__k">04</span><p>The guard sends a signed-out guest to the login, and remembers where they were going.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">05 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:15px">navigate(from, { replace: true });</script></div><div class="flip__face flip__back"><span class="flip__k">05</span><p>After the login: back to the wanted page, and Back won't return to the login form.</p></div></div></div>
+    <div class="flip" data-flip><div class="flip__inner"><div class="flip__face"><span class="flip__k">06 <i data-icon="refresh-cw"></i></span><script type="text/plain" data-lang="tsx" style="--code-size:13px">if (!roles.includes(session.user.role)) …</script></div><div class="flip__face flip__back"><span class="flip__k">06</span><p>The guard's role check: a sign on the door. The API checks again, and its 403 is the lock.</p></div></div></div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> one student reads, one explains, then flip. Card 06 is the one to stress.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-title="Homework: v0.4 part 2">
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Homework</b> Before L33</p><h2 class="h1">Your shop, v0.4 · part 2</h2></div>
+    <span class="sticker">Live link required</span>
+  </div>
+  <div class="hw">
+    <div class="tiers">
+      <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>A login and a locked page</h3>
+        <ul><li>A login page on DummyJSON (<code>POST /auth/login</code>); the session in <code>App</code>, saved in localStorage.</li><li><code>RequireAuth</code> for <code>/account</code>: to the login with <code>replace</code>, and back after it.</li><li>Sign out clears the session.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>Who am I?</h3>
+        <ul><li>The account page calls <code>GET /auth/me</code> with <code>Authorization: Bearer …</code> and shows the name and the email.</li></ul></div>
+      <div class="tier"><div class="tier__k"><span>Pro</span><span>optional</span></div><h3>When the token dies</h3>
+        <ul><li>DummyJSON: <code>expiresInMins: 1</code> in the login body. On a <code>401</code>: sign out and go to the login.</li></ul></div>
+    </div>
+    <div class="cw__side">
+      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>No password in localStorage</li><li>Redirects use <code>replace</code></li><li>React Flow Lab: <code>#auth-1</code> to <code>#auth-4</code> green</li><li><code>npm run build</code> passes, live on Vercel</li></ul></div>
+      <p class="small muted">The role-based pages (kitchen, admin) need the Le Bistro API's staff accounts; DummyJSON has one kind of user.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Say:</b> the lab tasks they didn't finish in class are part of the homework: a solved task stays green in their browser, so they can show it. The Pro task is the one that makes the app feel real: tokens expire on every real site.</p></aside>
+</section>
+
+<section class="slide" data-phase="wrap" data-tone="dark" data-title="Thank you">
+  <div class="merci">
+    <div class="stack" style="--gap:22px">
+      <p class="eyebrow"><b>L32 · part 2</b> Login and guards</p>
+      <h2 class="display">Thank you!</h2>
+      <p class="lead">Questions now, or in the class chat. See you at L33.</p>
+    </div>
+    <div class="teaser" data-step="1">
+      <p class="k">Next time · L33</p>
+      <h3>Look how far the session travelled.</h3>
+      <p>App → SiteLayout → Header, just to show "Sign out". The cart does the same trip. Every component in the middle only passes the parcel. Next lecture we put things where everyone can reach them.</p>
+    </div>
+  </div>
+  <aside class="notes"><p><b>Do:</b> open <code>Header.tsx</code> and count the props it receives. That is the hook for L33: context and reducers.</p></aside>
+</section>
+
+</div>
+</div>
+
+<script src="../_shared/vendor/icons.js"></script>
+<script src="../_shared/vendor/prism/prism.min.js" data-manual></script>
+<script src="../_shared/vendor/prism/prism-jsx.min.js"></script>
+<script src="../_shared/vendor/prism/prism-typescript.min.js"></script>
+<script src="../_shared/vendor/prism/prism-tsx.min.js"></script>
+<script src="../_shared/vendor/prism/prism-bash.min.js"></script>
+<script src="../_shared/music/tracks.js"></script>
+<script src="../_shared/bistro-data.js"></script>
+<script src="../_shared/deck.js"></script>
+<script src="../track.js"></script>
+<script>
+(function () {
+  'use strict';
+  Track.init();
+  Deck.init({
+    code: 'L32b',
+    lecture: 32,
+    title: 'Login and guards',
+    footer: 'Le Bistro track · L32 · part 2 · Login and guards',
+    shared: '../_shared/',
+    breakMinutes: 10,
+    breakLine: 'Coffee break. Stand up, refill, rest your eyes. Back in',
+    phases: [
+      { id: 'hello', label: 'Hello' }, { id: 'questions', label: 'Questions' },
+      { id: 'problem', label: 'Problem 1' }, { id: 'solution', label: 'Solution 1' }, { id: 'classwork', label: 'Classwork 1' },
+      { id: 'break', label: 'Break' },
+      { id: 'problem2', label: 'Problem 2' }, { id: 'solution2', label: 'Solution 2' }, { id: 'classwork2', label: 'Classwork 2 · AI' }, { id: 'masterclass', label: 'Masterclass' },
+      { id: 'wrap', label: 'Wrap-up' }
+    ]
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = Track.esc;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  document.querySelectorAll('[data-start-break]').forEach(function (b) { b.addEventListener('click', function () { Deck.openBreak(); }); });
+  function setSeg(box, pick) { each(box.children, function (b) { b.classList.toggle('is-on', b === pick); }); }
+  function skel(n) { var s = '<div class="skel">'; for (var i = 0; i < n; i++) s += '<i></i>'; return s + '</div>'; }
+  function grid(dishes, n) { return '<div class="mgrid">' + dishes.slice(0, n).map(function (d) { return Track.card(d, { desc: false, foot: '' }); }).join('') + '</div>'; }
+  function netRow(list, method, path, status, ms, cls) {
+    var row = document.createElement('div');
+    row.className = 'netrow';
+    row.innerHTML = '<span>' + method + '</span><span>' + esc(path) + '</span><span class="st ' + (cls || '') + '">' + status + '</span><span>' + ms + '</span>';
+    list.appendChild(row);
+    while (list.children.length > 30) list.removeChild(list.firstChild);
+    return row;
+  }
+  function addLi(list, text, cls, max) {
+    var li = document.createElement('li');
+    if (cls) li.className = cls;
+    li.innerHTML = text;
+    list.appendChild(li);
+    while (list.children.length > (max || 6)) list.removeChild(list.firstChild);
+    return li;
+  }
+
+  /* ---------- every door is open ---------- */
+  var DOOR = { '/menu': null, '/account': ['student', 'waiter', 'kitchen', 'admin'], '/kitchen': ['waiter', 'kitchen'], '/admin': ['admin'] };
+  var WHO = { anon: 'Nobody', student: 'A student', waiter: 'A waiter', admin: 'An admin' };
+  var DOOR_PAGE = {
+    '/menu': '<h4>The menu</h4><p>Starters, mains, desserts.</p>',
+    '/account': '<h4>My orders</h4><p>Order 1042 · Coq au Vin × 2 · delivered</p>',
+    '/kitchen': '<h4>Order queue</h4><p>#1042 Coq au Vin × 2 · PENDING</p><p>#1043 Bouillabaisse · COOKING</p>',
+    '/admin': '<h4>The till</h4><p>Revenue $2144.5 · 21 orders</p><p>Top dish: Boeuf Bourguignon</p>'
+  };
+  var drWho = 'anon';
+  $('dr-who').addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; setSeg(this, b); drWho = b.getAttribute('data-w'); });
+  $('dr-doors').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-d]'); if (!b) return;
+    var d = b.getAttribute('data-d'), rule = DOOR[d];
+    var wrong = rule !== null && (drWho === 'anon' || rule.indexOf(drWho) === -1);
+    $('dr-url').textContent = 'lebistro.app' + d; $('dr-view').innerHTML = DOOR_PAGE[d];
+    addLi($('dr-log'), esc(WHO[drWho]) + ' opened <b>' + d + '</b>. ' + (wrong ? 'This door should have stayed closed.' : 'That is fine.'), wrong ? 'is-bad' : 'is-ok', 6);
+  });
+
+  /* ---------- the server forgets you ---------- */
+  function slLog(text, kind) { return Track.log($('sl-out'), text, kind); }
+  $('sl-b1').addEventListener('click', function () {
+    slLog('POST /api/v1/auth/login → 200 OK', 'ok');
+    slLog('{ "accessToken": "eyJhbGciOiJIUzI1NiIs…", "refreshToken": "…", "expiresIn": 120 }', 'dim');
+    $('sl-2').classList.remove('is-off'); $('sl-b2').disabled = false; this.disabled = true;
+  });
+  $('sl-b2').addEventListener('click', function () {
+    slLog('GET /api/v1/auth/me → 401 Unauthorized', 'err');
+    slLog('{ "status": 401, "error": "UNAUTHORIZED", "message": "This endpoint requires a valid Bearer token. Log in at POST /api/v1/auth/login." }', 'err');
+    this.disabled = true;
+  });
+  $('sl-reset').addEventListener('click', function () { Track.clear($('sl-out')); $('sl-b1').disabled = false; $('sl-b2').disabled = true; $('sl-2').classList.add('is-off'); });
+
+  /* ---------- a simulated Le Bistro server (toy signatures; the real one uses HMAC-SHA256) ---------- */
+  var ACCTS = {
+    'student@itstep.ge': { pw: 'Student123!', name: 'Sandro Student', role: 'Student', id: '44444444-4444-4444-4444-444444444444', lang: 'en' },
+    'waiter@itstep.ge': { pw: 'Waiter123!', name: 'Wato Waiter', role: 'Waiter', id: '22222222-2222-2222-2222-222222222222', lang: 'ka' },
+    'kitchen@itstep.ge': { pw: 'Kitchen123!', name: 'Keti Kitchen', role: 'Kitchen', id: '33333333-3333-3333-3333-333333333333', lang: 'en' },
+    'admin@itstep.ge': { pw: 'Admin123!', name: 'Ana Admin', role: 'Admin', id: '11111111-1111-1111-1111-111111111111', lang: 'ka' }
+  };
+  var SECRET = 'only-the-server-knows-this';
+  function b64u(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_'); }
+  function ub64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  function toySig(text) {
+    var h1 = 2166136261, h2 = 5381, s = text + SECRET;
+    for (var i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 16777619) >>> 0; h2 = (Math.imul(h2, 33) + s.charCodeAt(i)) >>> 0; }
+    return (h1.toString(36) + h2.toString(36) + h1.toString(16)).slice(0, 24);
+  }
+  function makeToken(email, issuedAt) {
+    var a = ACCTS[email], now = issuedAt || Math.floor(Date.now() / 1000);
+    var h = b64u({ alg: 'HS256', typ: 'JWT' }), p = b64u({ sub: a.id, email: email, name: a.name, role: a.role, iss: 'LearningApiEngine', iat: now, exp: now + 120 });
+    return h + '.' + p + '.' + toySig(h + '.' + p);
+  }
+  function verifyToken(tok) {
+    var parts = String(tok || '').split('.');
+    if (parts.length !== 3) return { ok: false, why: 'malformed' };
+    if (toySig(parts[0] + '.' + parts[1]) !== parts[2]) return { ok: false, why: 'signature' };
+    var p = ub64(parts[1]);
+    if (p.exp < Math.floor(Date.now() / 1000)) return { ok: false, why: 'expired', payload: p };
+    return { ok: true, payload: p };
+  }
+  function short(tok) { return tok.slice(0, 22) + '…'; }
+  function pretty(o) { return JSON.stringify(o, null, 2); }
+
+  /* ---------- a login is a POST ---------- */
+  var lgnRun = 0;
+  function lgnReq(email, pw) { return 'POST /api/v1/auth/login HTTP/1.1\nContent-Type: application/json\n\n' + JSON.stringify({ email: email, password: pw }); }
+  function lgnReset() { $('lgn-req').textContent = lgnReq($('lgn-email').value, $('lgn-pass').value); $('lgn-st').textContent = ''; $('lgn-res').textContent = ''; $('lgn-time').textContent = ''; $('lgn-me').textContent = ''; $('lgn-me-box').classList.remove('is-on'); }
+  $('lgn-picks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-e]'); if (!b) return;
+    each($('lgn-picks').children, function (x) { x.classList.toggle('is-on', x === b); });
+    $('lgn-email').value = b.getAttribute('data-e'); $('lgn-pass').value = b.getAttribute('data-p'); lgnRun++; lgnReset();
+  });
+  ['lgn-email', 'lgn-pass'].forEach(function (id) { $(id).addEventListener('input', function () { lgnRun++; lgnReset(); }); });
+  $('lgn-go').addEventListener('click', function () {
+    var run = ++lgnRun, email = $('lgn-email').value.trim(), pw = $('lgn-pass').value, a = ACCTS[email];
+    lgnReset();
+    var st = $('lgn-st'); st.className = 'get__status wait'; st.textContent = 'waiting…';
+    setTimeout(function () {
+      if (run !== lgnRun) return;
+      $('lgn-time').textContent = '358 ms';
+      if (!a || a.pw !== pw) {
+        st.className = 'get__status bad'; st.textContent = '401 Unauthorized';
+        $('lgn-res').textContent = pretty({ status: 401, error: 'INVALID_CREDENTIALS', message: 'Invalid email or password.' });
+        return;
+      }
+      var tok = makeToken(email);
+      st.className = 'get__status ok'; st.textContent = '200 OK';
+      $('lgn-res').textContent = '{\n  "accessToken": "' + short(tok) + '",\n  "refreshToken": "…",\n  "expiresIn": 120\n}';
+      setTimeout(function () {
+        if (run !== lgnRun) return;
+        $('lgn-me-box').classList.add('is-on');
+        $('lgn-me').textContent = 'GET /api/v1/auth/me\nAuthorization: Bearer ' + short(tok) + '\n\n→ 200 OK\n' + pretty({ id: a.id, email: email, displayName: a.name, role: a.role, preferredLanguage: a.lang });
+      }, 450);
+    }, 400);
+  });
+  lgnReset();
+
+  /* ---------- inside the token ---------- */
+  var jwReal = null, jwTok = null, jwMode = 'student';
+  function jwBuild() {
+    var base = jwMode === 'admin' ? makeToken('admin@itstep.ge') : makeToken('student@itstep.ge');
+    var parts = base.split('.');
+    if (jwMode === 'forged') {
+      var p = ub64(parts[1]); p.role = 'Admin';
+      jwTok = { h: parts[0], p: b64u(p), s: parts[2], edited: true };
+    } else jwTok = { h: parts[0], p: parts[1], s: parts[2], edited: false };
+    $('jw-token').innerHTML = '<span class="hd">' + jwTok.h + '</span><span class="dot">.</span><span class="pl' + (jwTok.edited ? ' is-edited' : '') + '">' + jwTok.p + '</span><span class="dot">.</span><span style="color:#1f8a5a">' + jwTok.s + '</span>';
+    $('jw-head').textContent = pretty(ub64(jwTok.h));
+    $('jw-pay').textContent = pretty(ub64(jwTok.p));
+    $('jw-out').innerHTML = '<p class="note-i">Press the button.</p>';
+  }
+  $('jw-role').addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; setSeg(this, b); jwMode = b.getAttribute('data-r'); jwBuild(); });
+  $('jw-ask').addEventListener('click', function () {
+    var tok = jwTok.h + '.' + jwTok.p + '.' + jwTok.s, v = verifyToken(tok), html;
+    if (!v.ok) html = '<span class="get__status bad">401 Unauthorized</span><p>The signature does not match the payload. (simulated server)</p><p class="small muted">signature matches? <b>✗</b> · role allowed? —</p>';
+    else if (v.payload.role !== 'Admin') html = '<span class="get__status bad">403 Forbidden</span><p>Your token is valid, but your role is not allowed to access this endpoint.</p><p class="small muted">signature matches? <b>✓</b> · role allowed? <b>✗</b> (' + esc(v.payload.role) + ')</p>';
+    else html = '<span class="get__status ok">200 OK</span><p>{ "totalOrders": 21, "totalRevenue": 2144.5, … }</p><p class="small muted">signature matches? <b>✓</b> · role allowed? <b>✓</b> (Admin)</p>';
+    $('jw-out').innerHTML = html;
+  });
+  jwBuild();
+
+  /* ---------- the guard tracer ---------- */
+  var gdWho = 'anon', gdDoor = '/kitchen';
+  var GD_ROLES = { '/menu': null, '/account': 'any', '/kitchen': ['waiter', 'kitchen'], '/admin': ['admin'] };
+  function gdRender() {
+    var rule = GD_ROLES[gdDoor], steps = [];
+    function step(ok, text) { steps.push('<li class="' + (ok ? 'is-yes' : 'is-no') + '"><i>' + (ok ? '✓' : '✗') + '</i><span>' + text + '</span></li>'); }
+    function end(open, text) { steps.push('<li class="is-end ' + (open ? 'is-open' : 'is-stop') + '"><i>' + (open ? '→' : '■') + '</i><span>' + text + '</span></li>'); }
+    steps.push('<li><i>1</i><span>The guest asks for <code>' + gdDoor + '</code></span></li>');
+    if (rule === null) { step(true, 'No guard on this route'); end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); }
+    else {
+      if (gdWho === 'anon') { step(false, 'Is there a session? <b>No</b>'); end(false, '<code>&lt;Navigate to="/login" replace state={{ from: "' + gdDoor + '" }} /&gt;</code>'); }
+      else {
+        step(true, 'Is there a session? <b>Yes</b>, a ' + esc(gdWho));
+        if (rule === 'any') { step(true, 'Is a role required? <b>No</b>, any signed-in guest'); end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); }
+        else {
+          var on = rule.indexOf(gdWho) !== -1;
+          step(on, 'Is <b>' + gdWho + '</b> on the list <code>' + JSON.stringify(rule) + '</code>? <b>' + (on ? 'Yes' : 'No') + '</b>');
+          if (on) end(true, '<code>&lt;Outlet /&gt;</code>: the page is drawn'); else end(false, '<code>&lt;Navigate to="/forbidden" replace /&gt;</code>');
+        }
+      }
+    }
+    $('gd-flow').innerHTML = steps.join('');
+  }
+  $('gd-who').addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; setSeg(this, b); gdWho = b.getAttribute('data-w'); gdRender(); });
+  $('gd-door').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (!b) return; setSeg(this, b); gdDoor = b.getAttribute('data-d'); gdRender(); });
+  gdRender();
+
+  /* ---------- the 2-minute token (20 times faster) ---------- */
+  var exLeft = 0, exTimer = null, exHave = false;
+  function exLog(text, kind) { Track.log($('ex-out'), text, kind); }
+  function exDraw() {
+    $('ex-bar').style.width = (exHave ? Math.max(0, exLeft) / 120 * 100 : 0) + '%';
+    $('ex-bar').style.background = exLeft > 30 ? 'var(--good)' : exLeft > 0 ? 'var(--warn)' : 'var(--bad)';
+    $('ex-left').textContent = !exHave ? 'not signed in' : exLeft > 0 ? 'token valid for ' + Math.ceil(exLeft) + ' s (shown 20× faster)' : 'the token has expired';
+  }
+  $('ex-login').addEventListener('click', function () {
+    clearInterval(exTimer); exHave = true; exLeft = 120; exDraw(); Track.clear($('ex-out'));
+    exLog('POST /api/v1/auth/login → 200 OK · "expiresIn": 120', 'ok');
+    exTimer = setInterval(function () { exLeft -= 2; if (exLeft <= 0) { exLeft = 0; clearInterval(exTimer); } exDraw(); }, 100);
+  });
+  $('ex-call').addEventListener('click', function () {
+    if (!exHave) { exLog('No token yet: sign in first.', 'warn'); return; }
+    if (exLeft > 0) exLog('GET /api/v1/auth/me → 200 OK', 'ok');
+    else {
+      exLog('GET /api/v1/auth/me → 401 Unauthorized · X-Token-Expired: true', 'err');
+      exLog('"error": "TOKEN_EXPIRED"', 'err');
+      exLog('The page: clear the session, then Navigate to /login', 'warn');
+    }
+  });
+  Deck.onSlide('expire', { leave: function () { clearInterval(exTimer); } });
+  exDraw();
+
+  /* ---------- a sign on the door, not a lock ---------- */
+  var sgSess = null, sgEdited = false;
+  function sgJson() {
+    if (!sgSess) { $('sg-json').textContent = '(empty)'; return; }
+    $('sg-json').innerHTML = '"bistro.session": {\n  "token": "' + esc(short(sgSess.token)) + '",\n  "user": {\n    "email": "' + esc(sgSess.user.email) + '",\n    "role": ' + (sgEdited ? '<span class="hl">"' + sgSess.user.role + '"</span>' : '"' + sgSess.user.role + '"') + '\n  }\n}';
+  }
+  function sgNet() { return $('sg-net').querySelector('.netlist'); }
+  $('sg-signin').addEventListener('click', function () {
+    sgSess = { token: makeToken('student@itstep.ge'), user: { email: 'student@itstep.ge', displayName: 'Sandro Student', role: 'student' } }; sgEdited = false; sgJson();
+    $('sg-view').innerHTML = '<p class="note-i">Signed in as a student. Now press “open /kitchen”.</p>'; $('sg-url').textContent = 'lebistro.app/';
+  });
+  $('sg-edit').addEventListener('click', function () {
+    if (!sgSess) { Deck.toast('Sign in first.'); return; }
+    sgSess.user.role = 'waiter'; sgEdited = true; sgJson();
+  });
+  $('sg-reset').addEventListener('click', function () { sgSess = null; sgEdited = false; sgJson(); sgNet().innerHTML = ''; $('sg-view').innerHTML = '<p class="note-i">Sign in first.</p>'; $('sg-url').textContent = 'lebistro.app/'; });
+  $('sg-open').addEventListener('click', function () {
+    $('sg-url').textContent = 'lebistro.app/kitchen';
+    if (!sgSess) { $('sg-view').innerHTML = '<h4>Sign in</h4><p class="sg__q">RequireAuth: no session → Navigate to /login</p>'; return; }
+    if (['waiter', 'kitchen'].indexOf(sgSess.user.role) === -1) { $('sg-view').innerHTML = '<h4>Forbidden</h4><p class="sg__q">RequireAuth: role “' + esc(sgSess.user.role) + '” is not on the list → Navigate to /forbidden</p>'; return; }
+    $('sg-view').innerHTML = '<h4>Order queue</h4><p class="sg__q">The guard let us in. Loading the orders…</p>';
+    var row = netRow(sgNet(), 'GET', '/api/v1/enterprise/orders/queue', '…', 'pending', 'wait');
+    setTimeout(function () {
+      var v = verifyToken(sgSess.token);
+      var allowed = v.ok && ['Waiter', 'Kitchen'].indexOf(v.payload.role) !== -1;
+      row.children[2].className = 'st ' + (allowed ? '' : 'bad'); row.children[2].textContent = allowed ? '200' : '403'; row.children[3].textContent = '97 ms';
+      $('sg-view').innerHTML = allowed ? '<h4>Order queue</h4><p>#1042 Coq au Vin × 2 · PENDING</p>' : '<h4>Order queue</h4><p class="err-i">403: Your token is valid, but your role is not allowed to access this endpoint.</p><p class="sg__q">The page is open, but the server gave us nothing. The role in the token is still “' + esc(v.payload.role) + '”.</p>';
+    }, 500);
+  });
+  sgJson();
+
+  /* ---------- every form a login needs: a six-sided prism that turns left ---------- */
+  var AF = ['login', 'register', 'password', 'forgot', 'code', 'reset'];
+  var afCube = $('af-cube'), afScene = $('af-scene'), afw = $('afw');
+  var afFaces = AF.map(function (n) { return afCube.querySelector('[data-face="' + n + '"]'); });
+  var afTabs = Array.prototype.slice.call(document.querySelectorAll('[data-af-tab]'));
+  var afReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var afAt = 0, afTurn = 0, afAuto = null, afHeld = false;
+  function afPaint() {
+    afFaces.forEach(function (f, i) { if (i === afAt) { f.removeAttribute('inert'); f.removeAttribute('aria-hidden'); } else { f.setAttribute('inert', ''); f.setAttribute('aria-hidden', 'true'); } });
+    afTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-af-tab') === AF[afAt])); });
+    each(document.querySelectorAll('.af__ep'), function (e) { e.classList.toggle('is-on', (e.getAttribute('data-ep') || '').split(' ').indexOf(AF[afAt]) >= 0); });
+  }
+  /* forward = one more step to the left; a tab takes the shorter way */
+  function afShow(k, shortest) {
+    var d = ((k - afAt) % 6 + 6) % 6;
+    if (!d) return;
+    if (shortest && d > 3) d -= 6;
+    afTurn -= d * 60; afAt = k;
+    afCube.style.setProperty('--turn', afTurn + 'deg');
+    afScene.classList.remove('is-turning'); void afScene.offsetWidth; afScene.classList.add('is-turning');
+    afPaint();
+  }
+  function afStop() { afHeld = true; clearInterval(afAuto); afAuto = null; }
+  function afStart() { if (afAuto || afHeld || afReduce) return; afAuto = setInterval(function () { afShow((afAt + 1) % 6); }, 3600); }
+  afTabs.forEach(function (t) { t.addEventListener('click', function () { afStop(); afShow(AF.indexOf(t.getAttribute('data-af-tab')), true); }); });
+  afScene.addEventListener('pointerdown', afStop);
+  afScene.addEventListener('focusin', afStop);
+  afScene.addEventListener('animationend', function () { afScene.classList.remove('is-turning'); });
+
+  /* the fields: the same rules a real form would use (the server checks them again) */
+  function afScore(v) { return (v.length >= 8 ? 1 : 0) + (/[a-z]/.test(v) && /[A-Z]/.test(v) ? 1 : 0) + (/\d/.test(v) ? 1 : 0) + (/[^A-Za-z0-9]/.test(v) ? 1 : 0); }
+  function afMeter(field) {
+    var m = field.querySelector('.af__meter'); if (!m) return;
+    var v = field.querySelector('input').value, s = v ? Math.max(1, afScore(v)) : 0;
+    m.setAttribute('data-s', String(s));
+    m.querySelector('b').textContent = ['', 'weak', 'fair', 'good', 'strong'][s];
+  }
+  function afRule(field) {
+    var rule = field.getAttribute('data-rule');
+    if (rule === 'code') {
+      var code = Array.prototype.map.call(field.querySelectorAll('input'), function (i) { return i.value; }).join('');
+      return /^\d{6}$/.test(code) ? '' : 'All 6 digits, please';
+    }
+    var v = field.querySelector('input').value;
+    if (rule === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Not an email address';
+    if (rule === 'password') return v ? '' : 'Enter the password';
+    if (rule === 'name') return v.trim().length >= 2 ? '' : 'At least 2 letters';
+    if (rule === 'new-password') return v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v) ? '' : '8+ characters, a letter, a digit';
+    if (rule === 'confirm') { var first = field.closest('form').querySelector('[data-rule="new-password"] input'); return v && first && v === first.value ? '' : 'The two passwords differ'; }
+    return '';
+  }
+  function afMark(field, msg) { field.classList.toggle('is-bad', !!msg); field.querySelector('.af__err').textContent = msg; }
+  each(afCube.querySelectorAll('[data-rule]'), function (field) {
+    afMeter(field);
+    field.addEventListener('input', function () { afMeter(field); if (field.classList.contains('is-bad')) afMark(field, afRule(field)); });
+  });
+  each(afCube.querySelectorAll('.af__eye'), function (b) {
+    b.addEventListener('click', function () {
+      var input = b.parentNode.querySelector('input'), show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Hide the password' : 'Show the password');
+      b.innerHTML = Deck.icon(show ? 'eye-off' : 'eye');
+    });
+  });
+  /* the 6 boxes of the code: type moves on, Backspace moves back, a paste fills them all */
+  each(afCube.querySelectorAll('.af__otp'), function (otp) {
+    var boxes = Array.prototype.slice.call(otp.querySelectorAll('input'));
+    boxes.forEach(function (box, i) {
+      box.addEventListener('input', function () { box.value = box.value.replace(/\D/g, '').slice(-1); if (box.value && boxes[i + 1]) boxes[i + 1].focus(); });
+      box.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !box.value && boxes[i - 1]) boxes[i - 1].focus(); });
+      box.addEventListener('paste', function (e) {
+        var t = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return;
+        e.preventDefault(); boxes.forEach(function (b, k) { b.value = t[k] || ''; }); boxes[Math.min(t.length, 5)].focus();
+        otp.closest('[data-rule]').dispatchEvent(new Event('input', { bubbles: false }));
+      });
+    });
+  });
+  each(afCube.querySelectorAll('[data-resend]'), function (b) {
+    b.addEventListener('click', function () {
+      var n = 30; b.disabled = true; b.textContent = 'Again in 30 s';
+      var t = setInterval(function () { n--; if (n <= 0) { clearInterval(t); b.disabled = false; b.textContent = 'Send again'; } else b.textContent = 'Again in ' + n + ' s'; }, 1000);
+    });
+  });
+  each(afCube.querySelectorAll('[data-goto]'), function (b) { b.addEventListener('click', function () { afStop(); afShow(AF.indexOf(b.getAttribute('data-goto')), true); }); });
+  each(afFaces, function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); afStop();
+      var bad = 0;
+      each(form.querySelectorAll('[data-rule]'), function (field) { var msg = afRule(field); afMark(field, msg); if (msg) bad++; });
+      var btn = form.querySelector('.af__btn');
+      if (bad || btn.classList.contains('is-busy')) return;
+      var label = btn.textContent;
+      btn.classList.add('is-busy'); btn.disabled = true;
+      setTimeout(function () {
+        var codeField = form.querySelector('[data-rule="code"]');
+        if (codeField && afRule(codeField) === '' && /^0{6}$/.test(Array.prototype.map.call(codeField.querySelectorAll('input'), function (i) { return i.value; }).join(''))) {
+          btn.classList.remove('is-busy'); btn.disabled = false; afMark(codeField, 'Wrong or expired code'); return;
+        }
+        btn.classList.remove('is-busy'); btn.classList.add('is-done'); btn.textContent = btn.getAttribute('data-done');
+        setTimeout(function () {
+          btn.classList.remove('is-done'); btn.disabled = false; btn.textContent = label;
+          var next = form.getAttribute('data-next'); if (next) afShow(AF.indexOf(next));
+        }, 1100);
+      }, 750);
+    });
+  });
+
+  /* the round trip of one login: 1 the request leaves, 2 the server checks, 3 the answer, 4 where each part goes */
+  var afwStep = 0, afwTimer = null;
+  function afwPaint(k) {
+    afw.classList.remove('s1', 's3'); void afw.offsetWidth;
+    if (k === 1 || k === 3) afw.classList.add('s' + k);
+    each(afw.querySelectorAll('[data-s]'), function (el) { el.classList.toggle('is-on', Number(el.getAttribute('data-s')) <= k); });
+  }
+  function afwStart() {
+    if (afReduce) { afwPaint(4); return; }
+    if (afwTimer) return;
+    afwStep = 0; afwPaint(0);
+    afwTimer = setInterval(function () { afwStep = afwStep >= 5 ? 0 : afwStep + 1; afwPaint(Math.min(afwStep, 4)); }, 2200);
+  }
+  function afwStop() { clearInterval(afwTimer); afwTimer = null; }
+  Deck.onSlide('forms', {
+    enter: function () { afHeld = false; afStart(); afwStart(); },
+    leave: function () { afStop(); afwStop(); }
+  });
+  afPaint();
+  /* ---------- the doorman on real sites (status + Location, signed out, measured on 16 Nov 2026) ---------- */
+  var RS = {
+    github: { typed: 'github.com/settings/profile', status: '302 Found', to: 'github.com/login?', param: 'return_to', rest: '=https%3A%2F%2Fgithub.com%2Fsettings%2Fprofile', name: 'Sign in to GitHub' },
+    linkedin: { typed: 'linkedin.com/feed/', status: '302 Found', to: 'linkedin.com/uas/login?', param: 'session_redirect', rest: '=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F', name: 'Sign in to LinkedIn' },
+    gmail: { typed: 'mail.google.com/mail/u/0/', status: '302 Found', to: 'accounts.google.com/ServiceLogin?service=mail&…&', param: 'continue', rest: '=https://mail.google.com/mail/u/0/', name: 'Sign in with Google' },
+    netflix: { typed: 'netflix.com/browse', status: '302 Found', to: 'netflix.com/login?', param: 'nextpage', rest: '=https%3A%2F%2Fwww.netflix.com%2Fbrowse', name: 'Sign in to Netflix' },
+    amazon: { typed: 'amazon.com/gp/css/order-history', status: '302 Found', to: 'amazon.com/ap/signin?…&', param: 'openid.return_to', rest: '=https%3A%2F%2Fwww.amazon.com%2Fyour-orders%2Forders&…', name: 'Sign in to Amazon' },
+    wolt: { typed: 'wolt.com/en/me', status: '200 OK', spa: true },
+    bistro: { typed: 'lebistro.app/kitchen', ours: true }
+  };
+  var rsTimer = null;
+  function rsShow(k) {
+    var s = RS[k], url = $('rs-url'), view = $('rs-view'), read = $('rs-read');
+    clearTimeout(rsTimer);
+    url.textContent = s.typed;
+    view.innerHTML = '<p>The guest types the address and presses Enter…</p>';
+    read.innerHTML = '<span class="k">GET</span> ' + esc(s.typed.replace(/^[^/]+/, '')) + '\n<span class="k">Cookie:</span> (none: signed out)';
+    rsTimer = setTimeout(function () {
+      view.classList.remove('rs__swap'); void view.offsetWidth; view.classList.add('rs__swap');
+      if (s.ours) {
+        url.innerHTML = 'lebistro.app/login';
+        view.innerHTML = '<span class="rs__hop is-spa">no request · the router decides</span><h4>Sign in</h4><div class="rs__form"><i>email</i><i>password</i></div>';
+        read.innerHTML = '<span class="k">RequireAuth:</span> no session\n&lt;Navigate to="/login" replace <b>state={{ from: "/kitchen" }}</b> /&gt;\n<span class="k">after the login:</span> navigate(from, { replace: true })';
+      } else if (s.spa) {
+        view.innerHTML = '<span class="rs__hop is-ok">200 OK · the app</span><h4>Wolt</h4><p>The server sent the app itself. Its own code, in the browser, decides what a signed-out guest sees: a guard like ours.</p>';
+        read.innerHTML = '<span class="k">HTTP</span> <b>200 OK</b>\n<span class="k">the page:</span> index.html of a single-page app\n<span class="k">the data:</span> still behind Wolt\'s API';
+      } else {
+        url.innerHTML = esc(s.to) + '<mark>' + esc(s.param) + '</mark>' + esc(s.rest);
+        view.innerHTML = '<span class="rs__hop">' + esc(s.status) + '</span><h4>' + esc(s.name) + '</h4><div class="rs__form"><i>email or username</i><i>password</i></div>';
+        read.innerHTML = '<span class="k">HTTP</span> <b>' + esc(s.status) + '</b>\n<span class="k">Location:</span> https://' + esc(s.to) + '<b>' + esc(s.param) + '</b>' + esc(s.rest);
+      }
+    }, 650);
+  }
+  $('rs-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (!b) return;
+    setSeg(this, b); rsShow(b.getAttribute('data-k'));
+  });
+  Deck.onSlide('realsites', { enter: function () { var on = $('rs-list').querySelector('.is-on'); rsShow(on ? on.getAttribute('data-k') : 'github'); } });
+})();
+</script>
+</body>
+</html>

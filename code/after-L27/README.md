@@ -1,4 +1,4 @@
-# Le Bistro after L27 · Mise en place
+# Le Bistro after L27 · Everything in its place
 
 Le Bistro at the end of **L27 · components and props**: a static home page and menu built from components and a data file. Start L28 from here.
 

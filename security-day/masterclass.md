@@ -1,4 +1,4 @@
-# Masterclass · Harden Maison in one prompt (LAB-SEC)
+# Masterclass · Harden Hearth in one prompt (LAB-SEC)
 
 Slides 48 to 50, 8 minutes. One prompt asks an AI for the whole hardened ordering API: everything from today's Solution blocks, written in the same five CRAFT parts the students used in Classwork 2.
 
@@ -10,7 +10,7 @@ The **Copy** button on slide 48 copies this, with the five labels.
 
 ```text
 CONTEXT
-Maison, a furniture shop. Next.js 16 App Router, TypeScript, Drizzle with
+Hearth, a furniture shop. Next.js 16 App Router, TypeScript, Drizzle with
 Postgres, Better Auth for sessions (getSession() returns { userId, role }), Zod.
 Tables: users(id, email, role), products(id, name, price, stock),
 orders(id, userId, productId, quantity, total, createdAt).
@@ -43,7 +43,7 @@ else's order id, no login, 20 orders in a minute, broken JSON. It must pass npm 
 
 The **Copy** button on slide 50 copies this paragraph.
 
-> You are a senior security engineer writing for beginners. Maison is a Next.js 16 shop with TypeScript, Drizzle and Postgres, Better Auth sessions and Zod; tables users, products and orders; a payment key in PAY_SECRET. Build the ordering API: POST /api/orders needs a session, a Zod-checked body, a price and total from the products table, extra fields ignored, 400 on bad input and 429 above five a minute; GET /api/orders/[id] only for the owner or an admin; PAY_SECRET only in a server-only module; generic errors with no stack trace; security headers in next.config.ts. Give every file in full with its path, a comment on each check naming its OWASP item, and a table of attack against the line that stops it. A student will attack it with quantity -5, a price in the body, someone else's order, no login, twenty orders and broken JSON, and it must pass npm run build.
+> You are a senior security engineer writing for beginners. Hearth is a Next.js 16 shop with TypeScript, Drizzle and Postgres, Better Auth sessions and Zod; tables users, products and orders; a payment key in PAY_SECRET. Build the ordering API: POST /api/orders needs a session, a Zod-checked body, a price and total from the products table, extra fields ignored, 400 on bad input and 429 above five a minute; GET /api/orders/[id] only for the owner or an admin; PAY_SECRET only in a server-only module; generic errors with no stack trace; security headers in next.config.ts. Give every file in full with its path, a comment on each check naming its OWASP item, and a table of attack against the line that stops it. A student will attack it with quantity -5, a price in the body, someone else's order, no login, twenty orders and broken JSON, and it must pass npm run build.
 
 On the slide each part lights up in its colour: Role, Context, Action, Format, Target (the order in which the paragraph reads).
 

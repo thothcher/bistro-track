@@ -1,4 +1,4 @@
-# L31 · Le passe — lecturer guide
+# L31 · The pass — lecturer guide
 
 **Context, useReducer and compound components.** Le Bistro track, lecture 5 of 5 (syllabus v2: L31, React lecture 6).
 **Deck:** [`index.html`](index.html), 46 slides. **Code:** starts from [`../code/after-L30`](../code/after-L30), ends at [`../code/after-L31`](../code/after-L31).
@@ -104,7 +104,7 @@ dispatch({ type: "added", dish });
 
 ### 7. The kitchen metaphor (use it in class)
 
-- The **pass** (le passe) is the counter where finished plates wait: one central place everyone can reach. That's the context.
+- The **pass** (the pass) is the counter where finished plates wait: one central place everyone can reach. That's the context.
 - The **ticket rail** holds the orders in the order they came. The chef reads them one by one and follows the house rules. Waiters never cook. That's `dispatch` (puts a ticket on the rail) and the reducer (the chef).
 
 ### 8. Context + reducer

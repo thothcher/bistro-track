@@ -1,7 +1,7 @@
-# Design brief · “Le garde-manger” style
+# Design brief · “The pantry” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le garde-manger** (L32 · syllabus L34, 47 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The pantry** (L32 · syllabus L34, 47 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le garde-manger”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le garde-manger" — the pantry where the stock waits; any cook takes what they need. Loud sunflower yellow, sticker-like). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The pantry”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The pantry" — the pantry where the stock waits; any cook takes what they need. Loud sunflower yellow, sticker-like). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,14 +118,14 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le garde-manger" — the pantry where the stock waits; any cook takes what they need. Loud sunflower yellow, sticker-like.
+**Concept:** "The pantry" — the pantry where the stock waits; any cook takes what they need. Loud sunflower yellow, sticker-like.
 
 - The cover is solid sunflower yellow; content slides are pale butter yellow. Titles in a heavy wide display (Unbounded) in black.
 - Outfit body, DM Mono labels; black 2px outlines with hard black offset shadows (neo-brutalist); black tag labels with yellow text.
 - Sticker labels ("cart · items · total", "session · who is in", "theme · light · dark") on a tilted bread photo.
 - Black code panels with a yellow file header.
 
-**Cover:** "Bonjour!", lecture tag, a three-line heavy black title, lead, meta grid — all on full yellow. Right: a tilted bread photo with three white sticker labels.
+**Cover:** "Hello!", lecture tag, a three-line heavy black title, lead, meta grid — all on full yellow. Right: a tilted bread photo with three white sticker labels.
 
 **Imagery:** 37 images (37 local photos or screenshots), 88 SVG drawings and icons; dark slides: 4 of 47.
 
@@ -160,7 +160,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -168,7 +168,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le garde-manger |
+| 01 | Hello | cover | The pantry |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | code | Before and after today |
@@ -191,7 +191,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 21 | Solution 1 | mistakes | When a store goes wrong |
 | 22 | Solution 1 | quiz | Which line re-renders on every change? |
 | 23 | Classwork 1 | classwork | Classwork 1: your cart in a store |
-| 24 | Break | break (dark) | Pause café |
+| 24 | Break | break (dark) | Coffee break |
 | 25 | Problem 2 | statement-dark | Everything goes in the store |
 | 26 | Problem 2 | live-demo | The store that knows too much |
 | 27 | Problem 2 | what-would-we-need | What would we need now? |
@@ -214,7 +214,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 44 | Wrap-up | summary | Two problems, two answers |
 | 45 | Wrap-up | flip-cards | What does this do? |
 | 46 | Wrap-up | homework | Homework: v0.6 |
-| 47 | Wrap-up | closing (dark) | Merci |
+| 47 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

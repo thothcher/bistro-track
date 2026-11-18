@@ -1,7 +1,7 @@
-# Design brief · “À la minute” style
+# Design brief · “Made to order” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **À la minute** (L28 · syllabus L30, 47 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **Made to order** (L28 · syllabus L30, 47 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “À la minute”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("À la minute" — cooked to order, the moment the guest asks. Hot, fast, coral red). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Made to order”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("Made to order" — cooked to order, the moment the guest asks. Hot, fast, coral red). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,14 +118,14 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "À la minute" — cooked to order, the moment the guest asks. Hot, fast, coral red.
+**Concept:** "Made to order" — cooked to order, the moment the guest asks. Hot, fast, coral red.
 
 - Blush background; titles in a bold soft serif (Fraunces) in coral-tomato red; Figtree body; Fira Code code.
 - Red pill tags for eyebrows and the current phase ("SOLUTION 1"); rounded cards (radius ~26px) with soft shadow.
 - A restaurant order ticket card ("TABLE 28 · ORDER NO. 0028") lists the topics as order lines with green "new" marks.
 - Real food photos in round plate frames; dark warm code panels.
 
-**Cover:** "Bonjour!" in red italic, lecture pill, a huge two-line red serif title, lead, meta grid. Right: the white order ticket (tilted) and a round plate photo (steak and fries) overlapping it.
+**Cover:** "Hello!" in red italic, lecture pill, a huge two-line red serif title, lead, meta grid. Right: the white order ticket (tilted) and a round plate photo (steak and fries) overlapping it.
 
 **Imagery:** 30 images (30 local photos or screenshots), 103 SVG drawings and icons; dark slides: 4 of 47.
 
@@ -160,7 +160,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -168,7 +168,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | À la minute |
+| 01 | Hello | cover | Made to order |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -191,7 +191,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 21 | Solution 1 | quiz | Three clicks in one handler? |
 | 22 | Classwork 1 | classwork | Classwork 1 · warm-up: the lab |
 | 23 | Classwork 1 | classwork | Classwork 1: make it move |
-| 24 | Break | break (dark) | Pause café |
+| 24 | Break | break (dark) | Coffee break |
 | 25 | Problem 2 | statement-dark | Two components. One cart. |
 | 26 | Problem 2 | live-demo | The Header can't see the cards |
 | 27 | Problem 2 | diagram | Where does the cart live? |
@@ -214,7 +214,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 44 | Wrap-up | summary | Two problems, two tools |
 | 45 | Wrap-up | flip-cards | What does this do? |
 | 46 | Wrap-up | homework | Homework: v0.2 |
-| 47 | Wrap-up | closing (dark) | Merci |
+| 47 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

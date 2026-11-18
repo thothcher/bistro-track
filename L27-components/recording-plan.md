@@ -28,7 +28,7 @@ Total: about 110 minutes of video plus the two classworks.
 ---
 
 ## 1 · Welcome, Le Bistro and your project (slides 1–6)
-- **Start:** slide 1 "Mise en place". **End:** slide 6 "Your project: lecture by lecture".
+- **Start:** slide 1 "Everything in its place". **End:** slide 6 "Your project: lecture by lecture".
 - **Covers:** today's menu, the five-lecture route, Le Bistro, the four IT Step sites (click each link), the project table (v0.1 to v0.5).
 - **Opening:** "Today we turn one big page into small reusable pieces."
 - **Next:** "First, a quick warm-up."
@@ -87,7 +87,7 @@ Total: about 110 minutes of video plus the two classworks.
 - **Option:** split into 11a (37–38) and 11b (39–41) if you prefer shorter files.
 
 ## 12 · Recap and homework (slides 42–45)
-- **Start:** slide 42 "Two problems, two tools". **End:** slide 45 "Merci".
+- **Start:** slide 42 "Two problems, two tools". **End:** slide 45 "Thank you".
 - **Covers:** recap, flip cards, homework v0.1, the next problem (L28: state).
 
 ---

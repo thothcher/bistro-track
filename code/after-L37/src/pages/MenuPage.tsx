@@ -41,7 +41,7 @@ export function MenuPage() {
   }
 
   return (
-    <Section eyebrow="La carte" title="The menu" as="h1">
+    <Section eyebrow="All dishes" title="The menu" as="h1">
       <div className="toolbar">
         <CategoryChips
           categories={categories.data ?? []}

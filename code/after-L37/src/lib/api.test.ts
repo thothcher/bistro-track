@@ -7,9 +7,9 @@ import { api, ApiError } from "./api";
 // MSW sits where the network would be, so api() runs for real: headers, status codes, JSON.
 describe("api()", () => {
   it("returns the JSON of a successful answer", async () => {
-    server.use(http.get("/api/v1/hello", () => HttpResponse.json({ greeting: "bonjour" })));
+    server.use(http.get("/api/v1/hello", () => HttpResponse.json({ greeting: "hello" })));
 
-    await expect(api<{ greeting: string }>("/api/v1/hello")).resolves.toEqual({ greeting: "bonjour" });
+    await expect(api<{ greeting: string }>("/api/v1/hello")).resolves.toEqual({ greeting: "hello" });
   });
 
   it("sends the token as a Bearer header, and a JSON body with its content type", async () => {

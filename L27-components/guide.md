@@ -1,4 +1,4 @@
-# L27 · Mise en place — lecturer guide
+# L27 · Everything in its place — lecturer guide
 
 **Components and props.** Le Bistro track, lecture 1 of 5 (syllabus v2: L27, React lecture 2).
 **Deck:** [`index.html`](index.html), 45 slides. **Code after this lecture:** [`../code/after-L27`](../code/after-L27).
@@ -39,7 +39,7 @@ You do not need to know React to teach this lecture well. You need the five idea
 
 A React developer reads a design as boxes inside boxes. Every box that has a name (header, card, footer) becomes a **component**. The whole page is `App`, the root of the tree.
 
-> **Say it like this:** "A chef cuts every ingredient into its own bowl before cooking: mise en place. We cut the page into components before we build it."
+> **Say it like this:** "A chef cuts every ingredient into its own bowl before cooking: everything in its place. We cut the page into components before we build it."
 
 ### 2. A component is a function that returns JSX
 
@@ -229,7 +229,7 @@ export default function App() {
         <Section id="favourites" eyebrow="From the kitchen" title="Today's favourites">
           <DishGrid dishes={favourites} />
         </Section>
-        <Section id="menu" eyebrow="La carte" title="The menu">
+        <Section id="menu" eyebrow="All dishes" title="The menu">
           <CategoryChips categories={categories} />
           <DishGrid dishes={dishes} />
         </Section>

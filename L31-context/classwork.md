@@ -114,7 +114,7 @@ The second classwork is done **with an AI**. You write the prompt, the AI writes
 
 ```text
 CONTEXT
-My shop "Maison" sells furniture. Vite + React 19 +
+My shop "Hearth" sells furniture. Vite + React 19 +
 TypeScript + Tailwind 4. My cart is useState in
 App.tsx (pasted, with types.ts).
 ROLE

@@ -1,7 +1,7 @@
-# Design brief · “Le marché” style
+# Design brief · “The market” style
 
 > **How to use:** copy this whole file into an AI tool (Claude, ChatGPT, Gemini…). Fill in only the box in section 1, then send it.
-> The AI builds a new lecture deck in the same style as **Le marché** (L29 · syllabus L31 (first version), 47 slides, IT Step). Everything below section 1 was measured from the real deck.
+> The AI builds a new lecture deck in the same style as **The market** (L29 · syllabus L31 (first version), 47 slides, IT Step). Everything below section 1 was measured from the real deck.
 
 ## 1. Your lecture — fill this in
 
@@ -23,8 +23,8 @@ TWO PROBLEMS TO SOLVE:
 You are a senior front-end developer and an experienced lecturer. Build a complete slide deck for the lecture in section 1.
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
-- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “Le marché”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("Le marché" — market first: the menu bends to what the morning market has. Fresh green, polaroids, handwriting). Keep the visual system; change the words, the images and the examples.
+- **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The market”, not like a generic template.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The market" — market first: the menu bends to what the morning market has. Fresh green, polaroids, handwriting). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
@@ -118,13 +118,13 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "Le marché" — market first: the menu bends to what the morning market has. Fresh green, polaroids, handwriting.
+**Concept:** "The market" — market first: the menu bends to what the morning market has. Fresh green, polaroids, handwriting.
 
 - Warm off-white paper; dark market-green titles in a heavy grotesque (Bricolage Grotesque); Red Hat Mono labels; Caveat handwriting for photo captions.
 - Tilted polaroid photos (coffee, a salad) with handwritten captions ("first coffee, 7 a.m.").
 - A dark green chalkboard note card ("AT THE MARKET TODAY") listing the tools in mono; green tags; dark green console panels.
 
-**Cover:** "Bonjour!" in orange handwriting, lecture tag, a two-line green title, lead, meta grid. Right: two tilted polaroids and the dark green chalkboard card under them.
+**Cover:** "Hello!" in orange handwriting, lecture tag, a two-line green title, lead, meta grid. Right: two tilted polaroids and the dark green chalkboard card under them.
 
 **Imagery:** 13 images (13 local photos or screenshots), 83 SVG drawings and icons; dark slides: 4 of 47.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -167,7 +167,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 
 | # | Phase | Type | Original title |
 |---|---|---|---|
-| 01 | Hello | cover | Le Marché |
+| 01 | Hello | cover | The market |
 | 02 | Hello | route | Today's menu |
 | 03 | Hello | route | Le Bistro, lecture by lecture |
 | 04 | Hello | concept | Before and after today |
@@ -189,7 +189,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 20 | Solution 1 | mistakes | When effects go wrong |
 | 21 | Solution 1 | quiz | Which dependencies? |
 | 22 | Classwork 1 | classwork | Classwork 1: products from DummyJSON |
-| 23 | Break | break (dark) | Pause café |
+| 23 | Break | break (dark) | Coffee break |
 | 24 | Problem 2 | statement-dark | Faster than the kitchen |
 | 25 | Problem 2 | live-demo | The race condition |
 | 26 | Problem 2 | live-demo | Ten letters, ten requests |
@@ -213,7 +213,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 44 | Wrap-up | summary | Two problems, two tools |
 | 45 | Wrap-up | flip-cards | What does this do? |
 | 46 | Wrap-up | homework | Homework: v0.3 |
-| 47 | Wrap-up | closing (dark) | Merci |
+| 47 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 

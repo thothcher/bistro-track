@@ -1,4 +1,4 @@
-# Le Bistro after L32 · Le garde-manger
+# Le Bistro after L32 · The pantry
 
 Le Bistro at the end of **L32 · Zustand and "where does this state live?"** (syllabus v2: L34). Start L33 from here.
 

@@ -77,7 +77,7 @@ Every scene replays when you go back to it. "Step" means a press of `→`.
 | 16 | SQL injection | 4 steps; or type anything, flip "Parameterized" | "The database cannot tell the developer's part from the visitor's part." | A simulation with three behaviours: a quote error, a UNION that returns four fake users, and the safe mode. |
 | 18 | Stored XSS | 4 steps | "Mallory never touched Alice's computer." | The payload text is pseudo-code. |
 | 19 | Text, HTML, sanitized | 3 steps; or type your own text | "Curly braces are text. The word *dangerously* is there on purpose." | **Nothing is executed.** The banner only says what would happen. `<b>` and `<i>` render as bold and italic in the HTML modes. |
-| 22 | Café Wi-Fi | 2 steps; or the switch and the button | "She did not hack anything. She listened." | |
+| 22 | Coffee-shop Wi-Fi | 2 steps; or the switch and the button | "She did not hack anything. She listened." | |
 | 23 | Leaked table | 2 steps; or the three switches | "Even the best hash cannot save 123456." | The MD5 values for 123456 and qwerty are the real ones. |
 | 24 | Password guessing | 3 steps; or the switches and the button | "Mallory does not guess. She tries passwords that leaked elsewhere." | Numbers (3,417 tries, five seconds) are illustrative. |
 | 25 | Poisoned package | 5 steps | "The script runs before you have run a single line of your own code." | The package names are made up. |

@@ -120,12 +120,12 @@ Keep these proportions: the background colour dominates, one accent is used spar
 
 **Concept:** A French poster-and-blueprint mix: "Grid for the page, table for the data." Elegant serif, royal blue, pastel layout blocks.
 
-- Warm linen-beige background; titles in a high-contrast Didone serif (Bodoni Moda) in royal blue; orange italic "Bonjour!" script line.
+- Warm linen-beige background; titles in a high-contrast Didone serif (Bodoni Moda) in royal blue; orange italic "Hello!" script line.
 - Nunito Sans body, Source Code Pro code; pastel layout blocks (blue header, peach side, pale blue main, sand footer).
 - Outlined mono tag labels ("PLAT · SOLUTION 1", "ATELIER · CLASSWORK 1"); white cards with soft shadow; a 15:00 timer pill.
 - A real photo (pink doors) in an arched frame with a small "3 × 1FR" tag.
 
-**Cover:** "Bonjour!" in orange italic, a lecture tag, a three-line blue serif title, lead, meta grid (Theme · Track · Your project · Length). Right: a dark code card (grid-template-columns) above a wireframe page (header / side / main / footer) and an arched photo overlapping its corner.
+**Cover:** "Hello!" in orange italic, a lecture tag, a three-line blue serif title, lead, meta grid (Theme · Track · Your project · Length). Right: a dark code card (grid-template-columns) above a wireframe page (header / side / main / footer) and an arched photo overlapping its corner.
 
 **Imagery:** 5 images (5 local photos or screenshots), 40 SVG drawings and icons; dark slides: 4 of 41.
 
@@ -159,7 +159,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | flip-cards | 1 | Flip cards: about six cards ("What does this do?") that turn over on click to show the answer. |
-| closing | 1 | Closing: a dark "Thank you / Merci" slide with a one-line teaser that plants the next lecture’s problem. |
+| closing | 1 | Closing: a dark "Thank you" slide with a one-line teaser that plants the next lecture’s problem. |
 
 ## 10. The flow of the original (copy the rhythm, not the words)
 
@@ -190,7 +190,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 21 | Solution 1 | quiz | Quick check: which tool? |
 | 22 | Solution 1 | summary | Real sites, measured today |
 | 23 | Classwork 1 | classwork | Classwork 1: a grid page |
-| 24 | Break | break (dark) | Pause café |
+| 24 | Break | break (dark) | Coffee break |
 | 25 | Problem 2 | statement-dark | Who ordered what? |
 | 26 | Problem 2 | live-demo | Same look, different sound |
 | 27 | Problem 2 | what-would-we-need | What would we need now? |
@@ -207,7 +207,7 @@ Phases: Hello → Questions → Problem 1 → Solution 1 → Classwork 1 → Bre
 | 38 | Wrap-up | summary | Two problems, two toolboxes |
 | 39 | Wrap-up | flip-cards | What does this do? |
 | 40 | Wrap-up | homework | Homework: your landing page, grid |
-| 41 | Wrap-up | closing (dark) | Merci |
+| 41 | Wrap-up | closing (dark) | Thank you |
 
 ## 11. Demos — the heart of the deck
 
