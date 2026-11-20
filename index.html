@@ -72,7 +72,7 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
 <div class="wrap">
   <header>
     <div>
-      <p class="kicker">IT Step · 30 lecture decks in syllabus order</p>
+      <p class="kicker">IT Step · <span data-count="all">28</span> lecture decks in syllabus order</p>
       <h1>Lecture decks</h1>
     </div>
     <p>HTML &amp; CSS, React, security and Angular. Open a deck and press <kbd>F</kbd> for fullscreen, <kbd>N</kbd> for notes, <kbd>B</kbd> for the coffee break. <b>Copy design .md</b> copies a ready brief: paste it into an AI tool, write your lecture topic in the box at the top, and it builds a new deck in the same style.</p>
@@ -83,9 +83,9 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
   </nav>
 
   <nav class="filters" aria-label="Show lectures by category">
-    <button type="button" data-filter="all" aria-pressed="true">All<small>30</small></button>
-    <button type="button" data-filter="html-css" aria-pressed="false">HTML &amp; CSS<small>10</small></button>
-    <button type="button" data-filter="react" aria-pressed="false">React<small>17</small></button>
+    <button type="button" data-filter="all" aria-pressed="true">All<small>28</small></button>
+    <button type="button" data-filter="html-css" aria-pressed="false">HTML &amp; CSS<small>11</small></button>
+    <button type="button" data-filter="react" aria-pressed="false">React<small>14</small></button>
     <button type="button" data-filter="security" aria-pressed="false">Security<small>1</small></button>
     <button type="button" data-filter="angular" aria-pressed="false">Angular<small>2</small></button>
   </nav>
@@ -229,30 +229,12 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
       </div>
     </article>
     <article class="deck" data-cat="react">
-      <a href="L29-effects/index.html" aria-label="Open the The market deck"><img src="img/covers/L29.jpg" alt="Cover of the The market deck" loading="lazy" width="1280" height="720"></a>
-      <div class="body">
-        <span class="num">L29 · syllabus L31 (first version) · 47 slides</span>
-        <h2>The market</h2>
-        <p>useEffect, fetching, race conditions, custom hooks, useRef. The real menu from the API and a cart that survives F5 (v0.3).</p>
-        <div class="links"><a class="primary" href="L29-effects/index.html">Deck</a><button type="button" class="brief" data-brief="L29">Copy design .md</button><a href="L29-effects/guide.md">Guide</a><a href="L29-effects/classwork.md">Classwork</a><a href="L29-effects/homework.md">Homework</a><a href="L29-effects/masterclass.md">Masterclass</a></div>
-      </div>
-    </article>
-    <article class="deck" data-cat="react">
       <a href="S32-routing-login/index.html" aria-label="Open the Pages and addresses deck"><img src="img/covers/S32.jpg" alt="Cover of the Pages and addresses deck" loading="lazy" width="1280" height="720"></a>
       <div class="body">
         <span class="num">Syllabus L32 · 42 slides</span>
         <h2>Pages and addresses</h2>
         <p>Routing: a page for each address, layouts and Outlet, a dish page with useParams, the filter in the address, redirects, a 404 and the deploy. Three React Flow Lab checks after the explanations.</p>
         <div class="links"><a class="primary" href="S32-routing-login/index.html">Deck</a><button type="button" class="brief" data-brief="S32">Copy design .md</button></div>
-      </div>
-    </article>
-    <article class="deck" data-cat="react">
-      <a href="L30-routing/index.html" aria-label="Open the The house deck"><img src="img/covers/L30.jpg" alt="Cover of the The house deck" loading="lazy" width="1280" height="720"></a>
-      <div class="body">
-        <span class="num">L30 · syllabus L32 (first version) · 41 slides</span>
-        <h2>The house</h2>
-        <p>React Router, params, search params, login and guards. A page per dish, staff-only doors, deployed on Vercel (v0.4).</p>
-        <div class="links"><a class="primary" href="L30-routing/index.html">Deck</a><button type="button" class="brief" data-brief="L30">Copy design .md</button><a href="L30-routing/guide.md">Guide</a><a href="L30-routing/classwork.md">Classwork</a><a href="L30-routing/homework.md">Homework</a><a href="L30-routing/masterclass.md">Masterclass</a></div>
       </div>
     </article>
     <article class="deck" data-cat="react">
@@ -386,6 +368,18 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
 (function () {
   var filters = document.querySelectorAll('.filters button');
   var items = document.querySelectorAll('main .deck, main .part');
+
+  // Counts come from the cards on the page: add or remove an <article class="deck"> and every number follows
+  var decks = document.querySelectorAll('main .deck');
+  function count(cat) {
+    if (cat === 'all') return decks.length;
+    return Array.prototype.filter.call(decks, function (d) { return d.dataset.cat === cat; }).length;
+  }
+  filters.forEach(function (b) {
+    var small = b.querySelector('small') || b.appendChild(document.createElement('small'));
+    small.textContent = count(b.dataset.filter);
+  });
+  document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = count(el.dataset.count); });
 
   function show(cat) {
     if (!document.querySelector('.filters button[data-filter="' + cat + '"]')) cat = 'all';

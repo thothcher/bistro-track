@@ -24,12 +24,12 @@ You are a senior front-end developer and an experienced lecturer. Build a comple
 
 - **Content** comes from section 1. If LECTURE TOPIC is empty, stop and ask for it. If another field is empty, choose a sensible default and say which one you chose.
 - **Look, slide types and behaviour** come from sections 4–11. Follow them closely: the result must look like a sibling of “The pass”, not like a generic template.
-- **Invent a new metaphor** for the new topic in the same spirit as the original ("The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service). Keep the visual system; change the words, the images and the examples.
+- **Invent a new metaphor** for the new topic in the same spirit as the original ("The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Daytime service, a light room). Keep the visual system; change the words, the images and the examples.
 
 ## 3. What to deliver
 
 1. One file, `index.html`, with HTML, CSS and vanilla JavaScript inside. No framework, no build step, no CDN except the Google Fonts link below. Photos: Unsplash image URLs, or a labelled placeholder box if you cannot link one.
-2. A fixed 1920×1080 stage, scaled to fit any window (keep 16:9, fill the bars with #07040d). All sizes in this brief are px on that stage.
+2. A fixed 1920×1080 stage, scaled to fit any window (keep 16:9, fill the bars with #e6dfea). All sizes in this brief are px on that stage.
 3. About one slide per 2½ minutes of LENGTH (the original has 49 slides for 2 hours · one break).
 4. Speaker notes on every slide in `<aside class="notes">` (hidden on the slide), with lines that start **Say:**, **Do:**, **Ask:**, **Expect:**.
 5. It works offline once loaded, shows no console errors, and every button does something.
@@ -49,82 +49,85 @@ You are a senior front-end developer and an experienced lecturer. Build a comple
 
 | Role | Font | Size | Weight | Colour | Details |
 |---|---|---|---|---|---|
-| Cover title | Syne | 150px | 700 | #ffffff | line-height 0.9, letter-spacing -0.035em; the biggest text in the deck |
-| Slide title | Syne | 42px | 700 | #f5effc | line-height 1.1, letter-spacing -0.035em |
-| Statement title | Syne | 62px | 700 | #f5effc | line-height 1.04, letter-spacing -0.035em; problem and section slides |
-| Sub-heading | Manrope | 26px | 700 | #f5effc | line-height 1.2 |
-| Body text | Manrope | 18px | 400 | #bbb2cb | line-height 1.4 |
-| Eyebrow / labels | Geist Mono | 18px | 600 | #bbb2cb | line-height 1.2, letter-spacing 0.14em, UPPERCASE; above every title, often with a section code |
-| Code | Geist Mono | 18.1px | 400 | #ffd8c2 | line-height 1.45; inside dark code panels |
+| Cover title | Syne | 150px | 700 | #261b33 | line-height 0.9, letter-spacing -0.035em; the biggest text in the deck |
+| Slide title | Syne | 42px | 700 | #261b33 | line-height 1.1, letter-spacing -0.035em |
+| Statement title | Syne | 62px | 700 | #261b33 | line-height 1.04, letter-spacing -0.035em; problem and section slides |
+| Sub-heading | Manrope | 26px | 700 | #261b33 | line-height 1.2 |
+| Body text | Manrope | 18px | 400 | #594b6b | line-height 1.4 |
+| Eyebrow / labels | Geist Mono | 18px | 600 | #594b6b | line-height 1.2, letter-spacing 0.14em, UPPERCASE; above every title, often with a section code |
+| Code | Geist Mono | 18.1px | 400 | #2a1f36 | line-height 1.45; inside light code panels (white paper, aubergine hairline); inline code #9c2a4b on a pale pink wash |
 
 ## 5. Colours
 
 ```css
 :root {
-  --bg: #17131f;
-  --surface: #221c2f;
-  --surface-2: #2d2540;
-  --ink: #f5effc;
-  --ink-2: #bbb2cb;
-  --ink-3: #8174a0;
-  --line: rgba(255, 255, 255, .14);
-  --accent: #d9577f;
+  --bg: #f7f3f8;
+  --surface: #ffffff;
+  --surface-2: #efe7f2;
+  --ink: #261b33;
+  --ink-2: #594b6b;
+  --ink-3: #7f7192;
+  --line: #e2d8e8;
+  --accent: #c2385f;
   --accent-ink: #ffffff;
   --accent-on-dark: #f0a58a;
-  --good: #62d6a0;
-  --bad: #f27a89;
-  --warn: #ffc14d;
-  --letterbox: #07040d;
+  --good: #17845a;
+  --bad: #cc3550;
+  --warn: #a96700;
+  --letterbox: #e6dfea;
   --on-dark: #f5effc;
-  --dark-surface: #221c2f;
-  /* code panels */
-  --code-bg: #100c18;
-  --code-fg: #f1eafa;
-  --code-dim: #8d80ab;
-  --tok-keyword: #ff9ec0;
-  --tok-string: #a8f0c6;
-  --tok-fn: #ffd29a;
-  --tok-tag: #8fe0ff;
-  --tok-attr: #ffb48a;
-  --tok-num: #ffa88e;
-  --tok-punct: #9a8db3;
-  --tok-class: #ffd29a;
+  --dark-surface: #362a49;
+  /* code panels: light */
+  --code-bg: #fdfbfe;
+  --code-fg: #2a1f36;
+  --code-dim: #8a7d9b;
+  --tok-keyword: #b8336a;
+  --tok-string: #1b7a4b;
+  --tok-fn: #2f5fb3;
+  --tok-tag: #8b3a9a;
+  --tok-attr: #a35a12;
+  --tok-num: #b3261e;
+  --tok-punct: #75688a;
+  --tok-class: #a35a12;
+  /* terminal and DevTools panels stay dark */
+  --term-bg: #241a30;
+  --panel-bg: #241a30;
   /* shape and motion */
   --card-r: 24px;
   --pill-r: 999px;
   --tag-r: 999px;
   --btn-r: 999px;
   --code-r: 22px;
-  --shadow-1: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 32px -22px rgba(0, 0, 0, .75);
-  --shadow-2: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 60px -30px rgba(0, 0, 0, .8);
+  --shadow-1: 0 0 0 1px rgba(38, 27, 51, .07), 0 12px 26px -16px rgba(38, 27, 51, .28);
+  --shadow-2: 0 0 0 1px rgba(38, 27, 51, .08), 0 26px 52px -26px rgba(38, 27, 51, .38);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 ```
 
-More named colours of this deck: --wine #d9577f · --wine-deep #b43f64 · --night #0f0b17 · --brass #f0a58a · --brass-soft #f5c8b3 · --sky #7cb7ff · --gold #ffd29a · --gold-2 #ffb48a · --gold-soft #ffe3d0 · --accent-wash rgba(255, 180, 138, .13). (Names such as wine or brass come from a shared kit; the values are what this deck really uses.)
+More named colours of this deck: --wine #c2385f · --wine-deep #9c2a4b · --night #2a1d36 (the four dark section slides) · --brass #b5502a (burnt peach: pills, labels, the current phase) · --brass-soft #f2c6b2 · --sky #2f6fc0 · --gold #ffd29a · --gold-2 #ffb48a · --gold-soft #ffe3d0 · --accent-wash #fbe7ed. (Names such as wine or brass come from a shared kit; the values are what this deck really uses.)
 
-Measured use — **backgrounds** (share of painted area): #17131f 70.2% · #221c2f 9.8% · #100c18 8.5% · #0f0b17 6.2% · #d9577f 0.7% · #2d2540 0.6%.
-**Text** (share of characters): #bbb2cb 28.5% · #f5effc 18.7% · #ffd8c2 8.9% · #f1eafa 7.8% · #8d80ab 4.2% · #9a8db3 3.9%.
+Measured use — **backgrounds** (share of painted area): #f7f3f8 65.1% · #ffffff 12.4% · #fdfbfe 10.7% · #2a1d36 7.9% · #efe7f2 1.1% · #c2385f 0.9%.
+**Text** (share of characters): #594b6b 26.2% · #261b33 19.1% · #2a1f36 12.8% · #75688a 4.6% · #ffffff 4.2% · #9c2a4b 4.2%.
 Keep these proportions: the background colour dominates, one accent is used sparingly, good/bad/warn only for meaning.
 
 ## 6. Shapes, depth and motion
 
 - Corner radius (most used, measured): 999px, 24px, 8px, 20px.
-- Shadows (most used): `#ffffff/8% 0px 0px 0px 1px, #000000/75% 0px 16px 32px -22px` and `#ffffff/10% 0px 0px 0px 1px, #000000/80% 0px 30px 60px -30px`.
-- Borders (most used): 1px solid #ffffff/14% · 1px solid #ffffff/7% · 1px solid #ddd2bf.
+- Shadows (most used): `#261b33/7% 0px 0px 0px 1px, #261b33/28% 0px 12px 26px -16px` and `#261b33/8% 0px 0px 0px 1px, #261b33/38% 0px 26px 52px -26px`.
+- Borders (most used): 1px solid #e2d8e8 · 1px solid #ddd2bf.
 - Slide content area: padding 136px 144px 118px on the 1920×1080 stage.
 - Slide change: a quick fade with a small vertical move; respect `prefers-reduced-motion` (then: fade only).
 - Keyframe animations defined by this deck: l31float, l31bubble, l31in, rrflash, ticketIn.
 
 ## 7. Identity — what makes it recognisable
 
-**Concept:** "The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Night service.
+**Concept:** "The pass" — the counter between kitchen and room; plates are put there once and every waiter picks up what they need. Daytime service, a light room.
 
-- Dark plum-black background with a soft glow; wide display font (Syne) in off-white; Manrope body; Geist Mono labels.
-- Peach-salmon accent pills for tags and the current phase; dark glassy cards with thin borders.
+- A light lilac-white page; wide display font (Syne) in deep aubergine; Manrope body; Geist Mono labels. Light enough for a classroom projector.
+- Burnt-peach pills for tags and the current phase, raspberry pink for the second accent; white cards with a soft aubergine shadow; light code panels. Only the four section slides (the two problems, the break, the thank-you) are dark aubergine.
 - An arched photo with floating labels (AuthContext, CartContext, useContext()) pointing at it.
 
-**Cover:** "Hello!" in peach italic, lecture pill, a two-line white title, lead, meta grid. Right: an arched dessert photo with three floating context labels and a caption "one place for everyone".
+**Cover:** "Hello!" in burnt-peach italic, lecture pill, a two-line aubergine title, lead, meta grid. Right: an arched dessert photo with three floating context labels and a caption "one place for everyone".
 
 **Imagery:** 18 images (18 local photos or screenshots), 109 SVG drawings and icons; dark slides: 4 of 49.
 
@@ -154,7 +157,7 @@ Keep these proportions: the background colour dominates, one accent is used spar
 | mistakes | 2 | Mistakes: 2–4 cards, each with the wrong code (red ✗), the error the student will see, and the fix (green ✓). |
 | ai-prompt | 2 | AI prompt: a prompt box split into labelled, coloured parts (Context · Role · Ask · Format · Tone) with a Copy button, then "run it, then check it" checks. |
 | cover | 1 | Title slide — see section 7, "Cover". |
-| code | 1 | Code slide: a dark code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
+| code | 1 | Code slide: a light code panel with a file-name tab and a Copy button; the important lines highlighted per step; a short explanation beside it. |
 | questions | 1 | Questions from last time: 2–3 cards whose answers sit under a cover you click to reveal. |
 | break | 1 | Break: a calm slide with a big "Start the break" button that opens the full-screen countdown. |
 | summary | 1 | Summary: rows of problem → tool, one line each. |
