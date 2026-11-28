@@ -1,14 +1,13 @@
 import { Navigate, Outlet, useLocation } from "react-router";
-import { useAuth } from "../auth/AuthContext";
-import type { Role } from "../types";
+import type { Role, Session } from "../types";
 
 type RequireAuthProps = {
+  session: Session | null;
   roles?: Role[]; // leave out: any signed-in user may enter
 };
 
 // A sign on the door, not a lock: the API checks the token and the role again on every request.
-export function RequireAuth({ roles }: RequireAuthProps) {
-  const { session } = useAuth();
+export function RequireAuth({ session, roles }: RequireAuthProps) {
   const location = useLocation();
 
   if (session === null) {

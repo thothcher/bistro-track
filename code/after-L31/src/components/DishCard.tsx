@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartContext";
 import { formatPrice } from "../lib/format";
 import { IMAGE_BASE } from "../lib/images";
 import type { Dish } from "../types";
@@ -10,7 +10,7 @@ type DishCardProps = {
 };
 
 export function DishCard({ dish }: DishCardProps) {
-  const { qtyOf, add, changeQty } = useCart(); // straight from context: no cart props
+  const { qtyOf, add, changeQty } = useCart();
   const qty = qtyOf(dish.id);
 
   return (

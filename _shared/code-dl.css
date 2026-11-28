@@ -1,0 +1,30 @@
+/* Download buttons for the code a lecture starts from (Le Bistro after the previous lecture).
+   A small pill next to the eyebrow of the cover and of the Classwork 1 slide, so no slide gets taller.
+   L32 also has a bigger one for the extras. The zips live in ../downloads/ and are made by
+   _tools/make-downloads.mjs (the project without node_modules); _tools/add-download-buttons.mjs places the pills. */
+.code-dl {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 20px 10px 14px; border-radius: 999px;
+  background: var(--accent, #5c1a23);
+  color: var(--accent-ink, #fff);
+  /* a readable label on any accent: white on dark accents, near-black on light ones (e.g. L38's amber) */
+  color: oklch(from var(--accent, #5c1a23) clamp(0.15, (0.64 - l) * 1000, 1) 0 0);
+  font: 600 19px/1.2 var(--f-body, system-ui, sans-serif); letter-spacing: 0; text-transform: none;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .15));
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.code-dl:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: var(--shadow-2, 0 8px 22px rgba(0, 0, 0, .2)); }
+.code-dl:focus-visible { outline: 3px solid var(--accent, #5c1a23); outline-offset: 3px; }
+.code-dl svg, .code-dl i[data-icon] { width: 22px; height: 22px; flex: none; }
+.code-dl__t { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.code-dl__t b { font-weight: 700; }
+.code-dl__t small { font: 500 14px/1.2 var(--f-mono, ui-monospace, monospace); opacity: .82; }
+
+/* the pill beside the cover's "Hello!" line and the Classwork 1 eyebrow. Its negative margins keep the
+   row exactly as tall as before: the pill never pushes the slide's content down. */
+.cw-head { display: flex; align-items: center; gap: 26px; flex-wrap: nowrap; }
+.cw-head .eyebrow, .cw-head .cover__hello { margin: 0; }
+.code-dl.is-pill { padding: 7px 16px 7px 12px; font-size: 16px; gap: 9px; margin-block: -10px; }
+.code-dl.is-pill svg, .code-dl.is-pill i[data-icon] { width: 18px; height: 18px; }
+.code-dl.is-pill small { font: 500 13px/1.2 var(--f-mono, ui-monospace, monospace); opacity: .82; margin-left: 4px; }

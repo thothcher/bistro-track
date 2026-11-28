@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lecture decks · HTML &amp; CSS, React, Angular</title>
+<title>Lecture decks · HTML &amp; CSS, JavaScript, React, Angular</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
@@ -49,6 +49,8 @@ h2 { margin: 0; font: 600 34px/1.05 var(--f-display); color: var(--wine); }
 .links a.primary, .docs a.primary, .filters button[aria-pressed="true"] { background: var(--wine); color: #fdfaf3; }
 .links .brief { background: transparent; box-shadow: inset 0 0 0 1.5px var(--brass); color: #6d5426; }
 .links .brief.is-done { background: var(--brass); color: #fff; box-shadow: none; }
+.num .ext { margin-left: 10px; padding: 3px 6px; background: var(--chip); color: var(--ink-2); letter-spacing: .06em; text-transform: none; }
+.links .by { align-self: center; margin-left: 4px; font: 500 14px/1.3 var(--f-mono); color: var(--ink-3); }
 .filters small { font: inherit; opacity: .65; margin-left: 4px; }
 :is(.links a, .links button, .docs a, .filters button):focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 [hidden] { display: none !important; }
@@ -75,19 +77,22 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
       <p class="kicker">IT Step · <span data-count="all">28</span> lecture decks in syllabus order</p>
       <h1>Lecture decks</h1>
     </div>
-    <p>HTML &amp; CSS, React, security and Angular. Open a deck and press <kbd>F</kbd> for fullscreen, <kbd>N</kbd> for notes, <kbd>B</kbd> for the coffee break. <b>Copy design .md</b> copies a ready brief: paste it into an AI tool, write your lecture topic in the box at the top, and it builds a new deck in the same style.</p>
+    <p>HTML &amp; CSS, JavaScript, React, Angular, security and tools. Open a deck and press <kbd>F</kbd> for fullscreen, <kbd>N</kbd> for notes, <kbd>B</kbd> for the coffee break. <b>Copy design .md</b> copies a ready brief: paste it into an AI tool, write your lecture topic in the box at the top, and it builds a new deck in the same style.</p>
   </header>
 
   <nav class="docs" aria-label="Documents">
     <a class="primary" href="README.md">Le Bistro track README</a>
+    <a href="https://thothcher.github.io/step-syllabus/">Course syllabus ↗</a>
   </nav>
 
   <nav class="filters" aria-label="Show lectures by category">
     <button type="button" data-filter="all" aria-pressed="true">All<small>28</small></button>
     <button type="button" data-filter="html-css" aria-pressed="false">HTML &amp; CSS<small>11</small></button>
+    <button type="button" data-filter="js" aria-pressed="false">JavaScript<small>5</small></button>
     <button type="button" data-filter="react" aria-pressed="false">React<small>14</small></button>
     <button type="button" data-filter="security" aria-pressed="false">Security<small>1</small></button>
-    <button type="button" data-filter="angular" aria-pressed="false">Angular<small>2</small></button>
+    <button type="button" data-filter="angular" aria-pressed="false">Angular<small>6</small></button>
+    <button type="button" data-filter="tools" aria-pressed="false">Tools<small>2</small></button>
   </nav>
 
   <main class="grid">
@@ -191,6 +196,62 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
         <div class="links"><a class="primary" href="html-12-forms-a11y/index.html">Deck</a><a href="html-12-forms-a11y/README.md">README</a></div>
       </div>
     </article>
+    <p class="part" data-cat="html-css">HTML &amp; CSS · utility-first styling</p>
+    <article class="deck" data-cat="html-css">
+      <a href="https://thothcher.github.io/tailwindCSS/#1" aria-label="Open the Tailwind CSS deck"><img src="img/covers/tailwind.jpg" alt="Cover of the Tailwind CSS deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">HTML &amp; CSS · 21 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Tailwind CSS</h2>
+        <p>The utility-first way to style: small classes straight in the markup. The lecture itself is built with Tailwind.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/tailwindCSS/#1">Deck ↗</a></div>
+      </div>
+    </article>
+    <p class="part" data-cat="js">JavaScript · conditions, loops, the DOM, requests and auth</p>
+    <article class="deck" data-cat="js">
+      <a href="https://thothcher.github.io/js-if-else/#1" aria-label="Open the Conditionals deck"><img src="img/covers/js-if-else.jpg" alt="Cover of the Conditionals deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">JavaScript · 13 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Conditionals</h2>
+        <p>if, else if, else, switch and the ternary: how a program picks one path out of many.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/js-if-else/#1">Deck ↗</a></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="js">
+      <a href="https://thothcher.github.io/js-loops/#1" aria-label="Open the Loops deck"><img src="img/covers/js-loops.jpg" alt="Cover of the Loops deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">JavaScript · 20 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Loops</h2>
+        <p>for, while and do…while: how to make the computer do the same work again by itself.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/js-loops/#1">Deck ↗</a></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="js">
+      <a href="https://ani-jijiashvili-tbc-it-adacemy.github.io/JS-DOM/#1" aria-label="Open the JavaScript &amp; the DOM deck"><img src="img/covers/js-dom.jpg" alt="Cover of the JavaScript &amp; the DOM deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lecture 17 · 26 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>JavaScript &amp; the DOM</h2>
+        <p>Find an element, change the page, answer a click: the first time JavaScript touches HTML.</p>
+        <div class="links"><a class="primary" href="https://ani-jijiashvili-tbc-it-adacemy.github.io/JS-DOM/#1">Deck ↗</a><span class="by">by Ani Jijiashvili</span></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="js">
+      <a href="https://thothcher.github.io/js-async/#1" aria-label="Open the HTTP, fetch &amp; async deck"><img src="img/covers/js-async.jpg" alt="Cover of the HTTP, fetch &amp; async deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lectures 28–29 · 44 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>HTTP, fetch &amp; async</h2>
+        <p>HTTP, promises, async / await, fetch and CRUD: talking to a server without freezing the page.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/js-async/#1">Deck ↗</a><span class="by">by Irakli Adamashvili</span></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="js">
+      <a href="https://thothcher.github.io/js-auth/#1" aria-label="Open the Auth &amp; sessions in JS deck"><img src="img/covers/js-auth.jpg" alt="Cover of the Auth &amp; sessions in JS deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">JavaScript · 25 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Auth &amp; sessions in JS</h2>
+        <p>Who are you, and what may you do? Tokens, sessions and the whole life of a login, in vanilla JS.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/js-auth/#1">Deck ↗</a></div>
+      </div>
+    </article>
     <p class="part" data-cat="react">React · syllabus L28–L33: from the first component to context</p>
     <article class="deck" data-cat="react">
       <a href="L26-intro/dist/index.html" aria-label="Open the Vanilla JS → React deck"><img src="img/covers/L26.jpg" alt="Cover of the Vanilla JS → React deck" loading="lazy" width="1280" height="720"></a>
@@ -249,9 +310,9 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
     <article class="deck" data-cat="react">
       <a href="L31-context/index.html" aria-label="Open the The pass deck"><img src="img/covers/L31.jpg" alt="Cover of the The pass deck" loading="lazy" width="1280" height="720"></a>
       <div class="body">
-        <span class="num">L31 · syllabus L33 · 49 slides</span>
+        <span class="num">L31 · syllabus L33 · 46 slides</span>
         <h2>The pass</h2>
-        <p>Context, useReducer, compound components. One cart and one session for the whole site, and an FAQ (v0.5).</p>
+        <p>Context and useReducer. One cart for the whole site: first a context, then every rule in one reducer (v0.5).</p>
         <div class="links"><a class="primary" href="L31-context/index.html">Deck</a><button type="button" class="brief" data-brief="L31">Copy design .md</button><a href="L31-context/guide.md">Guide</a><a href="L31-context/classwork.md">Classwork</a><a href="L31-context/homework.md">Homework</a><a href="L31-context/masterclass.md">Masterclass</a></div>
       </div>
     </article>
@@ -259,7 +320,7 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
     <article class="deck" data-cat="react">
       <a href="L32-zustand/index.html" aria-label="Open the The pantry deck"><img src="img/covers/L32.jpg" alt="Cover of the The pantry deck" loading="lazy" width="1280" height="720"></a>
       <div class="body">
-        <span class="num">L32 · syllabus L34 · 47 slides</span>
+        <span class="num">L32 · syllabus L34 · 48 slides</span>
         <h2>The pantry</h2>
         <p>Zustand: stores, selectors, persist, getState. The cart and the session leave the providers, and “where does this state live?” gets an answer (v0.6).</p>
         <div class="links"><a class="primary" href="L32-zustand/index.html">Deck</a><button type="button" class="brief" data-brief="L32">Copy design .md</button><a href="L32-zustand/guide.md">Guide</a><a href="L32-zustand/classwork.md">Classwork</a><a href="L32-zustand/homework.md">Homework</a><a href="L32-zustand/masterclass.md">Masterclass</a></div>
@@ -332,6 +393,15 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
     </article>
     <p class="part" data-cat="angular">Angular · a separate course</p>
     <article class="deck" data-cat="angular">
+      <a href="https://thothcher.github.io/angular-intro/#1" aria-label="Open the Why Angular deck"><img src="img/covers/angular-intro.jpg" alt="Cover of the Why Angular deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lectures 35–36 · 26 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Why Angular</h2>
+        <p>Why a framework at all, and the bridge from JavaScript to TypeScript that Angular stands on.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/angular-intro/#1">Deck ↗</a><span class="by">by Irakli Adamashvili</span></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="angular">
       <a href="lectures/angular-binding-signals/index.html" aria-label="Open the Wiring deck"><img src="img/covers/angular-binding-signals.jpg" alt="Cover of the Wiring deck" loading="lazy" width="1280" height="720"></a>
       <div class="body">
         <span class="num">Angular · 43 slides</span>
@@ -349,9 +419,55 @@ kbd { font: 600 12px/1 var(--f-mono); padding: 4px 6px; background: var(--surfac
         <div class="links"><a class="primary" href="lectures/angular-services-http/index.html">Deck</a><button type="button" class="brief" data-brief="NG2">Copy design .md</button></div>
       </div>
     </article>
+    <article class="deck" data-cat="angular">
+      <a href="https://tumanishvilinikolozi.github.io/Services-DependencyInjection/#1" aria-label="Open the Services &amp; DI deck"><img src="img/covers/angular-services-di.jpg" alt="Cover of the Services &amp; DI deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lecture 44 · 23 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Services &amp; DI</h2>
+        <p>Services and Dependency Injection: where shared logic lives, and how Angular hands it to a component.</p>
+        <div class="links"><a class="primary" href="https://tumanishvilinikolozi.github.io/Services-DependencyInjection/#1">Deck ↗</a><span class="by">by Nikoloz Tumanishvili</span></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="angular">
+      <a href="https://50-51-ng-signal-forms.netlify.app/" aria-label="Open the Signal Forms deck"><img src="img/covers/angular-signal-forms.jpg" alt="Cover of the Signal Forms deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lectures 50–51 · lecture site<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Signal Forms</h2>
+        <p>Validation, rules between fields and an async check on the server, built on a restaurant admin.</p>
+        <div class="links"><a class="primary" href="https://50-51-ng-signal-forms.netlify.app/">Deck ↗</a></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="angular">
+      <a href="https://thothcher.github.io/angular-auth/#1" aria-label="Open the Auth &amp; guards in Angular deck"><img src="img/covers/angular-auth.jpg" alt="Cover of the Auth &amp; guards in Angular deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Lecture 51 · 20 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Auth &amp; guards in Angular</h2>
+        <p>Login, tokens, interceptors and guards: protecting routes, and the session from start to end.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/angular-auth/#1">Deck ↗</a></div>
+      </div>
+    </article>
+    <p class="part" data-cat="tools">Tools · version control and prompting</p>
+    <article class="deck" data-cat="tools">
+      <a href="https://thothcher.github.io/git/#1" aria-label="Open the Git &amp; GitHub deck"><img src="img/covers/git.jpg" alt="Cover of the Git &amp; GitHub deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Tools · 23 slides<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Git &amp; GitHub</h2>
+        <p>Version control: commit, branch, merge, and sharing the work on GitHub.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/git/#1">Deck ↗</a></div>
+      </div>
+    </article>
+    <article class="deck" data-cat="tools">
+      <a href="https://thothcher.github.io/prompting/" aria-label="Open the Graph of Prompts deck"><img src="img/covers/graph-of-prompts.jpg" alt="Cover of the Graph of Prompts deck" loading="lazy" width="1280" height="720"></a>
+      <div class="body">
+        <span class="num">Tools · lecture site<span class="ext" title="Opens the deck on its own site">own site ↗</span></span>
+        <h2>Graph of Prompts</h2>
+        <p>Prompt engineering for Angular and Next.js: ten real prompts, each split into the ten BLUEPRINTS blocks.</p>
+        <div class="links"><a class="primary" href="https://thothcher.github.io/prompting/">Deck ↗</a></div>
+      </div>
+    </article>
   </main>
 
-  <footer><span>Inside a deck: <kbd>→</kbd> next · <kbd>N</kbd> notes · <kbd>P</kbd> presenter · <kbd>O</kbd> overview · <kbd>B</kbd> break · <kbd>?</kbd> help</span></footer>
+  <footer><span>Cards marked <b>own site ↗</b> open a deck that lives on its own page; its keys can differ.</span><span>Inside a deck: <kbd>→</kbd> next · <kbd>N</kbd> notes · <kbd>P</kbd> presenter · <kbd>O</kbd> overview · <kbd>B</kbd> break · <kbd>?</kbd> help</span></footer>
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>

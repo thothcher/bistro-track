@@ -1,4 +1,4 @@
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartContext";
 import { formatPrice } from "../lib/format";
 import { QuantityStepper } from "./QuantityStepper";
 
@@ -7,7 +7,7 @@ type CartPanelProps = {
 };
 
 export function CartPanel({ onClose }: CartPanelProps) {
-  const { items, total, changeQty, remove, clear } = useCart();
+  const { items, total, changeQty, remove } = useCart();
 
   return (
     <aside className="cart-panel">
@@ -44,9 +44,6 @@ export function CartPanel({ onClose }: CartPanelProps) {
             <span>Total</span>
             <span>{formatPrice(total)}</span>
           </p>
-          <button type="button" className="cart-panel__clear" onClick={clear}>
-            Empty the order
-          </button>
         </>
       )}
     </aside>

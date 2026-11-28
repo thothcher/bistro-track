@@ -1,7 +1,9 @@
 # L32 · The pantry — lecturer guide
 
 **Zustand and "where does this state live?"** Le Bistro track, lecture 6 of 10 (syllabus v2: **L34**, React lecture 7).
-**Deck:** [`index.html`](index.html), 44 slides. **Code:** starts from [`../code/after-L31`](../code/after-L31), ends at [`../code/after-L32`](../code/after-L32).
+**Deck:** [`index.html`](index.html), 48 slides. **Code:** starts from [`../code/after-L31`](../code/after-L31), ends at [`../code/after-L32`](../code/after-L32). The cover and Classwork 1 have a download button for the starting code; slide 9 has one for [`../code/L32-extras`](../code/L32-extras).
+
+> **Changed on 2026-11-28.** L31 now moves only the cart into a context (with its reducer); the session stays in `App` as props. So L32 starts from one provider, not two, and the session store replaces App's session state and props. L32 also starts with **two small extras** that L31 no longer adds ("Order all three", "Empty the order", an FAQ page from a compound `Accordion`): the later lectures build on them.
 **Students' sheets:** [`classwork.md`](classwork.md), [`homework.md`](homework.md). **Masterclass script:** [`masterclass.md`](masterclass.md).
 
 ---
@@ -11,7 +13,7 @@
 | | |
 |---|---|
 | **Students learn** | What a store is, `create`, selectors (a selector is a question), why no selector means everybody re-renders, `useShallow`, `persist` with `partialize`, `getState()` and `subscribe()` outside components, the five homes of state (local, URL, form, store, server) and the four questions that pick one, client state vs server state, Redux Toolkit in one slide |
-| **Le Bistro gets** | `cartStore` (Zustand + `persist`, the same `cartReducer` inside) and `authStore`; no providers; `api.ts` signs the guest out when the token expires. `main.tsx` goes from 2 wrappers to 0 |
+| **Le Bistro gets** | First two small extras: "Order all three", "Empty the order" and an FAQ page from a compound `Accordion` (`code/L32-extras`). Then `cartStore` (Zustand + `persist`, the same `cartReducer` inside) and `authStore`: no provider, and no session props (the session leaves `App`); `api.ts` signs the guest out when the token expires. `main.tsx` goes from 1 wrapper to 0 |
 | **Students' project** | v0.6: stores for the cart and the session, selectors everywhere, a "where does it live?" table in the README |
 | **The two problems** | 1. One click on "Add to cart" re-renders every card (25 on the real menu), and a context needs a provider. 2. Server data copied into a client store goes stale |
 | **The two answers** | 1. A store with selectors. 2. The state map: ask whose state it is first |
@@ -23,11 +25,12 @@
 
 ## Before class
 
-- [ ] Your Le Bistro from L31 runs (or copy `code/after-L31`, `npm install`).
+- [ ] Your Le Bistro from L31 runs (or download it with the button on the cover: `code/after-L31` without `node_modules`, then `npm install`).
+- [ ] Download the extras (the button on slide 9) and add them once at home, following their README: about 10 minutes.
 - [ ] Do the measurement once: in `code/after-L31`, open the menu, switch on React DevTools → Components → ⚙ → **Highlight updates when components render**, and add one dish. Every card flashes. That is the problem you will show.
 - [ ] `code/after-L32` open in a second VS Code window.
 - [ ] The API's test accounts at hand (listed on https://srmsapi.stepacademy.ge/swagger): you sign in once in the second half, and the token lives 2 minutes.
-- [ ] Try the demos on slides 8, 14, 17, 24, 29 and 32 once. They run in the deck, no internet needed.
+- [ ] Try the demos on slides 11, 17, 20, 27, 32 and 35 once. They run in the deck, no internet needed.
 - [ ] Put the link to [`../student-project.md`](../student-project.md) in the class chat again: v0.6 has a new table to write.
 
 ---
@@ -126,18 +129,18 @@ Further reading: the Zustand docs (zustand.docs.pmnd.rs → "Getting started", "
 | Time | Block | Slides | What happens |
 |---|---|---|---|
 | 0:00 | Hello | 1–4 | Greeting, menu, the second five-lecture route, the blind rolls up on `main.tsx` |
-| 0:03 | Questions | 5–6 | Backup questions; two v0.5 demos, each ending with "Highlight updates" |
-| 0:11 | Problem 1 | 7–9 | **Add one espresso, count the renders**, and "What would we need?" |
-| 0:16 | Solution 1 | 10–20 | A store lives outside React, `create` in one picture, **the cart store (live)**, **components read the store (live)**, three ways to read the cart, **remove the providers (live)**, persist, watch it save, outside React, mistakes, quiz |
-| 0:40 | Classwork 1 | 21 | A cart store with persist in their shop |
-| 0:55 | Break | 22 | |
-| 1:05 | Problem 2 | 23–25 | **A copy of the server, going stale**; "What would we need now?" |
-| 1:10 | Solution 2 | 26–36 | Five homes, four questions, client vs server state, **the sorting game**, **the session store (live)**, **api.ts signs out (live)**, the token expires, Redux Toolkit, the page at the end, mistakes, quiz |
-| 1:32 | Classwork 2 with AI | 37 | Students prompt an AI for a cart store and a state map, then check it |
-| 1:47 | Masterclass | 38–40 | One prompt rebuilds Le Bistro after L32: part by part, run and check, the short version |
-| 1:55 | Wrap-up | 41–44 | Recap, flip cards, homework, next time (forms) |
+| 0:03 | Questions | 5–9 | Backup questions, two quizzes; two v0.5 demos, each ending with "Highlight updates"; **two small extras (live)**: "Order all three", "Empty the order", the FAQ page |
+| 0:16 | Problem 1 | 10–12 | **Add one espresso, count the renders**, and "What would we need?" |
+| 0:21 | Solution 1 | 13–23 | A store lives outside React, `create` in one picture, **the cart store (live)**, **components read the store (live)**, three ways to read the cart, **remove the provider (live)**, persist, watch it save, outside React, mistakes, quiz |
+| 0:45 | Classwork 1 | 24 | A cart store with persist in their shop |
+| 1:00 | Break | 25 | |
+| 1:10 | Problem 2 | 26–28 | **A copy of the server, going stale**; "What would we need now?" |
+| 1:13 | Solution 2 | 29–39 | Five homes, four questions, client vs server state, **the sorting game**, **the session store (live)**, **api.ts signs out (live)**, the token expires, Redux Toolkit, the page at the end, mistakes, quiz |
+| 1:32 | Classwork 2 with AI | 40–41 | Students prompt an AI for a cart store and a state map, then check it |
+| 1:47 | Masterclass | 42–44 | One prompt rebuilds Le Bistro after L32: part by part, run and check, the short version |
+| 1:55 | Wrap-up | 45–48 | Recap, flip cards, homework, next time (forms) |
 
-Running late? Skip slides 11 (anatomy: say "four ideas"), 18 (outside React: it returns on slide 31), 20 and 36 (quizzes) and 33 (Redux: one sentence). In the second half, copy `authStore.ts` instead of typing slide 30. Never skip the classworks. In the Masterclass, show the parts (slide 38) and the short version (slide 40), and skip the live run.
+Running late? Hand out the extras zip (slide 9) and let the students add them at home: nothing today depends on them. Skip slides 14 (anatomy: say "four ideas"), 21 (outside React: it returns on slide 34), 23 and 39 (quizzes) and 36 (Redux: one sentence). In the second half, copy `authStore.ts` instead of typing slide 33. Never skip the classworks. In the Masterclass, show the parts (slide 42) and the short version (slide 44), and skip the live run.
 
 ---
 
@@ -162,37 +165,46 @@ Running late? Skip slides 11 (anatomy: say "four ideas"), 18 (outside React: it 
 
 | Slide | Demo | How |
 |---|---|---|
-| 8 | Add one espresso, count the renders | Click any card's button: the header and all 12 cards flash and their counters go up. The big number is the total. Reset |
-| 14 | Three ways to read the cart | "Store + selector": click → 2 renders. "Context (L31)": 13. "Store, no selector": 13. Switching resets |
-| 17 | Watch it save | Add a dish: the JSON under `bistro.cart` changes. **Press F5**: the page empties, then the order is rebuilt from the JSON. **Clear storage**, then F5: empty |
-| 24 | A copy of the server, going stale | `loadDishes()` fills the store (flags flip by hand). "Kitchen: switch it off": the store's card turns **stale**. "A second page loads it too": a second request |
-| 29 | Where does it live? | Click a card, then a home. A wrong home shows the question to ask; after two wrong tries the card places itself. The first-try score counts at the end |
-| 32 | The token expires | Sign in → fast-forward → `GET /profile`: 401, `api.ts` signs out, the Header and the guard follow. The console lists the steps |
-| 37 | The sample prompt | Click the blurred box on the Classwork 2 slide: a complete CRAFT prompt for one shop theme |
-| 38 | The prompt, part by part | Press next five times; **Copy** copies the whole prompt with its five labels |
-| 40 | The short version | Press next: each part lights up in its colour; **Copy** copies the paragraph |
+| 9 | The two small extras | "Order all three" twice: three lines with 2 each (the L31 reducer). "Empty the order", F5: still empty. `/faq`: opening a question closes the open one |
+| 11 | Add one espresso, count the renders | Click any card's button: the header and all 12 cards flash and their counters go up. The big number is the total. Reset |
+| 17 | Three ways to read the cart | "Store + selector": click → 2 renders. "Context (L31)": 13. "Store, no selector": 13. Switching resets |
+| 20 | Watch it save | Add a dish: the JSON under `bistro.cart` changes. **Press F5**: the page empties, then the order is rebuilt from the JSON. **Clear storage**, then F5: empty |
+| 27 | A copy of the server, going stale | `loadDishes()` fills the store (flags flip by hand). "Kitchen: switch it off": the store's card turns **stale**. "A second page loads it too": a second request |
+| 32 | Where does it live? | Click a card, then a home. A wrong home shows the question to ask; after two wrong tries the card places itself. The first-try score counts at the end |
+| 35 | The token expires | Sign in → fast-forward → `GET /profile`: 401, `api.ts` signs out, the Header and the guard follow. The console lists the steps |
+| 41 | The sample prompt | Click the blurred box on the Classwork 2 slide: a complete CRAFT prompt for one shop theme |
+| 42 | The prompt, part by part | Press next five times; **Copy** copies the whole prompt with its five labels |
+| 44 | The short version | Press next: each part lights up in its colour; **Copy** copies the paragraph |
 
 ---
 
 ## The live build, step by step
 
+Part 0 (before Problem 1, about 10 minutes): the two small extras (slide 9). Follow `code/L32-extras/README.md` (the download button on the slide):
+
+- Copy `components/Accordion.tsx`, `pages/FaqPage.tsx` and `data/faq.ts`; add `<Route path="faq" element={<FaqPage />} />` in `App.tsx`, an FAQ `NavLink` in the Header, and the CSS block.
+- `Favourites`: `const { add } = useCart();` and an "Order all three" button (`favourites.forEach((dish) => add(dish))`). `CartPanel`: take `clear` from `useCart()` and add "Empty the order".
+- **Test:** "Order all three" twice → three lines with 2 each. "Empty the order", F5 → still empty. `/faq` works.
+
+**Checkpoint 0:** `git commit -am "L32: the extras"`.
+
 Part 1 (before the break): the cart.
 
 1. **Install:** `npm install zustand`.
-2. **`src/cart/cartStore.ts`** (slide 12): type it with the room: imports, `CartState`, `create`, the four actions calling `cartReducer`. Copy the three selectors (`selectCount`, `selectTotal`, `selectQtyOf`) from `code/after-L32/src/cart/cartStore.ts`.
-3. **Readers** (slide 13): replace `useCart()` in `DishCard` (selector for the quantity, two action selectors), `Header` (the count), `CartPanel` (`items`, `selectTotal`, `useShallow` for the actions) and `Favourites` (`add`). In `DishPage` the hook must run before the early `return`s: read the id with `useParams()` first and call `useCartStore(selectQtyOf(Number(id)))` at the top. Follow TypeScript's red lines.
-4. **Remove the providers** (slide 15): delete `CartContext.ts` and `CartProvider.tsx`; remove `<CartProvider>` from `main.tsx`.
-5. **persist** (slide 16): wrap the creator, give it `name: "bistro.cart"` and `partialize`. Delete nothing else: the cart panel and cards are unchanged.
+2. **`src/cart/cartStore.ts`** (slide 15): type it with the room: imports, `CartState`, `create`, the four actions calling `cartReducer`. Copy the three selectors (`selectCount`, `selectTotal`, `selectQtyOf`) from `code/after-L32/src/cart/cartStore.ts`.
+3. **Readers** (slide 16): replace `useCart()` in `DishCard` (selector for the quantity, two action selectors), `Header` (the count), `CartPanel` (`items`, `selectTotal`, `useShallow` for the actions) and `Favourites` (`add`). In `DishPage` the hook must run before the early `return`s: read the id with `useParams()` first and call `useCartStore(selectQtyOf(Number(id)))` at the top. Follow TypeScript's red lines.
+4. **Remove the provider** (slide 18): delete `cartContext.ts` and `CartProvider.tsx`; remove `<CartProvider>` from `main.tsx`, which now has only `<StrictMode>` and `<BrowserRouter>`.
+5. **persist** (slide 19): wrap the creator, give it `name: "bistro.cart"` and `partialize`. Delete nothing else: the cart panel and cards are unchanged.
 6. **Test:** add two dishes, F5 (still there), "Empty the order". With "Highlight updates" on, add a dish: one card flashes.
 
 **Checkpoint 1:** `git commit -am "L32: the cart in a store"`.
 
 Part 2 (after the break): the session.
 
-7. **`src/auth/authStore.ts`** (slide 30).
+7. **`src/auth/authStore.ts`** (slide 33).
 8. **Readers:** `Header` (`session`, `logout`), `LoginPage` (`login`), `RequireAuth` (`session`), `AccountPage` and `KitchenPage` (`token` from `useAuthStore((s) => s.session?.token)`).
-9. **Delete** `AuthContext.ts` and `AuthProvider.tsx`; `main.tsx` now has only `<StrictMode>` and `<BrowserRouter>`.
-10. **`src/lib/api.ts`** (slide 31): `import { useAuthStore } from "../auth/authStore";` and `if (expired) useAuthStore.getState().logout();`. In `AccountPage` and `KitchenPage` delete the "sign in again" notice and keep the generic error line.
+9. **App lets go of the session:** delete the session state and `logout` from `App.tsx`, and every `session`, `onLogin`, `onLogout` and `onExpired` prop (SiteLayout, Header, LoginPage, RequireAuth, AccountPage, KitchenPage). TypeScript's red lines show each one. `App.tsx` now only lists routes.
+10. **`src/lib/api.ts`** (slide 34): `import { useAuthStore } from "../auth/authStore";` and `if (expired) useAuthStore.getState().logout();`. In `AccountPage` and `KitchenPage` delete the "sign in again" notice and keep the generic error line.
 11. **Test:** sign in, F5 (still signed in), wait two minutes, click "My account": you land on `/login`.
 
 **Checkpoint 2:** your app equals `code/after-L32`. `git commit -am "L32: stores, no providers"`. This is where L33 starts.
@@ -211,7 +223,8 @@ Part 2 (after the break): the session.
 | `Expected 0-1 arguments, but got 2` (and `'items' is of type 'unknown'`) on `useCartStore(selector, shallow)` | Zustand 4's second argument, an equality function. Zustand 5 removed it | Wrap the selector: `useCartStore(useShallow(selector))`, with `import { useShallow } from "zustand/react/shallow"` |
 | The cart is empty after moving from L31 | The saved shape is now `{ state, version }`; the old array is ignored once | Expected. Add dishes again |
 | Signed in, F5 sends you to /login | The token lives 2 minutes (an API trap) | Sign in again, right before you show it |
-| `Cannot find module '../auth/AuthContext'` | A file still imports the deleted context | Replace it with `useAuthStore` and follow the red lines |
+| `Property 'session' is missing in type '{}'` | A component still declares a `session` prop that App no longer passes | Read it with `useAuthStore((s) => s.session)` and delete the prop from its type |
+| `Cannot find module '../cart/cartContext'` | A file still imports the deleted context | Replace `useCart()` with `useCartStore(…)` and follow the red lines |
 
 ---
 

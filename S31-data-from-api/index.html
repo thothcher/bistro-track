@@ -293,6 +293,7 @@
 .labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
 .labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
 </style>
+<link rel="stylesheet" href="../_shared/code-dl.css">
 </head>
 <body>
 <div class="deck">
@@ -303,7 +304,7 @@
 <section class="slide" data-phase="hello" id="cover" data-title="The delivery">
   <div class="cover">
     <div class="stack" style="--gap:24px">
-      <p class="cover__hello">Hello!</p>
+      <div class="cw-head"><p class="cover__hello">Hello!</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L28.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L28.zip</small></a></div>
       <p class="eyebrow"><b>L31</b> React · lecture 4 · Le Bistro track</p>
       <h1 class="display">The<br>delivery</h1>
       <p class="lead" style="max-width:940px">Real data from the API. A restaurant doesn't grow its own vegetables: a courier brings them, and the dining room is laid before the courier arrives. Today our menu arrives the same way.</p>
@@ -942,14 +943,14 @@
   </div>
   <aside class="notes">
     <p><b>გააკეთეთ:</b> დააწკაპუნეთ თითოეულ მდგომარეობაზე (state). მარჯვენა ეკრანი და გამოკვეთილი ხაზი მას მიჰყვება. readout ორ მნიშვნელობას აჩვენებს, რომლებიც მდგომარეობას წყვეტს: <code>dishes</code> და <code>failed</code>.</p>
-    <p><b>ჯერ გააკეთეთ:</b> თქვენს <code>App</code>-ში <code>DishGrid.tsx</code>-ს დაამატეთ <code>DishGridSkeleton</code> (გადმოიწერეთ <code>code/after-L29</code>-დან) და ორი პატარა CSS კლასი: <code>.skeleton</code> და <code>.error</code>. შემდეგ სექციები ამ ოთხ პირობაში გახვიეთ.</p>
+    <p><b>ჯერ გააკეთეთ:</b> თქვენს <code>App</code>-ში <code>DishGrid.tsx</code>-ს დაამატეთ <code>DishGridSkeleton</code> (გადმოიწერეთ <code>code/after-S31</code>-დან) და ორი პატარა CSS კლასი: <code>.skeleton</code> და <code>.error</code>. შემდეგ სექციები ამ ოთხ პირობაში გახვიეთ.</p>
     <p><b>თქვით:</b> ოთხი დასასრული, JSX-ის ოთხი ხაზი. გვერდი, რომელსაც მხოლოდ ბედნიერი დასასრული აქვს, ნელ ქსელზეც ცარიელ სივრცეს აჩვენებს და გაფუჭებულ ქსელზეც, და სტუმარი განსხვავებას ვერ ამჩნევს.</p>
     <p><b>ცარიელი შეცდომა არ არის:</b> <code>?category=nope</code> ნამდვილად 200-ს და <code>[]</code>-ს პასუხობს (სლაიდი „Ask the kitchen“). UI-ში თქვით „Nothing matches“ და არა „Error“.</p>
     <p><b>ასევე:</b> DevTools → Network → „Offline“ რეალურ აპლიკაციაში error მდგომარეობას აჩვენებს; „Slow 4G“ — loading მდგომარეობას.</p>
   </aside>
   <aside class="notes-en" hidden>
     <p><b>Do:</b> Click each state. The screen on the right and the highlighted line follow. The readout shows the two values that decide the state: <code>dishes</code> and <code>failed</code>.</p>
-    <p><b>Do first:</b> in your <code>App</code>, add <code>DishGridSkeleton</code> to <code>DishGrid.tsx</code> (copy it from <code>code/after-L29</code>) and the two small CSS classes <code>.skeleton</code> and <code>.error</code>. Then wrap the sections in these four conditions.</p>
+    <p><b>Do first:</b> in your <code>App</code>, add <code>DishGridSkeleton</code> to <code>DishGrid.tsx</code> (copy it from <code>code/after-S31</code>) and the two small CSS classes <code>.skeleton</code> and <code>.error</code>. Then wrap the sections in these four conditions.</p>
     <p><b>Say:</b> four endings, four lines of JSX. A page that only has the happy ending shows a blank space on a slow network and a blank space on a broken one, and the guest can't tell the difference.</p>
     <p><b>Empty is not an error:</b> <code>?category=nope</code> really answers 200 with <code>[]</code> (slide "Ask the kitchen"). Say "Nothing matches" in the UI, not "Error".</p>
     <p><b>Also:</b> DevTools → Network → "Offline" shows the error state in the real app; "Slow 4G" shows the loading state.</p>
@@ -1023,13 +1024,13 @@
   </div>
   <aside class="notes">
     <p><b>გააკეთეთ:</b> ნაბიჯი 1: <code>types.ts</code>-ში <code>Category</code> type იზრდება (<code>id, nameKa, sortOrder, dishCount</code>); მის გარეშე TypeScript მონაცემებს არ მიიღებს. ნაბიჯი 2: დააკოპირეთ dishes-ის effect <code>/categories</code>-ისთვის, <code>categories</code> prop-ად გადაეცით <code>MenuSection</code>-ს. მუშაობს. ჰკითხეთ: რას ხედავთ? <b>მოსალოდნელი პასუხი:</b> ერთი და იგივე ხუთი ხაზი ორჯერ.</p>
-    <p><b>ნაბიჯი 3:</b> ექსპერტი refactor-ს აკეთებს, როცა კოდი ორჯერ ჩნდება. <code>api()</code> არის ადგილი მისამართის წესებისთვის, <code>res.ok</code>-ის შემოწმებისთვის და error-ის ფორმისთვის; L32-ზე ის token-ის გაგზავნასაც ისწავლის. რეალური ფაილი დააკოპირეთ <code>code/after-L29/src/lib/api.ts</code>-დან (ის <code>ApiError</code> კლასსაც განსაზღვრავს; სლაიდზე შემოკლებულია).</p>
+    <p><b>ნაბიჯი 3:</b> ექსპერტი refactor-ს აკეთებს, როცა კოდი ორჯერ ჩნდება. <code>api()</code> არის ადგილი მისამართის წესებისთვის, <code>res.ok</code>-ის შემოწმებისთვის და error-ის ფორმისთვის; L32-ზე ის token-ის გაგზავნასაც ისწავლის. რეალური ფაილი დააკოპირეთ <code>code/after-S31/src/lib/api.ts</code>-დან (ის <code>ApiError</code> კლასსაც განსაზღვრავს; სლაიდზე შემოკლებულია).</p>
     <p><b>ნაბიჯი 4:</b> წაშალეთ <code>src/data</code> საქაღალდე. თუ TypeScript არ ჩივის, ესე იგი, მას არაფერი იყენებდა.</p>
     <p><b>ეს არის Checkpoint A (v0.3a):</b> მთელი მენიუ და კატეგორიები API-დან მოდის და L30-ის ყველაფერი ისევ მუშაობს მეხსიერებაში არსებულ მასივზე. სტუდენტებს შეუძლიათ Classwork 1 ზუსტად ამ recipe-ით დაიწყონ.</p>
   </aside>
   <aside class="notes-en" hidden>
     <p><b>Do:</b> step 1: in <code>types.ts</code> the <code>Category</code> type grows (<code>id, nameKa, sortOrder, dishCount</code>); without it TypeScript refuses the data. Step 2: copy the dishes effect for <code>/categories</code>, pass <code>categories</code> to <code>MenuSection</code> as a prop. It works. Ask: what do you see? <b>Expect:</b> the same five lines twice.</p>
-    <p><b>Step 3:</b> an expert refactors when code appears twice. <code>api()</code> is the place for the address rules, the <code>res.ok</code> check and the error shape; in L32 it learns to send a token. Copy the real file from <code>code/after-L29/src/lib/api.ts</code> (it also defines the <code>ApiError</code> class; the slide shows it shortened).</p>
+    <p><b>Step 3:</b> an expert refactors when code appears twice. <code>api()</code> is the place for the address rules, the <code>res.ok</code> check and the error shape; in L32 it learns to send a token. Copy the real file from <code>code/after-S31/src/lib/api.ts</code> (it also defines the <code>ApiError</code> class; the slide shows it shortened).</p>
     <p><b>Step 4:</b> delete the <code>src/data</code> folder. If TypeScript does not complain, nothing used it.</p>
     <p><b>This is Checkpoint A (v0.3a):</b> the whole menu and the categories come from the API, and everything from L30 still works on the array in memory. Students can start Classwork 1 with exactly this recipe.</p>
   </aside>
@@ -1224,7 +1225,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: products from DummyJSON">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Products from the internet</h2></div>
+    <div class="stack" style="--gap:12px"><div class="cw-head"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L28.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L28.zip</small></a></div><h2 class="h1">Products from the internet</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">
@@ -1450,7 +1451,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
         <li data-step="3">Old requests are cancelled: a late answer can't win</li>
       </ul>
       <div class="callout" data-step="4"><i data-icon="search"></i><div><p class="small">What this <b>still can't do</b>: clicking back to a category you already saw asks the server again, and nothing retries by itself. That is a cache's job: <b>TanStack Query, L36</b>.</p></div></div>
-      <p class="small muted" data-step="5">Full code: <code>bistro-track/code/after-L29</code> (this lecture in the track's numbering; it also has extra parts we did not cover). Commit your own version: the next lecture starts here.</p>
+      <p class="small muted" data-step="5">Full code: <code>bistro-track/code/after-S31</code>, exactly what we built today. Commit your own version: the next lecture starts here.</p>
     </div>
   </div>
   <aside class="notes">
@@ -1553,7 +1554,7 @@ arrays, one comment per cleanup. It must pass npm run build.</pre></div>
       <li><b>Copy</b> the prompt into an AI tool<span>Claude, ChatGPT, Copilot Chat: any of them; nothing to attach: the data comes from the API</span></li>
       <li><b>Build</b> what it gives back<span>a new Vite project, every file pasted at its path</span></li>
       <li><b>Run</b> <code>npm run dev</code> and <code>npm run build</code><span>an error message goes straight back into the chat</span></li>
-      <li><b>Compare</b> with <code>code/after-L29</code><span>the version we built by hand (this lecture in the track's numbering)</span></li>
+      <li><b>Compare</b> with <code>code/after-S31</code><span>the version we built by hand</span></li>
     </ol>
     <div class="mc-check">
       <p class="k">Check it with what you learned today</p>
@@ -1562,11 +1563,11 @@ arrays, one comment per cleanup. It must pass npm run build.</pre></div>
     </div>
   </div>
   <aside class="notes">
-    <p><b>გააკეთეთ:</b> აჩვენეთ პასუხი, რომელიც ლექციამდე მიიღეთ, ან, თუ დრო გაქვთ, გაუშვით live. გაიარეთ შემოწმებები სათითაოდ, AI-ის კოდში. შემდეგ გვერდით გახსენით <code>code/after-L29</code>.</p>
+    <p><b>გააკეთეთ:</b> აჩვენეთ პასუხი, რომელიც ლექციამდე მიიღეთ, ან, თუ დრო გაქვთ, გაუშვით live. გაიარეთ შემოწმებები სათითაოდ, AI-ის კოდში. შემდეგ გვერდით გახსენით <code>code/after-S31</code>.</p>
     <p><b>თქვით:</b> ყოველი შემოწმება დღევანდელი ლექციიდანაა. დღევანდელი ლექციის გარეშე ამ კოდს ვერ შეაფასებდით.</p>
   </aside>
   <aside class="notes-en" hidden>
-    <p><b>Do:</b> Show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code. Then open <code>code/after-L29</code> next to it.</p>
+    <p><b>Do:</b> Show the answer you got before class, or run it live if there's time. Go through the checks one by one, in the AI's code. Then open <code>code/after-S31</code> next to it.</p>
     <p><b>Say:</b> Every check is something from today. Without today's lecture, you could not judge this code.</p>
   </aside>
 </section>

@@ -57,7 +57,7 @@ Two classworks, 15 minutes each, on **your own shop**. The second one is done wi
 
 ### Plus
 
-The session too: `auth/authStore.ts` with `session`, `login`, `logout` (saved under `shop.session`). Delete `AuthProvider`. In a component that needs several actions at once, use `useShallow`:
+The session too: `auth/authStore.ts` with `session`, `login`, `logout` (saved under `shop.session`). The session leaves App: delete its state and the session props. In a component that needs several actions at once, use `useShallow`:
 
 ```tsx
 import { useShallow } from "zustand/react/shallow";

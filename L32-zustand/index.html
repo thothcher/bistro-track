@@ -156,6 +156,7 @@
 .labs-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 22px; }
 .labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
 </style>
+<link rel="stylesheet" href="../_shared/code-dl.css">
 </head>
 <body>
 <div class="deck">
@@ -166,7 +167,7 @@
 <section class="slide" data-phase="hello" id="cover" data-title="The pantry">
   <div class="cover">
     <div class="stack" style="--gap:24px">
-      <p class="cover__hello">Hello!</p>
+      <div class="cw-head"><p class="cover__hello">Hello!</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L31.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L31.zip</small></a></div>
       <p class="eyebrow"><b>L32</b> React · lecture 7 · track 6 of 10 · syllabus L34</p>
       <h1 class="display">The<br>pantry</h1>
       <p class="lead" style="max-width:930px">The pantry is the cool room behind the kitchen where the stock waits. Any cook walks in, takes the one thing they need and walks out. Nobody carries the whole stock around, and nobody asks the waiters.</p>
@@ -185,7 +186,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Say:</b> Hello! Last time the cart and the session got their own pass: context. Today we find out what it costs, and we move them to a pantry. It is the first lecture of the second Le Bistro track.</p>
+    <p><b>Say:</b> Hello! Last time the cart got its own pass: context, with a reducer inside. Today we find out what it costs, and we move the cart and the session to a pantry. It is the first lecture of the second Le Bistro track.</p>
     <p><b>The title:</b> the pantry is the cool room where ingredients wait. The pass (last time) hands finished plates over. The pantry holds the stock: any cook can walk in and take exactly one thing. That is a store with selectors.</p>
     <p><b>Numbers:</b> this deck is lecture L32 of the track and L34 in the syllabus. Your project is at v0.5 and moves to v0.6 today.</p>
   </aside>
@@ -196,12 +197,12 @@
     <div class="menu-card__head"><p class="eyebrow">Le Bistro · L32 · 120 minutes</p><h2>Today's menu</h2></div>
     <ol class="menu-card__list">
       <li class="course"><span class="course__k">Hello</span><span class="course__name">Hello <small>where Le Bistro is today</small></span><span class="course__t">3′</span></li>
-      <li class="course"><span class="course__k">Questions</span><span class="course__name">Questions <small>and two homework demos</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Questions</span><span class="course__name">Questions <small>homework demos and two small extras</small></span><span class="course__t">13′</span></li>
       <li class="course"><span class="course__k">Problem 1</span><span class="course__name">Problem 1 <small>25 cards flash for one click</small></span><span class="course__t">5′</span></li>
       <li class="course"><span class="course__k">Solution 1</span><span class="course__name">Zustand <small>a store with selectors</small></span><span class="course__t">24′</span></li>
       <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 1 <small>your cart in a store</small></span><span class="course__t">15′</span></li>
       <li class="course is-pause"><span class="course__k">Break</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
-      <li class="course"><span class="course__k">Part 2</span><span class="course__name">Problem 2 and the state map <small>where does this live?</small></span><span class="course__t">27′</span></li>
+      <li class="course"><span class="course__k">Part 2</span><span class="course__name">Problem 2 and the state map <small>where does this live?</small></span><span class="course__t">22′</span></li>
       <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">15′</span></li>
       <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole Le Bistro <small>CRAFT, then the short version</small></span><span class="course__t">8′</span></li>
       <li class="course"><span class="course__k">Wrap-up</span><span class="course__name">Wrap-up <small>recap, homework, what comes next</small></span><span class="course__t">5′</span></li>
@@ -240,23 +241,21 @@
       <p class="eyebrow"><b>Today's goal</b> Press next to unveil it</p>
       <h2 class="h2">The same site, with the wrapping gone</h2>
       <p class="lead">Under the blind: <code>main.tsx</code> as it is now, with what disappears marked in red.</p>
-      <ul class="checks is-done" data-step="1"><li>No providers: two wrappers gone, four files deleted</li><li>Add one dish: <b>1</b> card draws again, not 25</li><li>The cart still survives F5</li><li>Even <code>api.ts</code>, not a component, can sign the guest out</li></ul>
+      <ul class="checks is-done" data-step="1"><li>No provider and no session props: two files deleted</li><li>Add one dish: <b>1</b> card draws again, not 25</li><li>The cart still survives F5</li><li>Even <code>api.ts</code>, not a component, can sign the guest out</li></ul>
     </div>
     <div data-step="1" data-fx="curtain" data-curtain="src/main.tsx · after today">
-      <script type="text/plain" data-lang="tsx" data-file="src/main.tsx (before: red = gone)" data-del="3,4,6,7" style="--code-size:26px">
+      <script type="text/plain" data-lang="tsx" data-file="src/main.tsx (before: red = gone)" data-del="3,5" style="--code-size:26px">
         <StrictMode>
           <BrowserRouter>
-            <AuthProvider>
-              <CartProvider>
-                <App />
-              </CartProvider>
-            </AuthProvider>
+            <CartProvider>
+              <App />
+            </CartProvider>
           </BrowserRouter>
         </StrictMode>
       </script>
     </div>
   </div>
-  <aside class="notes"><p><b>Do:</b> Press next: the blind rolls up. Ask: how many wrappers does <code>App</code> sit in now? (Four: StrictMode, BrowserRouter and the two providers.) After today: two.</p><p><b>Say:</b> The cart and the session do not go away. They move out of the component tree, into a pantry that any file can walk into.</p></aside>
+  <aside class="notes"><p><b>Do:</b> Press next: the blind rolls up. Ask: how many wrappers does <code>App</code> sit in now? (Three: StrictMode, BrowserRouter and the CartProvider.) After today: two. And the session, still a prop of half the app, leaves App too.</p><p><b>Say:</b> The cart and the session do not go away. They move out of the component tree, into a pantry that any file can walk into.</p></aside>
 </section>
 
 <!-- ============================== QUESTIONS ============================== -->
@@ -266,15 +265,15 @@
     <div class="stack" style="--gap:26px">
       <p class="eyebrow"><b>Questions</b> Before we start</p>
       <h2 class="display">Questions from last time?</h2>
-      <p class="lead">Context, <code>useReducer</code>, compound components.</p>
+      <p class="lead">Context and <code>useReducer</code>.</p>
     </div>
     <div class="qa-list">
-      <div class="qa-card" data-step="1"><span class="n">Q1</span><h3>Who can call <code>useAuth()</code>?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Any component inside <code>AuthProvider</code>, at any depth. Outside it the hook throws a clear error.</p></div></div>
+      <div class="qa-card" data-step="1"><span class="n">Q1</span><h3>Who can call <code>useCart()</code>?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Any component inside <code>CartProvider</code>, at any depth. Outside it the hook throws a clear error.</p></div></div>
       <div class="qa-card" data-step="2"><span class="n">Q2</span><h3>Why must a reducer be pure?</h3>
         <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>The same cart and the same action must always give the same new cart. No fetch, no localStorage. StrictMode runs it twice to catch the ones that aren't.</p></div></div>
-      <div class="qa-card" data-step="3"><span class="n">Q3</span><h3>Why two contexts and not one?</h3>
-        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Every reader re-renders when its context changes. Two small contexts keep a cart change from waking the session readers. Today we go one step further.</p></div></div>
+      <div class="qa-card" data-step="3"><span class="n">Q3</span><h3>Why a theme context of its own, not one big context?</h3>
+        <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>Every reader re-renders when its context changes. A separate theme context keeps a theme switch from waking every dish card. Today we go one step further.</p></div></div>
       <div class="qa-card" data-step="4"><span class="n">Q4</span><h3>When is context the wrong tool?</h3>
         <div class="reveal-box" data-reveal><button class="reveal-box__cover">Open the jar</button><p>When the value changes often: every reader re-renders on every change. A store lets a component subscribe to just the piece it uses.</p></div></div>
     </div>
@@ -282,7 +281,7 @@
   <aside class="notes">
     <p><b>Do:</b> Wait for real questions first. If nobody asks, press next for the backup questions, and ask the room before you reveal each answer.</p>
     <p><b>Why these:</b> question 3 is today's first problem in one sentence. Leave it open a moment: "one step further" means "what if even a split context re-renders too much?"</p>
-    <p><b>Question 4</b> is the new one: "when is context the wrong tool?" It names today's problem before the slides do. Context is fine for values that rarely change (the session), and weak for values that change all the time (the cart, typing).</p>
+    <p><b>Question 4</b> is the new one: "when is context the wrong tool?" It names today's problem before the slides do. Context is fine for values that rarely change (a theme, a language), and weak for values that change all the time (the cart, typing).</p>
   </aside>
 </section>
 
@@ -338,13 +337,58 @@
       <ul class="checks">
         <li>One line for a product added twice</li>
         <li>The cart is still there after F5</li>
-        <li>No <code>cart=</code> or <code>session=</code> props left</li>
+        <li>No <code>cart=</code> props left</li>
         <li>The reducer has no <code>localStorage</code> or <code>fetch</code></li>
         <li>The live Vercel link works</li>
       </ul>
     </div>
   </div>
   <aside class="notes"><p><b>Do:</b> For each volunteer, switch on "Highlight updates" in the React DevTools settings (Components tab, the gear) and add a product. Count the blue flashes aloud. That number is today's first problem.</p><p><b>Expect:</b> Most of the cards on the page flash, because every card calls <code>useCart()</code>.</p></aside>
+</section>
+
+<section class="slide" data-phase="questions" id="extras" data-title="Before we start: two small extras">
+  <p class="eyebrow"><b>Before we start</b> About 10 minutes, on top of the L31 code · press next</p>
+  <h2 class="h2 mt-s">Two small extras</h2>
+  <div class="grid cols-2" style="gap:40px;margin-top:26px;align-items:start">
+    <div class="stack" style="--gap:16px" data-step="1">
+      <p class="lead" style="font-size:25px"><b>1 · Two cart buttons.</b> L31's reducer pays off: three tickets in a row, and still no duplicate lines.</p>
+      <script type="text/plain" data-lang="tsx" data-file="Favourites.tsx and CartPanel.tsx" data-copy style="--code-size:15px">
+        const { add } = useCart();
+        <button
+          type="button"
+          className="btn"
+          onClick={() => favourites.forEach((dish) => add(dish))}
+        >
+          Order all three
+        </button>
+
+        const { items, total, changeQty, remove, clear } = useCart();
+        <button type="button" className="cart-panel__clear" onClick={clear}>
+          Empty the order
+        </button>
+      </script>
+    </div>
+    <div class="stack" style="--gap:16px" data-step="2">
+      <p class="lead" style="font-size:25px"><b>2 · An FAQ page from a compound component.</b> The parts share which question is open through a small private context: L31's tool, in the small.</p>
+      <script type="text/plain" data-lang="tsx" data-file="src/pages/FaqPage.tsx" style="--code-size:15px">
+        <Accordion defaultValue={faq[0].id}>
+          {faq.map((item) => (
+            <AccordionItem key={item.id} value={item.id}>
+              <AccordionTrigger>{item.question}</AccordionTrigger>
+              <AccordionPanel>{item.answer}</AccordionPanel>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </script>
+      <div><a class="code-dl" href="../downloads/le-bistro-L32-extras.zip" download><i data-icon="download"></i><span class="code-dl__t"><b>The extras</b><small>le-bistro-L32-extras.zip · 3 files + the steps</small></span></a></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Why now:</b> L31 put the cart on the pass. Before it moves into a store, Le Bistro gets three small things the later lectures build on: L36 puts "Empty the order" behind a dialog, L37 tests it, L38 loads the FAQ page lazily.</p>
+    <p><b>Do:</b> press next for each half. Download the extras with the button and follow its README: copy <code>Accordion.tsx</code>, <code>FaqPage.tsx</code> and <code>faq.ts</code>, add the <code>/faq</code> route and the FAQ NavLink, paste the CSS block, then the two buttons. The students copy them from the same zip.</p>
+    <p><b>Test:</b> "Order all three" twice on the home page: three lines with 2 each, not six lines. "Empty the order" empties the cart, and F5 keeps it empty. On <code>/faq</code>, opening a question closes the open one.</p>
+    <p><b>Short on time:</b> show the slide, hand out the zip and let the students add the extras at home: nothing today depends on them.</p>
+  </aside>
 </section>
 
 <!-- ============================== PROBLEM 1 ============================== -->
@@ -563,20 +607,20 @@
   </aside>
 </section>
 
-<section class="slide" id="r-providers" data-phase="solution" data-title="Recipe: remove the providers">
+<section class="slide" id="r-providers" data-phase="solution" data-title="Recipe: remove the provider">
   <p class="eyebrow"><b>Solution 1 · Recipe</b> The best part: deleting</p>
-  <h2 class="h3 mt-s">Remove the providers</h2>
+  <h2 class="h3 mt-s">Remove the provider</h2>
   <div class="recipe">
     <ol class="steps">
       <li data-step="1" data-on="1-1:is-now;2:is-done"><b>Delete the context files</b><span>The cart's context and provider. The reducer stays.</span></li>
-      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>main.tsx loses its wrappers</b><span>Nothing wraps <code>&lt;App /&gt;</code> except the router.</span><span class="file-chip"><i data-icon="file-code"></i>src/main.tsx</span></li>
+      <li data-step="2" data-on="2-2:is-now;3:is-done"><b>main.tsx loses its wrapper</b><span>Nothing wraps <code>&lt;App /&gt;</code> except the router.</span><span class="file-chip"><i data-icon="file-code"></i>src/main.tsx</span></li>
       <li data-step="3" data-on="3-3:is-now;4:is-done"><b>Follow TypeScript's red lines</b><span>Every <code>useCart()</code> becomes a selector. Then <code>npm run build</code>.</span></li>
       <li data-step="4" data-on="4-4:is-now;5:is-done"><b>Test it</b><span>Add two dishes, press F5, empty the order. Open the cart panel: same lines.</span></li>
     </ol>
     <div class="recipe__right">
       <script type="text/plain" data-lang="bash" data-file="src/cart" data-del="2,3" data-add="4" style="--code-size:19px" data-build="1:1-4">
         cartReducer.ts            the rules (keep)
-        CartContext.ts            gone
+        cartContext.ts            gone
         CartProvider.tsx          gone
         cartStore.ts              new
       </script>
@@ -590,7 +634,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> Delete <code>CartContext.ts</code> and <code>CartProvider.tsx</code> for the cart (the session follows in the second half). The <code>QuantityStepper</code> still imports <code>MAX_QTY</code> from the reducer: that is why we kept it.</p>
+    <p><b>Do:</b> Delete <code>cartContext.ts</code> and <code>CartProvider.tsx</code> (the session follows in the second half). The <code>QuantityStepper</code> still imports <code>MAX_QTY</code> from the reducer: that is why we kept it.</p>
     <p><b>Checkpoint:</b> <code>git commit -am "L32: the cart in a store"</code>.</p>
   </aside>
 </section>
@@ -680,7 +724,7 @@
   </div>
   <div class="callout mt-l" data-step="4"><i data-icon="lightbulb"></i><div><p class="h4">One rule: the screen uses the hook, everything else may use the object.</p><p class="small muted mt-s">A component that reads <code>getState()</code> in its body shows a number that never updates. That mistake is on the next slide.</p></div></div>
   <aside class="notes">
-    <p><b>Say:</b> A context cannot do this: it exists only inside the tree, so <code>api.ts</code> could never read the session. A store is a plain object with a hook on top.</p>
+    <p><b>Say:</b> A context, or a state in App, cannot do this: they exist only inside the tree, so <code>api.ts</code> could never read the session. A store is a plain object with a hook on top.</p>
     <p><b>Preview:</b> in the second half <code>api.ts</code> signs the guest out by itself when the token expires. That is <code>getState().logout()</code>.</p>
   </aside>
 </section>
@@ -723,7 +767,7 @@
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: your cart in a store">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Your cart in a store</h2></div>
+    <div class="stack" style="--gap:12px"><div class="cw-head"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L31.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L31.zip</small></a></div><h2 class="h1">Your cart in a store</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">
@@ -731,7 +775,7 @@
       <div class="tier base"><div class="tier__k"><span>Base</span><span>everyone</span></div><h3>A cart store with persist</h3>
         <ul><li><code>npm install zustand</code>, then <code>cart/cartStore.ts</code> with <code>persist</code> and your reducer.</li><li>Header, cards and cart panel read it with selectors. Delete the cart's context and provider.</li><li>The cart survives F5.</li></ul></div>
       <div class="tier"><div class="tier__k"><span>Plus</span><span>most of you</span></div><h3>The session too</h3>
-        <ul><li><code>auth/authStore.ts</code>: <code>session</code>, <code>login</code>, <code>logout</code>, saved. Delete <code>AuthProvider</code>.</li><li>Several actions in one component: <code>useShallow</code>.</li></ul></div>
+        <ul><li><code>auth/authStore.ts</code>: <code>session</code>, <code>login</code>, <code>logout</code>, saved. The session leaves App: no session props.</li><li>Several actions in one component: <code>useShallow</code>.</li></ul></div>
       <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>A wishlist store</h3>
         <ul><li>A heart on every card. A second store, saved, with <code>partialize</code>. React DevTools: only the clicked card flashes.</li></ul></div>
     </div>
@@ -956,7 +1000,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p><b>Do:</b> Type it: it is the cart store with fewer lines. Then replace <code>useAuth()</code> in Header, LoginPage and RequireAuth with <code>useAuthStore((s) =&gt; s.session)</code> and <code>useAuthStore((s) =&gt; s.login)</code>. Delete <code>AuthContext.ts</code> and <code>AuthProvider.tsx</code>.</p>
+    <p><b>Do:</b> Type it: it is the cart store with fewer lines. Then delete the session state from <code>App.tsx</code> and every session prop: Header and RequireAuth read <code>useAuthStore((s) =&gt; s.session)</code>, LoginPage takes <code>useAuthStore((s) =&gt; s.login)</code>, and SiteLayout loses its props. TypeScript's red lines show every place.</p>
     <p><b>Honest note:</b> a token in localStorage can be read by any script on the page. We keep it there in this course; Security Day I (L41) shows the risk and the Next.js module moves sessions into httpOnly cookies.</p>
   </aside>
 </section>
@@ -1313,14 +1357,14 @@ It must pass npm run build.</pre></div>
   <div class="hw">
     <div class="tiers">
       <div class="tier base"><div class="tier__k"><span>Base</span><span>required</span></div><h3>Stores, no providers</h3>
-        <ul><li>A <code>cartStore</code> (Zustand, <code>persist</code>, your reducer) and an <code>authStore</code>.</li><li>Selectors everywhere: no <code>useCartStore()</code> without one.</li><li>No context and no provider left for the cart or the session.</li><li><code>api.ts</code> signs the guest out when the token has expired.</li><li>A "where does it live?" table in the README.</li></ul></div>
+        <ul><li>A <code>cartStore</code> (Zustand, <code>persist</code>, your reducer) and an <code>authStore</code>.</li><li>Selectors everywhere: no <code>useCartStore()</code> without one.</li><li>No context and no provider left for the cart, and no session props.</li><li><code>api.ts</code> signs the guest out when the token has expired.</li><li>A "where does it live?" table in the README.</li></ul></div>
       <div class="tier"><div class="tier__k"><span>Plus</span><span>recommended</span></div><h3>Finer selectors</h3>
         <ul><li><code>useShallow</code> where a component needs several values; <code>partialize</code> in both stores.</li></ul></div>
       <div class="tier"><div class="tier__k"><span>Pro</span><span>fast finishers</span></div><h3>A wishlist</h3>
         <ul><li>A third store with hearts on the cards, saved; only the clicked card re-renders.</li></ul></div>
     </div>
     <div class="cw__side">
-      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>Search for <code>Provider</code>: nothing for the cart or session</li><li>React DevTools: one card flashes per click</li><li>F5 keeps the cart; the token expiry signs out</li><li><code>npm run build</code> passes, the Vercel link works</li></ul></div>
+      <div class="done-when"><p class="k">Before you submit</p><ul class="checks"><li>Search for <code>Provider</code> and <code>session=</code>: nothing for the cart or the session</li><li>React DevTools: one card flashes per click</li><li>F5 keeps the cart; the token expiry signs out</li><li><code>npm run build</code> passes, the Vercel link works</li></ul></div>
       <p class="small muted">Full brief and grading: <code>homework.md</code>.</p>
     </div>
   </div>

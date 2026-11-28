@@ -32,20 +32,19 @@ You are a senior React developer who writes code for beginners to read.
 
 ACTION
 Build the site as it is so far (real menu, saved cart, search, pages, login,
-RequireAuth with roles), with no prop drilling:
-- AuthContext + AuthProvider + useAuth() for the session, login and logout.
+RequireAuth with roles), with no cart prop drilling:
 - cartReducer (added, qtyChanged, removed, cleared: no duplicates, max 10,
-  nothing off the menu) in a CartProvider + useCart(), saved to localStorage.
-- "Order all three" on the favourites, "Empty the order" in the cart panel.
-- An FAQ page from a compound Accordion (Accordion, AccordionItem,
-  AccordionTrigger, AccordionPanel sharing a small context).
+  nothing off the menu), used with useReducer in a CartProvider.
+- cartContext.ts with useCart(); the cart saved to localStorage in an effect.
+- Every component that needs the cart calls useCart(): no cart props.
+- The session stays in App and is passed as props (it moves later).
 
 FORMAT
 The provider tree first, then every file in full with its path.
 Contexts and hooks in .ts files, providers in .tsx files.
 
 TARGET
-Beginners will read it: a pure reducer, App.tsx only lists routes.
+Beginners will read it: a pure reducer, no cart state in App.tsx.
 It must pass npm run build.
 ```
 
@@ -54,18 +53,18 @@ It must pass npm run build.
 The Copy button on slide 41 copies exactly this:
 
 ```text
-You're a senior React developer writing for beginners. Le Bistro is a Vite + React 19 + TypeScript + Tailwind 4 app with react-router 8 and an API at /api through a Vite proxy (dishes, categories, search, a 2-minute token login, /auth/me for the role). Build the real menu, saved cart, search, pages, login and role guards with no prop drilling: AuthProvider with useAuth(), a pure cartReducer (no duplicates, max 10, nothing off the menu) in a CartProvider with useCart() saved to localStorage, "Order all three" and "Empty the order", and an FAQ page from a compound Accordion. Show the provider tree, then every file in full with its path, with contexts and hooks in .ts files and providers in .tsx files. Keep App.tsx to the routes only, and make sure npm run build passes.
+You're a senior React developer writing for beginners. Le Bistro is a Vite + React 19 + TypeScript + Tailwind 4 app with react-router 8 and an API at /api through a Vite proxy (dishes, categories, search, a 2-minute token login, /auth/me for the role). Build the real menu, saved cart, search, pages, login and role guards with no cart prop drilling: a pure cartReducer (no duplicates, max 10, nothing off the menu) used with useReducer in a CartProvider, useCart() for every component that needs the cart, the cart saved to localStorage in an effect, and the session left in App as props. Show the provider tree, then every file in full with its path, with contexts and hooks in .ts files and providers in .tsx files. Keep the cart out of App.tsx, and make sure npm run build passes.
 ```
 
 ## Check the answer with today's knowledge
 
 - [ ] The reducer returns new arrays and never touches `localStorage`
-- [ ] Two contexts (auth and cart), not one for everything
-- [ ] `useAuth()` and `useCart()` throw outside their provider
-- [ ] No `cart=` or `session=` props left
+- [ ] One context for the cart, not one for everything
+- [ ] `useCart()` throws outside its provider
+- [ ] No `cart=` props left; the session is still a prop
 - [ ] Contexts and hooks in `.ts`, providers in `.tsx`
 
-**What AIs often get wrong here:** AIs often save to `localStorage` inside the reducer, or put the whole app in one context. Both are on today's mistakes slides.
+**What AIs often get wrong here:** AIs often save to `localStorage` inside the reducer, put the session in the same context as the cart, or hand `dispatch` to every component. All three are on today's mistakes slides or in the classwork notes.
 
 ## When the AI goes off track
 

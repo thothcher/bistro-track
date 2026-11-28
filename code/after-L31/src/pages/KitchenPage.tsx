@@ -1,13 +1,16 @@
-import { useAuth } from "../auth/AuthContext";
 import { Section } from "../components/Section";
 import { useApi } from "../hooks/useApi";
 import { formatPrice } from "../lib/format";
-import type { OrderQueue } from "../types";
+import type { OrderQueue, Session } from "../types";
 
-export function KitchenPage() {
-  const { session, logout } = useAuth();
+type KitchenPageProps = {
+  session: Session;
+  onExpired: () => void;
+};
+
+export function KitchenPage({ session, onExpired }: KitchenPageProps) {
   // Staff only: a guest's token gets 403 here, even if they type /kitchen by hand
-  const queue = useApi<OrderQueue>("/api/v1/enterprise/orders/queue", session?.token);
+  const queue = useApi<OrderQueue>("/api/v1/enterprise/orders/queue", session.token);
   const orders = queue.data?.orders ?? [];
 
   return (
@@ -17,7 +20,7 @@ export function KitchenPage() {
       {queue.error?.status === 401 && (
         <div className="notice">
           <p>{queue.error.message}</p>
-          <button type="button" className="btn" onClick={logout}>
+          <button type="button" className="btn" onClick={onExpired}>
             Sign in again
           </button>
         </div>

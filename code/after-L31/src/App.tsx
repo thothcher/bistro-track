@@ -1,34 +1,43 @@
 import { Route, Routes } from "react-router";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { SiteLayout } from "./layouts/SiteLayout";
 import { AccountPage } from "./pages/AccountPage";
 import { DishPage } from "./pages/DishPage";
-import { FaqPage } from "./pages/FaqPage";
 import { HomePage } from "./pages/HomePage";
 import { KitchenPage } from "./pages/KitchenPage";
 import { LoginPage } from "./pages/LoginPage";
 import { MenuPage } from "./pages/MenuPage";
 import { ForbiddenPage, NotFoundPage } from "./pages/StatusPages";
 import { RequireAuth } from "./routes/RequireAuth";
+import type { Session } from "./types";
 
-// The cart and the session now live in context (main.tsx): no more props through every page.
 export default function App() {
+  // Kept in localStorage for this course. The Next.js module moves sessions into httpOnly cookies.
+  const [session, setSession] = useLocalStorage<Session | null>("bistro.session", null);
+  const logout = () => setSession(null);
+
   return (
     <Routes>
-      <Route element={<SiteLayout />}>
+      <Route element={<SiteLayout session={session} onLogout={logout} />}>
         <Route index element={<HomePage />} />
         <Route path="menu" element={<MenuPage />} />
         <Route path="menu/:id" element={<DishPage />} />
-        <Route path="faq" element={<FaqPage />} />
-        <Route path="login" element={<LoginPage />} />
+        <Route path="login" element={<LoginPage onLogin={setSession} />} />
 
         {/* any signed-in guest */}
-        <Route element={<RequireAuth />}>
-          <Route path="account" element={<AccountPage />} />
+        <Route element={<RequireAuth session={session} />}>
+          <Route
+            path="account"
+            element={session && <AccountPage session={session} onExpired={logout} />}
+          />
         </Route>
 
         {/* staff only: the roles the API lets into the order queue */}
-        <Route element={<RequireAuth roles={["kitchen", "waiter"]} />}>
-          <Route path="kitchen" element={<KitchenPage />} />
+        <Route element={<RequireAuth session={session} roles={["kitchen", "waiter"]} />}>
+          <Route
+            path="kitchen"
+            element={session && <KitchenPage session={session} onExpired={logout} />}
+          />
         </Route>
 
         <Route path="forbidden" element={<ForbiddenPage />} />

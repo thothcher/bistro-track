@@ -154,6 +154,7 @@
 .wh .verdict { font: 700 15px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
 .wh .verdict.bad { color: var(--bad); } .wh .verdict.meh { color: var(--warn); } .wh .verdict.q { color: var(--sky); }
 </style>
+<link rel="stylesheet" href="../_shared/code-dl.css">
 </head>
 <body>
 <div class="deck">
@@ -164,7 +165,7 @@
 <section class="slide" data-phase="hello" id="cover" data-title="The market">
   <div class="cover">
     <div class="stack" style="--gap:24px">
-      <p class="cover__hello">Hello!</p>
+      <div class="cw-head"><p class="cover__hello">Hello!</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L28.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L28.zip</small></a></div>
       <p class="eyebrow"><b>L29</b> React · lecture 4 · Le Bistro track 3 of 5</p>
       <h1 class="display">The<br>market</h1>
       <p class="lead" style="max-width:930px">Effects and real data. Le Bistro's motto is "market first": the menu bends to what the morning market has. Today our menu comes from the real kitchen server.</p>
@@ -657,7 +658,7 @@ useEffect(…, [filter]);  // new object every render</div><div class="err">The 
 
 <section class="slide" data-phase="classwork" data-title="Classwork 1: products from DummyJSON">
   <div class="row" style="justify-content:space-between;align-items:flex-end">
-    <div class="stack" style="--gap:12px"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><h2 class="h1">Real products</h2></div>
+    <div class="stack" style="--gap:12px"><div class="cw-head"><p class="eyebrow"><b>Classwork 1</b> 15 minutes, on your own project</p><a class="code-dl is-pill" href="../downloads/le-bistro-after-L28.zip" download title="Le Bistro after the previous lecture, without node_modules: unzip, npm install, npm run dev"><i data-icon="download"></i>Starting code<small>le-bistro-after-L28.zip</small></a></div><h2 class="h1">Real products</h2></div>
     <div class="timer" data-timer="900"></div>
   </div>
   <div class="cw">

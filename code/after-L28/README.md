@@ -1,6 +1,6 @@
 # Le Bistro after L28 · Made to order
 
-Le Bistro at the end of **L28 · state and events**: the cart works, the chips filter and the search finds. Start L29 from here.
+Le Bistro at the end of **L28 · state and events**: the cart works, the chips filter and the search finds. Start S31 (syllabus L31, data from the API) from here.
 
 Lecture: [`../../L28-state/`](../../L28-state/guide.md).
 

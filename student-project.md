@@ -63,7 +63,7 @@ Test users: **emilys / emilyspass** (admin), **averyp / averyppass** (user). Mor
 | L28 | **v0.2** | A cart (or meal plan) with quantities, a category filter, a search box. Totals are calculated, not stored | Cart, stepper, chips, search |
 | L29 | **v0.3** | Products from DummyJSON with loading, empty and error states; the cart survives F5; a debounced search | Real API, skeletons, saved cart |
 | L30 | **v0.4** | Pages: home, products, a product page per id, login, a protected profile, 404. F5 works on Vercel | Pages, dish page, login, guards |
-| L31 | **v0.5** | An auth context and a cart reducer in a provider: no cart or session props | One cart and one session everywhere |
+| L31 | **v0.5** | A cart context with a reducer inside its provider: no cart props | One cart everywhere |
 | L32–L38 | v0.6 → v1.0 | Zustand, forms with React Hook Form and Zod, TanStack Query, accessible UI, tests, performance: each lecture's homework says how they apply to your shop | |
 | L39–L42 | **Admin Dashboard** | The back office of your shop (or of your pair's shop): admin login, a products table (sort, filter, pages), create / edit / delete dialogs, toasts, charts, dark mode. Presented at Demo Day | |
 

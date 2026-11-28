@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartContext";
 import { DishGrid } from "../components/DishGrid";
 import { QuantityStepper } from "../components/QuantityStepper";
 import { Section } from "../components/Section";
@@ -10,8 +10,8 @@ import type { Dish } from "../types";
 import { NotFoundPage } from "./StatusPages";
 
 export function DishPage() {
+  const { qtyOf, add, changeQty } = useCart(); // hooks go before any early return
   const { id } = useParams(); // from the URL /menu/5. Always a string: "5"
-  const { qtyOf, add, changeQty } = useCart();
   // The API has no public "one dish" endpoint, so we load the menu and find the dish.
   const { data, error, loading } = useApi<Dish[]>("/api/v1/enterprise/dishes");
 

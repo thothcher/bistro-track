@@ -93,9 +93,6 @@
   .section__rule {
     @apply mx-auto mt-4 h-px w-14 bg-brass;
   }
-  .section__actions {
-    @apply mt-8 flex justify-center;
-  }
 
   /* DishGrid and DishCard */
   .grid-3 {
@@ -290,30 +287,5 @@
   }
   .order__total {
     @apply font-display text-xl;
-  }
-
-  /* CartPanel: empty the order */
-  .cart-panel__clear {
-    @apply mt-3 text-sm text-ink-soft underline;
-  }
-
-  /* Accordion (FAQ page) */
-  .narrow {
-    @apply mx-auto w-full max-w-3xl;
-  }
-  .accordion {
-    @apply flex flex-col gap-4;
-  }
-  .accordion__item {
-    @apply rounded-md border border-line bg-paper-raised;
-  }
-  .accordion__trigger {
-    @apply flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-2xl;
-  }
-  .accordion__icon {
-    @apply size-5 shrink-0 text-brass transition;
-  }
-  .accordion__panel {
-    @apply border-t border-dotted border-line px-6 py-5 text-ink-soft;
   }
 }

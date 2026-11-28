@@ -25,7 +25,7 @@ Then, once:
 ## 2. Before each lecture (about 1 hour)
 
 - [ ] **Learn it first** in the lecture's `guide.md` (35–40 minutes). It explains the topic from zero, with the exact code you will write.
-- [ ] Run the previous snapshot (`code/after-L<n-1>`), or make sure your own Le Bistro matches it.
+- [ ] Run the previous snapshot (`code/after-L<n-1>`), or make sure your own Le Bistro matches it. The **Starting code** button on the deck's cover downloads it as a zip (no `node_modules`); the same button on the Classwork 1 slide is there to hand it to the students. The README's table "Which code each deck starts from" lists them.
 - [ ] Click through the deck once with the notes open (`N`). Try every demo: the guide's "The demos" table says what to click.
 - [ ] Read "The live build, step by step": it says what to type and what to copy.
 - [ ] Open `code/after-L<n>` in a second VS Code window: it's the answer key for today.

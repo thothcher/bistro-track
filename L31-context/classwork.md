@@ -2,52 +2,69 @@
 
 Two classworks, 15 minutes each, on **your own shop**. The second one is done with an AI. No new packages today: `createContext`, `useContext` and `useReducer` come with React.
 
+The lecturer can hand out Le Bistro's starting code from the deck: the **Download** button on the cover and on the Classwork 1 slide gives `code/after-L30` as a zip, without `node_modules` (`npm install`, then `npm run dev`).
+
 ---
 
-## Classwork 1 · Your session, everywhere (slide 19)
+## Classwork 1 · Your cart, everywhere (slide 22)
+
+Your cart lines are `{ product, qty }` (DummyJSON products). If your shop keeps the cart somewhere else, move that line instead.
 
 ### Base (everyone)
 
-1. `src/auth/AuthContext.ts`: what is on the pass, the pass, and a hook to pick it up.
+1. `src/cart/cartContext.ts`: what is on the pass, the pass, and a hook to pick it up.
    ```ts
    import { createContext, useContext } from "react";
-   import type { Session } from "../types";
+   import type { CartItem, Product } from "../types";
 
-   export type AuthContextValue = {
-     session: Session | null;
-     login: (session: Session) => void;
-     logout: () => void;
+   export type CartContextValue = {
+     items: CartItem[];
+     count: number;
+     add: (product: Product) => void;
+     changeQty: (productId: number, delta: number) => void;
+     remove: (productId: number) => void;
    };
 
-   export const AuthContext = createContext<AuthContextValue | null>(null);
+   export const CartContext = createContext<CartContextValue | null>(null);
 
-   export function useAuth() {
-     const auth = useContext(AuthContext);
-     if (auth === null) throw new Error("useAuth() must be used inside <AuthProvider>");
-     return auth;
+   export function useCart() {
+     const cart = useContext(CartContext);
+     if (cart === null) throw new Error("useCart() must be used inside <CartProvider>");
+     return cart;
    }
    ```
-2. `src/auth/AuthProvider.tsx`: move your session line out of App into here (keep the same key).
+2. `src/cart/CartProvider.tsx`: move your cart line out of App into here (keep the same key), and your cart functions with it.
    ```tsx
    import type { ReactNode } from "react";
    import { useLocalStorage } from "../hooks/useLocalStorage";
-   import type { Session } from "../types";
-   import { AuthContext, type AuthContextValue } from "./AuthContext";
+   import type { CartItem } from "../types";
+   import { CartContext, type CartContextValue } from "./cartContext";
 
-   export function AuthProvider({ children }: { children: ReactNode }) {
-     const [session, setSession] = useLocalStorage<Session | null>("shop.session", null);
+   export function CartProvider({ children }: { children: ReactNode }) {
+     const [items, setItems] = useLocalStorage<CartItem[]>("shop.cart", []);
 
-     const value: AuthContextValue = {
-       session,
-       login: (next) => setSession(next),
-       logout: () => setSession(null),
+     const value: CartContextValue = {
+       items,
+       count: items.reduce((sum, item) => sum + item.qty, 0),
+       add: (product) => setItems((current) => [...current, { product, qty: 1 }]),
+       changeQty: (productId, delta) =>
+         setItems((current) =>
+           current
+             .map((item) =>
+               item.product.id === productId ? { ...item, qty: item.qty + delta } : item,
+             )
+             .filter((item) => item.qty > 0),
+         ),
+       remove: (productId) =>
+         setItems((current) => current.filter((item) => item.product.id !== productId)),
      };
 
-     return <AuthContext value={value}>{children}</AuthContext>;
+     return <CartContext value={value}>{children}</CartContext>;
    }
    ```
-3. In `main.tsx`, inside `<BrowserRouter>`: `<AuthProvider><App /></AuthProvider>`.
-4. Header, LoginPage, ProfilePage and RequireAuth call `useAuth()`. Delete every `session`, `onLogin` and `onLogout` prop and follow TypeScript's red lines.
+   No `useLocalStorage` hook in your shop? Use `useState<CartItem[]>([])` for now: the cart then forgets on F5, and Classwork 2 fixes that.
+3. In `main.tsx`, inside `<BrowserRouter>`: `<CartProvider><App /></CartProvider>`.
+4. The product card, the header and the cart panel call `useCart()`. Delete every `cart`, `onAdd`, `onChangeQty` and `onRemove` prop and follow TypeScript's red lines.
 
 ### Plus
 
@@ -73,19 +90,20 @@ The theme survives F5 (`useLocalStorage`) and, on the first visit, starts from t
 
 ### Done when
 
-- [ ] Searching the project for `session=` finds nothing
-- [ ] Log in, press F5: still signed in
-- [ ] "Sign out" in the Header works
-- [ ] A guest on `/profile` still lands on `/login`
+- [ ] Searching the project for `cart=` finds nothing
+- [ ] Add a product on one page, open another: the header shows the same count
+- [ ] F5: the cart is still there (with `useLocalStorage`)
+- [ ] `npm run build` passes
 
 ### Common problems (for the lecturer)
 
 | Problem | Fix |
 |---|---|
-| `useAuth() must be used inside <AuthProvider>` | The provider is missing in main.tsx, or placed inside App instead of around it |
-| oxlint: `Fast refresh only works when a file only exports components…` | The context or hook is exported from the provider's `.tsx` file: move them to `AuthContext.ts` |
-| Signed out after the change | A different localStorage key than before |
-| `Property 'session' does not exist on type…` | A parent still passes the old prop: delete it |
+| `useCart() must be used inside <CartProvider>` | The provider is missing in main.tsx, or placed inside App instead of around it |
+| oxlint: `Fast refresh only works when a file only exports components…` | The context or hook is exported from the provider's `.tsx` file: move them to `cartContext.ts` |
+| `Rendered more hooks than during the previous render` | `useCart()` called after an early `return` (a loading or "not found" check): move it to the top |
+| The cart is empty after the change | A different localStorage key than before |
+| `Property 'cart' does not exist on type…` | A parent still passes the old prop: delete it |
 | The theme toggles but nothing changes colour | The `@custom-variant dark` line is missing |
 
 ---
@@ -96,15 +114,15 @@ The second classwork is done **with an AI**. You write the prompt, the AI writes
 
 ### The task
 
-- **Base:** A `cartReducer` (`added`, `qtyChanged`, `removed`, `cleared`: no duplicates, never more than `stock`, gone at 0), used in `App` with `useReducer`.
-- **Plus:** A `CartProvider` + `useCart()`: no cart props left.
-- **Pro:** A compound `Accordion` on the product page.
+- **Base:** A `cartReducer` (`added`, `qtyChanged`, `removed`, `cleared`: no duplicates, never more than `stock`, gone at 0), used in your `CartProvider` with `useReducer`.
+- **Plus:** `loadCart` + an effect that saves: the cart survives F5, and nothing is saved inside the reducer.
+- **Pro:** Check every rule without a screen: call `cartReducer` in the console or a test file.
 
 ### Your prompt, in five parts (CRAFT)
 
 | | Part | What to write |
 |---|---|---|
-| C | **Context** | Your shop and stack. Paste the cart code from `App.tsx` and `types.ts`. |
+| C | **Context** | Your shop and stack. Paste `CartProvider.tsx` and `types.ts`. |
 | R | **Role** | "A React teacher who writes pure, simple reducers." |
 | A | **Action** | The Base task with your rules, then Plus in a follow-up prompt. |
 | F | **Format** | "Context and hook in a .ts file, the provider in .tsx. Only changed files." |
@@ -116,13 +134,15 @@ The second classwork is done **with an AI**. You write the prompt, the AI writes
 CONTEXT
 My shop "Hearth" sells furniture. Vite + React 19 +
 TypeScript + Tailwind 4. My cart is useState in
-App.tsx (pasted, with types.ts).
+CartProvider.tsx (pasted, with types.ts).
 ROLE
 A React teacher who writes pure, simple reducers.
 ACTION
-Replace it with cartReducer in src/cart/cartReducer.ts:
-added, qtyChanged, removed, cleared. No duplicate
-lines, never more than product.stock, gone at 0.
+Move the rules into cartReducer in
+src/cart/cartReducer.ts and use it in the provider
+with useReducer: added, qtyChanged, removed, cleared.
+No duplicate lines, never more than product.stock,
+gone at 0.
 FORMAT
 Only the files that change, complete, with their paths.
 TARGET
@@ -141,6 +161,7 @@ Mark every rule in the reducer with a one-line comment.
 - [ ] The same product twice: one line, qty 2
 - [ ] Never more than in stock
 - [ ] No `push`, `splice` or `localStorage` in the reducer
+- [ ] The components still call `useCart()` exactly as before
 - [ ] AI.md: your prompt and one thing you changed
 
 ### What the AI tends to get wrong here (for the lecturer)
@@ -149,8 +170,8 @@ Mark every rule in the reducer with a one-line comment.
 |---|---|
 | `localStorage.setItem` inside the reducer | "Keep the reducer pure; save in an effect in the provider." |
 | `state.push(…)` or `item.qty++` | "Return new arrays and objects; never change the old state." |
-| One context for the whole app | "One context per topic: the cart has its own." |
-| The context and the provider in one .tsx file | "Context and hook in CartContext.ts, the provider in CartProvider.tsx." |
+| `dispatch` on the context value, and components that call it | "Keep the named actions (add, changeQty…) on the value; only the provider calls dispatch." |
+| The context and the provider in one .tsx file | "Context and hook in cartContext.ts, the provider in CartProvider.tsx." |
 
 ### What a good answer looks like
 
@@ -197,24 +218,33 @@ export function cartReducer(cart: CartItem[], action: CartAction): CartItem[] {
 }
 ```
 
-Use it in App first, instead of your cart `useState`:
+In the provider, `useReducer` replaces the cart state, and each named action writes a ticket:
 
 ```tsx
-const [cart, dispatch] = useReducer(cartReducer, []);
-// <ProductCard onAdd={() => dispatch({ type: "added", product })} … />
+const [items, dispatch] = useReducer(cartReducer, []);
+
+const value: CartContextValue = {
+  items,
+  count: items.reduce((sum, item) => sum + item.qty, 0),
+  add: (product) => dispatch({ type: "added", product }),
+  changeQty: (productId, delta) => dispatch({ type: "qtyChanged", productId, delta }),
+  remove: (productId) => dispatch({ type: "removed", productId }),
+};
 ```
 
 #### Plus
 
-Move it into a provider, like Le Bistro (`code/after-L31/src/cart/`):
-
-- `CartContext.ts`: the value type (`items`, `count`, `total`, `qtyOf`, `add`, `changeQty`, `remove`, `clear`), `createContext`, `useCart()`.
-- `CartProvider.tsx`: `useReducer(cartReducer, [], loadCart)`, an effect that saves to localStorage, the value with named actions.
-- Wrap the app in main.tsx, inside `AuthProvider`. Every component calls `useCart()`; delete every cart prop.
+Like Le Bistro (`code/after-L31/src/cart/CartProvider.tsx`): `loadCart()` reads the saved cart once (`useReducer(cartReducer, [], loadCart)`), and `useEffect(() => localStorage.setItem("shop.cart", JSON.stringify(items)), [items])` saves it after every change.
 
 #### Pro
 
-A compound `Accordion` on the product page with four items: description, shipping (`shippingInformation`), returns (`returnPolicy`) and reviews (`reviews`). Model it on `code/after-L31/src/components/Accordion.tsx`.
+The reducer is a plain function, so it can be checked without a screen:
+
+```ts
+const one = cartReducer([], { type: "added", product: chair });   // one line, qty 1
+const two = cartReducer(one, { type: "added", product: chair });  // the same line, qty 2
+cartReducer(two, { type: "qtyChanged", productId: chair.id, delta: -2 }); // []
+```
 
 #### Common problems (for the lecturer)
 

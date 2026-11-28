@@ -6,7 +6,7 @@
 
 1. **Cart store:** `cart/cartStore.ts` with Zustand and `persist` (a key of your own, `partialize` for the items), calling your `cartReducer`. `selectCount`, `selectTotal` and `selectQtyOf` live in the same file.
 2. **Session store:** `auth/authStore.ts` with `session`, `login`, `logout`, saved.
-3. **No providers:** the cart's and the session's contexts and providers are deleted. Every component reads the stores with a selector: no bare `useCartStore()` or `useAuthStore()` anywhere.
+3. **No providers, no session props:** the cart's context and provider are deleted, and no component gets the session as a prop. Every component reads the stores with a selector: no bare `useCartStore()` or `useAuthStore()` anywhere.
 4. **Signing out in one place:** your fetch helper calls `useAuthStore.getState().logout()` when the API says the token has expired (DummyJSON: a 401 for an expired access token). The pages lose their "sign in again" notices.
 5. **A "where does it live?" table** in the README: every piece of state in your shop, its home (local, URL, form, store, server) and a one-line reason.
 
@@ -22,7 +22,7 @@
 
 ## Before you submit
 
-- [ ] Search the project for `Provider`: nothing for the cart or the session
+- [ ] Search the project for `Provider` and `session=`: nothing for the cart or the session
 - [ ] Search for `useCartStore()` and `useAuthStore()` with empty parentheses: nothing
 - [ ] React DevTools → Highlight updates: adding one product flashes one card
 - [ ] F5 keeps the cart and the session

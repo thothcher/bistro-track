@@ -9,7 +9,8 @@ Lecture: [`../../L32-zustand/`](../../L32-zustand/guide.md).
 - `cart/cartStore.ts`: the cart as a Zustand store: `create`, the `persist` middleware (the localStorage key is still `bistro.cart`) and the selectors `selectCount`, `selectTotal`, `selectQtyOf`. The rules are the same `cart/cartReducer.ts` as in L31: only where they live changed.
 - `auth/authStore.ts`: the session as a store.
 - `lib/api.ts` signs the guest out when the token has expired, with `useAuthStore.getState().logout()`. A store can be used outside components, and `RequireAuth` then sends the guest to `/login` from any page.
-- No providers any more: `AuthContext`, `AuthProvider`, `CartContext` and `CartProvider` are deleted and `main.tsx` has no wrappers.
+- No provider any more: `cart/cartContext.ts` and `cart/CartProvider.tsx` are deleted and `main.tsx` has no wrapper. The session left `App`: no component gets it as a prop.
+- First, two small extras that L31 no longer adds (see [`../L32-extras`](../L32-extras/README.md)): "Order all three" on the home page, "Empty the order" in the cart panel, and the `/faq` page built from a compound component (`components/Accordion.tsx`, `pages/FaqPage.tsx`, `data/faq.ts`).
 - Components subscribe to small pieces with selectors. Adding one dish re-renders **1** `DishCard` instead of **25** (measured on the menu page, production build).
 - `AccountPage` and `KitchenPage` lost their "sign in again" notices: an expired token ends the session in one place.
 - Version `0.6.0`. New dependency: `zustand`.

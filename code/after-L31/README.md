@@ -1,16 +1,17 @@
 # Le Bistro after L31 · The pass
 
-Le Bistro at the end of **L31 · context, useReducer and compound components**: the end of the Le Bistro track. Start L32 from here.
+Le Bistro at the end of **L31 · context and useReducer** (syllabus v2: L33): one cart for the whole site. Start L32 from here.
 
 Lecture: [`../../L31-context/`](../../L31-context/guide.md).
 
 ## New in this lecture
 
-- `auth/AuthContext.ts` + `auth/AuthProvider.tsx` + `useAuth()`
-- `cart/cartReducer.ts` (every cart rule), `cart/CartContext.ts` + `cart/CartProvider.tsx` + `useCart()`
-- No cart or session props anywhere; `App.tsx` only lists routes
-- "Order all three" on the home page, "Empty the order" in the cart
-- `components/Accordion.tsx` (a compound component) and the `/faq` page
+- `cart/cartReducer.ts`: every rule of the cart in one pure function. Four named actions (`added`, `qtyChanged`, `removed`, `cleared`) and `MAX_QTY`, which `QuantityStepper` imports too
+- `cart/cartContext.ts`: what the cart offers (`CartContextValue`), the context and `useCart()`, which throws when the provider is missing
+- `cart/CartProvider.tsx`: `useReducer(cartReducer, [], loadCart)`, the cart saved under `bistro.cart` after every change, and `count`, `total` and `qtyOf` calculated on every render
+- `main.tsx` wraps `App` in `<CartProvider>`
+- No cart props anywhere: `DishCard`, `Header` and `CartPanel` call `useCart()`; `DishGrid`, `Favourites`, the pages, `SiteLayout` and `App` lost their cart props. `App.tsx`: 87 → 48 lines
+- The session stays in `App` and is still passed as props (`SiteLayout`, `Header`, `LoginPage`, `RequireAuth`, `AccountPage`, `KitchenPage`). L32 moves it into a store
 
 ## Run it
 

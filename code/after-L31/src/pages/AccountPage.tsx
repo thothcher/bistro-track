@@ -1,12 +1,15 @@
-import { useAuth } from "../auth/AuthContext";
 import { Section } from "../components/Section";
 import { useApi } from "../hooks/useApi";
-import type { UserProfile } from "../types";
+import type { Session, UserProfile } from "../types";
 
-export function AccountPage() {
-  const { session, logout } = useAuth();
+type AccountPageProps = {
+  session: Session;
+  onExpired: () => void;
+};
+
+export function AccountPage({ session, onExpired }: AccountPageProps) {
   // A protected endpoint: without a valid token the API answers 401
-  const { data, error, loading } = useApi<UserProfile>("/api/v1/profile", session?.token);
+  const { data, error, loading } = useApi<UserProfile>("/api/v1/profile", session.token);
 
   return (
     <Section eyebrow="Your table" title="My account">
@@ -16,7 +19,7 @@ export function AccountPage() {
         <div className="notice">
           <p>{error.message}</p>
           {/* Clearing the session is enough: RequireAuth then sends the guest to /login */}
-          <button type="button" className="btn" onClick={logout}>
+          <button type="button" className="btn" onClick={onExpired}>
             Sign in again
           </button>
         </div>

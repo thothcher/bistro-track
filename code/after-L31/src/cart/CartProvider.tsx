@@ -1,6 +1,6 @@
 import { useEffect, useReducer, type ReactNode } from "react";
 import type { CartItem } from "../types";
-import { CartContext, type CartContextValue } from "./CartContext";
+import { CartContext, type CartContextValue } from "./cartContext";
 import { cartReducer } from "./cartReducer";
 
 // Read the saved cart once, when the app starts

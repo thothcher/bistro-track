@@ -1,8 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { useAuth } from "../auth/AuthContext";
 import { api } from "../lib/api";
-import type { AuthResponse, Role, UserProfile } from "../types";
+import type { AuthResponse, Role, Session, UserProfile } from "../types";
 
 const ROLES: Role[] = ["admin", "waiter", "kitchen", "student"];
 
@@ -12,8 +11,11 @@ function toRole(value: string | null): Role {
   return ROLES.find((r) => r === role) ?? "student";
 }
 
-export function LoginPage() {
-  const { login } = useAuth();
+type LoginPageProps = {
+  onLogin: (session: Session) => void;
+};
+
+export function LoginPage({ onLogin }: LoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -33,7 +35,7 @@ export function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       const me = await api<UserProfile>("/api/v1/auth/me", {}, auth.accessToken);
-      login({
+      onLogin({
         token: auth.accessToken,
         user: {
           email: me.email ?? email,

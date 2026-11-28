@@ -1,23 +1,27 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
-import { useAuth } from "../auth/AuthContext";
-import { useCart } from "../cart/CartContext";
+import { useCart } from "../cart/cartContext";
+import type { Session } from "../types";
 import { CartPanel } from "./CartPanel";
+
+type HeaderProps = {
+  session: Session | null;
+  onLogout: () => void;
+};
 
 // NavLink tells us whether its route is the current page
 function navClass({ isActive }: { isActive: boolean }) {
   return isActive ? "nav-link-on" : "nav-link";
 }
 
-export function Header() {
-  const { session, logout } = useAuth(); // from context: no props
-  const { count } = useCart();
+export function Header({ session, onLogout }: HeaderProps) {
+  const { count } = useCart(); // straight from context: no cart props
   const [isCartOpen, setIsCartOpen] = useState(false);
   const navigate = useNavigate();
   const isStaff = session?.user.role === "kitchen" || session?.user.role === "waiter";
 
   function signOut() {
-    logout();
+    onLogout();
     navigate("/");
   }
 
@@ -31,9 +35,6 @@ export function Header() {
         <nav className="nav">
           <NavLink to="/menu" className={navClass}>
             Menu
-          </NavLink>
-          <NavLink to="/faq" className={navClass}>
-            FAQ
           </NavLink>
           {isStaff && (
             <NavLink to="/kitchen" className={navClass}>

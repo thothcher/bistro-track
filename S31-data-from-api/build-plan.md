@@ -1,7 +1,7 @@
 # L31 · From a data file to the real API: the build plan
 
 **For:** the lecturer who builds Le Bistro live, and for students who follow the steps.
-**Starts from:** `code/after-L28` (v0.2: the menu is a file). **Ends at:** `code/after-L29` (v0.3: the menu comes from the API).
+**Starts from:** `code/after-L28` (v0.2: the menu is a file). **Ends at:** `code/after-S31` (v0.3: the menu comes from the API): Steps 2 to 8, exactly what the deck teaches (built and checked in a browser on 2026-11-28). `code/after-L29` is the longer version that also has the cut Steps 9 to 12.
 **The deck:** `S31-data-from-api/index.html` (syllabus L31). **The API:** https://srmsapi.stepacademy.ge/swagger/index.html
 
 > **How this was checked (29 Oct 2026).** Every step below is a real folder. Each one passed `tsc -b`, `oxlint` and `vite build`, and ran in a real browser against the live API through the Vite proxy (27 checks: CORS block, StrictMode double request, the four endings, the race condition and its fix, request counts, the saved cart). The code in this document is copied from those folders, not typed by hand.

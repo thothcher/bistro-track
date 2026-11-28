@@ -14,7 +14,7 @@ Five React lectures (syllabus v2: L27–L31, from components to context), built 
 | L28 | [Made to order](L28-state/index.html) | `useState`, events, lifting state, derived values | A working cart, a stepper, filter chips, search | v0.2 · cart, filters, search | 44 |
 | L29 | [The market](L29-effects/index.html) | `useEffect`, fetching, race conditions, custom hooks, `useRef` | The real menu from the API, skeletons, a debounced search, a cart that survives F5 | v0.3 · real API, saved cart | 47 |
 | L30 | [The house](L30-routing/index.html) | React Router, params, search params, login, guards | Pages, a page per dish, a login, staff-only doors | v0.4 · pages and a login | 41 |
-| L31 | [The pass](L31-context/index.html) | Context, `useReducer`, compound components | One cart and one session for the whole site, an FAQ | v0.5 · context and a reducer | 46 |
+| L31 | [The pass](L31-context/index.html) | Context, `useReducer` | One cart for the whole site: a context, then every rule in one reducer (the session stays in App) | v0.5 · context and a reducer | 46 |
 
 TypeScript (L26) comes before this track and is not part of it.
 
@@ -22,7 +22,7 @@ TypeScript (L26) comes before this track and is not part of it.
 
 | Lecture | Deck | Theme | Le Bistro gets | Students' shop | Slides | Syllabus |
 |---|---|---|---|---|---|---|
-| L32 | [The pantry](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | The cart and the session in stores, not providers | v0.6 · a store, not a provider | 44 | L34 |
+| L32 | [The pantry](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | First "Order all three", "Empty the order" and an FAQ page (compound components); then the cart and the session in stores | v0.6 · a store, not a provider | 48 | L34 |
 | L33 | [The order slip](L33-forms/index.html) | React Hook Form and Zod: schemas, errors, dynamic lists, steps | A sign-up, a login, table notes | v0.7 · forms with a schema | 44 | L35 |
 | L34 | [The cold room](L34-query/index.html) | TanStack Query: reading, keys, fresh and stale, prefetch, polling | The menu fetched once, a cache in the DevTools | v0.8 · a cache for the API | 43 | L36 |
 | L35 | [The waiter](L35-mutations/index.html) | TanStack Query: mutations, invalidation, optimistic updates, infinite lists | "Send to the kitchen", "My orders", the kitchen's buttons | v0.9 · orders and optimistic UI | 41 | L37 |
@@ -83,6 +83,9 @@ bistro-track/
     masterclass.md        the Masterclass script: the prompt, the short version, what to check
   code/
     after-L27/ … after-L31/   Le Bistro at the end of each lecture: complete Vite projects (npm install && npm run dev)
+    after-S31/, after-S32/    the end of the syllabus decks S31 (data from the API) and S32 (routing)
+    L32-extras/               the FAQ page and two cart buttons that L32 adds first
+  downloads/              the same projects as zips without node_modules, behind the decks' "Starting code" buttons
   img/                    photos, screenshots, covers
   track.css, track.js     the Le Bistro look and the schema/wire engine shared by the five decks
   _shared/                the deck engine: deck.js, deck.css, icons, Prism, the break player, Le Bistro data and dish photos
@@ -127,6 +130,28 @@ The speaker notes (`N`, or the presenter window `P`) are labelled **Say**, **Do*
 - copy: the guide says which files to copy rather than type.
 
 From L29 on, the menu comes from `https://srmsapi.stepacademy.ge` through the Vite proxy (`vite.config.ts`); from L30 on, `vercel.json` does the same on Vercel.
+
+### Which code each deck starts from, and the download buttons
+
+Every React deck from L28 on has two **Starting code** buttons, both for the code after the previous lecture (a zip of the snapshot without `node_modules`: unzip, `npm install`, `npm run dev`):
+
+- on the **cover**, next to "Hello!": open last lecture's code when you introduce the new topic;
+- on the **Classwork 1** slide, next to the eyebrow: hand the same code to the students when the classwork starts.
+
+| Deck (in teaching order) | Starts from | Ends at |
+|---|---|---|
+| L28 · Made to order | `after-L27` | `after-L28` |
+| S31 · The delivery (syllabus L31) | `after-L28` | `after-S31` |
+| S32 · Pages and addresses (syllabus L32) | `after-S31` | `after-S32` |
+| S32b · Login and guards (syllabus L32, part 2) | `after-S32` | `after-L30` |
+| L31 · The pass | `after-L30` | `after-L31` |
+| L32 · The pantry | `after-L31` (+ `L32-extras`, its own button on slide 9) | `after-L32` |
+| L33 … L38 | `after-L32` … `after-L37` | `after-L33` … `after-L38` |
+| (older decks, not on the start page) L29 · The market, L30 · The house | `after-L28`, `after-L29` | `after-L29`, `after-L30` |
+
+L27 has no button: it starts from an empty Vite project. The zips live in `downloads/`; after changing anything in `code/`, run `node _tools/make-downloads.mjs`, and `node _tools/add-download-buttons.mjs` if a deck is added (it updates the buttons in place).
+
+**Two snapshots were rebuilt on 2026-11-28 to match the decks as they are taught now:** `after-S31` is exactly what S31 teaches (fetch, `useEffect`, four endings, `api()`, `AbortController`, the server filter; no `useApi` hook, no debounce, no saved cart: those were cut from the lecture), and `after-S32` adds exactly the S32 routing (no login yet). `after-L30` (the end of S32b) still keeps the older parts (`useApi`, `useDebounce`, `useLocalStorage`, the "/" shortcut), and so do the later snapshots. `after-L31` is the L31 the lecturer taught on 2026-11-27: the cart in a context with a reducer, the session still in `App`.
 
 ## How it was checked
 
