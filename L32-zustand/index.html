@@ -157,6 +157,292 @@
 .labs-foot p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--ink-2, inherit); max-width: 1120px; }
 </style>
 <link rel="stylesheet" href="../_shared/code-dl.css">
+<style id="l32-more">
+/* ==========================================================================
+   L32 · six slides added 2026-12-05: the hook warm-up (hg), Zustand's name and
+   library shelf (zn), real life (rl), one task two ways (vx), three tools (tr),
+   Zustand in real projects (wd). Same pantry-label skin: outlines, hard shadows.
+   ========================================================================== */
+
+/* ---------- the hook warm-up: connect a hook to its job ---------- */
+.hg-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.hg-score { display: flex; align-items: baseline; gap: 10px; padding: 12px 20px; background: #fff; border-radius: 14px; box-shadow: var(--shadow-1); font: 500 15px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.hg-score b { font: 800 44px/1 var(--f-display); color: var(--wine); letter-spacing: -.04em; }
+.hg { position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); column-gap: 230px; height: 604px; margin-top: 16px; touch-action: none; }
+.hg__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.hg__wires path { fill: none; stroke-linecap: round; }
+.hg__wires .w-ok { stroke: #1c1c1c; stroke-width: 9; }
+.hg__wires .w-ok-in { stroke: var(--wc, #3447c9); stroke-width: 5; animation: hgdraw .5s ease-out both; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hg__wires .w-tmp { stroke: #1c1c1c; stroke-width: 4; stroke-dasharray: 10 9; }
+.hg__wires .w-bad { stroke: var(--bad); stroke-width: 5; stroke-dasharray: 10 9; animation: hgfade .9s ease forwards; }
+@keyframes hgdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hgfade { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+.hg__hooks, .hg__tasks { display: flex; flex-direction: column; justify-content: space-between; }
+.hg-hook { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 64px; padding: 0 22px 0 20px; border: 0; border-radius: 14px; background: #fff; box-shadow: var(--shadow-1), inset 8px 0 0 var(--fam); cursor: grab; text-align: left; transition: transform .18s ease, box-shadow .18s ease, opacity .3s ease; user-select: none; -webkit-user-select: none; }
+.hg-hook b { font: 500 25px/1 var(--f-mono); color: #1c1c1c; letter-spacing: -.01em; }
+.hg-hook small { font: 500 13px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.hg-hook::after { content: ""; position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #1c1c1c; }
+.hg-hook:hover { transform: translateX(4px); }
+.hg-hook.is-pick { transform: translateX(10px); background: #f0d34a; box-shadow: 0 0 0 3px #1c1c1c, 6px 6px 0 #1c1c1c, inset 8px 0 0 var(--fam); }
+.hg-hook.is-done { cursor: default; opacity: .62; transform: none; }
+.hg-hook.is-done::after { background: var(--fam); }
+.hg-hook.is-shake { animation: shake .4s ease; }
+.hg-hook[data-fam="state"] { --fam: #1c1c1c; }
+.hg-hook[data-fam="route"] { --fam: #3447c9; }
+.hg-hook[data-fam="ctx"] { --fam: #d94a7d; }
+.hg-task { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 16px; height: 56px; padding: 0 12px 0 26px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-1); font: 500 21px/1.2 var(--f-body); color: #1c1c1c; cursor: pointer; transition: transform .18s ease, background-color .3s ease, box-shadow .18s ease; }
+.hg-task::before { content: ""; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #1c1c1c; }
+.hg-task.is-target, .hg.is-picking .hg-task:not(.is-done):hover { transform: translateX(-4px); box-shadow: 0 0 0 3px #3447c9, 5px 5px 0 #1c1c1c; }
+.hg-task.is-done { background: #eef1ff; cursor: default; }
+.hg-task.is-done::before { background: #3447c9; }
+.hg-task.is-shake { animation: shake .4s ease; background: #ffd6d2; }
+.hg-slot { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-width: 140px; height: 38px; padding: 0 14px; border-radius: 9px; border: 2px dashed #8a8668; font: 500 17px/1 var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+.hg-task.is-done .hg-slot { border: 0; background: #1c1c1c; color: #f0d34a; animation: l32pop .35s cubic-bezier(.3, 1.8, .5, 1); }
+.hg-task.is-done.is-helped .hg-slot { background: #8a8668; color: #fff; }
+.hg-task.is-mystery { height: 92px; background: repeating-linear-gradient(-45deg, #fff 0 14px, #fbf6dc 14px 28px); box-shadow: 0 0 0 2px #1c1c1c, 4px 4px 0 #d94a7d; font-size: 20px; line-height: 1.3; }
+.hg-task.is-mystery .hg-slot { border-color: #d94a7d; color: #d94a7d; font-size: 26px; font-weight: 500; }
+.hg-task.is-mystery.is-loop { animation: hgloop 1.6s ease-in-out infinite; }
+@keyframes hgloop { 0%, 100% { box-shadow: 0 0 0 2px #1c1c1c, 4px 4px 0 #d94a7d; } 50% { box-shadow: 0 0 0 4px #d94a7d, 8px 8px 0 #1c1c1c; } }
+.hg-task.is-mystery.is-solved { animation: none; background: #f0d34a; }
+.hg-task.is-mystery.is-solved .hg-slot { border: 0; background: #3447c9; color: #fff; font-size: 19px; animation: l32pop .45s cubic-bezier(.3, 1.8, .5, 1); }
+.hg-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 16px; }
+.hg-msg { margin: 0; min-height: 30px; font: 500 22px/1.35 var(--f-body); color: var(--ink-2); max-width: 1260px; }
+.hg-msg b { color: #1c1c1c; }
+.hg-msg.is-ok b { color: var(--good); }
+.hg-msg.is-no b { color: var(--bad); }
+.hg-foot .btn { height: 46px; font-size: 15px; padding: 0 16px; }
+
+/* ---------- Zustand: the word, and the library shelf ---------- */
+.zn { display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 46px; height: 100%; align-items: start; }
+.zn__left { display: flex; flex-direction: column; gap: 18px; }
+.zn__word { margin: 6px 0 0; font: 900 124px/.95 var(--f-display); letter-spacing: -.06em; color: #1c1c1c; }
+.zn__word span { background: linear-gradient(transparent 62%, #f0d34a 0); }
+.zn__say { display: flex; align-items: center; gap: 14px; margin: 0; font: 500 22px/1.2 var(--f-body); color: var(--ink-2); }
+.zn__say span { padding: 8px 12px; border-radius: 9px; background: #1c1c1c; color: #f0d34a; font: 500 20px/1 var(--f-mono); }
+.zn__dict { padding: 18px 22px; background: #fff; border-radius: 14px; box-shadow: var(--shadow-1), inset 10px 0 0 #3447c9; }
+.zn__dict p { margin: 0 0 0 8px; font: 400 23px/1.4 var(--f-body); color: #1c1c1c; }
+.zn__dict .zn__dict-k { margin-bottom: 6px; font: 500 15px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #3447c9; }
+.zn__facts { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.zn__facts li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.zn__facts li > svg { width: 40px; height: 40px; padding: 8px; border-radius: 10px; background: #f0d34a; box-shadow: 0 0 0 2px #1c1c1c; color: #1c1c1c; }
+.zn__facts p { margin: 0; font: 400 20px/1.4 var(--f-body); color: var(--ink-2); }
+.zn__facts b { color: #1c1c1c; }
+.zn__right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.zn-lib { position: relative; height: 640px; border-radius: 18px; background: #fff; box-shadow: var(--shadow-2); overflow: hidden; }
+.zn-lib__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px 12px; background: #f0d34a; border-bottom: 3px solid #1c1c1c; font: 500 17px/1 var(--f-mono); color: #1c1c1c; }
+.zn-lib__bar span { display: inline-flex; align-items: center; gap: 10px; }
+.zn-lib__bar svg { width: 20px; height: 20px; }
+.zn-lib__bar code { background: rgba(17, 17, 17, .1); }
+.zn-lib__n { padding: 6px 10px; border-radius: 7px; background: #1c1c1c; color: #f0d34a; }
+.zn-case { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; padding: 26px 40px 0; display: flex; flex-direction: column; transition: opacity .45s ease, transform .6s var(--ease-out); }
+.zn-shelf { position: relative; display: flex; align-items: flex-end; gap: 10px; height: 330px; padding: 0 26px; border-bottom: 18px solid #1c1c1c; }
+.zn-shelf::after { content: ""; position: absolute; left: -40px; right: -40px; bottom: -32px; height: 14px; background: #8a8668; }
+.zn-book { position: relative; flex: none; width: 74px; display: flex; align-items: center; justify-content: center; padding: 18px 0; border-radius: 6px 6px 2px 2px; box-shadow: 0 0 0 2px #1c1c1c, 4px 0 0 #1c1c1c; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 20px/1 var(--f-mono); letter-spacing: .02em; color: #1c1c1c; background: var(--bk, #fff); }
+.zn-book::before, .zn-book::after { content: ""; position: absolute; left: 10px; right: 10px; height: 4px; background: currentColor; opacity: .35; }
+.zn-book::before { top: 12px; } .zn-book::after { bottom: 12px; }
+.zn-book.b1 { height: 270px; --bk: #3447c9; color: #fff; }
+.zn-book.b2 { height: 238px; --bk: #d9defa; }
+.zn-book.b3 { height: 292px; --bk: #d94a7d; color: #fff; width: 84px; }
+.zn-book.b4 { height: 256px; --bk: #fff; }
+.zn-book.b5 { height: 224px; --bk: #cdf7dd; width: 66px; font-size: 17px; }
+.zn-slot { flex: none; width: 96px; height: 300px; border-radius: 8px; border: 3px dashed #8a8668; display: grid; place-items: center; font: 800 56px/1 var(--f-display); color: #b9b48f; transition: opacity .3s ease; }
+.zn-book.is-z { position: absolute; left: var(--zx, 560px); bottom: 0; width: 96px; height: 312px; --bk: #f0d34a; font: 800 30px/1 var(--f-display); letter-spacing: -.04em; opacity: 0; translate: 0 -460px; transform: rotate(180deg); transition: none; }
+#zn-lib.is-in .zn-book.is-z { opacity: 1; translate: 0 0; transition: translate .7s cubic-bezier(.3, 1.35, .5, 1), opacity .15s ease; }
+#zn-lib.is-in .zn-slot { opacity: 0; }
+.zn-book.is-z em { font-style: normal; font: 500 14px/1 var(--f-mono); letter-spacing: .04em; margin-top: 12px; }
+.zn-term { margin-top: 56px; padding: 16px 22px; border-radius: 12px; background: #1c1c1c; color: #f7f5e8; font: 500 19px/1.6 var(--f-mono); box-shadow: 4px 4px 0 #8a8668; }
+.zn-term .p { color: #f0d34a; }
+.zn-term .o { display: block; color: #7dffa6; opacity: 0; transition: opacity .4s ease .5s; }
+.zn-term .o i { font-style: normal; color: #a29f8a; }
+#zn-lib.is-in .zn-term .o { opacity: 1; }
+#zn-lib.is-open .zn-case { opacity: 0; transform: translateY(-30px) scale(.96); pointer-events: none; }
+.zn-book-open { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; display: grid; grid-template-columns: 330px minmax(0, 1fr); background: #f6f1d4; opacity: 0; transform: perspective(1600px) rotateY(-12deg) scale(.94); transform-origin: 0 50%; pointer-events: none; transition: opacity .45s ease, transform .7s var(--ease-out); }
+#zn-lib.is-open .zn-book-open { opacity: 1; transform: none; pointer-events: auto; }
+.zn-page { padding: 22px 24px 20px; min-width: 0; }
+.zn-page.is-l { border-right: 3px solid #1c1c1c; background: #fffbe8; display: flex; flex-direction: column; gap: 8px; }
+.zn-page.is-l h3 { margin: 0 0 4px; font: 800 24px/1.1 var(--f-display); letter-spacing: -.04em; color: #1c1c1c; }
+.zn-idea { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; font: 400 16.5px/1.32 var(--f-body); color: var(--ink-3); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.zn-idea b { display: block; font: 600 17px/1.2 var(--f-body); color: inherit; }
+.zn-idea .n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e4dfc2; color: #8a8668; font: 500 15px/1 var(--f-mono); }
+.zn-idea.is-now { background: #fff; color: #1c1c1c; box-shadow: 0 0 0 2px #1c1c1c, 4px 4px 0 #3447c9; }
+.zn-idea.is-now .n { background: #3447c9; color: #fff; }
+.zn-idea.is-done { color: var(--ink-2); }
+.zn-idea.is-done .n { background: #1c1c1c; color: #f0d34a; }
+.zn-page.is-r { position: relative; }
+.zn-page.is-r .code { margin: 0; }
+.zn-pg { position: absolute; left: 24px; right: 24px; top: 22px; transition: opacity .4s ease, transform .55s var(--ease-out); }
+.zn-pg.is-b { opacity: 0; transform: translateX(40px); pointer-events: none; }
+.zn-pg.is-a.zn-gone { opacity: 0; transform: translateX(-40px); pointer-events: none; }
+.zn-pg.is-b.zn-here { opacity: 1; transform: none; pointer-events: auto; }
+.zn-stamp { position: absolute; right: 22px; bottom: 18px; z-index: 3; max-width: 520px; padding: 14px 18px; border-radius: 12px; background: #1c1c1c; color: #f7f5e8; font: 400 19px/1.35 var(--f-body); box-shadow: 5px 5px 0 #d94a7d; rotate: -1.5deg; }
+.zn-stamp b { color: #f0d34a; }
+.zn-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.zn-btns .btn { height: 52px; font-size: 16px; padding: 0 20px; }
+.zn-btns .btn.is-wine svg { color: #f0d34a; }
+
+/* ---------- real life: the loudspeaker, the buzzer, the plate ---------- */
+.rl { display: grid; grid-template-columns: 960px minmax(0, 1fr); gap: 40px; margin-top: 20px; align-items: start; }
+.rl__room { position: relative; height: 640px; border-radius: 18px; background: #fffbe8; box-shadow: var(--shadow-2); overflow: hidden; }
+.rl__kitchen { position: absolute; left: 0; right: 0; top: 0; height: 104px; display: flex; align-items: center; gap: 18px; padding: 0 26px; background: #1c1c1c; color: #f7f5e8; }
+.rl__kitchen .k { font: 500 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #a29f8a; }
+.rl__board { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 10px; background: #f0d34a; color: #1c1c1c; font: 500 18px/1.2 var(--f-mono); box-shadow: 4px 4px 0 #3447c9; }
+.rl__board b { font: 800 30px/1 var(--f-display); letter-spacing: -.04em; }
+.rl__board.is-flash { animation: rflash .8s ease; }
+.rl__mega { position: relative; margin-left: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #d94a7d; color: #fff; }
+.rl__mega svg { width: 32px; height: 32px; }
+.rl__mega.is-on { animation: rlmega .5s ease 3; }
+@keyframes rlmega { 50% { transform: scale(1.18) rotate(-8deg); } }
+.rl__wave { position: absolute; right: 58px; top: 52px; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 6px solid #d94a7d; opacity: 0; pointer-events: none; }
+.rl__wave.is-go { animation: rlwave 1.5s ease-out forwards; }
+.rl__wave.is-go.w2 { animation-delay: .2s; } .rl__wave.is-go.w3 { animation-delay: .4s; }
+@keyframes rlwave { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(48); } }
+.rl__tables { position: absolute; left: 34px; right: 34px; top: 136px; bottom: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 22px 30px; }
+.rl-t { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 2px #1c1c1c, 4px 4px 0 #1c1c1c; transition: background-color .3s ease; }
+.rl-t__g { position: relative; width: 64px; height: 64px; border-radius: 50%; background: #e4dfc2; display: grid; place-items: center; color: #1c1c1c; transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), background-color .3s ease; }
+.rl-t__g svg { width: 32px; height: 32px; }
+.rl-t__n { font: 800 30px/1 var(--f-display); letter-spacing: -.04em; color: #1c1c1c; }
+.rl-t__s { display: block; margin-top: 4px; font: 500 13px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.rl-t__bz { position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border-radius: 7px; background: #1c1c1c; box-shadow: inset 0 0 0 5px #1c1c1c, inset 0 0 0 9px #8a8668; }
+.rl-t.is-look .rl-t__g { transform: scale(1.18) rotate(-10deg); background: #f0d34a; }
+.rl-t.is-look { background: #fff4c2; }
+.rl-t.is-mine { background: #cdf7dd; }
+.rl-t.is-mine .rl-t__g { background: #12904d; color: #fff; transform: scale(1.18); }
+.rl-t.is-buzz .rl-t__bz { background: #7dffa6; box-shadow: inset 0 0 0 5px #1c1c1c, 0 0 0 6px rgba(18, 144, 77, .35); animation: rlbuzz .09s linear 12; }
+@keyframes rlbuzz { 0%, 100% { translate: 0 0; } 25% { translate: -3px 1px; } 75% { translate: 3px -1px; } }
+.rl-t.is-hold { background: #ffd6d2; }
+.rl-t.is-hold .rl-t__g { background: #e04038; color: #fff; }
+.rl__plate { position: absolute; z-index: 3; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #1c1c1c, 0 0 0 9px #fff, 0 0 0 11px #1c1c1c; display: grid; place-items: center; color: #d94a7d; opacity: 0; transition: left .32s ease, top .32s ease, opacity .2s ease; pointer-events: none; }
+.rl__plate svg { width: 24px; height: 24px; }
+.rl__plate.is-on { opacity: 1; }
+.rl__side { display: flex; flex-direction: column; gap: 16px; }
+.rl__side .seg button { font-size: 16px; padding: 12px 14px; }
+.rl__go { align-self: flex-start; height: 54px; font-size: 17px; padding: 0 22px; }
+.rl__side .bigcount b { font-size: 76px; }
+.rl-map { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rl-map li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-1); font: 400 19px/1.35 var(--f-body); color: var(--ink-2); }
+.rl-map li > svg { width: 44px; height: 44px; padding: 9px; border-radius: 50%; color: #fff; background: var(--mc, #1c1c1c); }
+.rl-map b { color: #1c1c1c; }
+.rl-map li.is-small { padding: 8px 16px; font-size: 17px; box-shadow: inset 0 0 0 2px #1c1c1c; background: transparent; }
+.rl-map li.is-small > svg { width: 34px; height: 34px; padding: 7px; }
+
+/* ---------- one task, two ways ---------- */
+.vx-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.vx-top .btn { height: 54px; font-size: 17px; padding: 0 22px; }
+.vx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; margin-top: 18px; align-items: start; }
+.vx__col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.vx__col .code { margin: 0; }
+.vx__col.is-store .code .code__file { background: #3447c9; color: #fff; }
+.vx__col.is-ctx .code .code__file { background: #d94a7d; color: #fff; }
+.vx__run { display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-1); }
+.vx__cells { display: grid; grid-template-columns: repeat(25, 18px); gap: 4px; }
+.vx__cells i { width: 18px; height: 26px; border-radius: 4px; background: #e4dfc2; box-shadow: inset 0 0 0 1.5px #1c1c1c; }
+.vx__cells i.is-esp { background: #fff; box-shadow: inset 0 0 0 2.5px #3447c9; }
+.vx__cells i.is-render { animation: vxflash .8s ease; }
+@keyframes vxflash { 0% { background: #f0d34a; box-shadow: inset 0 0 0 2px #1c1c1c, 0 0 0 4px #f0d34a; } 100% { background: #e4dfc2; } }
+.vx__n { font: 500 16px/1.25 var(--f-mono); color: var(--ink-2); }
+.vx__n b { display: block; font: 800 34px/1 var(--f-display); letter-spacing: -.04em; color: #1c1c1c; }
+.vx__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vx__facts li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #1c1c1c; font: 400 17.5px/1.3 var(--f-body); color: #1c1c1c; }
+.vx__facts li > svg { width: 24px; height: 24px; margin-top: 1px; }
+.vx__facts li.is-plus > svg { color: var(--good); }
+.vx__facts li.is-minus > svg { color: var(--bad); }
+.vx__facts li.is-plus { background: #effcf3; }
+.vx__facts li.is-minus { background: #fff1ef; }
+
+/* ---------- three tools, three jobs ---------- */
+.tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
+.tr-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 18px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-1); border-top: 10px solid var(--tc); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), opacity .3s ease, box-shadow .3s ease; }
+.tr-card[data-t="local"] { --tc: #1c1c1c; } .tr-card[data-t="ctx"] { --tc: #d94a7d; } .tr-card[data-t="store"] { --tc: #3447c9; }
+.tr-card h3 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 800 32px/1 var(--f-display); letter-spacing: -.05em; color: #1c1c1c; }
+.tr-card h3 small { font: 500 14px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.tr-card .like { margin: 0; font: 500 18px/1.3 var(--f-mono); color: var(--tc); }
+.tr-card .k { margin: 4px 0 0; font: 500 13px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.tr-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tr-card li { position: relative; padding-left: 22px; font: 400 18.5px/1.32 var(--f-body); color: #1c1c1c; }
+.tr-card li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 9px; height: 9px; border-radius: 2px; background: var(--tc); }
+.tr-card li.is-cost::before { background: none; box-shadow: inset 0 0 0 2px var(--bad); border-radius: 50%; }
+.tr-card .ex { margin-top: auto; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--tc) 9%, #fff); font: 500 16px/1.3 var(--f-mono); color: #1c1c1c; }
+.tr.has-pick .tr-card { opacity: .38; transform: scale(.97); }
+.tr.has-pick .tr-card.is-win { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 0 3px var(--tc), 8px 8px 0 #1c1c1c; }
+.tr-sits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.tr-sit { min-height: 52px; padding: 8px 14px; border: 0; border-radius: 12px; background: #fff; box-shadow: var(--shadow-1); font: 600 17.5px/1.25 var(--f-body); color: #1c1c1c; text-align: left; cursor: pointer; transition: transform .18s ease, background-color .25s ease; }
+.tr-sit:hover { transform: translate(-2px, -2px); }
+.tr-sit.is-on { background: #1c1c1c; color: #f0d34a; }
+.tr-sit.is-seen:not(.is-on) { background: #f1e28a; }
+.tr-verdict { display: flex; align-items: center; gap: 14px; min-height: 48px; margin: 14px 0 0; font: 400 21px/1.35 var(--f-body); color: var(--ink-2); }
+.tr-verdict b { flex: none; padding: 7px 12px; border-radius: 8px; background: var(--vc, #1c1c1c); color: #fff; font: 500 16px/1 var(--f-mono); }
+.tr-foot { margin: 6px 0 0; font: 400 17px/1.35 var(--f-body); color: var(--ink-3); }
+.tr-foot b { color: var(--ink-2); }
+
+/* ---------- Zustand in real projects ---------- */
+.wd { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 36px; margin-top: 18px; align-items: start; }
+.wd__left { display: flex; flex-direction: column; gap: 16px; }
+.wd-chart { padding: 18px 22px 16px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-1); }
+.wd-chart h4 { margin: 0; font: 600 20px/1.25 var(--f-body); color: #1c1c1c; }
+.wd-chart .sub { margin: 4px 0 14px; font: 500 14px/1.3 var(--f-mono); color: var(--ink-3); }
+.wd-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wd-bar { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; align-items: center; font: 500 15px/1 var(--f-mono); color: #1c1c1c; }
+.wd-bar__track { position: relative; display: flex; align-items: center; gap: 10px; height: 30px; border-left: 2px solid #1c1c1c; }
+.wd-bar__fill { height: 20px; width: calc((100% - 86px) * var(--k)); border-radius: 0 4px 4px 0; background: #8a8668; transform-origin: 0 50%; transition: transform .9s var(--ease-out); }
+.wd-bar.is-us .wd-bar__fill { background: #3447c9; }
+.wd-bar__v { flex: none; font: 500 15px/1 var(--f-mono); color: #1c1c1c; }
+.slide:not(.is-active) .wd-bar__fill { transform: scaleX(0); }
+.wd-bar__tip { position: absolute; left: 182px; top: -40px; z-index: 4; padding: 7px 10px; border-radius: 8px; background: #1c1c1c; color: #f7f5e8; font: 500 14px/1.2 var(--f-mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.wd-bar:hover .wd-bar__tip, .wd-bar:focus-within .wd-bar__tip { opacity: 1; }
+.wd-chart .note { margin: 12px 0 0; font: 400 15px/1.35 var(--f-body); color: var(--ink-3); }
+.wd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wd-tile { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-1); }
+.wd-tile b { display: block; font: 800 34px/1 var(--f-display); letter-spacing: -.05em; color: #1c1c1c; }
+.wd-tile span { display: block; margin-top: 6px; font: 400 16px/1.3 var(--f-body); color: var(--ink-2); }
+.wd__right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wd-proj { display: grid; grid-template-columns: 230px minmax(0, 1fr) 132px; gap: 18px; align-items: center; padding: 14px 18px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-1); }
+.wd-proj__n b { display: block; font: 800 24px/1.05 var(--f-display); letter-spacing: -.045em; color: #1c1c1c; }
+.wd-proj__n span { display: block; margin-top: 6px; font: 500 13.5px/1.3 var(--f-mono); color: var(--ink-3); }
+.wd-proj__b { position: relative; min-width: 0; min-height: 96px; }
+.wd-proj__b > div { transition: opacity .3s ease; }
+.wd-proj__b p { margin: 0; font: 400 18px/1.35 var(--f-body); color: var(--ink-2); }
+.wd-proj__b p + p { margin-top: 6px; }
+.wd-proj__b p b { color: #1c1c1c; }
+.wd-proj__code { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; opacity: 0; pointer-events: none; }
+.wd-proj__code code { display: block; padding: 10px 12px; border-radius: 8px; background: #1c1c1c; color: #f0d34a; font: 500 15px/1.4 var(--f-mono); white-space: pre; overflow: hidden; }
+.wd-proj__code small { font: 500 13px/1.3 var(--f-mono); color: var(--ink-3); }
+.wd-proj.is-code .wd-proj__b > .wd-proj__txt { opacity: 0; }
+.wd-proj.is-code .wd-proj__code { opacity: 1; pointer-events: auto; }
+.wd-proj .btn { height: 44px; padding: 0 12px; font-size: 14px; justify-content: center; }
+.wd-shop { padding: 14px 18px; border-radius: 16px; background: #1c1c1c; color: #f7f5e8; box-shadow: 5px 5px 0 #3447c9; }
+.wd-shop .k { margin: 0 0 10px; font: 500 14px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #f0d34a; }
+.wd-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.wd-signs span { display: flex; align-items: center; gap: 8px; font: 400 16px/1.25 var(--f-body); color: #f7f5e8; }
+.wd-signs i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f0d34a; color: #1c1c1c; font: 500 13px/1 var(--f-mono); font-style: normal; }
+.wd-uses { display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-uses span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #2b2b2b; font: 500 16px/1 var(--f-body); color: #fff; }
+.wd-uses em { font-style: normal; font: 500 12px/1 var(--f-mono); color: #f0d34a; letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-task.is-mystery.is-loop, .rl__wave.is-go, .rl-t.is-buzz .rl-t__bz, .rl__mega.is-on { animation: none !important; }
+  .zn-book.is-z, #zn-lib.is-in .zn-book.is-z, .zn-book-open, .wd-bar__fill { transition: none !important; }
+}
+
+/* fixes after the first screenshot pass */
+.hg-task { text-align: left; }
+.zn-idea p, .rl-map p, .tr-card p, .wd-proj p { margin: 0; }
+.zn-page.is-l { gap: 6px; }
+.zn-idea { padding: 7px 10px; }
+.rl__side { gap: 12px; }
+.rl__side .bigcount { padding: 16px 22px; }
+.rl__side .bigcount b { font-size: 64px; }
+.rl-map li { padding: 10px 14px; font-size: 18px; }
+.wd-proj { grid-template-columns: 230px minmax(0, 1fr) 156px; }
+.wd-proj .btn { white-space: nowrap; }
+.zn-idea .d { display: none; margin-top: 4px; color: var(--ink-2); }
+.zn-idea.is-now .d { display: block; animation: fadeUp .35s var(--ease-out); }
+.zn-idea .d code { font-size: .92em; }
+.zn-idea b { font-size: 18px; }
+.hg-task.is-shake { background: #fff; animation: shake .4s ease, hgbad 1.1s ease; }
+.hg-task.is-done.is-shake { background: #eef1ff; }
+.hg-task.is-mystery.is-shake { background: repeating-linear-gradient(-45deg, #fff 0 14px, #fbf6dc 14px 28px); }
+@keyframes hgbad { 0%, 55% { background-color: #ffd6d2; } }
+</style>
 </head>
 <body>
 <div class="deck">
@@ -192,20 +478,154 @@
   </aside>
 </section>
 
+<!-- ===== added 2026-12-05: a hooks warm-up and the word "Zustand" ===== -->
+
+<section class="slide" data-phase="hello" id="hookgame" data-title="Warm-up: which hook does the job?">
+  <div class="hg-top">
+    <div class="stack" style="--gap:12px">
+      <p class="eyebrow"><b>Warm-up</b> Hooks you already know · drag a hook to its job, or click the hook, then the job</p>
+      <h2 class="h2">Which hook does the job?</h2>
+    </div>
+    <div class="hg-score"><span>First try</span><b id="hg-first">0</b><span>of 8</span></div>
+  </div>
+  <div class="hg no-swipe" id="hg">
+    <svg class="hg__wires" id="hg-wires" aria-hidden="true"></svg>
+    <div class="hg__hooks" id="hg-hooks"></div>
+    <div class="hg__tasks" id="hg-tasks"></div>
+  </div>
+  <div class="hg-foot">
+    <p class="hg-msg" id="hg-msg" aria-live="polite">Pick a hook on the left.</p>
+    <div class="row" style="--gap:10px"><button class="btn is-ghost" type="button" id="hg-all"><i data-icon="eye"></i>Show the rest</button><button class="btn is-ghost" type="button" id="hg-reset"><i data-icon="rotate-ccw"></i>Reset</button></div>
+  </div>
+  <i data-step="1" hidden></i>
+  <aside class="notes">
+    <p><b>Why first:</b> students arrive with a head full of other things. Two minutes of pulling old knowledge back up (eight hooks from five lectures) makes today's new tool land on something. It also shows you, before the lecture starts, which hooks the room has forgotten.</p>
+    <p><b>Do:</b> ask the room for each job ("who says useEffect?"), then drag the hook onto it, or click the hook and then the job. A wrong match shakes and says what the chosen hook really does; after two wrong tries the wire connects itself (grey tag). The score counts first tries. "Show the rest" connects whatever is left when time is short.</p>
+    <p><b>The last job (striped) has no answer.</b> Let them try. useContext is the best guess, and the slide says why it is not enough: every reader draws again, and <code>api.ts</code> cannot call a hook. Leave it open on purpose: an unfinished question is the one students remember.</p>
+    <p><b>Press next:</b> the open job gets its answer, <b>Zustand</b>, and the next slide explains the word. We close the loop for real in Solution 1.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="hello" id="zname" data-title="Zustand: what is in the name?">
+  <div class="zn">
+    <div class="zn__left">
+      <p class="eyebrow"><b>Today's new word</b> Where the name comes from</p>
+      <h2 class="zn__word"><span>Zustand</span></h2>
+      <p class="zn__say"><span>/ˈtsuːʃtant/</span>say “TSOO-shtahnt”</p>
+      <div class="zn__dict"><p class="zn__dict-k">der Zustand · German · noun</p><p>The <b>state</b> something is in. So it is a library for state, called “state”.</p></div>
+      <ul class="zn__facts">
+        <li><i data-icon="users"></i><p>Made by <b>pmndrs</b>, a group of open-source developers. Paul Henschel started it in April 2019; Daishi Kato looks after it today.</p></li>
+        <li><i data-icon="sparkle"></i><p>Its sister library <b>Jotai</b> means “state” in Japanese. Jotai's own docs say both.</p></li>
+        <li><i data-icon="package"></i><p>Its line on npm: <b>“Bear necessities for state management in React.”</b> That is why a bear greets you on its GitHub page.</p></li>
+      </ul>
+    </div>
+    <div class="zn__right">
+      <div class="zn-lib" id="zn-lib" data-on="1:is-in;2:is-open">
+        <div class="zn-lib__bar"><span><i data-icon="book-marked"></i>Le Bistro's library · <code>package.json</code></span><span class="zn-lib__n" id="zn-n">5 books</span></div>
+        <div class="zn-case">
+          <div class="zn-shelf" id="zn-shelf">
+            <div class="zn-book b1">react</div>
+            <div class="zn-book b2">react-dom</div>
+            <div class="zn-book b3">react-router</div>
+            <div class="zn-book b4">tailwindcss</div>
+            <div class="zn-book b5">@tailwindcss/vite</div>
+            <div class="zn-slot" id="zn-slot">?</div>
+            <div class="zn-book is-z" id="zn-z">zustand<em>5.1.0</em></div>
+          </div>
+          <div class="zn-term"><span class="p">$</span> npm install zustand<span class="o">added 1 package <i>· package.json gets "zustand": "^5.1.0"</i></span></div>
+        </div>
+        <div class="zn-book-open">
+          <div class="zn-page is-l">
+            <h3>Inside the book</h3>
+            <div class="zn-idea" data-on="2-2:is-now;3:is-done"><span class="n">1</span><p><b>One variable</b><span class="d"><code>let state</code>: a plain JavaScript variable, outside React.</span></p></div>
+            <div class="zn-idea" data-on="3-3:is-now;4:is-done"><span class="n">2</span><p><b>A list of listeners</b><span class="d">A Set of functions: everyone who wants to hear about a change.</span></p></div>
+            <div class="zn-idea" data-on="4-4:is-now;5:is-done"><span class="n">3</span><p><b>set() changes it, then tells the list</b><span class="d">If the new state is really new, it is merged in, then every listener is called.</span></p></div>
+            <div class="zn-idea" data-on="5-5:is-now;6:is-done"><span class="n">4</span><p><b>subscribe() puts you on the list</b><span class="d">And gives back a function that takes you off again.</span></p></div>
+            <div class="zn-idea" data-on="6-6:is-now;7:is-done"><span class="n">5</span><p><b>React's own hook for outside stores</b><span class="d"><code>useSyncExternalStore</code> subscribes, then asks: did my selector's answer change? Only then the component draws again.</span></p></div>
+            <div class="zn-idea" data-on="7-7:is-now;8:is-done"><span class="n">6</span><p><b>The hook is also the object</b><span class="d"><code>Object.assign</code> puts getState, setState and subscribe on the hook: that is why <code>useCartStore.getState()</code> works in <code>api.ts</code>.</span></p></div>
+          </div>
+          <div class="zn-page is-r">
+            <div class="zn-pg is-a" data-on="6:zn-gone">
+              <script type="text/plain" data-lang="js" data-file="zustand/vanilla · the store (simplified)" data-walk="2:2;3:3;4:4-13;5:15-18" style="--code-size:14px">
+                const createStore = (createState) => {
+                  let state;
+                  const listeners = new Set();
+                  const setState = (partial) => {
+                    const next = typeof partial === "function"
+                      ? partial(state)
+                      : partial;
+                    if (!Object.is(next, state)) {
+                      const previous = state;
+                      state = Object.assign({}, state, next);
+                      listeners.forEach((l) => l(state, previous));
+                    }
+                  };
+                  const getState = () => state;
+                  const subscribe = (listener) => {
+                    listeners.add(listener);
+                    return () => listeners.delete(listener);
+                  };
+                  const api = { setState, getState, subscribe };
+                  state = createState(setState, getState, api);
+                  return api;
+                };
+              </script>
+            </div>
+            <div class="zn-pg is-b" data-on="6:zn-here">
+              <script type="text/plain" data-lang="js" data-file="zustand/react · the hook (simplified)" data-walk="6:4-9;7:15" style="--code-size:14px">
+                import React from "react";
+                import { createStore } from "zustand/vanilla";
+
+                function useStore(api, selector) {
+                  return React.useSyncExternalStore(
+                    api.subscribe,
+                    () => selector(api.getState()),
+                  );
+                }
+
+                const create = (createState) => {
+                  const api = createStore(createState);
+                  const useBoundStore = (selector) =>
+                    useStore(api, selector);
+                  Object.assign(useBoundStore, api);
+                  return useBoundStore;
+                };
+              </script>
+            </div>
+            <p class="zn-stamp" data-step="8" data-fx="pop">That is the whole core: <b>2 files, 46 lines</b> in the real package (5.1.0). In your app it adds <b>395 bytes</b> after gzip.</p>
+          </div>
+        </div>
+      </div>
+      <div class="zn-btns">
+        <button class="btn is-wine" type="button" id="zn-install"><i data-icon="download"></i>npm install zustand</button>
+        <button class="btn is-ghost" type="button" id="zn-open"><i data-icon="book-open"></i>Open the book</button>
+        <button class="btn is-ghost" type="button" id="zn-next"><i data-icon="arrow-right"></i>Next idea</button>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> Zustand is German for "state": the state something is in. The library is literally called "state". It comes from pmndrs, a group of open-source developers; its sister library Jotai means "state" in Japanese. The bear is a joke on "bare necessities".</p>
+    <p><b>What is a library?</b> Code somebody else wrote that you install and import. Our shelf is <code>package.json</code>: react, react-router and Tailwind are already on it. Press <b>npm install zustand</b> (or next): the new book drops onto the shelf.</p>
+    <p><b>Open the book</b> (or next): this is what is really inside, simplified from the package's own files (<code>esm/vanilla.mjs</code>, <code>esm/react.mjs</code>, version 5.1.0). One press per idea: a variable, a list of listeners, <code>set</code> tells the list, <code>subscribe</code> joins it. The page turns: React's own hook <code>useSyncExternalStore</code> asks "did my answer change?", and the hook is also the object.</p>
+    <p><b>Why show this now:</b> a tool feels like magic until you see that it is 46 lines. Nobody has to remember the code; they should remember "a variable plus a list of who listens".</p>
+    <p><b>Short on time:</b> install, open, read the six titles on the left page in one breath, move on. The numbers were measured on 5 December 2026: 395 bytes is <code>import { create }</code> bundled with Rolldown and gzipped, React not counted.</p>
+  </aside>
+</section>
+
 <section class="slide v-center" data-phase="hello" data-title="Today's menu">
   <div class="menu-card">
     <div class="menu-card__head"><p class="eyebrow">Le Bistro · L32 · 120 minutes</p><h2>Today's menu</h2></div>
     <ol class="menu-card__list">
-      <li class="course"><span class="course__k">Hello</span><span class="course__name">Hello <small>where Le Bistro is today</small></span><span class="course__t">3′</span></li>
-      <li class="course"><span class="course__k">Questions</span><span class="course__name">Questions <small>homework demos and two small extras</small></span><span class="course__t">13′</span></li>
-      <li class="course"><span class="course__k">Problem 1</span><span class="course__name">Problem 1 <small>25 cards flash for one click</small></span><span class="course__t">5′</span></li>
-      <li class="course"><span class="course__k">Solution 1</span><span class="course__name">Zustand <small>a store with selectors</small></span><span class="course__t">24′</span></li>
+      <li class="course"><span class="course__k">Hello</span><span class="course__name">Hello <small>a hooks warm-up and today's new word</small></span><span class="course__t">9′</span></li>
+      <li class="course"><span class="course__k">Questions</span><span class="course__name">Questions <small>homework demos and two small extras</small></span><span class="course__t">8′</span></li>
+      <li class="course"><span class="course__k">Problem 1</span><span class="course__name">Problem 1 <small>25 cards flash for one click</small></span><span class="course__t">4′</span></li>
+      <li class="course"><span class="course__k">Solution 1</span><span class="course__name">Zustand <small>real life, two ways, a store with selectors</small></span><span class="course__t">28′</span></li>
       <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 1 <small>your cart in a store</small></span><span class="course__t">15′</span></li>
       <li class="course is-pause"><span class="course__k">Break</span><span class="course__name">Break <small>music on, screens off</small></span><span class="course__t">10′</span></li>
-      <li class="course"><span class="course__k">Part 2</span><span class="course__name">Problem 2 and the state map <small>where does this live?</small></span><span class="course__t">22′</span></li>
-      <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">15′</span></li>
-      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole Le Bistro <small>CRAFT, then the short version</small></span><span class="course__t">8′</span></li>
-      <li class="course"><span class="course__k">Wrap-up</span><span class="course__name">Wrap-up <small>recap, homework, what comes next</small></span><span class="course__t">5′</span></li>
+      <li class="course"><span class="course__k">Part 2</span><span class="course__name">Problem 2 and the state map <small>where does it live? who uses it?</small></span><span class="course__t">24′</span></li>
+      <li class="course"><span class="course__k">Practice</span><span class="course__name">Classwork 2 with AI <small>prompt it, then check it</small></span><span class="course__t">13′</span></li>
+      <li class="course"><span class="course__k">Masterclass</span><span class="course__name">One prompt, the whole Le Bistro <small>CRAFT, then the short version</small></span><span class="course__t">6′</span></li>
+      <li class="course"><span class="course__k">Wrap-up</span><span class="course__name">Wrap-up <small>recap, homework, what comes next</small></span><span class="course__t">3′</span></li>
     </ol>
   </div>
 </section>
@@ -444,6 +864,40 @@
 
 <!-- ============================== SOLUTION 1 ============================== -->
 
+<section class="slide" data-phase="solution" id="reallife" data-title="In real life: a loudspeaker or a buzzer?">
+  <p class="eyebrow"><b>Solution 1</b> Before the code: the same problem in a real restaurant</p>
+  <h2 class="h2 mt-s">A loudspeaker, or a buzzer?</h2>
+  <div class="rl">
+    <div class="rl__room no-swipe" id="rl-room">
+      <div class="rl__kitchen">
+        <span class="k">The kitchen</span>
+        <div class="rl__board" id="rl-board"><span>Order board</span><b id="rl-ready">·</b></div>
+        <div class="rl__mega" id="rl-mega"><i data-icon="radio"></i></div>
+      </div>
+      <span class="rl__wave" id="rl-w1"></span><span class="rl__wave w2" id="rl-w2"></span><span class="rl__wave w3" id="rl-w3"></span>
+      <div class="rl__tables" id="rl-tables"></div>
+      <div class="rl__plate" id="rl-plate"><i data-icon="utensils"></i></div>
+    </div>
+    <div class="rl__side">
+      <div class="seg" id="rl-mode"><button type="button" data-m="props">Pass the plate</button><button type="button" class="is-on" data-m="shout">Loudspeaker</button><button type="button" data-m="buzz">Buzzer</button></div>
+      <button class="btn is-wine rl__go" type="button" id="rl-go"><i data-icon="bell"></i><span id="rl-go-t">Order 7 is ready</span></button>
+      <div class="bigcount"><span>Guests who looked up</span><b id="rl-count">0</b><small id="rl-last">Pick a way, then send an order.</small></div>
+      <ul class="rl-map">
+        <li data-step="1" style="--mc:#d94a7d"><i data-icon="radio"></i><p><b>Loudspeaker = a context.</b> Every guest hears every call, so every reader draws again.</p></li>
+        <li data-step="2" style="--mc:#12904d"><i data-icon="bell"></i><p><b>Buzzer = a selector.</b> Each guest waits for one number: their own.</p></li>
+        <li data-step="3" style="--mc:#3447c9"><i data-icon="clipboard-list"></i><p><b>Order board = the store.</b> It hangs in the kitchen, outside the room. The kitchen buzzes a guest without walking in: that is <code>api.ts</code>.</p></li>
+        <li class="is-small" data-step="4" style="--mc:#1c1c1c"><i data-icon="notebook-pen"></i><p><b>And useState?</b> A note in your own pocket.</p></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> before any code, think of a busy restaurant. Order 7 is ready. How do you tell guest 7?</p>
+    <p><b>Do:</b> "Pass the plate" first: the plate goes from table to table until it reaches 7. Six guests held a plate that was not theirs: that was props, before L31. Then "Loudspeaker": all twelve look up, eleven for nothing. That is the context from last time. Then "Buzzer": only table 7 buzzes, the others keep eating. Press the order button a few times in each mode; the counter adds up.</p>
+    <p><b>Press next four times</b> for the translation: loudspeaker = context, buzzer = selector, order board = store (it hangs in the kitchen, outside the dining room, so the kitchen, our <code>api.ts</code>, can buzz a guest without entering), and useState = a note in your pocket.</p>
+    <p><b>Link back:</b> the open job from the warm-up ("only the card whose number changed, and api.ts too") is exactly the buzzer. The next slide draws the same picture with components.</p>
+  </aside>
+</section>
+
 <section class="slide" data-phase="solution" id="storeidea" data-title="A store lives outside React">
   <div class="idea">
     <div class="schema stor" data-wire-sides="r l" style="width:1040px;height:720px">
@@ -476,6 +930,7 @@
   <aside class="notes">
     <p><b>Do:</b> One press per idea. Step 1: the store appears <i>outside</i> the dashed tree. Step 2: four wires, one per subscriber, each with the question it asks. Step 3: a click on the Espresso card sends <code>add</code> to the store. Step 4: the store asks the four questions again; only Header and Espresso get a different answer.</p>
     <p><b>Say:</b> Compare with the pass from last time: the pass was a component that wrapped the tree and woke every reader. The pantry is outside the tree and wakes only the readers whose answer changed.</p>
+    <p><b>Close the loop:</b> this is the striped job nobody could match in the warm-up: only the readers whose answer changed draw again (the buzzer), and the store sits outside the tree, so <code>api.ts</code> can reach it too.</p>
     <p><b>Remember:</b> "outside React" is also why you can call it from <code>api.ts</code>, from a test, from a timer. We use that in the second half.</p>
   </aside>
 </section>
@@ -503,6 +958,75 @@
     <p><b>Say:</b> That is all of Zustand's core. Create a store, put state and actions in it, read it with a selector. Everything else (persist, devtools) is an add-on.</p>
     <p><b>If asked "why not Redux?":</b> next lecture slide. Short answer: same idea, less ceremony.</p>
     <p><b>Do:</b> One part per press. The sample in the picture is simplified; the real file is on the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-phase="solution" id="versus" data-title="One task, two ways">
+  <div class="vx-top">
+    <div class="stack" style="--gap:12px">
+      <p class="eyebrow"><b>Solution 1</b> The task: the Header counts the cart, a dish card adds a dish</p>
+      <h2 class="h2">One task, two ways</h2>
+    </div>
+    <button class="btn is-wine" type="button" id="vx-go"><i data-icon="mouse-pointer-click"></i>Click "Add" on the Espresso</button>
+  </div>
+  <div class="vx">
+    <div class="vx__col is-ctx">
+      <script type="text/plain" data-lang="tsx" data-file="Without Zustand · context + reducer (L31), shortened" style="--code-size:14px">
+        // cart/cartContext.ts
+        export const CartContext = createContext<CartValue | null>(null);
+        export function useCart() {
+          const cart = useContext(CartContext);
+          if (!cart) throw new Error("useCart() needs <CartProvider>");
+          return cart;
+        }
+        // cart/CartProvider.tsx
+        export function CartProvider({ children }: { children: ReactNode }) {
+          const [items, dispatch] = useReducer(cartReducer, []);
+          const add = (dish: Dish) => dispatch({ type: "added", dish });
+          return <CartContext value={{ items, add }}>{children}</CartContext>;
+        }
+        // main.tsx: wrap the whole app
+        <CartProvider><App /></CartProvider>
+        // Header.tsx and DishCard.tsx
+        const { items } = useCart(); // then add up the qty
+        const { add } = useCart();
+      </script>
+      <div class="vx__run"><div class="vx__cells" id="vx-c1"></div><span class="vx__n"><b id="vx-n1">0</b>cards drew again</span></div>
+      <ul class="vx__facts">
+        <li class="is-minus" data-step="1"><i data-icon="circle-x"></i><span>2 files, and a wrapper around <code>&lt;App /&gt;</code></span></li>
+        <li class="is-minus" data-step="2"><i data-icon="circle-x"></i><span>One click: <b>25</b> cards draw again (measured)</span></li>
+        <li class="is-minus" data-step="3"><i data-icon="circle-x"></i><span><code>api.ts</code> can't reach it: hooks only</span></li>
+        <li class="is-plus" data-step="4"><i data-icon="circle-check"></i><span>Built into React: no library</span></li>
+      </ul>
+    </div>
+    <div class="vx__col is-store">
+      <script type="text/plain" data-lang="tsx" data-file="With Zustand" style="--code-size:14px">
+        // cart/cartStore.ts
+        export const useCartStore = create<CartState>()((set) => ({
+          items: [],
+          add: (dish) =>
+            set((s) => ({ items: cartReducer(s.items, { type: "added", dish }) })),
+        }));
+        // main.tsx: nothing to wrap
+        <App />
+        // Header.tsx and DishCard.tsx
+        const count = useCartStore(selectCount);
+        const add = useCartStore((s) => s.add);
+      </script>
+      <div class="vx__run"><div class="vx__cells" id="vx-c2"></div><span class="vx__n"><b id="vx-n2">0</b>cards drew again</span></div>
+      <ul class="vx__facts">
+        <li class="is-plus" data-step="1"><i data-icon="circle-check"></i><span>1 file, nothing to wrap</span></li>
+        <li class="is-plus" data-step="2"><i data-icon="circle-check"></i><span>One click: <b>1</b> card draws again (measured)</span></li>
+        <li class="is-plus" data-step="3"><i data-icon="circle-check"></i><span><code>api.ts</code>: <code>useCartStore.getState()</code></span></li>
+        <li class="is-minus" data-step="4"><i data-icon="circle-x"></i><span>One more package: 395 bytes gzipped</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> the same job twice: the Header shows how many dishes are in the cart, a card's button adds one. Left, last lecture's way. Right, today's. Both call the same <code>cartReducer</code>: the rules did not move, only the place where the cart lives.</p>
+    <p><b>Do:</b> press the button: on the left all 25 small boxes (the 25 dish cards of the real menu) flash, on the right only the Espresso. Then press next four times: files, renders, outside React, and the honest last row: a context is built into React, Zustand is one more (tiny) package.</p>
+    <p><b>The numbers</b> are the ones measured in the L31 and L32 apps (production build, React DevTools): 25 renders with the context, 1 with the store and a selector.</p>
+    <p><b>If asked "so context is bad?":</b> no. It is the right tool for values that rarely change and for values a part of the tree owns (the FAQ accordion). The second half has a slide for exactly that.</p>
   </aside>
 </section>
 
@@ -948,6 +1472,49 @@
   </aside>
 </section>
 
+<section class="slide" id="trio" data-phase="solution2" data-title="Three tools, three jobs">
+  <p class="eyebrow"><b>Solution 2</b> Our own state has three tools · click a situation: who wins?</p>
+  <h2 class="h2 mt-s">Three tools, three jobs</h2>
+  <div class="tr" id="tr-cards">
+    <div class="tr-card" data-t="local">
+      <h3>useState <small>L28</small></h3>
+      <p class="like">Like a note in your pocket</p>
+      <p class="k">Shines when</p>
+      <ul><li>One component owns the value</li><li>It may disappear with that component</li></ul>
+      <p class="k">Plus and cost</p>
+      <ul><li>Built in, nothing to set up</li><li class="is-cost">To share it, you pass props down</li></ul>
+      <p class="ex">isCartOpen in the Header</p>
+    </div>
+    <div class="tr-card" data-t="ctx">
+      <h3>Context <small>L31</small></h3>
+      <p class="like">Like the loudspeaker</p>
+      <p class="k">Shines when</p>
+      <ul><li>The value rarely changes: theme, language</li><li>A part of the tree owns its own copy: each Accordion its open question</li></ul>
+      <p class="k">Plus and cost</p>
+      <ul><li>Built into React, no library</li><li class="is-cost">Every reader draws again on every change</li></ul>
+      <p class="ex">the FAQ Accordion's open item</p>
+    </div>
+    <div class="tr-card" data-t="store">
+      <h3>Zustand <small>today</small></h3>
+      <p class="like">Like the order board and buzzers</p>
+      <p class="k">Shines when</p>
+      <ul><li>Far-apart components read it, and it changes often</li><li>Code outside React needs it: <code>api.ts</code></li></ul>
+      <p class="k">Plus and cost</p>
+      <ul><li>Selectors, no provider, <code>persist</code></li><li class="is-cost">One more package; one store for the whole app</li></ul>
+      <p class="ex">the cart, the session</p>
+    </div>
+  </div>
+  <div class="tr-sits" id="tr-sits"></div>
+  <p class="tr-verdict" id="tr-verdict"><span>Click a situation. Ask the room first, then click.</span></p>
+  <p class="tr-foot"><b>Not rivals:</b> Dify, an open-source AI app builder, makes one Zustand store per file uploader and hands it down with a context (its <code>file-uploader/store.ts</code>, checked 5 Dec 2026).</p>
+  <aside class="notes">
+    <p><b>Say:</b> the state map said "Store" for data we own that is used far apart. But our own data has three tools, and context did not disappear. Each one is the best at something.</p>
+    <p><b>Do:</b> read the three cards fast (the "like" line repeats the restaurant from Solution 1). Then click the situations one by one: ask for hands ("useState? context? store?") before each click. The winner lifts, the others fade, and the line below says why.</p>
+    <p><b>The two context wins matter:</b> the theme (changes once a visit, so "everybody redraws" costs nothing) and the Accordion (two accordions on one page need two different open questions; a context gives each subtree its own value, one store is one value for the whole app).</p>
+    <p><b>The footnote:</b> real projects mix them. Dify's file uploader creates a small store per uploader and passes the store (not its values) down with a context: many uploaders, each with its own store, and still selectors.</p>
+  </aside>
+</section>
+
 <section class="slide" id="sort" data-phase="solution2" data-title="Where does it live? The game">
   <p class="eyebrow"><b>Solution 2</b> Click a card, then click its home</p>
   <h2 class="h3 mt-s">Where does it live?</h2>
@@ -1063,6 +1630,70 @@
   <aside class="notes">
     <p><b>Do:</b> Sign in: the Header shows the name and /account opens. Fast-forward: nothing changes yet, the token expired silently. Press GET /profile: the server answers 401, <code>api.ts</code> signs out, and the Header and the guard both change without a single prop.</p>
     <p><b>In the real app:</b> the token lives two minutes (an API trap). Sign in, wait, click "My account".</p>
+  </aside>
+</section>
+
+<section class="slide" id="wild" data-phase="solution2" data-title="Where Zustand is used, and why">
+  <p class="eyebrow"><b>Solution 2</b> Real projects, checked on 5 December 2026</p>
+  <h2 class="h2 mt-s">Where Zustand is used, and why</h2>
+  <div class="wd">
+    <div class="wd__left">
+      <div class="wd-chart">
+        <h4>Downloads from npm in one week</h4>
+        <p class="sub">28 Nov – 4 Dec 2026 · api.npmjs.org</p>
+        <ul class="wd-bars">
+          <li class="wd-bar is-us" tabindex="0"><span>zustand</span><span class="wd-bar__track"><span class="wd-bar__fill" style="--k:1"></span><span class="wd-bar__v">98.7 M</span></span><span class="wd-bar__tip">zustand · 98,704,190 downloads</span></li>
+          <li class="wd-bar" tabindex="0"><span>react-redux</span><span class="wd-bar__track"><span class="wd-bar__fill" style="--k:.665"></span><span class="wd-bar__v">65.7 M</span></span><span class="wd-bar__tip">react-redux · 65,680,248 downloads</span></li>
+          <li class="wd-bar" tabindex="0"><span>@reduxjs/toolkit</span><span class="wd-bar__track"><span class="wd-bar__fill" style="--k:.542"></span><span class="wd-bar__v">53.5 M</span></span><span class="wd-bar__tip">@reduxjs/toolkit · 53,504,197 downloads</span></li>
+          <li class="wd-bar" tabindex="0"><span>jotai</span><span class="wd-bar__track"><span class="wd-bar__fill" style="--k:.116"></span><span class="wd-bar__v">11.4 M</span></span><span class="wd-bar__tip">jotai · 11,408,202 downloads</span></li>
+        </ul>
+        <p class="note">Downloads count every install, robots and builds too, not people. React itself: 280.9 M the same week.</p>
+      </div>
+      <div class="wd-tiles">
+        <div class="wd-tile"><b>59,198</b><span>stars on GitHub (pmndrs/zustand)</span></div>
+        <div class="wd-tile"><b>2019</b><span>first version, April; 5.1.0 today</span></div>
+      </div>
+    </div>
+    <div class="wd__right" id="wd-projects">
+      <div class="wd-proj" data-step="1">
+        <div class="wd-proj__n"><b>React Flow</b><span>@xyflow/react 13 · editors of boxes and wires</span></div>
+        <div class="wd-proj__b">
+          <div class="wd-proj__txt"><p><b>In its stores:</b> the nodes, the edges, the viewport, the selection: five Zustand stores.</p><p><b>Why:</b> dragging a box changes the state many times a second. Each part reads only its piece.</p></div>
+          <div class="wd-proj__code"><small>from its build, dist/index.js</small><code>import { createStore } from "zustand/vanilla"
+import { useStore } from "zustand"</code></div>
+        </div>
+        <button class="btn is-ghost" type="button" data-wd><i data-icon="code"></i>Their code</button>
+      </div>
+      <div class="wd-proj" data-step="2">
+        <div class="wd-proj__n"><b>React Three Fiber</b><span>@react-three/fiber 9 · 3D scenes in React</span></div>
+        <div class="wd-proj__b">
+          <div class="wd-proj__txt"><p><b>In its store:</b> the camera, the canvas size, the clock of the scene.</p><p><b>Why:</b> <code>useThree((s) =&gt; s.camera)</code> is a selector: a 3D object draws again only when its piece changes.</p></div>
+          <div class="wd-proj__code"><small>from its build</small><code>import { createWithEqualityFn } from "zustand/traditional"
+const rootStore = createWithEqualityFn((set, get) =&gt; {</code></div>
+        </div>
+        <button class="btn is-ghost" type="button" data-wd><i data-icon="code"></i>Their code</button>
+      </div>
+      <div class="wd-proj" data-step="3">
+        <div class="wd-proj__n"><b>Dify</b><span>162k stars · an open-source AI app builder</span></div>
+        <div class="wd-proj__b">
+          <div class="wd-proj__txt"><p><b>In its stores:</b> the workflow editor, file uploads, plugin panels: 48 files of its web app use Zustand.</p><p><b>Why:</b> panels far apart on one big screen share the same state.</p></div>
+          <div class="wd-proj__code"><small>web/app/components/workflow/store/trigger-status.ts</small><code>export const useTriggerStatusStore =
+  create&lt;TriggerStatusState&gt;()(</code></div>
+        </div>
+        <button class="btn is-ghost" type="button" data-wd><i data-icon="code"></i>Their code</button>
+      </div>
+      <div class="wd-shop" data-step="4">
+        <p class="k">Four signs that a value belongs in a store</p>
+        <div class="wd-signs"><span><i>1</i>Read far apart</span><span><i>2</i>Changes often</span><span><i>3</i>Needed outside React</span><span><i>4</i>Survives F5</span></div>
+        <div class="wd-uses"><span>the cart <em>1 2 4</em></span><span>the session <em>1 3 4</em></span><span>theme and settings <em>1 4</em></span><span>toasts <em>1 3</em></span><span>a checkout in steps <em>1 4</em></span><span>a canvas or editor <em>1 2</em></span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>Say:</b> is this only a classroom tool? No. One press per project. Last week Zustand had more npm downloads than react-redux or Redux Toolkit, and it sits inside libraries you may use one day: React Flow (the library for node editors) keeps its nodes and edges in five Zustand stores; React Three Fiber keeps the 3D scene's camera and size in one, and <code>useThree((s) =&gt; s.camera)</code> is a selector. Dify, a big open-source AI app builder, uses it in 48 files of its web app.</p>
+    <p><b>Do:</b> click "Their code" on a card: the real import line from their build, or the real file. Hover a bar for the exact number.</p>
+    <p><b>Step 4, the pattern:</b> every project above has values that are read far apart, change often, are needed outside React, or must survive F5. Those four signs are when a store pays off; in a shop: the cart, the session, the theme, toasts, a checkout in steps.</p>
+    <p><b>How it was checked (5 Dec 2026):</b> api.npmjs.org (last-week downloads), the GitHub API (stars, created 2019-04-09), the published builds of @xyflow/react 13.0.3 and @react-three/fiber 9.8.2 on unpkg (their zustand imports), Dify's <code>web/package.json</code> and a GitHub code search (48 TypeScript files mention zustand).</p>
   </aside>
 </section>
 
@@ -1664,6 +2295,333 @@ It must pass npm run build.</pre></div>
   });
   $('ex-reset').addEventListener('click', function () { ex.signed = false; ex.expired = false; Track.clear($('ex-log')); exRender(); });
   exRender();
+})();
+</script>
+<script id="l32-more-js">
+/* L32 · the six slides added on 2026-12-05 (warm-up, the name, real life, two ways, three tools, real projects) */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+  /* move the deck to step n of the open slide (buttons and the clicker stay in step) */
+  function toStep(n) {
+    var guard = 0;
+    while (Deck.step < n && guard++ < 30) Deck.next();
+    while (Deck.step > n && Deck.step > 0 && guard++ < 60) Deck.prev();
+  }
+
+  /* ================= warm-up: which hook does the job? ================= */
+  var HG_HOOKS = [
+    { id: 'useState', fam: 'state', where: 'state', does: 'remembers a value and draws the component again when it changes' },
+    { id: 'useEffect', fam: 'state', where: 'effects', does: 'runs code after React has drawn the screen' },
+    { id: 'useParams', fam: 'route', where: 'routing', does: 'reads the :id part of the address' },
+    { id: 'useSearchParams', fam: 'route', where: 'routing', does: 'reads and writes the ?query part of the address' },
+    { id: 'useNavigate', fam: 'route', where: 'routing', does: 'gives you a function that moves to another address' },
+    { id: 'useLocation', fam: 'route', where: 'login', does: 'tells where we are, and what came along with us' },
+    { id: 'useContext', fam: 'ctx', where: 'context', does: 'reads a shared value from a provider above' },
+    { id: 'useReducer', fam: 'ctx', where: 'context', does: 'sends actions to one function that decides the new state' }
+  ];
+  var HG_TASKS = [
+    { t: 'Show the dish whose id is in the address: /menu/5', h: 'useParams', why: '<code>useParams()</code> on /menu/5 gives <code>{ id: "5" }</code>.' },
+    { t: 'Load the menu from the API once, when the page opens', h: 'useEffect', why: '<code>useEffect(() =&gt; { load(); }, [])</code>: after the first draw, once.' },
+    { t: 'All of the cart\'s rules in one pure function: added, removed, cleared', h: 'useReducer', why: '<code>useReducer(cartReducer, [])</code>: actions go in, a new cart comes out.' },
+    { t: 'A + button on one dish card counts 1, 2, 3, and the card shows it', h: 'useState', why: '<code>const [qty, setQty] = useState(1)</code>: remember it, draw again.' },
+    { t: 'After a good login, send the guest on to /account', h: 'useNavigate', why: '<code>navigate("/account", { replace: true })</code> right after the login.' },
+    { t: 'The Header and a dish card, far apart, read one cart with no props', h: 'useContext', why: '<code>useContext(CartContext)</code>: nobody in between carries the cart.' },
+    { t: 'The login page knows which page the guard stopped the guest on', h: 'useLocation', why: '<code>location.state?.from</code>: the guard left it there before the redirect.' },
+    { t: 'Keep the category in the link, so a friend sees the same list', h: 'useSearchParams', why: '<code>setParams({ category: "drinks" })</code> gives <code>?category=drinks</code>.' },
+    { t: '25 cards read the cart, but only the card whose number changed should draw again. And <code>api.ts</code>, which is not a component, must be able to sign the guest out.', h: null }
+  ];
+  var MYSTERY = HG_TASKS.length - 1;
+  var WIRE = { state: '#f0d34a', route: '#3447c9', ctx: '#d94a7d' };
+  var hg = null;
+  var hgRoot = $('hg'), hgWires = $('hg-wires');
+
+  function hookOf(id) { return HG_HOOKS.filter(function (h) { return h.id === id; })[0]; }
+  function hgMsg(html, kind) { var m = $('hg-msg'); m.innerHTML = html; m.className = 'hg-msg' + (kind ? ' is-' + kind : ''); }
+  function hgBuild() {
+    hg = { pick: null, done: {}, used: {}, tries: {}, first: 0, count: 0 };
+    $('hg-hooks').innerHTML = HG_HOOKS.map(function (h) {
+      return '<button type="button" class="hg-hook" data-h="' + h.id + '" data-fam="' + h.fam + '"><b>' + h.id + '</b><small>' + h.where + '</small></button>';
+    }).join('');
+    $('hg-tasks').innerHTML = HG_TASKS.map(function (t, i) {
+      return '<button type="button" class="hg-task' + (i === MYSTERY ? ' is-mystery' : '') + '" data-i="' + i + '"><span>' + t.t + '</span><span class="hg-slot">' + (i === MYSTERY ? '?' : 'which hook?') + '</span></button>';
+    }).join('');
+    $('hg-first').textContent = '0';
+    hgMsg('Pick a hook on the left.');
+    hgDraw(false);
+    hgStep(Deck.slides && Deck.slides[Deck.index] && Deck.slides[Deck.index].id === 'hookgame' ? Deck.step : 0);
+  }
+  function hgPort(el, side) {
+    return { x: el.offsetLeft + (side === 'r' ? el.offsetWidth : 0), y: el.offsetTop + el.offsetHeight / 2 };
+  }
+  function hgPath(a, b) {
+    var dx = Math.max(70, (b.x - a.x) * .5);
+    return 'M' + a.x + ' ' + a.y + ' C' + (a.x + dx) + ' ' + a.y + ' ' + (b.x - dx) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+  }
+  function hgEl(sel) { return hgRoot.querySelector(sel); }
+  function hgWire(hookId, taskIdx, animate) {
+    var h = hgEl('.hg-hook[data-h="' + hookId + '"]'), t = hgEl('.hg-task[data-i="' + taskIdx + '"]');
+    if (!h || !t) return;
+    var d = hgPath(hgPort(h, 'r'), hgPort(t, 'l')), color = WIRE[hookOf(hookId).fam];
+    var ns = 'http://www.w3.org/2000/svg';
+    var under = document.createElementNS(ns, 'path'); under.setAttribute('d', d); under.setAttribute('class', 'w-ok');
+    var over = document.createElementNS(ns, 'path'); over.setAttribute('d', d); over.setAttribute('class', 'w-ok-in'); over.setAttribute('pathLength', '1');
+    over.style.setProperty('--wc', color);
+    if (!animate) over.style.animation = 'none';
+    hgWires.appendChild(under); hgWires.appendChild(over);
+  }
+  function hgDraw() {
+    hgWires.innerHTML = '';
+    Object.keys(hg.done).forEach(function (i) { hgWire(hg.done[i], Number(i), false); });
+  }
+  function hgPick(id) {
+    if (hg.used[id] !== undefined) return;
+    hg.pick = hg.pick === id ? null : id;
+    each(hgRoot.querySelectorAll('.hg-hook'), function (b) { b.classList.toggle('is-pick', b.getAttribute('data-h') === hg.pick); });
+    hgRoot.classList.toggle('is-picking', !!hg.pick);
+    if (hg.pick) hgMsg('<b>' + id + '</b>: now click its job, or drag the wire there.');
+    else hgMsg('Pick a hook on the left.');
+  }
+  function hgUnpick() {
+    hg.pick = null; hgRoot.classList.remove('is-picking');
+    each(hgRoot.querySelectorAll('.hg-hook.is-pick'), function (b) { b.classList.remove('is-pick'); });
+  }
+  function hgConnect(i, id, helped) {
+    var task = HG_TASKS[i], el = hgEl('.hg-task[data-i="' + i + '"]');
+    hg.done[i] = id; hg.used[id] = i; hg.count++;
+    el.classList.add('is-done'); if (helped) el.classList.add('is-helped');
+    el.querySelector('.hg-slot').textContent = id;
+    var hb = hgEl('.hg-hook[data-h="' + id + '"]'); hb.classList.add('is-done'); hb.classList.remove('is-pick');
+    hgWire(id, i, true);
+    hg.pick = null; hgRoot.classList.remove('is-picking');
+    if (hg.count === MYSTERY) {
+      hgEl('.hg-task.is-mystery').classList.add('is-loop');
+      hgMsg('<b>All eight connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
+      Deck.chime(true);
+    } else {
+      hgMsg((helped ? '<b>We connected it.</b> ' : '<b>Yes.</b> ') + task.why, 'ok');
+    }
+  }
+  function hgTry(id, i) {
+    var task = HG_TASKS[i], el = hgEl('.hg-task[data-i="' + i + '"]');
+    if (!el || hg.done[i] !== undefined || hg.used[id] !== undefined) return;
+    if (i === MYSTERY) {
+      Track.replay(el, 'is-shake');
+      hgMsg(id === 'useContext'
+        ? '<b>Close!</b> useContext shares the cart, but all 25 readers draw again, and <code>api.ts</code> cannot call a hook. Leave this job open.'
+        : '<b>Not with ' + id + '.</b> None of the eight does this job well. Leave it open: we come back to it today.', 'no');
+      hgUnpick(); return;
+    }
+    if (task.h === id) {
+      if (!hg.tries[i]) { hg.first++; $('hg-first').textContent = hg.first; }
+      hgConnect(i, id, false);
+      return;
+    }
+    hg.tries[i] = (hg.tries[i] || 0) + 1;
+    Track.replay(el, 'is-shake');
+    var bad = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    bad.setAttribute('d', hgPath(hgPort(hgEl('.hg-hook[data-h="' + id + '"]'), 'r'), hgPort(el, 'l'))); bad.setAttribute('class', 'w-bad');
+    hgWires.appendChild(bad); setTimeout(function () { bad.remove(); }, 950);
+    if (hg.tries[i] >= 2 && hg.used[task.h] === undefined) { hgConnect(i, task.h, true); return; }
+    hgMsg('<b>Not this one.</b> ' + id + ' ' + hookOf(id).does + '. Which hook does <i>this</i> job?', 'no');
+  }
+  // drag a wire from a hook, or click the hook and then the job
+  var drag = null;
+  function stagePoint(e) {
+    var r = hgRoot.getBoundingClientRect(), s = r.width / hgRoot.offsetWidth || 1;
+    return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
+  }
+  $('hg-hooks').addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.hg-hook'); if (!b || b.classList.contains('is-done') || e.button !== 0) return;
+    drag = { id: b.getAttribute('data-h'), el: b, x: e.clientX, y: e.clientY, moved: false, path: null };
+    try { b.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+  });
+  $('hg-hooks').addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 7) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      if (hg.pick !== drag.id) hgPick(drag.id);
+      drag.path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); drag.path.setAttribute('class', 'w-tmp'); hgWires.appendChild(drag.path);
+    }
+    drag.path.setAttribute('d', hgPath(hgPort(drag.el, 'r'), stagePoint(e)));
+    each(hgRoot.querySelectorAll('.hg-task.is-target'), function (t) { t.classList.remove('is-target'); });
+    var over = document.elementFromPoint(e.clientX, e.clientY), t = over && over.closest('.hg-task:not(.is-done)');
+    if (t) t.classList.add('is-target');
+  });
+  function endDrag(e, cancel) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.path) d.path.remove();
+    each(hgRoot.querySelectorAll('.hg-task.is-target'), function (t) { t.classList.remove('is-target'); });
+    if (cancel) return;
+    if (!d.moved) { hgPick(d.id); return; }
+    var over = document.elementFromPoint(e.clientX, e.clientY), t = over && over.closest('.hg-task');
+    if (t) hgTry(d.id, Number(t.getAttribute('data-i')));
+  }
+  $('hg-hooks').addEventListener('pointerup', function (e) { endDrag(e, false); });
+  $('hg-hooks').addEventListener('pointercancel', function (e) { endDrag(e, true); });
+  $('hg-hooks').addEventListener('click', function (e) {
+    if (e.detail !== 0) return; // mouse and touch were handled by the pointer events; this is Enter on a focused hook
+    var b = e.target.closest('.hg-hook'); if (b) hgPick(b.getAttribute('data-h'));
+  });
+  $('hg-tasks').addEventListener('click', function (e) {
+    var t = e.target.closest('.hg-task'); if (!t || t.classList.contains('is-done')) return;
+    if (!hg.pick) { hgMsg('Pick a hook on the left first.'); return; }
+    hgTry(hg.pick, Number(t.getAttribute('data-i')));
+  });
+  $('hg-all').addEventListener('click', function () {
+    HG_TASKS.forEach(function (t, i) { if (i !== MYSTERY && hg.done[i] === undefined) hgConnect(i, t.h, true); });
+  });
+  $('hg-reset').addEventListener('click', hgBuild);
+  function hgStep(n) {
+    var m = hgEl('.hg-task.is-mystery'); if (!m) return;
+    var solved = n >= 1;
+    m.classList.toggle('is-solved', solved);
+    m.querySelector('.hg-slot').textContent = solved ? 'Zustand · today' : '?';
+    if (solved) hgMsg('<b>No hook you know does this job.</b> A store does: one cart outside React, and a buzzer on every card. Its name is <b>Zustand</b>.', 'ok');
+    else if (hg && hg.count === MYSTERY) hgMsg('<b>All eight connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
+    else if (hg && hg.count === 0) hgMsg('Pick a hook on the left.');
+  }
+  Deck.onSlide('hookgame', {
+    enter: function () { requestAnimationFrame(hgDraw); },
+    step: function (s, n) { hgStep(n); }
+  });
+  hgBuild();
+
+  /* ================= the name, and the library shelf ================= */
+  function znSync(n) {
+    $('zn-n').textContent = n >= 1 ? '6 books' : '5 books';
+    $('zn-open').innerHTML = Deck.icon(n >= 2 ? 'x' : 'book-open') + (n >= 2 ? 'Close the book' : 'Open the book');
+    $('zn-install').disabled = n >= 1;
+    $('zn-next').disabled = n >= 8;
+    var slot = $('zn-slot'); if (slot && slot.offsetWidth) $('zn-z').style.setProperty('--zx', slot.offsetLeft + 'px');
+  }
+  $('zn-install').addEventListener('click', function () { if (Deck.step < 1) toStep(1); });
+  $('zn-open').addEventListener('click', function () { toStep(Deck.step >= 2 ? 1 : 2); });
+  $('zn-next').addEventListener('click', function () { if (Deck.step < 2) toStep(2); else if (Deck.step < 8) Deck.next(); });
+  Deck.onSlide('zname', {
+    enter: function () { requestAnimationFrame(function () { znSync(Deck.step); }); },
+    step: function (s, n) { znSync(n); }
+  });
+
+  /* ================= real life: a plate, a loudspeaker, a buzzer ================= */
+  var RL_ORDERS = [7, 3, 10, 5, 12, 1, 8, 4, 11, 2, 9, 6];
+  var rl = { mode: 'shout', k: 0, count: 0, busy: false, timers: [] };
+  $('rl-tables').innerHTML = Array.apply(null, Array(12)).map(function (x, i) {
+    return '<div class="rl-t" data-n="' + (i + 1) + '"><span class="rl-t__g">' + Deck.icon('user') + '</span><span><span class="rl-t__n">' + (i + 1) + '</span><span class="rl-t__s">table</span></span><span class="rl-t__bz"></span></div>';
+  }).join('');
+  function rlT(n) { return $('rl-tables').querySelector('.rl-t[data-n="' + n + '"]'); }
+  function rlLater(fn, ms) { rl.timers.push(setTimeout(fn, ms)); }
+  function rlClear() {
+    rl.timers.forEach(clearTimeout); rl.timers = []; rl.busy = false;
+    each($('rl-tables').children, function (t) { t.classList.remove('is-look', 'is-mine', 'is-buzz', 'is-hold'); });
+    $('rl-plate').classList.remove('is-on'); $('rl-mega').classList.remove('is-on');
+    ['rl-w1', 'rl-w2', 'rl-w3'].forEach(function (id) { $(id).classList.remove('is-go'); });
+  }
+  function rlLabel() { $('rl-go-t').textContent = 'Order ' + RL_ORDERS[rl.k % RL_ORDERS.length] + ' is ready'; }
+  function rlReset() { rlClear(); rl.count = 0; $('rl-count').textContent = '0'; $('rl-ready').textContent = '·'; $('rl-last').textContent = 'Pick a way, then send an order.'; }
+  function rlPlateTo(t) {
+    var p = $('rl-plate'), tables = $('rl-tables');
+    p.style.left = (tables.offsetLeft + t.offsetLeft + t.offsetWidth / 2) + 'px';
+    p.style.top = (tables.offsetTop + t.offsetTop + t.offsetHeight / 2) + 'px';
+  }
+  $('rl-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-m]'); if (!b) return;
+    rl.mode = b.getAttribute('data-m');
+    each($('rl-mode').children, function (x) { x.classList.toggle('is-on', x === b); });
+    rlReset();
+  });
+  $('rl-go').addEventListener('click', function () {
+    if (rl.busy) return;
+    rlClear(); rl.busy = true;
+    var n = RL_ORDERS[rl.k % RL_ORDERS.length]; rl.k++;
+    $('rl-ready').textContent = n; Track.replay($('rl-board'), 'is-flash');
+    var add = 0, msg = '';
+    if (rl.mode === 'shout') {
+      $('rl-mega').classList.add('is-on');
+      ['rl-w1', 'rl-w2', 'rl-w3'].forEach(function (id) { var w = $(id); void w.offsetWidth; w.classList.add('is-go'); });
+      each($('rl-tables').children, function (t, i) { rlLater(function () { t.classList.add('is-look'); if (Number(t.getAttribute('data-n')) === n) t.classList.add('is-mine'); }, 220 + (3 - (i % 4)) * 70 + Math.floor(i / 4) * 90); });
+      add = 12; msg = 'All 12 looked up, 11 of them for nothing. That is a context: every reader draws again.';
+    } else if (rl.mode === 'buzz') {
+      rlLater(function () { rlT(n).classList.add('is-buzz', 'is-mine'); }, 250);
+      add = 1; msg = 'Only table ' + n + ' buzzed. The other 11 kept eating. That is a store with a selector.';
+    } else {
+      var p = $('rl-plate'), first = rlT(1);
+      p.style.transition = 'none'; rlPlateTo(first); p.style.top = '104px'; void p.offsetWidth; p.style.transition = '';
+      p.classList.add('is-on');
+      for (var k = 1; k <= n; k++) (function (k) {
+        rlLater(function () { var t = rlT(k); rlPlateTo(t); t.classList.add(k === n ? 'is-mine' : 'is-hold'); }, 120 + (k - 1) * 360);
+      })(k);
+      add = n; msg = n === 1 ? 'Table 1 was first in line: lucky. Send the next order.' : (n - 1) + ' guests held a plate that was not theirs. That was passing props, before L31.';
+    }
+    var wait = rl.mode === 'props' ? 120 + n * 360 : 700;
+    rlLater(function () { rl.count += add; $('rl-count').textContent = rl.count; $('rl-last').textContent = msg; }, wait);
+    rlLater(function () { rl.busy = false; rlLabel(); }, wait + 500);
+    rlLater(function () { each($('rl-tables').children, function (t) { t.classList.remove('is-look', 'is-buzz'); }); $('rl-mega').classList.remove('is-on'); }, wait + 1600);
+  });
+  Deck.onSlide('reallife', { leave: function () { rlReset(); rl.k = 0; rlLabel(); } });
+  rlLabel();
+
+  /* ================= one task, two ways ================= */
+  var ESP = 8;
+  function vxCells(id) {
+    $(id).innerHTML = Array.apply(null, Array(25)).map(function (x, i) { return '<i' + (i === ESP ? ' class="is-esp"' : '') + '></i>'; }).join('');
+  }
+  var vx = { a: 0, b: 0 };
+  function vxReset() { vx.a = 0; vx.b = 0; $('vx-n1').textContent = '0'; $('vx-n2').textContent = '0'; vxCells('vx-c1'); vxCells('vx-c2'); }
+  $('vx-go').addEventListener('click', function () {
+    each($('vx-c1').children, function (c, i) { setTimeout(function () { Track.replay(c, 'is-render'); }, i * 22); });
+    Track.replay($('vx-c2').children[ESP], 'is-render');
+    vx.a += 25; vx.b += 1; $('vx-n1').textContent = vx.a; $('vx-n2').textContent = vx.b;
+  });
+  Deck.onSlide('versus', { leave: vxReset });
+  vxReset();
+
+  /* ================= three tools, three jobs ================= */
+  var TR_NAME = { local: 'useState', ctx: 'Context', store: 'Zustand' };
+  var TR_COLOR = { local: '#1c1c1c', ctx: '#d94a7d', store: '#3447c9' };
+  var SITS = [
+    { t: 'Is the cart panel open?', w: 'local', why: 'Only the Header cares. Keep it where it is used.' },
+    { t: 'Light or dark theme', w: 'ctx', why: 'It changes maybe once a visit, so "every reader draws again" costs nothing. No library needed.' },
+    { t: 'The cart, read by 25 cards', w: 'store', why: 'It changes on every click and is read far apart: a selector wakes only the card whose number changed.' },
+    { t: 'Which FAQ question is open', w: 'ctx', why: 'Each Accordion needs its own value. A context belongs to one part of the tree; a store is one for the whole app.' },
+    { t: 'api.ts signs the guest out', w: 'store', why: 'api.ts is not a component and cannot call a hook. A store is also a plain object: getState().logout().' },
+    { t: 'The number in one card\'s stepper, before "Add"', w: 'local', why: 'One component owns it, and nobody else needs it.' },
+    { t: 'The site language: English or Georgian', w: 'ctx', why: 'Read everywhere, but it changes rarely: the loudspeaker is fine for that.' },
+    { t: 'The session: Header, guards and api.ts', w: 'store', why: 'Read far apart, saved for F5, and needed by api.ts: every strength of a store at once.' }
+  ];
+  $('tr-sits').innerHTML = SITS.map(function (s, i) { return '<button type="button" class="tr-sit" data-i="' + i + '">' + Track.esc(s.t) + '</button>'; }).join('');
+  function trReset() {
+    $('tr-cards').classList.remove('has-pick');
+    each($('tr-cards').children, function (c) { c.classList.remove('is-win'); });
+    each($('tr-sits').children, function (c) { c.classList.remove('is-on', 'is-seen'); });
+    $('tr-verdict').innerHTML = '<span>Click a situation. Ask the room first, then click.</span>';
+  }
+  $('tr-sits').addEventListener('click', function (e) {
+    var b = e.target.closest('.tr-sit'); if (!b) return;
+    var s = SITS[Number(b.getAttribute('data-i'))];
+    each($('tr-sits').children, function (c) { if (c.classList.contains('is-on')) c.classList.add('is-seen'); c.classList.toggle('is-on', c === b); });
+    $('tr-cards').classList.add('has-pick');
+    each($('tr-cards').children, function (c) { c.classList.toggle('is-win', c.getAttribute('data-t') === s.w); });
+    $('tr-verdict').innerHTML = '<b style="--vc:' + TR_COLOR[s.w] + '">' + TR_NAME[s.w] + '</b><span>' + Track.esc(s.why) + '</span>';
+  });
+  Deck.onSlide('trio', { leave: trReset });
+
+  /* ================= Zustand in real projects ================= */
+  $('wd-projects').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wd]'); if (!b) return;
+    var card = b.closest('.wd-proj'), on = !card.classList.contains('is-code');
+    card.classList.toggle('is-code', on);
+    b.innerHTML = Deck.icon(on ? 'file-text' : 'code') + (on ? 'What it is' : 'Their code');
+  });
+  Deck.onSlide('wild', {
+    leave: function () {
+      each(document.querySelectorAll('#wd-projects .wd-proj.is-code'), function (c) { c.classList.remove('is-code'); c.querySelector('[data-wd]').innerHTML = Deck.icon('code') + 'Their code'; });
+    }
+  });
 })();
 </script>
 </body>

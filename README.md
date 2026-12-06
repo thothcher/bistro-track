@@ -22,7 +22,7 @@ TypeScript (L26) comes before this track and is not part of it.
 
 | Lecture | Deck | Theme | Le Bistro gets | Students' shop | Slides | Syllabus |
 |---|---|---|---|---|---|---|
-| L32 | [The pantry](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | First "Order all three", "Empty the order" and an FAQ page (compound components); then the cart and the session in stores | v0.6 · a store, not a provider | 48 | L34 |
+| L32 | [The pantry](L32-zustand/index.html) | Zustand: stores, selectors, `persist`, `getState`; where does this state live? | First "Order all three", "Empty the order" and an FAQ page (compound components); then the cart and the session in stores | v0.6 · a store, not a provider | 54 | L34 |
 | L33 | [The order slip](L33-forms/index.html) | React Hook Form and Zod: schemas, errors, dynamic lists, steps | A sign-up, a login, table notes | v0.7 · forms with a schema | 44 | L35 |
 | L34 | [The cold room](L34-query/index.html) | TanStack Query: reading, keys, fresh and stale, prefetch, polling | The menu fetched once, a cache in the DevTools | v0.8 · a cache for the API | 43 | L36 |
 | L35 | [The waiter](L35-mutations/index.html) | TanStack Query: mutations, invalidation, optimistic updates, infinite lists | "Send to the kitchen", "My orders", the kitchen's buttons | v0.9 · orders and optimistic UI | 41 | L37 |
@@ -33,6 +33,7 @@ The shape is the same as above (same blocks, same timings, same files), and `cod
 - **The students' versions v0.6 to v1.0** are described in [`student-project.md`](student-project.md) (section 3b).
 - **Demos with real keys.** In L36 the keyboard lab, the menu and the token checker react to the real keyboard; the deck ignores its own shortcuts inside them. Click once inside a demo before using the keys.
 - **Authenticated flows were not tested on the live server.** Sign-in, the cart, orders, the kitchen queue and the profile are built from the API's Swagger description and checked against a local stand-in. Run each flow once with a test account before L32, L35 and L36 (the access token lives 2 minutes).
+- **L32 got six more slides (2026-12-05):** it now opens with a warm-up game (drag each hook students already know to the Le Bistro job it does; one job is left open for Zustand), then "Zustand: what is in the name?" (German for "state", the `package.json` shelf, and the library's real core opened like a book: 2 files, 46 lines). Solution 1 adds a restaurant picture (props = passing the plate, context = a loudspeaker, a store with a selector = a buzzer) and "One task, two ways" (the same cart with a context and with Zustand, side by side). Solution 2 adds "Three tools, three jobs" (where useState, context and Zustand each win) and "Where Zustand is used, and why" (npm downloads, React Flow, React Three Fiber and Dify, checked on 5 December 2026). Checked with `_tools/test-deck.mjs` and 35 scripted clicks and drags on the new slides.
 - **Dependencies to know:** `@hookform/resolvers` must be version 5 (version 6 fails to install with npm 11: `ERESOLVE`); the L36 live setup needs internet (the shadcn CLI contacts its registry).
 - **Some documents of the first five still use the numbers from before the syllabus changed:** Demo Day L42 is now L45, and the Admin Dashboard L39–L42 is now L42–L45. The contents of the lectures are not affected.
 
@@ -42,6 +43,7 @@ The shape is the same as above (same blocks, same timings, same files), and `cod
 |---|---|---|---|---|---|---|
 | L37 | [The taster](L37-testing/index.html) | Testing React: Vitest, Testing Library, MSW, what jsdom cannot see, coverage, a CI check | 115 tests, a fake kitchen, a GitHub Actions workflow | v1.1 · tests and a CI check | 48 | L39 |
 | L38 | [The rush](L38-performance/index.html) | Speed and resilience: renders (React Scan, the Profiler), the React Compiler, `memo`, bundles, `lazy`, error boundaries, transitions, virtual lists, a size budget | A search box that does not lose letters, lazy pages, boundaries, a kitchen with 800 orders, a size check in CI | v1.2 · measured, faster, harder to break | 54 | L40 |
+| L39 | [The back door](L39-security/index.html) | Security Day I, through the attacker's eyes: guards vs the server, JWTs, the trust boundary, `VITE_` and leaked keys, XSS in React, where a token lives, `npm audit`, the lock file and install scripts, typosquatting, CORS, security headers and a CSP, OWASP Top 10 2025 | `SECURITY.md`, `.env` ignored, a `dist/` secret scan, four lint rules, the session in `sessionStorage`, `shadcn` in dev and `npm audit` at 0, a CSP and three headers in `vercel.json`, audit + scan in CI | v1.3 · `SECURITY.md`, three findings fixed | 51 | L41 |
 
 The shape, the timings and the files are the same. What is new:
 
@@ -49,6 +51,7 @@ The shape, the timings and the files are the same. What is new:
 - **Demos you work with, and real websites to compare.** Every deck has eight to ten hands-on demos (labs you type into, simulators, sorting and prediction tasks) and a comparison with real websites or projects, with the numbers, the date they were measured and instructions to open the same thing in class. Nothing is copied from those sites: the slides redraw a small version.
 - **`code/after-L36` is the starting point of L37.** The snapshots `code/after-L37/ …` follow. L37 needs Node 22.12, 24 or 26 and newer (the `engines` of Vitest 5), and its CI workflow has not been run on GitHub: push it to a practice repository before class.
 - **L38 is built from `code/after-L37`** and ends at `code/after-L38`. Five of its demos run real React inside the slide (`L38-performance/vendor/perf-lab.js`). Its numbers (renders, kilobytes, milliseconds) were measured on one laptop on 2026-10-22: the guide says how, and what was **not** measured (the time the photos take on a slow network). The staff kitchen page was not called on the live API.
+- **L39 is built from `code/after-L38`** and ends at `code/after-L39`. Its numbers (the audit, the packages, the CSP violations, the headers of real sites, CORS answers, npm downloads) were measured on 2026-12-05. **Nothing in it attacks the shared Le Bistro API:** the resend demo is a simulation that labels each answer as measured or as documented in the Swagger page. The CSP was checked in headless Chrome behind a local server that sends the `vercel.json` headers, not on a real Vercel deploy.
 
 ## Every lecture has the same shape
 
@@ -147,6 +150,7 @@ Every React deck from L28 on has two **Starting code** buttons, both for the cod
 | L31 · The pass | `after-L30` | `after-L31` |
 | L32 · The pantry | `after-L31` (+ `L32-extras`, its own button on slide 9) | `after-L32` |
 | L33 … L38 | `after-L32` … `after-L37` | `after-L33` … `after-L38` |
+| L39 · The back door | `after-L38` | `after-L39` |
 | (older decks, not on the start page) L29 · The market, L30 · The house | `after-L28`, `after-L29` | `after-L29`, `after-L30` |
 
 L27 has no button: it starts from an empty Vite project. The zips live in `downloads/`; after changing anything in `code/`, run `node _tools/make-downloads.mjs`, and `node _tools/add-download-buttons.mjs` if a deck is added (it updates the buttons in place).
@@ -177,6 +181,9 @@ L27 has no button: it starts from an empty Vite project. The zips live in `downl
 - **L38, students' code:** the snippets of the classwork sheet were written as real files, type-checked and linted with no warnings.
 - **L38, numbers and real sites:** every number of the deck was measured on 2026-10-22 on the lecturer's laptop (Chrome, CPU slowed 4 or 6 times, local copies of the API, medians of several runs; four real pull requests against the budget, including one with `recharts` 3.10.1), and seven real public pages were loaded once, cold, with Playwright. **One thing was not measured:** the photos of the slow-network waterfall were served from disk by the test harness, so the deck shows only when they were asked for and gives the seconds as arithmetic. The Profiler needs a development or profiling build (it says "Profiling not supported" on a plain production build): the guide says so.
 - **L38, deck:** 54 slides rendered at 1920×1080 at their last step with no script errors and no content outside the slide; every key press of a full run was checked; 72 demo checks (real clicks and keys, five labs running real React) pass.
+- **L39, code:** `code/after-L39` (v1.3.0) on a clean `npm ci` (510 packages): `npm run audit` 0, oxlint 1.89.0 exit 0 with the four security rules, build, size 160.6 kB (budget 170), `npm run scan` (18 files, no secrets) and **155 tests in 27 files** pass (76 s, two workers). Breaking it on purpose: `localStorage` back in the store turns 2 of the 4 security tests red; `dangerouslySetInnerHTML` in `OrderRow` fails the linter and 1 test. A made-up `.env` showed the `VITE_` value in `dist/` and `undefined` for the other. **The CI steps were checked locally only.**
+- **L39, numbers and real sites:** `npm audit` (9 → 0), package groups walked from the lock file (587 = 39 + 147 + 157 + 244), React 19.3.1 with hostile input, the student JWT decoded, 13 real home pages' headers, CORS answers of the real API to five origins (read-only GET of the public categories), npm versions and downloads: all on 2026-12-05. The forged-token, other-user and changed-price answers are **from the API's Swagger page, not tried**.
+- **L39, deck:** 51 slides rendered at 1920×1080 at their last step with no script errors and no content outside the slide; 44 demo checks (real clicks: resend, JWT, sorter, find-the-key, the XSS lab in its sandboxed frame, dots, triage, typosquats, CORS, headers, CSP) pass.
 
 ## Credits
 

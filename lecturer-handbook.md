@@ -211,6 +211,28 @@ The guide's "When something breaks" has the full table.
 
 **L38 (syllabus L40) adds speed and resilience.** Le Bistro gets the React Compiler, lazy pages, three levels of error boundary, a search box that does not lose letters, a kitchen page that stays light with 800 orders, and a size budget that the L37 robot enforces. The students' version is v1.2: a before/after table of numbers in the README.
 
+**L39 (syllabus L41) is Security Day I.** Le Bistro is audited the way an attacker would look at it, and gets `SECURITY.md`, an ignored `.env`, a secret scan of `dist/`, four lint rules against raw HTML and `javascript:` links, the session in `sessionStorage`, `npm audit` at zero (the `shadcn` CLI moved to dev dependencies, `react-router` 8.5.3), audit and scan steps in CI, and a Content-Security-Policy with three more headers in `vercel.json`. The students' version is v1.3: their own `SECURITY.md` with three findings fixed.
+
+**The rule of the day, for the lecturer too:** nothing in the lecture is tried against the shared Le Bistro API. The deck's resend demo is a labelled simulation (measured answers carry a date, the rest quotes the Swagger page). Students attack only their own shop, on their laptop.
+
+**Errors you will meet in L39**
+
+| Message | Cause |
+|---|---|
+| `Refused to load the font …` / `the image …` on the deployed site | the CSP does not list Google Fonts or the API's image host |
+| `Refused to apply inline style …` | `sonner` and Radix write `<style>` tags: `'unsafe-inline'` in `style-src` (styles only) |
+| `Refused to evaluate a string as JavaScript …` on sign-in | Zod 4 tests `new Function()`: `z.config({ jitless: true })` in `src/schemas/zod.ts` |
+| `npm run size` over budget after the Zod change | `jitless` was put in `main.tsx`; it belongs in `src/schemas/zod.ts` |
+| no CSP on `npm run dev` or `npm run preview` | only Vercel reads `vercel.json`: test on a deploy preview |
+| `fix available via npm audit fix --force` | a major version: read it, move CLIs to dev dependencies first |
+
+**Practical notes**
+
+- **Run `npm audit` the day before.** Advisories change weekly; the deck's 9 findings are dated 2026-12-05.
+- **Try road 2 of slide 13 once:** sign in as the student in `code/after-L39`, edit the role in DevTools → Application → Session Storage, reload, open `/kitchen`: the page frame opens, the server refuses the data.
+- **The CSP was checked in headless Chrome behind a local server** that sends the `vercel.json` headers; it was not deployed to Vercel. Deploy a preview before you show it live.
+- **The CI workflow's two new steps (`npm run audit`, `npm run scan`) have not run on GitHub.**
+
 **Versions the L38 snapshot was checked with** (npm, October 2026): `babel-plugin-react-compiler` 1.0.0, `@rolldown/plugin-babel` 0.2.4, `@babel/core` 7.29, `react-error-boundary` 6.1.6, `@tanstack/react-virtual` 3.14, Vite 8.3.5 (React and the rest as in sections 9 and 10).
 
 **Errors you will meet in L38**
