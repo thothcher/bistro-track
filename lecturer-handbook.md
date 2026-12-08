@@ -233,6 +233,28 @@ The guide's "When something breaks" has the full table.
 - **The CSP was checked in headless Chrome behind a local server** that sends the `vercel.json` headers; it was not deployed to Vercel. Deploy a preview before you show it live.
 - **The CI workflow's two new steps (`npm run audit`, `npm run scan`) have not run on GitHub.**
 
+**L40 (syllabus L42) is the Admin Dashboard, sprint 1.** A **new app**, Le Bistro Admin, is built next to the shop the way a team builds software: `BACKLOG.md` with seven stories and 20 points, a board, stand-ups and pairs, one pull request per story. The app gets a frame (one layout route), a login that asks `/auth/me` for the role, `RequireAuth` with roles and a "Managers only" page, one quiet refresh for two-minute tokens, an overview from the admin dashboard endpoint, and a dishes table in **TanStack Table v9** (sorting, search, filters, pages, selection by dish id, a CSV export that writes formulas as text). The students start **their own back office** on DummyJSON, in pairs; sprint 2 is L41 (syllabus L43).
+
+**Versions the L40 snapshot was checked with** (npm, December 2026): `@tanstack/react-table` 9.3.1, `@tanstack/react-query` 5.104, React Router 8.5.3, Zustand 5, React Hook Form 7.90 + Zod 4.6, Vite 8.3.5, Vitest 5.0.5, MSW 3, oxlint, TypeScript 6.0, the React Compiler 1.0.
+
+**Errors you will meet in L40**
+
+| Message | Cause |
+|---|---|
+| `TS2724: '"@tanstack/react-table"' has no exported member named 'useReactTable'. Did you mean 'ReactTable'?` | v8 code (a blog post, an old project, an AI answer): v9 uses `useTable` and `tableFeatures` |
+| `TS2339: Property 'getIsSorted' does not exist …` | the sorting feature is not registered in `tableFeatures` |
+| the pager stays on "Page 1 of 3" while the rows change | a child that receives the `table` object is skipped by the React Compiler: pass plain numbers |
+| the ticks jump to other dishes after a refetch | no `getRowId` (row ids are positions) |
+| everybody is let in, or nobody | the role was read from the login answer, which has none: ask `/auth/me` |
+| signed out right after two requests at once | two refreshes with the same refresh token: the API revokes the chain; one shared refresh |
+
+**Practical notes**
+
+- **The Le Bistro API is shared by every group.** The lecture only reads from it. Never call `POST /api/v1/admin/seed/reset` (it wipes everyone's data), and ask the students not to write test rows into it: two are already there (`ჰჰჰ` at $10,000 and `bvvbv`), and the deck uses them as "real data is messy".
+- **The admin, waiter and kitchen accounts are on the Swagger page.** Sign in as each once before class.
+- **The live table slides work offline:** they run the real `@tanstack/table-core` 9.3.1 on the 28 dishes recorded on 2026-12-06.
+- **Not checked:** a real Vercel deploy of the back office, its CI on GitHub, and a real two-minute expiry against the live API (the refresh flow was tested against a fake API; one real refresh rotated the token).
+
 **Versions the L38 snapshot was checked with** (npm, October 2026): `babel-plugin-react-compiler` 1.0.0, `@rolldown/plugin-babel` 0.2.4, `@babel/core` 7.29, `react-error-boundary` 6.1.6, `@tanstack/react-virtual` 3.14, Vite 8.3.5 (React and the rest as in sections 9 and 10).
 
 **Errors you will meet in L38**

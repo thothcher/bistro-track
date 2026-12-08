@@ -442,6 +442,11 @@
 .hg-task.is-done.is-shake { background: #eef1ff; }
 .hg-task.is-mystery.is-shake { background: repeating-linear-gradient(-45deg, #fff 0 14px, #fbf6dc 14px 28px); }
 @keyframes hgbad { 0%, 55% { background-color: #ffd6d2; } }
+/* 2026-12-08: five hooks, five jobs: bigger rows */
+.hg-hook { height: 86px; } .hg-hook b { font-size: 30px; } .hg-hook small { font-size: 14px; }
+.hg-task { height: 78px; font-size: 24px; } .hg-slot { height: 44px; font-size: 19px; }
+.hg-task.is-mystery { height: 112px; font-size: 22px; }
+.hg-task.is-mystery.is-solved.is-shake { background: #f0d34a; }
 </style>
 </head>
 <body>
@@ -486,7 +491,7 @@
       <p class="eyebrow"><b>Warm-up</b> Hooks you already know · drag a hook to its job, or click the hook, then the job</p>
       <h2 class="h2">Which hook does the job?</h2>
     </div>
-    <div class="hg-score"><span>First try</span><b id="hg-first">0</b><span>of 8</span></div>
+    <div class="hg-score"><span>First try</span><b id="hg-first">0</b><span>of 5</span></div>
   </div>
   <div class="hg no-swipe" id="hg">
     <svg class="hg__wires" id="hg-wires" aria-hidden="true"></svg>
@@ -499,7 +504,7 @@
   </div>
   <i data-step="1" hidden></i>
   <aside class="notes">
-    <p><b>Why first:</b> students arrive with a head full of other things. Two minutes of pulling old knowledge back up (eight hooks from five lectures) makes today's new tool land on something. It also shows you, before the lecture starts, which hooks the room has forgotten.</p>
+    <p><b>Why first:</b> students arrive with a head full of other things. Two minutes of pulling old knowledge back up (five hooks from four lectures: useState, useEffect, useNavigate, useContext, useReducer) makes today's new tool land on something. It also shows you, before the lecture starts, which hooks the room has forgotten.</p>
     <p><b>Do:</b> ask the room for each job ("who says useEffect?"), then drag the hook onto it, or click the hook and then the job. A wrong match shakes and says what the chosen hook really does; after two wrong tries the wire connects itself (grey tag). The score counts first tries. "Show the rest" connects whatever is left when time is short.</p>
     <p><b>The last job (striped) has no answer.</b> Let them try. useContext is the best guess, and the slide says why it is not enough: every reader draws again, and <code>api.ts</code> cannot call a hook. Leave it open on purpose: an unfinished question is the one students remember.</p>
     <p><b>Press next:</b> the open job gets its answer, <b>Zustand</b>, and the next slide explains the word. We close the loop for real in Solution 1.</p>
@@ -2315,22 +2320,16 @@ It must pass npm run build.</pre></div>
   var HG_HOOKS = [
     { id: 'useState', fam: 'state', where: 'state', does: 'remembers a value and draws the component again when it changes' },
     { id: 'useEffect', fam: 'state', where: 'effects', does: 'runs code after React has drawn the screen' },
-    { id: 'useParams', fam: 'route', where: 'routing', does: 'reads the :id part of the address' },
-    { id: 'useSearchParams', fam: 'route', where: 'routing', does: 'reads and writes the ?query part of the address' },
     { id: 'useNavigate', fam: 'route', where: 'routing', does: 'gives you a function that moves to another address' },
-    { id: 'useLocation', fam: 'route', where: 'login', does: 'tells where we are, and what came along with us' },
     { id: 'useContext', fam: 'ctx', where: 'context', does: 'reads a shared value from a provider above' },
     { id: 'useReducer', fam: 'ctx', where: 'context', does: 'sends actions to one function that decides the new state' }
   ];
   var HG_TASKS = [
-    { t: 'Show the dish whose id is in the address: /menu/5', h: 'useParams', why: '<code>useParams()</code> on /menu/5 gives <code>{ id: "5" }</code>.' },
     { t: 'Load the menu from the API once, when the page opens', h: 'useEffect', why: '<code>useEffect(() =&gt; { load(); }, [])</code>: after the first draw, once.' },
     { t: 'All of the cart\'s rules in one pure function: added, removed, cleared', h: 'useReducer', why: '<code>useReducer(cartReducer, [])</code>: actions go in, a new cart comes out.' },
     { t: 'A + button on one dish card counts 1, 2, 3, and the card shows it', h: 'useState', why: '<code>const [qty, setQty] = useState(1)</code>: remember it, draw again.' },
     { t: 'After a good login, send the guest on to /account', h: 'useNavigate', why: '<code>navigate("/account", { replace: true })</code> right after the login.' },
     { t: 'The Header and a dish card, far apart, read one cart with no props', h: 'useContext', why: '<code>useContext(CartContext)</code>: nobody in between carries the cart.' },
-    { t: 'The login page knows which page the guard stopped the guest on', h: 'useLocation', why: '<code>location.state?.from</code>: the guard left it there before the redirect.' },
-    { t: 'Keep the category in the link, so a friend sees the same list', h: 'useSearchParams', why: '<code>setParams({ category: "drinks" })</code> gives <code>?category=drinks</code>.' },
     { t: '25 cards read the cart, but only the card whose number changed should draw again. And <code>api.ts</code>, which is not a component, must be able to sign the guest out.', h: null }
   ];
   var MYSTERY = HG_TASKS.length - 1;
@@ -2398,7 +2397,7 @@ It must pass npm run build.</pre></div>
     hg.pick = null; hgRoot.classList.remove('is-picking');
     if (hg.count === MYSTERY) {
       hgEl('.hg-task.is-mystery').classList.add('is-loop');
-      hgMsg('<b>All eight connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
+      hgMsg('<b>All five connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
       Deck.chime(true);
     } else {
       hgMsg((helped ? '<b>We connected it.</b> ' : '<b>Yes.</b> ') + task.why, 'ok');
@@ -2411,7 +2410,7 @@ It must pass npm run build.</pre></div>
       Track.replay(el, 'is-shake');
       hgMsg(id === 'useContext'
         ? '<b>Close!</b> useContext shares the cart, but all 25 readers draw again, and <code>api.ts</code> cannot call a hook. Leave this job open.'
-        : '<b>Not with ' + id + '.</b> None of the eight does this job well. Leave it open: we come back to it today.', 'no');
+        : '<b>Not with ' + id + '.</b> None of the five does this job well. Leave it open: we come back to it today.', 'no');
       hgUnpick(); return;
     }
     if (task.h === id) {
@@ -2482,7 +2481,7 @@ It must pass npm run build.</pre></div>
     m.classList.toggle('is-solved', solved);
     m.querySelector('.hg-slot').textContent = solved ? 'Zustand · today' : '?';
     if (solved) hgMsg('<b>No hook you know does this job.</b> A store does: one cart outside React, and a buzzer on every card. Its name is <b>Zustand</b>.', 'ok');
-    else if (hg && hg.count === MYSTERY) hgMsg('<b>All eight connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
+    else if (hg && hg.count === MYSTERY) hgMsg('<b>All five connected</b>, ' + hg.first + ' on the first try. One job is still open: no hook took it. Press next.', 'ok');
     else if (hg && hg.count === 0) hgMsg('Pick a hook on the left.');
   }
   Deck.onSlide('hookgame', {

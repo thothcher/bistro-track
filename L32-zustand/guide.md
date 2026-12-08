@@ -40,7 +40,7 @@
 
 ### 0. The warm-up, the word, and what is inside
 
-- **The warm-up (slide 2)** is retrieval practice: eight hooks from earlier lectures and eight Le Bistro jobs, plus one job that none of them does well ("only the card whose number changed draws again, and `api.ts` can sign the guest out"). Leave that one open: the gap is what makes the store make sense later. Solution 1 closes it (slides 15 and 16).
+- **The warm-up (slide 2)** is retrieval practice: five hooks from earlier lectures (useState, useEffect, useNavigate, useContext, useReducer) and five Le Bistro jobs, plus one job that none of them does well ("only the card whose number changed draws again, and `api.ts` can sign the guest out"). Leave that one open: the gap is what makes the store make sense later. Solution 1 closes it (slides 15 and 16).
 - **The word:** Zustand is German for "state" (*der Zustand*, the condition something is in), said "TSOO-shtahnt". It comes from pmndrs, a group of open-source developers: Paul Henschel started it in April 2019 and Daishi Kato maintains it today (GitHub: repository created 2019-04-09; dai-shi and drcmda are the top two contributors). Jotai's docs: "Jotai means 'state' in Japanese. Zustand means 'state' in German." Its npm description: "Bear necessities for state management in React", hence the bear.
 - **What is inside** (`node_modules/zustand/esm/vanilla.mjs`, 24 lines, and `react.mjs`, 22 lines, version 5.1.0): a variable `state`, a `Set` of listeners, `setState` (if the new state is not the same by `Object.is`, merge it with `Object.assign` and call every listener), `getState`, and `subscribe` (add a listener, return the function that removes it). `create` turns that into a hook that calls React's `useSyncExternalStore(api.subscribe, () => selector(api.getState()))`, and copies `getState`, `setState` and `subscribe` onto the hook with `Object.assign`: that is why `useCartStore.getState()` works in `api.ts`. The slide shows both files simplified (the `replace` flag and `getInitialState` are left out).
 - **Size:** `import { create } from "zustand"` bundled with Rolldown, minified and gzipped: 395 bytes, React not counted (measured 2026-12-05).
@@ -139,7 +139,7 @@ Further reading: the Zustand docs (zustand.docs.pmnd.rs → "Getting started", "
 
 | Time | Block | Slides | What happens |
 |---|---|---|---|
-| 0:00 | Hello | 1–6 | Greeting; **warm-up: which hook does the job?** (eight hooks, eight jobs, one job left open); **the word Zustand and the library shelf** (npm install, open the book: two files, 46 lines); menu, route, the blind rolls up on `main.tsx` |
+| 0:00 | Hello | 1–6 | Greeting; **warm-up: which hook does the job?** (five hooks, five jobs, one job left open); **the word Zustand and the library shelf** (npm install, open the book: two files, 46 lines); menu, route, the blind rolls up on `main.tsx` |
 | 0:09 | Questions | 7–11 | Backup questions, two quizzes; two v0.5 demos, each ending with "Highlight updates"; **two small extras**: "Order all three", "Empty the order", the FAQ page (live, or hand out the zip) |
 | 0:17 | Problem 1 | 12–14 | **Add one espresso, count the renders**, and "What would we need?" |
 | 0:21 | Solution 1 | 15–27 | **A loudspeaker, or a buzzer?** (the restaurant picture), a store lives outside React, `create` in one picture, **one task, two ways**, **the cart store (live)**, **components read the store (live)**, three ways to read the cart, **remove the provider (live)**, persist, watch it save, outside React, mistakes, quiz |
@@ -151,7 +151,7 @@ Further reading: the Zustand docs (zustand.docs.pmnd.rs → "Getting started", "
 | 1:51 | Masterclass | 48–50 | One prompt rebuilds Le Bistro after L32: part by part, run and check, the short version |
 | 1:57 | Wrap-up | 51–54 | Recap, flip cards, homework, next time (forms) |
 
-Running late? Hand out the extras zip (slide 11) and let the students add them at home: nothing today depends on them. The new slides have short versions: on slide 2 press "Show the rest" after three or four jobs; on slide 3 install, open the book and read the six titles in one breath; on slide 15 one order per mode; slide 41 is one sentence per project. Skip slides 17 (anatomy: say "four ideas"), 25 (outside React: it returns on slide 39), 27 and 45 (quizzes) and 42 (Redux: one sentence). In the second half, copy `authStore.ts` instead of typing slide 38. Never skip the classworks. In the Masterclass, show the parts (slide 48) and the short version (slide 50), and skip the live run.
+Running late? Hand out the extras zip (slide 11) and let the students add them at home: nothing today depends on them. The new slides have short versions: on slide 2 press "Show the rest" after two or three jobs; on slide 3 install, open the book and read the six titles in one breath; on slide 15 one order per mode; slide 41 is one sentence per project. Skip slides 17 (anatomy: say "four ideas"), 25 (outside React: it returns on slide 39), 27 and 45 (quizzes) and 42 (Redux: one sentence). In the second half, copy `authStore.ts` instead of typing slide 38. Never skip the classworks. In the Masterclass, show the parts (slide 48) and the short version (slide 50), and skip the live run.
 
 ---
 
